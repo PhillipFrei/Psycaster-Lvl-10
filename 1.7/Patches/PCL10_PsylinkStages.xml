@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- All player psycasters can gain up to level 10; ordinary neuroformers stop at 6. -->
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/HediffDef[defName="PsychicAmplifier"]/maxSeverity</xpath>
+    <value><maxSeverity>10</maxSeverity></value>
+  </Operation>
+
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="PsychicAmplifier"]/comps/li[@Class="CompProperties_UseEffectInstallImplant"]</xpath>
+    <value><maxSeverity>6</maxSeverity></value>
+  </Operation>
+
+  <!-- On-ground vanilla neuroformers gain a resumable channeling job. -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="PsychicAmplifier"]/comps</xpath>
+    <value>
+      <li Class="PsycasterLevel10.CompProperties_NeuroformerTransmutation">
+        <workTicks>18000</workTicks>
+      </li>
+    </value>
+  </Operation>
+
+  <!-- Higher psylink levels should also increase neural heat capacity and recovery. -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/HediffDef[defName="PsychicAmplifier"]/stages</xpath>
+    <value>
+      <li><minSeverity>7</minSeverity><statFactors><PsychicEntropyMax>3</PsychicEntropyMax><PsychicEntropyRecoveryRate>1.75</PsychicEntropyRecoveryRate></statFactors></li>
+      <li><minSeverity>8</minSeverity><statFactors><PsychicEntropyMax>3.3334</PsychicEntropyMax><PsychicEntropyRecoveryRate>1.875</PsychicEntropyRecoveryRate></statFactors></li>
+      <li><minSeverity>9</minSeverity><statFactors><PsychicEntropyMax>3.6667</PsychicEntropyMax><PsychicEntropyRecoveryRate>2</PsychicEntropyRecoveryRate></statFactors></li>
+      <li><minSeverity>10</minSeverity><statFactors><PsychicEntropyMax>4</PsychicEntropyMax><PsychicEntropyRecoveryRate>2.125</PsychicEntropyRecoveryRate></statFactors></li>
+    </value>
+  </Operation>
+</Patch>
