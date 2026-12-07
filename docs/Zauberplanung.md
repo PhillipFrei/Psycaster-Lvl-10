@@ -1,12 +1,12 @@
 # Zauberplanung – Psycaster Level 1–10
 
-**Implementierungsstatus (07.12.2026):** [AP1](Arbeitspaket-1.md), [AP2](Arbeitspaket-2.md) und [AP3](Arbeitspaket-3.md) enthalten den Code für 60 von 87 Fähigkeiten. Die folgenden Beschreibungen dokumentieren Zielwerte; für bereits angelegte Fähigkeiten ist **der tatsächliche XML/C#-Code maßgeblich**, sofern dieser abweicht. Ingame-Tests stehen noch aus.
+**Implementierungsstatus (07.12.2026):** [AP1](Arbeitspaket-1.md), [AP2](Arbeitspaket-2.md), [AP3](Arbeitspaket-3.md) und [AP4](Arbeitspaket-4.md) enthalten nun XML/C# für 87 von 87 Fähigkeiten. **Die exakte ursprüngliche Zielfunktion einiger Fähigkeiten ist weiterhin unvollständig; es gab noch keine RimWorld-Spieltests.** Die folgenden Beschreibungen dokumentieren Zielwerte; für bereits angelegte Fähigkeiten ist **der tatsächliche XML/C#-Code maßgeblich**, sofern dieser abweicht. Ingame-Tests stehen noch aus.
 
-**Status: Entwurf vom 15.11.2026.** Diese Datei dokumentiert die Wünsche, überprüfte Referenzen und **vorgeschlagene** Level/Werte. Nichts in diesem Dokument ist schon als neue Mod implementiert oder spielgetestet.
+**Status: Entwurf vom 15.11.2026.** Diese Datei dokumentiert die Wünsche, überprüfte Referenzen und **vorgeschlagene** Level/Werte. Die ursprünglichen Entwurfszeilen wurden inzwischen teilweise programmiert; nicht alle Zielfunktionen sind erreicht oder im Spiel getestet. Details siehe Arbeitspaket 4.
 
 ## Aktueller Quellenstand
 
-**Stand der Referenz-ZIPs: 16.11.2026; neuer Gesamtplan: 07.12.2026.** Die hochgeladene `CoolerPsycastsTweaks.zip` enthält neuere Änderungen als die zuvor genutzte v4-Dokumentation. Die zweite Referenz-ZIP enthält zudem eine überarbeitete Perfect-Skip-Implementierung. Einzelheiten und Migrations-/Teststatus stehen in **[Importierte Anpassungen](Importierte-Anpassungen.md)**. Die neuen ZIP-Werte ersetzen unten die veralteten Zahlen; sie sind **noch nicht als Teil der neuen Mod gebaut**.
+**Stand der Referenz-ZIPs: 16.11.2026; neuer Gesamtplan: 07.12.2026.** Die hochgeladene `CoolerPsycastsTweaks.zip` enthält neuere Änderungen als die zuvor genutzte v4-Dokumentation. Die zweite Referenz-ZIP enthält zudem eine überarbeitete Perfect-Skip-Implementierung. Einzelheiten und Migrations-/Teststatus stehen in **[Importierte Anpassungen](Importierte-Anpassungen.md)**. Die neueren ZIP-Werte wurden für mehrere AP4-Fähigkeiten bereits als Zielwerte in eigenen C#-Code übertragen; eine bitgenaue Portierung der neuesten Fremd-DLL oder ein Spieltest liegt nicht vor.
 
 ## Aktuelle Umsetzungsplanung
 
