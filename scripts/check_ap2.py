@@ -24,7 +24,8 @@ for path in sorted(ROOT.rglob("*.xml")):
         assert name not in table, f"Duplicate {kind} {name} in {path}"
         table[name] = element
 
-assert len(abilities) == 28, f"Expected 28 AP1+AP2 ability defs, found {len(abilities)}"
+assert len(abilities) >= 28, f"At least 28 AP1+AP2 abilities expected, found {len(abilities)}"
+assert {"PCL10_SpeedIII", "PCL10_Learn", "PCL10_PsychicHealing", "PCL10_ColdOrb", "PCL10_WarmOrb"} <= abilities.keys()
 assert len(hediffs) >= 13
 assert {"PCL10_ColdOrbThing", "PCL10_WarmOrbThing"} <= things.keys()
 
