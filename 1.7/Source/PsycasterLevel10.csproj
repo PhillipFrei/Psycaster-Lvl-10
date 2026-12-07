@@ -16,5 +16,7 @@
   <ItemGroup>
     <!-- Permission-granted signatures, not proprietary binaries in Git. -->
     <PackageReference Include="Krafs.Rimworld.Ref" Version="1.7.5028" PrivateAssets="all" />
+    <!-- Harmony runtime is supplied by the separately installed Harmony mod. -->
+    <PackageReference Include="Lib.Harmony" Version="2.4.3" ExcludeAssets="runtime" PrivateAssets="all" />
   </ItemGroup>
 </Project>
