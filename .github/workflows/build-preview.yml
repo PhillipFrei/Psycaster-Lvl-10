@@ -7,6 +7,11 @@ on:
 permissions:
   contents: read
 
+# Frequent development commits should not queue dozens of obsolete builds.
+concurrency:
+  group: psycaster-level10-preview-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build:
     runs-on: ubuntu-latest
