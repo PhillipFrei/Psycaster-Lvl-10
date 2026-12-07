@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <HediffDef>
+    <defName>PCL10_HaemostasisHD</defName>
+    <label>complete haemostasis</label>
+    <description>All bleeding from existing wounds is stopped until this effect ends.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <comps>
+      <li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>30000</disappearsAfterTicks></li>
+      
+    </comps>
+    <stages>
+      <li>
+        
+        <totalBleedFactor>0</totalBleedFactor>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>PCL10_HealingBoostIHD</defName>
+    <label>healing boost I</label>
+    <description>Natural injury healing ×1.5 and bleeding ×0.5.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <comps>
+      <li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>30000</disappearsAfterTicks></li>
+      
+    </comps>
+    <stages>
+      <li>
+        <statFactors><InjuryHealingFactor>1.5</InjuryHealingFactor></statFactors>
+        <totalBleedFactor>0.5</totalBleedFactor>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>PCL10_HealingBoostIIHD</defName>
+    <label>healing boost II</label>
+    <description>Injury healing ×3 and immunity gain ×2; bleeding reduced by 70%.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <comps>
+      <li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>60000</disappearsAfterTicks></li>
+      
+    </comps>
+    <stages>
+      <li>
+        <statFactors><InjuryHealingFactor>3</InjuryHealingFactor><ImmunityGainSpeed>2</ImmunityGainSpeed></statFactors>
+        <totalBleedFactor>0.3</totalBleedFactor>
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>PCL10_SpeedIIHD</defName>
+    <label>speed II</label>
+    <description>Movement ×1.5, attack/reload and aiming delays ×0.8.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <comps>
+      <li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>30000</disappearsAfterTicks></li>
+      
+    </comps>
+    <stages>
+      <li>
+        <statFactors><MoveSpeed>1.5</MoveSpeed><MeleeCooldownFactor>0.8</MeleeCooldownFactor><RangedCooldownFactor>0.8</RangedCooldownFactor><AimingDelayFactor>0.8</AimingDelayFactor></statFactors>
+        
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>PCL10_SpeedIIIHD</defName>
+    <label>speed III</label>
+    <description>Movement ×4, melee/ranged cooldown and aiming delay ×0.4, terrain slowdown halved.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <comps>
+      <li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>120000</disappearsAfterTicks></li>
+      
+    </comps>
+    <stages>
+      <li>
+        <statFactors><MoveSpeed>4</MoveSpeed><MeleeCooldownFactor>0.4</MeleeCooldownFactor><RangedCooldownFactor>0.4</RangedCooldownFactor><AimingDelayFactor>0.4</AimingDelayFactor></statFactors>
+        
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>PCL10_DeepRegenerationHD</defName>
+    <label>deep regeneration</label>
+    <description>Strong ongoing wound healing, with one severe permanent condition regenerated after 12 hours.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <comps>
+      <li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>120000</disappearsAfterTicks></li>
+      <li Class="PsycasterLevel10.HediffCompProperties_AP2Regeneration"><healPerInterval>0.8</healPerInterval><intervalTicks>600</intervalTicks><permanentRepairAt>30000</permanentRepairAt></li>
+    </comps>
+    <stages>
+      <li>
+        <statFactors><InjuryHealingFactor>4</InjuryHealingFactor><ImmunityGainSpeed>2</ImmunityGainSpeed></statFactors>
+        
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>PCL10_HealingBloomHD</defName>
+    <label>healing bloom</label>
+    <description>Allied healing rate ×3 and immunity gain ×2.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <comps>
+      <li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>60000</disappearsAfterTicks></li>
+      
+    </comps>
+    <stages>
+      <li>
+        <statFactors><InjuryHealingFactor>3</InjuryHealingFactor><ImmunityGainSpeed>2</ImmunityGainSpeed></statFactors>
+        
+      </li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>PCL10_HealingBloomAscendedHD</defName>
+    <label>transcendent healing bloom</label>
+    <description>Healing ×5, immunity gain ×3, plus active regeneration of wounds.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <comps>
+      <li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>60000</disappearsAfterTicks></li>
+      <li Class="PsycasterLevel10.HediffCompProperties_AP2Regeneration"><healPerInterval>0.5</healPerInterval><intervalTicks>600</intervalTicks><permanentRepairAt>999999</permanentRepairAt></li>
+    </comps>
+    <stages>
+      <li>
+        <statFactors><InjuryHealingFactor>5</InjuryHealingFactor><ImmunityGainSpeed>3</ImmunityGainSpeed></statFactors>
+        
+      </li>
+    </stages>
+  </HediffDef>
+</Defs>
