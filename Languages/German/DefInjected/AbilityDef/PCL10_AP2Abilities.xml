@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <PCL10_ColdOrb.label>Kältekugel</PCL10_ColdOrb.label>
+  <PCL10_ColdOrb.description>Beschwört eine sichtbare Kugel, die einen geschlossenen Raum drei Spieltage lang auf 16 °C kühlt. Ohne Strom.</PCL10_ColdOrb.description>
+  <PCL10_WarmOrb.label>Wärmekugel</PCL10_WarmOrb.label>
+  <PCL10_WarmOrb.description>Beschwört eine sichtbare Kugel, die einen geschlossenen Raum drei Spieltage lang auf 24 °C wärmt. Ohne Strom.</PCL10_WarmOrb.description>
+  <PCL10_Haemostasis.label>Hämostase</PCL10_Haemostasis.label>
+  <PCL10_Haemostasis.description>Stoppt 12 Spielstunden lang alle Blutungen aus bestehenden Wunden vollständig. Verlorenes Blut und Wunden bleiben bestehen.</PCL10_Haemostasis.description>
+  <PCL10_HealingBoostI.label>Heilungsboost I</PCL10_HealingBoostI.label>
+  <PCL10_HealingBoostI.description>Beschleunigt die Wundheilung 12 Spielstunden lang um 50 % und halbiert Blutungen.</PCL10_HealingBoostI.description>
+  <PCL10_Brickgate.label>Steinblöcke</PCL10_Brickgate.label>
+  <PCL10_Brickgate.description>Verwandelt einen Steinbrocken in 20 Steinblöcke derselben Gesteinsart. Keine zusätzlichen Rohstoffe.</PCL10_Brickgate.description>
+  <PCL10_PsychicCalm.label>Psychische Ruhe</PCL10_PsychicCalm.label>
+  <PCL10_PsychicCalm.description>Verleiht einem Pawn 12 Spielstunden lang einen Stimmungsbonus von +20.</PCL10_PsychicCalm.description>
+  <PCL10_InduceRain.label>Regen beschwören</PCL10_InduceRain.label>
+  <PCL10_InduceRain.description>Lässt es auf der aktuellen Karte regnen. Spätere Wetterwechsel bleiben möglich. Abklingzeit: 1 Tag.</PCL10_InduceRain.description>
+  <PCL10_Extinguish.label>Feuer löschen</PCL10_Extinguish.label>
+  <PCL10_Extinguish.description>Löscht Brände in einem Umkreis von acht Feldern. Kurze Abklingzeit.</PCL10_Extinguish.description>
+  <PCL10_SpeedII.label>Geschwindigkeit II</PCL10_SpeedII.label>
+  <PCL10_SpeedII.description>Erhöht 12 Spielstunden lang Bewegung um 50 % und Nahkampf-, Fernkampf- sowie Zieltempo um 25 %.</PCL10_SpeedII.description>
+  <PCL10_EntropicMend.label>Entropische Reparatur</PCL10_EntropicMend.label>
+  <PCL10_EntropicMend.description>Repariert bis zu 150 Trefferpunkte an einem Gegenstand oder Rüstungsteil, ohne seine Qualität zu ändern.</PCL10_EntropicMend.description>
+  <PCL10_HealingBoostII.label>Heilungsboost II</PCL10_HealingBoostII.label>
+  <PCL10_HealingBoostII.description>Verdreifacht Wundheilung und verdoppelt Immunitätsentwicklung 24 Spielstunden lang. Blutungen: −70 %.</PCL10_HealingBoostII.description>
+  <PCL10_Awaken.label>Erwecken</PCL10_Awaken.label>
+  <PCL10_Awaken.description>Füllt das Schlafbedürfnis auf und beendet eine Narkose. Unheilbares Koma oder Gehirnschaden bleibt bestehen.</PCL10_Awaken.description>
+  <PCL10_VanometricCharge.label>Vanometrische Ladung</PCL10_VanometricCharge.label>
+  <PCL10_VanometricCharge.description>Lädt eine Batterie um bis zu 5.000 Wd oder den Energiebedarf eines geeigneten Mechanoiden vollständig auf.</PCL10_VanometricCharge.description>
+  <PCL10_Wohnkomfort.label>Wohlbefinden</PCL10_Wohnkomfort.label>
+  <PCL10_Wohnkomfort.description>Füllt Komfort, Erholung und Schlafbedürfnis jeweils um 50 Prozentpunkte auf und verbessert Stimmung 12 Stunden lang um +10.</PCL10_Wohnkomfort.description>
+  <PCL10_SpeedIII.label>Geschwindigkeit III</PCL10_SpeedIII.label>
+  <PCL10_SpeedIII.description>Bewegung +300 %, Angriffstempo und Fernkampf-Zieltempo +150 %. Nahkampfabklingzeit −60 %, Terrainmalus −50 %. Dauer: 2 Spieltage.</PCL10_SpeedIII.description>
+  <PCL10_DeepRegeneration.label>Tiefenregeneration</PCL10_DeepRegeneration.label>
+  <PCL10_DeepRegeneration.description>Heilt Verletzungen zwei Spieltage lang sehr schnell. Nach 12 Stunden ununterbrochener Wirkung wird zusätzlich ein schwerer dauerhafter Schaden regeneriert.</PCL10_DeepRegeneration.description>
+  <PCL10_PsychicHealing.label>Psychische Heilung</PCL10_PsychicHealing.label>
+  <PCL10_PsychicHealing.description>Behebt sofort den schwersten heilbaren Gesundheitszustand. Kostet 80 % Psyfokus und erzeugt 100 Neuralhitze.</PCL10_PsychicHealing.description>
+  <PCL10_HealingBloom.label>Heilungsblüte</PCL10_HealingBloom.label>
+  <PCL10_HealingBloom.description>Verbündete im Umkreis von sieben Feldern heilen 24 Stunden lang dreimal schneller; Immunitätsentwicklung verdoppelt.</PCL10_HealingBloom.description>
+  <PCL10_HealingBloomAscended.label>Transzendente Heilungsblüte</PCL10_HealingBloomAscended.label>
+  <PCL10_HealingBloomAscended.description>Verbündete im Umkreis von zehn Feldern heilen fünfmal schneller, erhalten dreifache Immunitätsentwicklung und zusätzliche Wundregeneration.</PCL10_HealingBloomAscended.description>
+  <PCL10_FullSupply.label>Vollständige Versorgung</PCL10_FullSupply.label>
+  <PCL10_FullSupply.description>Füllt Schlaf, Komfort und Erholung sofort vollständig auf und gewährt 24 Stunden +30 Stimmung.</PCL10_FullSupply.description>
+  <PCL10_PurgeBad.label>Große Heilung – Reinigung</PCL10_PurgeBad.label>
+  <PCL10_PurgeBad.description>Entfernt alle als negativ markierten Gesundheitszustände, Krankheiten und bleibenden Wunden. Positive Zustände und Implantate bleiben.</PCL10_PurgeBad.description>
+</LanguageData>
