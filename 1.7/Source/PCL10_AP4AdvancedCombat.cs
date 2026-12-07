@@ -1,0 +1,272 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using RimWorld;
+using Verse;
+using UnityEngine;
+
+namespace PsycasterLevel10;
+
+/// <summary>AP4 endgame combat, terrain and protected multi-tick gravity anchors.</summary>
+public static class AP4AdvancedCombat
+{
+    private static DamageDef Damage(string defName) =>
+        DefDatabase<DamageDef>.GetNamedSilentFail(defName) ?? DamageDefOf.Crush;
+
+    public static void GammaRay(Pawn caster, LocalTargetInfo target)
+    {
+        if (target.Thing is not Pawn pawn || pawn.Dead || !pawn.HostileTo(caster)) return;
+        pawn.TakeDamage(new DamageInfo(DamageDefOf.Burn, 90f, armorPenetration: 10f, instigator: caster));
+        if (pawn.Spawned)
+            FleckMaker.Static(pawn.Position, pawn.Map, FleckDefOf.PsycastAreaEffect, 1.8f);
+    }
+
+    public static void Meteor(Pawn caster, IntVec3 cell, bool colossal)
+    {
+        if (caster?.Map == null || !cell.InBounds(caster.Map)) return;
+        ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(
+            colossal ? "PCL10_CataclysmSkyfaller" : "PCL10_AP4MeteorSkyfaller");
+        if (def == null) return;
+        SkyfallerMaker.SpawnSkyfaller(def, cell, caster.Map);
+        FleckMaker.Static(cell, caster.Map, FleckDefOf.PsycastAreaEffect, 2.2f);
+    }
+
+    public static void GravityPulse(Pawn caster, IntVec3 cell)
+    {
+        SpawnAnchor(caster, cell, "PCL10_GravityAnchor");
+    }
+
+    public static void ReverseGravity(Pawn caster, IntVec3 cell)
+    {
+        SpawnAnchor(caster, cell, "PCL10_ReverseGravityAnchor");
+    }
+
+    private static void SpawnAnchor(Pawn caster, IntVec3 cell, string defName)
+    {
+        if (caster?.Map == null || !cell.InBounds(caster.Map)) return;
+        ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(defName);
+        if (def == null) return;
+        Thing anchor = GenSpawn.Spawn(ThingMaker.MakeThing(def), cell, caster.Map);
+        if (anchor.TryGetComp<Comp_AP4GravityAnchor>() is { } comp) comp.owner = caster;
+    }
+
+    public static void Entomb(Pawn caster, LocalTargetInfo target)
+    {
+        Pawn victim = target.Thing as Pawn;
+        if (caster?.Map == null || victim?.Map != caster.Map || victim.Dead ||
+            !victim.HostileTo(caster)) return;
+        Map map = caster.Map;
+        var component = map.GetComponent<MapComponent_AP4Entomb>();
+        ThingDef wallDef = DefDatabase<ThingDef>.GetNamedSilentFail("Wall");
+        ThingDef stone = DefDatabase<ThingDef>.GetNamedSilentFail("BlocksGranite");
+        if (wallDef == null || stone == null) return;
+        foreach (IntVec3 offset in new[] {
+                     new IntVec3(1,0,0), new IntVec3(-1,0,0),
+                     new IntVec3(0,0,1), new IntVec3(0,0,-1),
+                     new IntVec3(1,0,1), new IntVec3(-1,0,-1),
+                     new IntVec3(1,0,-1), new IntVec3(-1,0,1)})
+        {
+            IntVec3 tile = victim.Position + offset;
+            if (!tile.InBounds(map) || !tile.Standable(map) ||
+                tile.GetThingList(map).Any(t => t is Pawn or Building)) continue;
+            try
+            {
+                Thing wall = GenSpawn.Spawn(ThingMaker.MakeThing(wallDef, stone), tile, map);
+                component.Register(wall, Find.TickManager.TicksGame + 15000);
+            }
+            catch (Exception ex) { Log.Warning("[PCL10] Entomb wall skipped: " + ex.Message); }
+        }
+        FleckMaker.Static(victim.Position, map, FleckDefOf.PsycastAreaEffect, 1.5f);
+    }
+
+    public static void Annihilate(Pawn caster, IntVec3 cell)
+    {
+        if (caster?.Map == null || !cell.InBounds(caster.Map)) return;
+        Map map = caster.Map;
+        TerrainDef terrain = DefDatabase<TerrainDef>.GetNamedSilentFail("WaterDeep");
+        if (terrain == null) return;
+        foreach (IntVec3 at in GenRadial.RadialCellsAround(cell, 5f, true))
+        {
+            if (!at.InBounds(map)) continue;
+            // Do not trap allied pawns, erase the player's home or destroy special quests.
+            if (at.GetThingList(map).Any(t => t is Pawn || t.def.questTags?.Count > 0) ||
+                map.areaManager.Home[at]) continue;
+            foreach (Thing building in at.GetThingList(map).Where(t => t is Building).ToList())
+                building.Destroy(DestroyMode.Vanish);
+            map.terrainGrid.SetTerrain(at, terrain);
+        }
+        FleckMaker.Static(cell, map, FleckDefOf.PsycastAreaEffect, 2.8f);
+    }
+
+    public static void Cataclysm(Pawn caster, IntVec3 cell)
+    {
+        if (caster?.Map == null || !cell.InBounds(caster.Map)) return;
+        Meteor(caster, cell, colossal: true);
+        foreach (IntVec3 at in GenRadial.RadialCellsAround(cell, 13f, true))
+        {
+            if (!at.InBounds(caster.Map)) continue;
+            if (Rand.Chance(.32f))
+                FireUtility.TryStartFireIn(at, caster.Map, 1.8f, caster);
+        }
+        GravityPulse(caster, cell);
+    }
+
+    public static void Causality(Pawn caster, IntVec3 cell)
+    {
+        if (caster?.Map == null || !cell.InBounds(caster.Map)) return;
+        HediffDef def = DefDatabase<HediffDef>.GetNamedSilentFail("PCL10_CausalityHD");
+        if (def == null) return;
+        foreach (Pawn pawn in caster.Map.mapPawns.AllPawnsSpawned)
+        {
+            if (pawn.Dead || pawn.Faction != caster.Faction ||
+                pawn.Position.DistanceTo(cell) > 8f) continue;
+            foreach (Hediff old in pawn.health.hediffSet.hediffs.Where(h => h.def == def).ToList())
+                pawn.health.RemoveHediff(old);
+            pawn.health.AddHediff(def);
+        }
+    }
+}
+
+/// <summary>Time-limited spawned walls are tracked independently of the cast and save-safe.</summary>
+public sealed class MapComponent_AP4Entomb : MapComponent
+{
+    private List<Thing> temporaryWalls = new();
+    private List<int> expireAt = new();
+    public MapComponent_AP4Entomb(Map map) : base(map) {}
+
+    public void Register(Thing wall, int expireTick)
+    {
+        temporaryWalls.Add(wall);
+        expireAt.Add(expireTick);
+    }
+
+    public override void ExposeData()
+    {
+        base.ExposeData();
+        Scribe_Collections.Look(ref temporaryWalls, "PCL10_entombWalls", LookMode.Reference);
+        Scribe_Collections.Look(ref expireAt, "PCL10_entombExpires", LookMode.Value);
+        if (Scribe.mode == LoadSaveMode.PostLoadInit)
+        {
+            temporaryWalls ??= new List<Thing>();
+            expireAt ??= new List<int>();
+        }
+    }
+
+    public override void MapComponentTick()
+    {
+        if (Find.TickManager.TicksGame % 60 != 0) return;
+        for (int i = Math.Min(temporaryWalls.Count, expireAt.Count) - 1; i >= 0; i--)
+        {
+            if (Find.TickManager.TicksGame < expireAt[i]) continue;
+            Thing wall = temporaryWalls[i];
+            if (wall?.Spawned == true) wall.Destroy(DestroyMode.Vanish);
+            temporaryWalls.RemoveAt(i);
+            expireAt.RemoveAt(i);
+        }
+    }
+}
+
+/// <summary>Three damaging pulling pulses with saved age, caster and per-pulse schedule.</summary>
+public sealed class CompProperties_AP4GravityAnchor : CompProperties
+{
+    public float radius = 14f;
+    public int waves = 3;
+    public int intervalTicks = 60;
+    public float damage = 30f;
+    public int stunTicks = 180;
+    public bool reverse;
+    public CompProperties_AP4GravityAnchor() => compClass = typeof(Comp_AP4GravityAnchor);
+}
+public sealed class Comp_AP4GravityAnchor : ThingComp
+{
+    private int age;
+    private int done;
+    public Pawn owner;
+    public CompProperties_AP4GravityAnchor Props => (CompProperties_AP4GravityAnchor)props;
+
+    public override void PostExposeData()
+    {
+        base.PostExposeData();
+        Scribe_Values.Look(ref age, "PCL10_gravityAge", 0);
+        Scribe_Values.Look(ref done, "PCL10_gravityDone", 0);
+        Scribe_References.Look(ref owner, "PCL10_gravityCaster");
+    }
+
+    public override void CompTick()
+    {
+        base.CompTick();
+        if (!parent.Spawned) return;
+        if (++age % Math.Max(1, Props.intervalTicks) != 0) return;
+        Map map = parent.Map;
+        if (map == null) return;
+        foreach (Pawn pawn in map.mapPawns.AllPawnsSpawned.ToList())
+        {
+            if (pawn.Dead || pawn == owner || pawn.Position.DistanceTo(parent.Position) > Props.radius ||
+                owner != null && !pawn.HostileTo(owner)) continue;
+
+            if (!Props.reverse)
+            {
+                for (int step = 0; step < 5; step++)
+                {
+                    IntVec3 next = pawn.Position +
+                        new IntVec3(Math.Sign(parent.Position.x - pawn.Position.x), 0,
+                                    Math.Sign(parent.Position.z - pawn.Position.z));
+                    if (!next.InBounds(map) || !next.Standable(map) ||
+                        next.GetThingList(map).OfType<Pawn>().Any()) break;
+                    pawn.Position = next;
+                    pawn.Notify_Teleported();
+                }
+            }
+            DamageDef def = DefDatabase<DamageDef>.GetNamedSilentFail(Props.reverse ? "Crush" : "Blunt");
+            if (def != null)
+                pawn.TakeDamage(new DamageInfo(def, Props.damage, 10f, instigator: owner));
+            pawn.stances?.stunner?.StunFor(Props.stunTicks, owner);
+            FleckMaker.Static(pawn.Position, map, FleckDefOf.PsycastAreaEffect, Props.reverse ? 2f : 1f);
+        }
+        done++;
+        if (done >= Props.waves) parent.Destroy(DestroyMode.Vanish);
+    }
+}
+
+/// <summary>Visible meteoric fall, damaging structures and pawns when it lands.</summary>
+public sealed class Skyfaller_AP4Meteor : Skyfaller
+{
+    protected override void Impact()
+    {
+        if (Map != null && Position.InBounds(Map))
+        {
+            bool cataclysm = def.defName == "PCL10_CataclysmSkyfaller";
+            float radius = cataclysm ? 13f : 7f;
+            float dmg = cataclysm ? 95f : 110f;
+            foreach (IntVec3 at in GenRadial.RadialCellsAround(Position, radius, true))
+            {
+                if (!at.InBounds(Map)) continue;
+                foreach (Thing thing in at.GetThingList(Map).ToList())
+                    if (thing is Pawn or Building)
+                        thing.TakeDamage(new DamageInfo(DamageDefOf.Bomb, dmg));
+            }
+            FleckMaker.Static(Position, Map, FleckDefOf.PsycastAreaEffect, 3f);
+        }
+        base.Impact();
+    }
+}
+
+/// <summary>Protects one pawn once when a strike is plausibly lethal. Runtime refinement required.</summary>
+public sealed class HediffCompProperties_AP4Causality : HediffCompProperties
+{
+    public HediffCompProperties_AP4Causality() => compClass = typeof(HediffComp_AP4Causality);
+}
+public sealed class HediffComp_AP4Causality : HediffComp
+{
+    public bool TrySave(Pawn pawn, DamageInfo info)
+    {
+        if (info.Amount <= 0f || pawn.Dead) return false;
+        // Conservative prediction, not an unconditional first-hit shield.
+        float coreHealth = pawn.health.hediffSet.GetPartHealth(pawn.RaceProps.body.corePart);
+        if (info.Amount < coreHealth && pawn.health.summaryHealth.SummaryHealthPercent > .22f)
+            return false;
+        pawn.health.RemoveHediff(parent);
+        FleckMaker.Static(pawn.Position, pawn.Map, FleckDefOf.PsycastAreaEffect, 2f);
+        return true;
+    }
+}
