@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+ <PCL10_CalmThought.stages.0.label>psychisch beruhigt</PCL10_CalmThought.stages.0.label>
+ <PCL10_CalmThought.stages.0.description>Mein Geist ist angenehm ruhig.</PCL10_CalmThought.stages.0.description>
+ <PCL10_ComfortThought.stages.0.label>psychischer Komfort</PCL10_ComfortThought.stages.0.label>
+ <PCL10_ComfortThought.stages.0.description>Ich fühle mich ausgeruht und wohl.</PCL10_ComfortThought.stages.0.description>
+ <PCL10_CompleteComfortThought.stages.0.label>transzendentes Wohlbefinden</PCL10_CompleteComfortThought.stages.0.label>
+ <PCL10_CompleteComfortThought.stages.0.description>Meine Bedürfnisse sind vollkommen erfüllt.</PCL10_CompleteComfortThought.stages.0.description>
+</LanguageData>
