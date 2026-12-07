@@ -25,7 +25,7 @@
   <PCL10_Meteor.label>Meteor</PCL10_Meteor.label>
   <PCL10_Meteor.description>Lässt einen Meteor aus dem Himmel einschlagen. Organische Ziele und Gebäude in der Einschlagzone erleiden hohen Explosionsschaden.</PCL10_Meteor.description>
   <PCL10_Portal.label>Portal</PCL10_Portal.label>
-  <PCL10_Portal.description>Beschwört zwei miteinander verbundene Portale auf derselben Karte. Pawns, die hindurchgehen, erscheinen am jeweils anderen Portal. Dauer: ein Tag.</PCL10_Portal.description>
+  <PCL10_Portal.description>Beschwört ein Portal, das mit einem zweiten Portal auf derselben oder einer anderen bereits geladenen Karte verbunden wird. Pawns reisen hindurch. Dauer: ein Spieltag.</PCL10_Portal.description>
   <PCL10_Graftskip.label>Verletzungstransfer</PCL10_Graftskip.label>
   <PCL10_Graftskip.description>Überträgt die schlimmste aktuelle Verletzung des Ziel-Pawns auf den nächstgelegenen Feind im Umkreis von zehn Feldern, sofern das entsprechende Körperteil vorhanden ist.</PCL10_Graftskip.description>
   <PCL10_SkillDrain.label>Kampffertigkeit entziehen</PCL10_SkillDrain.label>
