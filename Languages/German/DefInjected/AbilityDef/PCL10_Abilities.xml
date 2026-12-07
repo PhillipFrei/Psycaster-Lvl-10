@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <PCL10_SpeedI.label>Geschwindigkeit I</PCL10_SpeedI.label>
+  <PCL10_SpeedI.description>Erhöht die Bewegungsgeschwindigkeit eines Pawns 12 Spielstunden lang um 25 %.</PCL10_SpeedI.description>
+  <PCL10_Guidance.label>Guidance</PCL10_Guidance.label>
+  <PCL10_Guidance.description>Verdoppelt die Lernrate aller Fertigkeiten für 24 Spielstunden.</PCL10_Guidance.description>
+  <PCL10_WorkFocusI.label>Arbeitseifer I</PCL10_WorkFocusI.label>
+  <PCL10_WorkFocusI.description>Erhöht die allgemeine Arbeitsgeschwindigkeit eines Pawns für 24 Spielstunden um 50 %.</PCL10_WorkFocusI.description>
+  <PCL10_WorkFocusII.label>Arbeitseifer II</PCL10_WorkFocusII.label>
+  <PCL10_WorkFocusII.description>Verdoppelt die allgemeine Arbeitsgeschwindigkeit eines Pawns für 24 Spielstunden.</PCL10_WorkFocusII.description>
+</LanguageData>
