@@ -100,14 +100,14 @@ public sealed class GameComponent_PsycastChoices : GameComponent
                     if (pawn.abilities.AllAbilitiesForReading.Any(known => known.def == selected)) return;
                     pawn.abilities.GainAbility(selected);
                     pending.Remove(choice);
-                    Messages.Message("Psycast gelernt: " + selected.LabelCap, pawn, MessageTypeDefOf.PositiveEvent);
+                    Messages.Message("PCL10_PsycastLearned".Translate(selected.LabelCap), pawn, MessageTypeDefOf.PositiveEvent);
                 }));
         }
 
         if (options.Count == 0)
         {
             options.Add(new FloatMenuOption(
-                "Keine ungewählte Fähigkeit für Level " + choice.level + " verfügbar (Auswahl bleibt gespeichert).", null));
+                "PCL10_NoPsycastAvailable".Translate(choice.level), null));
         }
         Find.WindowStack.Add(new FloatMenu(options));
     }
@@ -241,8 +241,8 @@ internal static class Patch_PsycastSelectionGizmo
         if (next == null) yield break;
         yield return new Command_Action
         {
-            defaultLabel = "Psycast wählen (Level " + next.level + ")",
-            defaultDesc = "Wähle einen noch unbekannten Psycast. Die Auswahl bleibt bei Abbruch und beim Speichern erhalten.",
+            defaultLabel = "PCL10_ChoosePsycast".Translate(next.level),
+            defaultDesc = "PCL10_ChoosePsycastDesc".Translate(),
             action = () => choices.OpenSelection(next)
         };
     }
