@@ -213,10 +213,11 @@ internal static class Patch_DirectPsylinkChange
 {
     private static MethodBase TargetMethod() => AccessTools.Method(typeof(Hediff_Psylink), "ChangeLevel");
 
-    private static bool Prefix(Hediff_Psylink __instance, ref PsylinkSnapshot __state)
+    private static bool Prefix(Hediff_Psylink __instance, int __0, ref PsylinkSnapshot __state)
     {
         __state = PsylinkLevelChange.Capture(__instance.pawn);
-        return __instance.pawn.GetPsylinkLevel() < 6 || TranscendGate.Permitted;
+        // Negative level offsets (e.g. effect removal) must always remain valid.
+        return __0 <= 0 || __instance.pawn.GetPsylinkLevel() < 6 || TranscendGate.Permitted;
     }
 
     private static void Postfix(Hediff_Psylink __instance, PsylinkSnapshot __state) =>
@@ -240,5 +241,16 @@ internal static class Patch_PsycastSelectionGizmo
             defaultDesc = "Wähle einen noch unbekannten Psycast. Die Auswahl bleibt bei Abbruch und beim Speichern erhalten.",
             action = () => choices.OpenSelection(next)
         };
+    }
+}
+
+// The native psychic entropy tracker otherwise hard-caps usable psycast levels at 6.
+// Actual ability use is still constrained by the pawn's psylink and learned abilities.
+[HarmonyPatch(typeof(Pawn_PsychicEntropyTracker), "get_MaxAbilityLevel")]
+internal static class Patch_PsycastMaxBand
+{
+    private static void Postfix(ref int __result)
+    {
+        if (__result == 6) __result = 10;
     }
 }
