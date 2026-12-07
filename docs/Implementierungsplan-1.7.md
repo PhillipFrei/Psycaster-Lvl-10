@@ -1,5 +1,7 @@
 # Implementierungsplan: erste vollständige spielbare Version (RimWorld 1.7)
 
+**Historischer Plan vom 07.12.2026. Aktueller Entwicklungsstand: [AP1](Arbeitspaket-1.md), [AP2](Arbeitspaket-2.md), [AP3](Arbeitspaket-3.md), [AP4](Arbeitspaket-4.md), [AP5](Arbeitspaket-5.md). GitHub-Quellcode mit 87 AbilityDefs und eigenem Archotech-Splinter vorhanden; Spieltest fehlt.**
+
 **Stand: 07.12.2026 · Phase: Konzeption.** Dieses Dokument ist ein Entwicklungs- und Abnahmeplan. Ein vollständiger Build existiert **noch nicht**. Die Planung schließt alle **87** in [Zauberplanung.md](Zauberplanung.md) definierten Psycasts ein; **kein** Zauber darf in der ersten vollständigen Veröffentlichung ein funktionsloser Platzhalter sein.
 
 ## 0. Ziel und Quellen
