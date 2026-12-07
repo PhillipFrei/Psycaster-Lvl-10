@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <PCL10_TransmuteNeuroformer>Transcend neuroformer (archotech channeling)</PCL10_TransmuteNeuroformer>
+  <PCL10_NeedsLevelSix>Psylink level 6 required</PCL10_NeedsLevelSix>
+  <PCL10_CannotReach>Cannot reach the neuroformer</PCL10_CannotReach>
+  <PCL10_TransmutationProgress>Archotech channeling: {0}%</PCL10_TransmutationProgress>
+  <PCL10_TransmutationCompleted>Transcended psylink neuroformer created.</PCL10_TransmutationCompleted>
+  <PCL10_PsycastLearned>Psycast learned: {0}</PCL10_PsycastLearned>
+  <PCL10_ChoosePsycast>Choose psycast (level {0})</PCL10_ChoosePsycast>
+  <PCL10_ChoosePsycastDesc>Choose one unknown psycast from this level. Your choice remains available if you close the menu or save the game.</PCL10_ChoosePsycastDesc>
+  <PCL10_NoPsycastAvailable>No unknown psycast is available at level {0} yet. The choice remains saved.</PCL10_NoPsycastAvailable>
+</LanguageData>
