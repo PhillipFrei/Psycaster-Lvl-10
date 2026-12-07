@@ -1,0 +1,303 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using HarmonyLib;
+using RimWorld;
+using UnityEngine;
+using Verse;
+using Verse.AI;
+
+namespace PsycasterLevel10;
+
+/// <summary>Single effect engine for AP2 support psycasts. Every mode performs a real game action.</summary>
+public sealed class CompProperties_AP2Support : CompProperties_AbilityEffect
+{
+    public string mode = "";
+    public string effectHediff = "";
+    public string spawnDef = "";
+    public string thoughtDef = "";
+    public float amount = 0f;
+    public float radius = 0f;
+    public bool targetAlliesOnly = true;
+
+    public CompProperties_AP2Support() => compClass = typeof(CompAbilityEffect_AP2Support);
+}
+
+public sealed class CompAbilityEffect_AP2Support : CompAbilityEffect
+{
+    public new CompProperties_AP2Support Props => (CompProperties_AP2Support)props;
+
+    public override void Apply(LocalTargetInfo target, LocalTargetInfo dest)
+    {
+        base.Apply(target, dest);
+        Pawn caster = parent.pawn;
+        if (caster == null || !caster.Spawned) return;
+        Map map = caster.Map;
+        Pawn targetPawn = target.Thing as Pawn;
+
+        switch (Props.mode)
+        {
+            case "buff":
+                if (targetPawn != null && !targetPawn.Dead) ApplyBuff(targetPawn, Props.effectHediff);
+                break;
+            case "bloom":
+                foreach (Pawn pawn in map.mapPawns.AllPawnsSpawned)
+                {
+                    if (pawn == null || pawn.Dead || pawn.RaceProps.IsMechanoid) continue;
+                    if (Props.targetAlliesOnly && pawn.Faction != caster.Faction) continue;
+                    if (pawn.Position.DistanceTo(target.Cell) <= Props.radius)
+                        ApplyBuff(pawn, Props.effectHediff);
+                }
+                break;
+            case "orb":
+                SpawnOrb(map, target.Cell);
+                break;
+            case "calm":
+                if (targetPawn != null && !targetPawn.Dead) GainThought(targetPawn, Props.thoughtDef);
+                break;
+            case "supply":
+                if (targetPawn != null && !targetPawn.Dead)
+                {
+                    RefillNeeds(targetPawn, Props.amount);
+                    GainThought(targetPawn, Props.thoughtDef);
+                }
+                break;
+            case "awaken":
+                if (targetPawn != null && !targetPawn.Dead) Awaken(targetPawn);
+                break;
+            case "worstHeal":
+                if (targetPawn != null && !targetPawn.Dead &&
+                    HealthUtility.TryGetWorstHealthCondition(targetPawn, out _, out _))
+                    HealthUtility.FixWorstHealthCondition(targetPawn);
+                break;
+            case "purgeBad":
+                if (targetPawn != null && !targetPawn.Dead) PurgeNegativeHealth(targetPawn);
+                break;
+            case "repair":
+                if (target.Thing != null && target.Thing.def.useHitPoints)
+                    target.Thing.HitPoints = Math.Min(target.Thing.MaxHitPoints, target.Thing.HitPoints + (int)Props.amount);
+                break;
+            case "power":
+                ChargeEnergy(target.Thing, Props.amount);
+                break;
+            case "stone":
+                ConvertChunk(target.Thing);
+                break;
+            case "rain":
+                map.weatherManager.TransitionTo(WeatherDefOf.Rain);
+                break;
+            case "extinguish":
+                foreach (IntVec3 cell in GenRadial.RadialCellsAround(target.Cell, Props.radius, true))
+                {
+                    if (!cell.InBounds(map)) continue;
+                    foreach (Thing thing in cell.GetThingList(map).ToList())
+                        if (thing is Fire fire) fire.Destroy(DestroyMode.Vanish);
+                }
+                break;
+        }
+
+        FleckMaker.Static(target.Cell, map, FleckDefOf.PsycastAreaEffect, 1.25f);
+    }
+
+    private static void ApplyBuff(Pawn pawn, string name)
+    {
+        HediffDef def = DefDatabase<HediffDef>.GetNamedSilentFail(name);
+        if (def == null) return;
+        // Tiers are mutually exclusive. Recasting same tier refreshes the duration.
+        string group = name.StartsWith("PCL10_Speed", StringComparison.Ordinal) ? "PCL10_Speed" :
+                       name.StartsWith("PCL10_HealingBoost", StringComparison.Ordinal) ? "PCL10_HealingBoost" :
+                       name.StartsWith("PCL10_WorkFocus", StringComparison.Ordinal) ? "PCL10_WorkFocus" :
+                       name.StartsWith("PCL10_HealingBloom", StringComparison.Ordinal) ? "PCL10_HealingBloom" : name;
+        foreach (Hediff existing in pawn.health.hediffSet.hediffs
+                     .Where(h => h.def.defName.StartsWith(group, StringComparison.Ordinal)).ToList())
+            pawn.health.RemoveHediff(existing);
+        pawn.health.AddHediff(def);
+    }
+
+    private void SpawnOrb(Map map, IntVec3 cell)
+    {
+        ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(Props.spawnDef);
+        if (def == null || !cell.InBounds(map) || !cell.Walkable(map)) return;
+        Room room = cell.GetRoom(map);
+        if (room == null || room.UsesOutdoorTemperature) return;
+        foreach (Thing other in map.listerThings.ThingsOfDef(def).ToList())
+        {
+            if (other.Spawned && other.Position.GetRoom(map) == room)
+                other.Destroy(DestroyMode.Vanish);
+        }
+        GenSpawn.Spawn(ThingMaker.MakeThing(def), cell, map);
+    }
+
+    private static void GainThought(Pawn pawn, string name)
+    {
+        if (string.IsNullOrEmpty(name)) return;
+        ThoughtDef thought = DefDatabase<ThoughtDef>.GetNamedSilentFail(name);
+        if (thought != null)
+            pawn.needs?.mood?.thoughts?.memories?.TryGainMemory(thought);
+    }
+
+    private static void RefillNeeds(Pawn pawn, float amount)
+    {
+        if (pawn.needs == null) return;
+        foreach (string defName in new[] { "Comfort", "Joy", "Rest" })
+        {
+            NeedDef def = DefDatabase<NeedDef>.GetNamedSilentFail(defName);
+            Need need = def == null ? null : pawn.needs.TryGetNeed(def);
+            if (need != null) need.CurLevel = Math.Min(need.MaxLevel, need.CurLevel + amount);
+        }
+    }
+
+    private static void Awaken(Pawn pawn)
+    {
+        if (pawn.needs?.rest != null) pawn.needs.rest.CurLevel = pawn.needs.rest.MaxLevel;
+        foreach (Hediff hediff in pawn.health.hediffSet.hediffs
+                     .Where(h => h.def.defName == "Anesthetic").ToList())
+            pawn.health.RemoveHediff(hediff);
+        // Long-term illness, missing brain capacity and irreversible coma are not removed.
+    }
+
+    private static void PurgeNegativeHealth(Pawn pawn)
+    {
+        // Preserve all beneficial hediffs, implants, psylink, and mechlink.
+        foreach (Hediff hediff in pawn.health.hediffSet.hediffs
+                     .Where(h => h.def.isBad && h.def != HediffDefOf.PsychicAmplifier).ToList())
+        {
+            if (hediff is Hediff_MissingPart missing && missing.Part != null)
+                pawn.health.RestorePart(missing.Part);
+            else if (pawn.health.hediffSet.hediffs.Contains(hediff))
+                pawn.health.RemoveHediff(hediff);
+        }
+    }
+
+    private static void ChargeEnergy(Thing target, float amount)
+    {
+        if (target is Pawn pawn)
+        {
+            NeedDef energy = DefDatabase<NeedDef>.GetNamedSilentFail("Energy");
+            Need need = energy == null ? null : pawn.needs?.TryGetNeed(energy);
+            if (need != null) need.CurLevel = Math.Min(need.MaxLevel, need.CurLevel + amount);
+        }
+        else
+        {
+            CompPowerBattery battery = target?.TryGetComp<CompPowerBattery>();
+            if (battery != null) battery.AddEnergy(amount);
+        }
+    }
+
+    private static void ConvertChunk(Thing chunk)
+    {
+        if (chunk == null || !chunk.Spawned || !chunk.def.defName.StartsWith("Chunk", StringComparison.Ordinal))
+            return;
+        string blockName = "Blocks" + chunk.def.defName.Substring(5);
+        ThingDef blocks = DefDatabase<ThingDef>.GetNamedSilentFail(blockName);
+        if (blocks == null) return; // Cannot conjure blocks from unrecognized modded chunks.
+        Thing product = ThingMaker.MakeThing(blocks);
+        product.stackCount = Math.Min(20, blocks.stackLimit);
+        if (GenPlace.TryPlaceThing(product, chunk.Position, chunk.Map, ThingPlaceMode.Near))
+            chunk.Destroy(DestroyMode.Vanish);
+    }
+}
+
+/// <summary>Visible temperature stabilizer with persisted lifetime; no map-wide temperature edits.</summary>
+public sealed class CompProperties_ThermalOrb : CompProperties
+{
+    public float targetTemperature;
+    public int durationTicks = 180000;
+    public CompProperties_ThermalOrb() => compClass = typeof(CompThermalOrb);
+}
+public sealed class CompThermalOrb : ThingComp
+{
+    private int ageTicks;
+    public CompProperties_ThermalOrb Props => (CompProperties_ThermalOrb)props;
+
+    public override void PostExposeData()
+    {
+        base.PostExposeData();
+        Scribe_Values.Look(ref ageTicks, "PCL10_thermalOrbAge", 0);
+    }
+
+    public override void CompTickRare()
+    {
+        base.CompTickRare();
+        ageTicks += 250;
+        if (ageTicks >= Props.durationTicks)
+        {
+            parent.Destroy(DestroyMode.Vanish);
+            return;
+        }
+        if (!parent.Spawned) return;
+        Room room = parent.Position.GetRoom(parent.Map);
+        if (room == null || room.UsesOutdoorTemperature) return;
+        float delta = Props.targetTemperature - room.Temperature;
+        if (Math.Abs(delta) < 0.1f) return;
+        // Closed-loop, bounded heat exchange. Room leaks and external heat still participate.
+        GenTemperature.PushHeat(parent.Position, parent.Map, Mathf.Clamp(delta * 125f, -2500f, 2500f));
+    }
+
+    public override string CompInspectStringExtra() =>
+        "Zieltemperatur: " + Props.targetTemperature.ToString("F0") + " °C; Restdauer: " +
+        Math.Max(0, (Props.durationTicks - ageTicks) / 2500f).ToString("F1") + " Spielstunden";
+}
+
+/// <summary>Deep regeneration heals current injuries over time and restores one worst
+/// permanent condition during a long uninterrupted treatment.</summary>
+public sealed class HediffCompProperties_AP2Regeneration : HediffCompProperties
+{
+    public float healPerInterval = 0.8f;
+    public int intervalTicks = 600;
+    public int permanentRepairAt = 30000;
+    public HediffCompProperties_AP2Regeneration() => compClass = typeof(HediffComp_AP2Regeneration);
+}
+public sealed class HediffComp_AP2Regeneration : HediffComp
+{
+    private int age;
+    private bool repaired;
+    public HediffCompProperties_AP2Regeneration Props =>
+        (HediffCompProperties_AP2Regeneration)props;
+
+    public override void CompExposeData()
+    {
+        base.CompExposeData();
+        Scribe_Values.Look(ref age, "PCL10_regenerationTicks", 0);
+        Scribe_Values.Look(ref repaired, "PCL10_regeneratedPermanent", false);
+    }
+
+    public override void CompPostTick(ref float severityAdjustment)
+    {
+        base.CompPostTick(ref severityAdjustment);
+        age++;
+        if (parent?.pawn == null || parent.pawn.Dead) return;
+        if (age % Math.Max(1, Props.intervalTicks) == 0)
+        {
+            Hediff_Injury injury = parent.pawn.health.hediffSet.hediffs
+                .OfType<Hediff_Injury>().OrderByDescending(h => h.Severity).FirstOrDefault();
+            injury?.Heal(Props.healPerInterval);
+        }
+        if (!repaired && age >= Props.permanentRepairAt)
+        {
+            repaired = true;
+            if (HealthUtility.TryGetWorstHealthCondition(parent.pawn, out _, out _))
+                HealthUtility.FixWorstHealthCondition(parent.pawn);
+        }
+    }
+}
+
+/// <summary>Halves only the terrain movement cost while Speed III is active.</summary>
+[HarmonyPatch]
+internal static class Patch_AP2SpeedTerrain
+{
+    private static System.Reflection.MethodBase TargetMethod() =>
+        AccessTools.Method(typeof(Pawn_PathFollower), "CostToMoveIntoCell",
+            new[] { typeof(Pawn), typeof(IntVec3) });
+
+    private static void Postfix(Pawn pawn, IntVec3 c, ref int __result)
+    {
+        if (pawn?.Map == null || !c.InBounds(pawn.Map)) return;
+        if (!pawn.health.hediffSet.HasHediff(
+                DefDatabase<HediffDef>.GetNamedSilentFail("PCL10_SpeedIIIHD"))) return;
+        TerrainDef terrain = c.GetTerrain(pawn.Map);
+        if (terrain == null) return;
+        int penalty = Math.Max(0, terrain.pathCost);
+        __result = Math.Max(1, __result - Mathf.RoundToInt(penalty * 0.5f));
+    }
+}
