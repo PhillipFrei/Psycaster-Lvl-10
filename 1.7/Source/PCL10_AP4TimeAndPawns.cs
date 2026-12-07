@@ -135,7 +135,6 @@ public static class AP4TimeAndPawns
             .FirstOrDefault(p => p.def == wound.Part?.def);
         if (part == null) return;
         float severity = wound.Severity;
-        DamageDef def = wound.def.injuryProps?.damageDef ?? DamageDefOf.Cut;
         recipient.health.AddHediff(HediffMaker.MakeHediff(wound.def, recipient, part));
         Hediff_Injury transferred = recipient.health.hediffSet.hediffs
             .OfType<Hediff_Injury>().LastOrDefault(h => h.Part == part && h.def == wound.def);
