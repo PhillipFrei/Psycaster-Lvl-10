@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThoughtDef>
+    <defName>PCL10_CalmThought</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages><li><label>psychic calm</label><description>My thoughts are calm and clear.</description><baseMoodEffect>20</baseMoodEffect></li></stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>PCL10_ComfortThought</defName>
+    <durationDays>0.5</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages><li><label>psychic comfort</label><description>I feel rested and comfortable.</description><baseMoodEffect>10</baseMoodEffect></li></stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>PCL10_CompleteComfortThought</defName>
+    <durationDays>1</durationDays>
+    <stackLimit>1</stackLimit>
+    <stages><li><label>transcendent comfort</label><description>Every need feels met.</description><baseMoodEffect>30</baseMoodEffect></li></stages>
+  </ThoughtDef>
+</Defs>
