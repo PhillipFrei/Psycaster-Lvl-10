@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- 30,000 ticks = 12 in-game hours; 60,000 = 24 in-game hours. -->
+  <HediffDef>
+    <defName>PCL10_SpeedIHD</defName>
+    <label>speed I</label>
+    <description>Psychic acceleration increases movement speed by 25%.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>30000</disappearsAfterTicks>
+      </li>
+    </comps>
+    <stages>
+      <li><statFactors><MoveSpeed>1.25</MoveSpeed></statFactors></li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>PCL10_GuidanceHD</defName>
+    <label>guidance</label>
+    <description>Global learning factor doubled by psychic guidance.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60000</disappearsAfterTicks>
+      </li>
+    </comps>
+    <stages>
+      <li><statFactors><GlobalLearningFactor>2</GlobalLearningFactor></statFactors></li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>PCL10_WorkFocusIHD</defName>
+    <label>work focus I</label>
+    <description>Global work speed increased by 50%.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60000</disappearsAfterTicks>
+      </li>
+    </comps>
+    <stages>
+      <li><statFactors><WorkSpeedGlobal>1.5</WorkSpeedGlobal></statFactors></li>
+    </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>PCL10_WorkFocusIIHD</defName>
+    <label>work focus II</label>
+    <description>Global work speed doubled.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <comps>
+      <li Class="HediffCompProperties_Disappears">
+        <disappearsAfterTicks>60000</disappearsAfterTicks>
+      </li>
+    </comps>
+    <stages>
+      <li><statFactors><WorkSpeedGlobal>2</WorkSpeedGlobal></statFactors></li>
+    </stages>
+  </HediffDef>
+</Defs>
