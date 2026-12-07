@@ -163,15 +163,16 @@ internal static class TranscendGate
 }
 
 // Royalty ceremonies, anima linking and several direct level-granting effects use this.
-[HarmonyPatch(typeof(PawnUtility), "ChangePsylinkLevel")]
+[HarmonyPatch(typeof(PawnUtility), nameof(PawnUtility.ChangePsylinkLevel))]
 internal static class Patch_PawnUtilityPsylink
 {
-    private static bool Prefix(Pawn pawn, int levelOffset, ref PsylinkSnapshot __state)
+    private static bool Prefix(Pawn pawn, ref int levelOffset, ref PsylinkSnapshot __state)
     {
         __state = PsylinkLevelChange.Capture(pawn);
-        if (levelOffset > 0 && pawn.GetPsylinkLevel() >= 6 && !TranscendGate.Permitted)
-            return false; // Only transcended neuroformers may take a pawn above level 6.
-        return true;
+        if (pawn == null || levelOffset <= 0 || TranscendGate.Permitted) return true;
+        // A multi-level quest reward must not skip the threshold at level six.
+        levelOffset = Math.Min(levelOffset, Math.Max(0, 6 - pawn.GetPsylinkLevel()));
+        return levelOffset > 0;
     }
 
     private static void Postfix(Pawn pawn, PsylinkSnapshot __state) =>
@@ -179,7 +180,7 @@ internal static class Patch_PawnUtilityPsylink
 }
 
 // Royalty neuroformers upgrade the hediff directly. Capture that path separately.
-[HarmonyPatch(typeof(CompUseEffect_InstallImplant), "DoEffect")]
+[HarmonyPatch(typeof(CompUseEffect_InstallImplant), nameof(CompUseEffect_InstallImplant.DoEffect))]
 internal static class Patch_InstallNeuroformer
 {
     private static void Prefix(CompUseEffect_InstallImplant __instance, Pawn user,
@@ -211,20 +212,23 @@ internal static class Patch_InstallNeuroformer
 [HarmonyPatch]
 internal static class Patch_DirectPsylinkChange
 {
-    private static MethodBase TargetMethod() => AccessTools.Method(typeof(Hediff_Psylink), "ChangeLevel");
+    private static MethodBase TargetMethod() =>
+        AccessTools.Method(typeof(Hediff_Psylink), nameof(Hediff_Psylink.ChangeLevel));
 
-    private static bool Prefix(Hediff_Psylink __instance, int __0, ref PsylinkSnapshot __state)
+    private static bool Prefix(Hediff_Psylink __instance, ref int __0, ref PsylinkSnapshot __state)
     {
-        __state = PsylinkLevelChange.Capture(__instance.pawn);
-        // Negative level offsets (e.g. effect removal) must always remain valid.
-        return __0 <= 0 || __instance.pawn.GetPsylinkLevel() < 6 || TranscendGate.Permitted;
+        var pawn = __instance.pawn;
+        __state = PsylinkLevelChange.Capture(pawn);
+        if (pawn == null || __0 <= 0 || TranscendGate.Permitted) return true;
+        __0 = Math.Min(__0, Math.Max(0, 6 - pawn.GetPsylinkLevel()));
+        return __0 > 0;
     }
 
     private static void Postfix(Hediff_Psylink __instance, PsylinkSnapshot __state) =>
         PsylinkLevelChange.Commit(__instance.pawn, __state);
 }
 
-[HarmonyPatch(typeof(Pawn), "GetGizmos")]
+[HarmonyPatch(typeof(Pawn), nameof(Pawn.GetGizmos))]
 internal static class Patch_PsycastSelectionGizmo
 {
     private static IEnumerable<Gizmo> Postfix(IEnumerable<Gizmo> __result, Pawn __instance)
@@ -246,7 +250,7 @@ internal static class Patch_PsycastSelectionGizmo
 
 // The native psychic entropy tracker otherwise hard-caps usable psycast levels at 6.
 // Actual ability use is still constrained by the pawn's psylink and learned abilities.
-[HarmonyPatch(typeof(Pawn_PsychicEntropyTracker), "get_MaxAbilityLevel")]
+[HarmonyPatch(typeof(Pawn_PsychicEntropyTracker), nameof(Pawn_PsychicEntropyTracker.MaxAbilityLevel), MethodType.Getter)]
 internal static class Patch_PsycastMaxBand
 {
     private static void Postfix(ref int __result)
