@@ -42,22 +42,22 @@ public sealed class CompNeuroformerTransmutation : ThingComp
     }
 
     public override string CompInspectStringExtra() =>
-        "Archotech-Transzendenz: " + (Progress * 100f).ToString("F0") + " %";
+        "PCL10_TransmutationProgress".Translate((Progress * 100f).ToString("F0"));
 
     public override IEnumerable<FloatMenuOption> CompFloatMenuOptions(Pawn selPawn)
     {
         if (selPawn == null || !selPawn.IsColonist) yield break;
         if (selPawn.GetPsylinkLevel() < 6)
         {
-            yield return new FloatMenuOption("Transzendenz erfordert Psylink-Level 6", null);
+            yield return new FloatMenuOption("PCL10_NeedsLevelSix".Translate(), null);
             yield break;
         }
         if (!selPawn.CanReach(parent, PathEndMode.Touch, Danger.Some))
         {
-            yield return new FloatMenuOption("Neuroformer nicht erreichbar", null);
+            yield return new FloatMenuOption("PCL10_CannotReach".Translate(), null);
             yield break;
         }
-        yield return new FloatMenuOption("Neuroformer transzendieren (Archotech-Ritual)", () =>
+        yield return new FloatMenuOption("PCL10_TransmuteNeuroformer".Translate(), () =>
         {
             var job = JobMaker.MakeJob(PCL10_DefOf.PCL10_TranscendNeuroformer, parent);
             selPawn.jobs.TryTakeOrderedJob(job, JobTag.Misc);
@@ -83,7 +83,7 @@ public sealed class CompNeuroformerTransmutation : ThingComp
         progress = 0f;
         GenSpawn.Spawn(transcended, at, map);
         FleckMaker.Static(at, map, FleckDefOf.PsycastAreaEffect, 1.5f);
-        Messages.Message("Transzendierter Psylink-Neuroformer erschaffen.", caster, MessageTypeDefOf.PositiveEvent);
+        Messages.Message("PCL10_TransmutationCompleted".Translate(), caster, MessageTypeDefOf.PositiveEvent);
         return true;
     }
 }
