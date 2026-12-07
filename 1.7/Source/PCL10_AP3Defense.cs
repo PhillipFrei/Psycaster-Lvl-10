@@ -55,6 +55,7 @@ public sealed class HediffComp_AP3Protection : HediffComp
         switch (Props.kind)
         {
             case "fate":
+                if (dinfo.Instigator != null && !dinfo.Instigator.HostileTo(pawn)) return false;
                 // One guaranteed avoidance of an otherwise valid outside violent hit.
                 if (dinfo.HitPart != null && dinfo.HitPart.depth != BodyPartDepth.Outside) return false;
                 BreakShield();
@@ -118,7 +119,7 @@ public sealed class HediffComp_AP3Protection : HediffComp
 [HarmonyPatch(typeof(Pawn_HealthTracker), nameof(Pawn_HealthTracker.PreApplyDamage))]
 internal static class Patch_AP3Protection
 {
-    private static bool Prefix(DamageInfo dinfo, out bool absorbed, Pawn ___pawn)
+    private static bool Prefix(ref DamageInfo dinfo, out bool absorbed, Pawn ___pawn)
     {
         absorbed = false;
         if (___pawn?.health?.hediffSet == null) return true;
@@ -141,8 +142,9 @@ internal static class Patch_AP3Protection
                 absorbed = true;
                 return false;
             }
-            // Partial kinetic shield: we cannot replace a by-value argument here.
-            // Full damage is absorbed, and partial hits will be handled in a dedicated AP7 review.
+            // DamageInfo is passed by ref; partial kinetic absorption reduces the
+            // actual attack to its residual amount, keeping armor calculations intact.
+            dinfo = incoming;
         }
         return true;
     }
@@ -257,5 +259,30 @@ public sealed class CompAbilityEffect_AP3ScreenCast : CompAbilityEffect
         var screen = thing.TryGetComp<Comp_AP3SkipScreen>();
         if (screen != null) screen.owner = caster;
         FleckMaker.Static(target.Cell, caster.Map, FleckDefOf.PsycastAreaEffect, 1.6f);
+    }
+}
+
+
+/// <summary>Potential Unleashed leaves a temporary, save-safe exhaustion hediff.</summary>
+public sealed class HediffCompProperties_AP3Exhaustion : HediffCompProperties
+{
+    public string exhaustHediff = "";
+    public HediffCompProperties_AP3Exhaustion() => compClass = typeof(HediffComp_AP3Exhaustion);
+}
+public sealed class HediffComp_AP3Exhaustion : HediffComp
+{
+    public HediffCompProperties_AP3Exhaustion Props =>
+        (HediffCompProperties_AP3Exhaustion)props;
+
+    public override void CompPostPostRemoved()
+    {
+        base.CompPostPostRemoved();
+        Pawn pawn = parent.pawn;
+        if (pawn == null || pawn.Dead) return;
+        HediffDef exhaustion = DefDatabase<HediffDef>.GetNamedSilentFail(Props.exhaustHediff);
+        if (exhaustion == null) return;
+        foreach (Hediff old in pawn.health.hediffSet.hediffs.Where(h => h.def == exhaustion).ToList())
+            pawn.health.RemoveHediff(old);
+        pawn.health.AddHediff(exhaustion);
     }
 }
