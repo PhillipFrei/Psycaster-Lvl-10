@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <PCL10_ColdOrbThing.label>magische Kältekugel</PCL10_ColdOrbThing.label>
+  <PCL10_ColdOrbThing.description>Stabilisiert die Temperatur ihres geschlossenen Raumes drei Spieltage lang bei 16 °C.</PCL10_ColdOrbThing.description>
+  <PCL10_WarmOrbThing.label>magische Wärmekugel</PCL10_WarmOrbThing.label>
+  <PCL10_WarmOrbThing.description>Stabilisiert die Temperatur ihres geschlossenen Raumes drei Spieltage lang bei 24 °C.</PCL10_WarmOrbThing.description>
+</LanguageData>
