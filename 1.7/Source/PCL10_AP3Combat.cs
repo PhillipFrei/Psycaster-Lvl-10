@@ -47,12 +47,10 @@ public sealed class CompAbilityEffect_AP3Combat : CompAbilityEffect
                 FireUtility.TryStartFireIn(cell, map, Math.Max(.5f, Props.fireSize), caster);
                 break;
             case "firebolt":
-                Damage(direct ?? target.Thing, caster, "Burn", Props.damage);
-                FireUtility.TryStartFireIn(cell, map, Props.fireSize, caster);
+                LaunchFireBolt(caster, target);
                 break;
             case "chemfuel":
-                // Creates a real fuel reservoir rather than invisible/missing filth defs.
-                PlaceFuel(caster, cell, map);
+                CreateChemfuelPool(caster, cell, map);
                 break;
             case "frostbite":
                 Damage(direct ?? target.Thing, caster, "Frostbite", Props.damage, "Cut");
@@ -103,7 +101,7 @@ public sealed class CompAbilityEffect_AP3Combat : CompAbilityEffect
                     StripApparel(direct);
                 break;
             case "dart":
-                AreaBlast(map, cell, caster, Props.radius, Props.damage, "Bomb", ignite: false);
+                SpawnOrbitalDebris(caster, cell, map);
                 break;
             case "firestorm":
                 AreaBlast(map, cell, caster, Props.radius, Props.damage, "Burn", ignite: true);
@@ -174,14 +172,39 @@ public sealed class CompAbilityEffect_AP3Combat : CompAbilityEffect
             pawn.apparel.TryDrop(piece, out _, pawn.Position, forbid: false);
     }
 
-    private static void PlaceFuel(Pawn caster, IntVec3 cell, Map map)
+
+    private static void LaunchFireBolt(Pawn caster, LocalTargetInfo target)
     {
-        // Vanilla chemfuel is physical, valuable and flammable; this is a reservoir, not a fire.
-        ThingDef fuel = DefDatabase<ThingDef>.GetNamedSilentFail("Chemfuel");
-        if (fuel == null || !cell.Standable(map)) return;
-        Thing thing = ThingMaker.MakeThing(fuel);
-        thing.stackCount = Math.Min(15, fuel.stackLimit);
-        GenPlace.TryPlaceThing(thing, cell, map, ThingPlaceMode.Near);
+        if (caster?.Map == null) return;
+        ThingDef projectileDef = DefDatabase<ThingDef>.GetNamedSilentFail("PCL10_FlameBoltProjectile");
+        if (projectileDef == null) return;
+        Projectile projectile = GenSpawn.Spawn(ThingMaker.MakeThing(projectileDef), caster.Position, caster.Map)
+            as Projectile;
+        projectile?.Launch(caster, caster.DrawPos, target, target, ProjectileHitFlags.IntendedTarget);
+    }
+
+    private static void CreateChemfuelPool(Pawn caster, IntVec3 center, Map map)
+    {
+        ThingDef pool = DefDatabase<ThingDef>.GetNamedSilentFail("PCL10_ChemfuelPool");
+        if (pool == null || !center.InBounds(map)) return;
+        int made = 0;
+        foreach (IntVec3 at in GenRadial.RadialCellsAround(center, 2.4f, true))
+        {
+            if (made >= 12) break;
+            if (!at.InBounds(map) || !at.Walkable(map) || at.GetThingList(map).Any(t => t.def == pool)) continue;
+            Thing entity = GenSpawn.Spawn(ThingMaker.MakeThing(pool), at, map);
+            var component = entity.TryGetComp<Comp_AP4ChemfuelPool>();
+            if (component != null) component.owner = caster;
+            made++;
+        }
+    }
+
+    private static void SpawnOrbitalDebris(Pawn caster, IntVec3 cell, Map map)
+    {
+        ThingDef falling = DefDatabase<ThingDef>.GetNamedSilentFail("PCL10_DartSkyfaller");
+        if (falling == null) return;
+        Skyfaller skyfaller = SkyfallerMaker.SpawnSkyfaller(falling, cell, map);
+        // Actual damage is applied on landing by the custom falling-object definition.
     }
 
     private void AreaBlast(Map map, IntVec3 cell, Pawn caster, float radius, float damage, string kind, bool ignite)
