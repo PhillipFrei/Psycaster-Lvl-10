@@ -80,11 +80,35 @@ public static class AP4WeaponsMeta
     {
         if (caster?.psychicEntropy == null || target.Thing is not Pawn victim ||
             victim.Dead || victim.skills == null) return;
-        SkillRecord shooting = victim.skills.GetSkill(SkillDefOf.Shooting);
-        SkillRecord melee = victim.skills.GetSkill(SkillDefOf.Melee);
-        SkillRecord chosen = shooting != null && !shooting.TotallyDisabled && shooting.Level >= 4 ? shooting
-            : melee != null && !melee.TotallyDisabled && melee.Level >= 4 ? melee : null;
-        if (chosen == null) return;
+        List<SkillDef> validSkills = new();
+        foreach (SkillDef skill in new[] { SkillDefOf.Shooting, SkillDefOf.Melee })
+        {
+            SkillRecord record = victim.skills.GetSkill(skill);
+            if (record != null && !record.TotallyDisabled && record.Level >= 4)
+                validSkills.Add(skill);
+        }
+        if (validSkills.Count == 0) return;
+        if (caster.Faction != Faction.OfPlayer || validSkills.Count == 1)
+        {
+            DrainChosenSkill(caster, victim, validSkills[0]);
+            return;
+        }
+        var options = new List<FloatMenuOption>();
+        foreach (SkillDef skill in validSkills)
+        {
+            SkillDef choice = skill;
+            options.Add(new FloatMenuOption(choice.LabelCap, () =>
+                DrainChosenSkill(caster, victim, choice)));
+        }
+        Find.WindowStack.Add(new FloatMenu(options));
+    }
+
+    private static void DrainChosenSkill(Pawn caster, Pawn victim, SkillDef skill)
+    {
+        if (caster?.psychicEntropy == null || victim?.skills == null ||
+            victim.Dead || !victim.Spawned) return;
+        SkillRecord chosen = victim.skills.GetSkill(skill);
+        if (chosen == null || chosen.TotallyDisabled || chosen.Level < 4) return;
         HediffDef def = DefDatabase<HediffDef>.GetNamedSilentFail("PCL10_SkillDrainHD");
         if (def == null || victim.health.hediffSet.HasHediff(def)) return;
         Hediff status = victim.health.AddHediff(def);
