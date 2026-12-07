@@ -16,5 +16,5 @@
       <displayName>RimWorld - Royalty</displayName>
     </li>
   </modDependencies>
-  <description>Internal AP1 development build. Includes initial psylink 1-10, free ability choice and transcended neuroformer workflow alongside four XML prototype psycasts. The planned 87 spells and archotech boss are not finished. Not a public release.</description>
+  <description>Internal RimWorld 1.7 AP1+AP2 development build. Includes psylink 1-10, free psycast choice, transcended neuroformers and 28 defined support/utility psycasts with custom effects. The planned 87 abilities and archotech splinter are not finished or runtime-tested. Not a Steam Workshop release.</description>
 </ModMetaData>
