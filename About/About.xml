@@ -20,5 +20,5 @@
       <displayName>RimWorld - Biotech</displayName>
     </li>
   </modDependencies>
-  <description>Internal RimWorld 1.7 AP1-AP4 development build. Includes psylink 1-10, free psycast choice, transcended neuroformers, and 87 defined psycasts with custom support, combat, portal and endgame code. Several complex effects need fidelity fixes, the Archotech Splinter is not present, and no in-game verification has been performed. Requires Royalty, Biotech and Harmony. NOT a Steam Workshop release.</description>
+  <description>Internal RimWorld 1.7 AP1-AP5 development build. Includes psylink 1-10, free psycast choice, transcended neuroformers, 87 defined psycasts and a custom archotech splinter boss. Complex effects and the boss still require RimWorld gameplay verification. Requires Royalty, Biotech and Harmony. NOT a public Workshop release.</description>
 </ModMetaData>
