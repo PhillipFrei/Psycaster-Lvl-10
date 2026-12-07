@@ -25,6 +25,8 @@ Konzept für eine eigenständige RimWorld-1.7-Psycaster-Mod mit frei wählbaren 
 
 ## Aktueller Stand – AP1
 
+**[AP1: Technische Umsetzung und Prüfmatrix](docs/Arbeitspaket-1.md)**
+
 - Nach einem Levelaufstieg wird ein zufälliger neuer Psycast zugunsten einer freien Level-Auswahl entfernt; offene Auswahlrechte überleben Speichern und Laden.
 - Normale Neuroformer sind bei Level 6 begrenzt. Ein Level-6-Psycaster kann einen normalen Neuroformer durch einen unterbrechbaren, 18.000 Ticks langen Archotech-Kanalisierungsauftrag transzendieren.
 - Transzendierte Neuroformer erhöhen bestehende Psylinks von Level 6 bis höchstens 10. Level 7–10 erhalten zusätzliche Entropie-Stat-Stufen.
