@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <HediffDef>
+    <defName>PCL10_FateShieldHD</defName>
+    <label>fate woven</label>
+    <description>The next violent enemy hit is completely prevented.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <comps>
+      <li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>30000</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li>
+      <li Class="PsycasterLevel10.HediffCompProperties_AP3Protection"><kind>fate</kind></li>
+      
+    </comps>
+    <stages><li>
+      
+      
+      
+    </li></stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>PCL10_FireShieldHD</defName>
+    <label>fire shield</label>
+    <description>Incoming burn damage is blocked and heat tolerance increased for one day.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <comps>
+      <li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>60000</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li>
+      <li Class="PsycasterLevel10.HediffCompProperties_AP3Protection"><kind>fire</kind></li>
+      
+    </comps>
+    <stages><li>
+      
+      <statOffsets><ComfyTemperatureMax>150</ComfyTemperatureMax></statOffsets>
+      
+    </li></stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>PCL10_KineticShieldIHD</defName>
+    <label>kinetic shield I</label>
+    <description>Absorbs up to 80 damage points from external violence.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <comps>
+      <li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>30000</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li>
+      <li Class="PsycasterLevel10.HediffCompProperties_AP3Protection"><kind>kinetic</kind><capacity>80</capacity></li>
+      
+    </comps>
+    <stages><li>
+      
+      
+      
+    </li></stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>PCL10_KineticShieldIIHD</defName>
+    <label>kinetic shield II</label>
+    <description>Absorbs up to 400 damage points from external violence.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <comps>
+      <li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>60000</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li>
+      <li Class="PsycasterLevel10.HediffCompProperties_AP3Protection"><kind>kinetic</kind><capacity>400</capacity></li>
+      
+    </comps>
+    <stages><li>
+      
+      
+      
+    </li></stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>PCL10_ComfortShieldHD</defName>
+    <label>comfort shield</label>
+    <description>The body's comfortable temperature range extends by 50 degrees Celsius in both directions.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <comps>
+      <li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>60000</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li>
+      
+      
+    </comps>
+    <stages><li>
+      
+      <statOffsets><ComfyTemperatureMin>-50</ComfyTemperatureMin><ComfyTemperatureMax>50</ComfyTemperatureMax></statOffsets>
+      
+    </li></stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>PCL10_MassBurdenHD</defName>
+    <label>mass burden</label>
+    <description>Psychic mass makes movement 50% slower for two hours.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>true</isBad>
+    <comps>
+      <li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>5000</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li>
+      
+      
+    </comps>
+    <stages><li>
+      <statFactors><MoveSpeed>0.5</MoveSpeed></statFactors>
+      
+      
+    </li></stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>PCL10_DistortionHD</defName>
+    <label>spatial distortion</label>
+    <description>Warped light halves shooting accuracy and increases aiming delay.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>true</isBad>
+    <comps>
+      <li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>30000</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li>
+      
+      
+    </comps>
+    <stages><li>
+      <statFactors><ShootingAccuracyPawn>0.5</ShootingAccuracyPawn><AimingDelayFactor>1.5</AimingDelayFactor></statFactors>
+      
+      
+    </li></stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>PCL10_ArmorBreakHD</defName>
+    <label>fractured armor</label>
+    <description>Sharp, blunt and heat armor protection is halved for six hours.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>true</isBad>
+    <comps>
+      <li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>15000</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li>
+      
+      
+    </comps>
+    <stages><li>
+      <statFactors><ArmorRating_Sharp>0.5</ArmorRating_Sharp><ArmorRating_Blunt>0.5</ArmorRating_Blunt><ArmorRating_Heat>0.5</ArmorRating_Heat></statFactors>
+      
+      
+    </li></stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>PCL10_JitterskipHD</defName>
+    <label>jitterskip</label>
+    <description>Automatically dodges violent hits when psyfocus and an adjacent free tile are available.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <comps>
+      <li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>30000</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li>
+      <li Class="PsycasterLevel10.HediffCompProperties_AP3Protection"><kind>jitter</kind><dodgePsyfocus>0.015</dodgePsyfocus></li>
+      
+    </comps>
+    <stages><li>
+      
+      
+      
+    </li></stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>PCL10_PsychicBarrierHD</defName>
+    <label>psychic barrier</label>
+    <description>Deflects psychic-tagged incoming damage; outside psychic abilities require compatibility patches.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <comps>
+      <li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>30000</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li>
+      <li Class="PsycasterLevel10.HediffCompProperties_AP3Protection"><kind>psychic</kind></li>
+      
+    </comps>
+    <stages><li>
+      
+      
+      
+    </li></stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>PCL10_PotentialUnleashedHD</defName>
+    <label>potential unleashed</label>
+    <description>+40% melee damage, +25% attacking speed, +50% carrying strength and half normal pain for six hours.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <comps>
+      <li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>15000</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li>
+      
+      <li Class="PsycasterLevel10.HediffCompProperties_AP3Exhaustion"><exhaustHediff>PCL10_ExhaustionHD</exhaustHediff></li>
+    </comps>
+    <stages><li>
+      <statFactors><MeleeDamageFactor>1.4</MeleeDamageFactor><MeleeCooldownFactor>0.8</MeleeCooldownFactor><RangedCooldownFactor>0.8</RangedCooldownFactor><CarryingCapacity>1.5</CarryingCapacity></statFactors>
+      
+      <painFactor>0.5</painFactor>
+    </li></stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>PCL10_ExhaustionHD</defName>
+    <label>psychic exhaustion</label>
+    <description>Exhaustion following overexertion: -20% movement, -15% working speed.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>true</isBad>
+    <comps>
+      <li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>15000</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li>
+      
+      
+    </comps>
+    <stages><li>
+      <statFactors><MoveSpeed>0.8</MoveSpeed><WorkSpeedGlobal>0.85</WorkSpeedGlobal></statFactors>
+      
+      
+    </li></stages>
+  </HediffDef>
+</Defs>
