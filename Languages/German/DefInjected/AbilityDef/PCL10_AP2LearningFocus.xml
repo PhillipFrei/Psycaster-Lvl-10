@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <PCL10_Learn.label>Lernen</PCL10_Learn.label>
+  <PCL10_Learn.description>Gewährt sofort 10.000 Basis-XP in einer ausgewählten Fertigkeit. Skaliert mit der psychischen Sensitivität des Ziels. Abklingzeit: 1 Tag.</PCL10_Learn.description>
+  <PCL10_EntropicFocus.label>Entropischer Fokus</PCL10_EntropicFocus.label>
+  <PCL10_EntropicFocus.description>Stellt bei ununterbrochener Wirkung den Psyfokus in vier Spielstunden von 0 auf 100 % wieder her. Dabei entsteht Neuralhitze. Endet bei vollem Psyfokus.</PCL10_EntropicFocus.description>
+</LanguageData>
