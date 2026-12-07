@@ -53,13 +53,18 @@ public sealed class CompAbilityEffect_AP2Support : CompAbilityEffect
                 SpawnOrb(map, target.Cell);
                 break;
             case "calm":
-                if (targetPawn != null && !targetPawn.Dead) GainThought(targetPawn, Props.thoughtDef);
+                if (targetPawn != null && !targetPawn.Dead)
+                {
+                    GainThought(targetPawn, Props.thoughtDef);
+                    BoostMoodImmediately(targetPawn, 0.20f);
+                }
                 break;
             case "supply":
                 if (targetPawn != null && !targetPawn.Dead)
                 {
                     RefillNeeds(targetPawn, Props.amount);
                     GainThought(targetPawn, Props.thoughtDef);
+                    BoostMoodImmediately(targetPawn, Props.amount >= 1f ? 0.30f : 0.10f);
                 }
                 break;
             case "awaken":
@@ -137,6 +142,13 @@ public sealed class CompAbilityEffect_AP2Support : CompAbilityEffect
             pawn.needs?.mood?.thoughts?.memories?.TryGainMemory(thought);
     }
 
+    private static void BoostMoodImmediately(Pawn pawn, float amount)
+    {
+        if (pawn.needs?.mood != null)
+            pawn.needs.mood.CurLevel = Math.Min(pawn.needs.mood.MaxLevel,
+                pawn.needs.mood.CurLevel + amount);
+    }
+
     private static void RefillNeeds(Pawn pawn, float amount)
     {
         if (pawn.needs == null) return;
@@ -152,9 +164,12 @@ public sealed class CompAbilityEffect_AP2Support : CompAbilityEffect
     {
         if (pawn.needs?.rest != null) pawn.needs.rest.CurLevel = pawn.needs.rest.MaxLevel;
         foreach (Hediff hediff in pawn.health.hediffSet.hediffs
-                     .Where(h => h.def.defName == "Anesthetic").ToList())
+                     .Where(h => h.def.defName is "Anesthetic" or "CatatonicBreakdown" or
+                         "PsychicComa" or "PsychicShock" or "BrainShock" or
+                         "CryptosleepSickness" or "XenogerminationComa").ToList())
             pawn.health.RemoveHediff(hediff);
-        // Long-term illness, missing brain capacity and irreversible coma are not removed.
+        // Matches the reversible coma/shock states in the user's Cooler Psycasts reference.
+        // Permanent brain destruction and unrelated disease are deliberately not removed.
     }
 
     private static void PurgeNegativeHealth(Pawn pawn)
