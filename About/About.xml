@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+  <name>Psycaster Level 1–10</name>
+  <author>PhillipFrei</author>
+  <packageId>phillipfrei.psycasterlvl10</packageId>
+  <supportedVersions>
+    <li>1.7</li>
+  </supportedVersions>
+  <modDependencies>
+    <li>
+      <packageId>ludeon.rimworld.royalty</packageId>
+      <displayName>RimWorld - Royalty</displayName>
+    </li>
+  </modDependencies>
+  <description>Internal development build for an independent RimWorld 1.7 psycaster mod. This preview contains only a few real abilities; the planned 87 abilities and archotech systems are not yet implemented. Not a complete release.</description>
+</ModMetaData>
