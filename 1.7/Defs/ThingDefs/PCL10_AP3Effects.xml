@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef>
+    <defName>PCL10_PsychicTrap</defName>
+    <label>temporary psychic trap</label>
+    <description>A psychic snare that lasts up to two days and injures the first hostile pawn to walk through it.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <category>Item</category>
+    <tickerType>Normal</tickerType>
+    <drawerType>MapMeshOnly</drawerType>
+    <stackLimit>1</stackLimit>
+    <useHitPoints>false</useHitPoints>
+    <selectable>true</selectable>
+    <altitudeLayer>MoteOverheadLow</altitudeLayer>
+    <graphicData>
+      <texPath>Things/Item/Special/PsylinkNeuroformer</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(0.6,0.6)</drawSize>
+      <color>(1,0.35,0.35)</color>
+    </graphicData>
+    <comps>
+      <li Class="PsycasterLevel10.CompProperties_AP3PsychicTrap">
+        <lifetimeTicks>120000</lifetimeTicks>
+        <damage>24</damage>
+      </li>
+    </comps>
+  </ThingDef>
+  <ThingDef>
+    <defName>PCL10_SkipscreenThing</defName>
+    <label>psychic projectile screen</label>
+    <description>A temporary 6-cell-radius field that intercepts hostile projectiles.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <category>Item</category>
+    <tickerType>Normal</tickerType>
+    <drawerType>MapMeshOnly</drawerType>
+    <stackLimit>1</stackLimit>
+    <useHitPoints>false</useHitPoints>
+    <selectable>true</selectable>
+    <altitudeLayer>MoteOverheadLow</altitudeLayer>
+    <graphicData>
+      <texPath>Things/Item/Special/PsylinkNeuroformer</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1.2,1.2)</drawSize>
+      <color>(0.35,0.75,1)</color>
+    </graphicData>
+    <comps>
+      <li Class="PsycasterLevel10.CompProperties_AP3SkipScreen">
+        <durationTicks>30000</durationTicks>
+        <radius>6</radius>
+      </li>
+      <li Class="CompProperties_Glower">
+        <glowRadius>4</glowRadius>
+        <glowColor>(80,180,255,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+</Defs>
