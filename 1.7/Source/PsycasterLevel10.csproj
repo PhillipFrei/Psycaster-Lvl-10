@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+    <AssemblyName>PsycasterLevel10</AssemblyName>
+    <RootNamespace>PsycasterLevel10</RootNamespace>
+    <OutputType>Library</OutputType>
+    <OutputPath>../Assemblies/</OutputPath>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
+    <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Permission-granted signatures, not proprietary binaries in Git. -->
+    <PackageReference Include="Krafs.Rimworld.Ref" Version="1.7.5028" PrivateAssets="all" />
+  </ItemGroup>
+</Project>
