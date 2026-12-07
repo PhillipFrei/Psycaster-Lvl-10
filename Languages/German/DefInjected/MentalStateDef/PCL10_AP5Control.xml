@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <PCL10_SplinterControlled.label>Archotech-kontrolliert</PCL10_SplinterControlled.label>
+  <PCL10_SplinterControlled.baseInspectLine>Von einem Archotech-Splitter kontrolliert</PCL10_SplinterControlled.baseInspectLine>
+  <PCL10_SplinterControlled.beginLetter>{0} wurde von einem Archotech-Splitter überwältigt! Der Pawn kann seine Psycasts gegen die Kolonie einsetzen, bis der Splinter zerstört wird oder verschwindet.</PCL10_SplinterControlled.beginLetter>
+  <PCL10_SplinterControlled.recoveryMessage>{0} steht nicht länger unter Archotech-Kontrolle.</PCL10_SplinterControlled.recoveryMessage>
+</LanguageData>
