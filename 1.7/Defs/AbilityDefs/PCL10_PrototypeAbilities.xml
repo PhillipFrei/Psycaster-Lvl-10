@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- PREVIEW ONLY: genuine native effects, not the complete ability set. -->
+  <AbilityDef ParentName="PsycastBase">
+    <defName>PCL10_SpeedI</defName>
+    <label>speed I</label>
+    <description>Increases one pawn's move speed by 25% for 12 in-game hours.</description>
+    <level>1</level>
+    <iconPath>UI/Abilities/Painblock</iconPath>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <statBases>
+      <Ability_EntropyGain>8</Ability_EntropyGain>
+      <Ability_PsyfocusCost>0.04</Ability_PsyfocusCost>
+      <Ability_Duration>500</Ability_Duration>
+    </statBases>
+    <verbProperties>
+      <range>24.9</range>
+      <warmupTime>0.5</warmupTime>
+      <targetParams>
+        <canTargetSelf>true</canTargetSelf>
+        <canTargetAnimals>true</canTargetAnimals>
+      </targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="CompProperties_AbilityGiveHediff">
+        <compClass>CompAbilityEffect_GiveHediff</compClass>
+        <hediffDef>PCL10_SpeedIHD</hediffDef>
+        <psychic>true</psychic>
+        <applicableToMechs>false</applicableToMechs>
+        <replaceExisting>true</replaceExisting>
+      </li>
+      <li Class="CompProperties_AbilityFleckOnTarget">
+        <fleckDef>PsycastPsychicEffect</fleckDef>
+      </li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="PsycastBase">
+    <defName>PCL10_Guidance</defName>
+    <label>guidance</label>
+    <description>Doubles learning speed for all skills for 24 in-game hours.</description>
+    <level>2</level>
+    <iconPath>UI/Abilities/WordOfInspiration</iconPath>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <statBases>
+      <Ability_EntropyGain>12</Ability_EntropyGain>
+      <Ability_PsyfocusCost>0.08</Ability_PsyfocusCost>
+      <Ability_Duration>1000</Ability_Duration>
+    </statBases>
+    <verbProperties>
+      <range>24.9</range>
+      <warmupTime>0.5</warmupTime>
+      <targetParams>
+        <canTargetSelf>true</canTargetSelf>
+      </targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="CompProperties_AbilityGiveHediff">
+        <compClass>CompAbilityEffect_GiveHediff</compClass>
+        <hediffDef>PCL10_GuidanceHD</hediffDef>
+        <psychic>true</psychic>
+        <applicableToMechs>false</applicableToMechs>
+        <replaceExisting>true</replaceExisting>
+      </li>
+      <li Class="CompProperties_AbilityFleckOnTarget">
+        <fleckDef>PsycastPsychicEffect</fleckDef>
+      </li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="PsycastBase">
+    <defName>PCL10_WorkFocusI</defName>
+    <label>work focus I</label>
+    <description>Increases global work speed by 50% for 24 in-game hours.</description>
+    <level>3</level>
+    <iconPath>UI/Abilities/WordOfInspiration</iconPath>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <statBases>
+      <Ability_EntropyGain>14</Ability_EntropyGain>
+      <Ability_PsyfocusCost>0.09</Ability_PsyfocusCost>
+      <Ability_Duration>1000</Ability_Duration>
+    </statBases>
+    <verbProperties>
+      <range>24.9</range>
+      <warmupTime>0.5</warmupTime>
+      <targetParams>
+        <canTargetSelf>true</canTargetSelf>
+      </targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="CompProperties_AbilityGiveHediff">
+        <compClass>CompAbilityEffect_GiveHediff</compClass>
+        <hediffDef>PCL10_WorkFocusIHD</hediffDef>
+        <psychic>true</psychic>
+        <applicableToMechs>false</applicableToMechs>
+        <replaceExisting>true</replaceExisting>
+      </li>
+      <li Class="CompProperties_AbilityFleckOnTarget">
+        <fleckDef>PsycastPsychicEffect</fleckDef>
+      </li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="PsycastBase">
+    <defName>PCL10_WorkFocusII</defName>
+    <label>work focus II</label>
+    <description>Doubles global work speed for 24 in-game hours.</description>
+    <level>5</level>
+    <iconPath>UI/Abilities/WordOfInspiration</iconPath>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <statBases>
+      <Ability_EntropyGain>28</Ability_EntropyGain>
+      <Ability_PsyfocusCost>0.16</Ability_PsyfocusCost>
+      <Ability_Duration>1000</Ability_Duration>
+    </statBases>
+    <verbProperties>
+      <range>24.9</range>
+      <warmupTime>0.75</warmupTime>
+      <targetParams>
+        <canTargetSelf>true</canTargetSelf>
+      </targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="CompProperties_AbilityGiveHediff">
+        <compClass>CompAbilityEffect_GiveHediff</compClass>
+        <hediffDef>PCL10_WorkFocusIIHD</hediffDef>
+        <psychic>true</psychic>
+        <applicableToMechs>false</applicableToMechs>
+        <replaceExisting>true</replaceExisting>
+      </li>
+      <li Class="CompProperties_AbilityFleckOnTarget">
+        <fleckDef>PsycastPsychicEffect</fleckDef>
+      </li>
+    </comps>
+  </AbilityDef>
+</Defs>
