@@ -1,5 +1,7 @@
 # Zauberplanung – Psycaster Level 1–10
 
+**Implementierungsstatus (07.12.2026):** [AP1](Arbeitspaket-1.md) und [AP2](Arbeitspaket-2.md) enthalten den Code für 28 von 87 Fähigkeiten. Die folgenden Beschreibungen dokumentieren Zielwerte; für bereits angelegte Fähigkeiten ist **der tatsächliche XML/C#-Code maßgeblich**, sofern dieser abweicht. Ingame-Tests stehen noch aus.
+
 **Status: Entwurf vom 15.11.2026.** Diese Datei dokumentiert die Wünsche, überprüfte Referenzen und **vorgeschlagene** Level/Werte. Nichts in diesem Dokument ist schon als neue Mod implementiert oder spielgetestet.
 
 ## Aktueller Quellenstand
