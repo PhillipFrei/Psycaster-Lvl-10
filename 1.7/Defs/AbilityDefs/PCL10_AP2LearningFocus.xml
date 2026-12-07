@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <AbilityDef ParentName="PsycastBase">
+    <defName>PCL10_Learn</defName>
+    <label>learn</label>
+    <description>Grants 10,000 base XP to a chosen skill immediately. Multiplied by the target's psychic sensitivity.</description>
+    <level>7</level>
+    <iconPath>UI/Abilities/WordOfInspiration</iconPath>
+    <hostile>false</hostile>
+    <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
+    <disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <cooldownTicksRange>60000</cooldownTicksRange>
+    <statBases>
+      <Ability_EntropyGain>30</Ability_EntropyGain>
+      <Ability_PsyfocusCost>0.35</Ability_PsyfocusCost>
+    </statBases>
+    <verbProperties>
+      <range>24</range>
+      <warmupTime>0.75</warmupTime>
+      <targetParams><canTargetSelf>true</canTargetSelf><canTargetAnimals>false</canTargetAnimals><canTargetMechs>false</canTargetMechs></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="PsycasterLevel10.CompProperties_AP2Learn"><baseExperience>10000</baseExperience></li>
+      <li Class="CompProperties_AbilityFleckOnTarget"><fleckDef>PsycastPsychicEffect</fleckDef></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="PsycastBase">
+    <defName>PCL10_EntropicFocus</defName>
+    <label>entropic focus</label>
+    <description>Restores psyfocus from empty to full in four in-game hours while building controlled neural heat. Automatically ends at full focus.</description>
+    <level>8</level>
+    <iconPath>UI/Abilities/WordOfInspiration</iconPath>
+    <hostile>false</hostile>
+    <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
+    <disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <statBases><Ability_EntropyGain>0</Ability_EntropyGain><Ability_PsyfocusCost>0</Ability_PsyfocusCost></statBases>
+    <verbProperties>
+      <range>0</range><warmupTime>0.5</warmupTime>
+      <targetParams><canTargetSelf>true</canTargetSelf></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="PsycasterLevel10.CompProperties_AP2Support"><mode>buff</mode><effectHediff>PCL10_EntropicFocusHD</effectHediff></li>
+      <li Class="CompProperties_AbilityFleckOnTarget"><fleckDef>PsycastPsychicEffect</fleckDef></li>
+    </comps>
+  </AbilityDef>
+</Defs>
