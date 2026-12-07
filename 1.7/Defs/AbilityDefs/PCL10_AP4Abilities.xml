@@ -230,7 +230,7 @@
 
   <AbilityDef ParentName="PsycastBase">
     <defName>PCL10_Portal</defName><label>portal</label>
-    <description>Creates two linked portals on the same map. Pawns stepping through travel instantly between their positions.</description>
+    <description>Creates two linked portals on any loaded colony maps. Pawns stepping through travel between the linked maps; destinations must already be loaded.</description>
     <level>7</level><iconPath>UI/Abilities/WordOfJoy</iconPath>
     <hostile>false</hostile>
     <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
