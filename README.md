@@ -2,7 +2,18 @@
 
 Konzept für eine eigenständige RimWorld-1.7-Psycaster-Mod mit frei wählbaren Psycasts, Archotech-Transzendenz und sichtbaren, dauerhaft wirksamen Fähigkeiten.
 
-**Status:** Planung – noch keine spielbare Mod. **Ziel:** vollständige Version für RimWorld 1.7 mit allen 87 Psycasts und Archotech-Splinter-Boss.
+**Status:** **Preview 0.1 – Build erfolgreich**, noch keine vollständige spielbare Mod. **Ziel:** Version 1.0 mit allen 87 Psycasts und Archotech-Splinter-Boss.
+
+## Erster erfolgreicher GitHub-Actions-Build
+
+- **[GitHub Actions – erfolgreicher Lauf (07.12.2026)](https://github.com/PhillipFrei/Psycaster-Lvl-10/actions/runs/47885199253)**
+- Internes **RimWorld-1.7-Testpaket** mit Mod-Ordner `Psycaster-Lvl-10`, gebaut mit **.NET 10** und `Krafs.Rimworld.Ref 1.7.5028`.
+- **Vier XML-basierte Psycasts**: Geschwindigkeit I (1), Guidance (2), Arbeitseifer I (3), Arbeitseifer II (5).
+- Für die Preview werden vorläufig vorhandene Spiel-Icons verwendet.
+- **Nicht vorhanden:** die anderen 83 Fähigkeiten, freie Zauberwahl, Psylink 7–10, Archotech-Neuroformer, Splinter-Boss. **Im-Spiel-Test noch ausstehend**.
+- Die konkrete Liste der Abnahmetests steht in **[Entwicklungsstand](docs/Entwicklungsstand.md)**.
+
+**Wichtig:** Das Preview-ZIP ist ein interner Test-Build, **kein Release für Steam Workshop**. Keine originalen RimWorld-DLLs werden mitverteilt.
 
 ## Konzept
 
