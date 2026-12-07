@@ -1,0 +1,78 @@
+#!/usr/bin/env python3
+"""Static AP4 contracts. These are not RimWorld loader or gameplay tests."""
+from collections import Counter
+from pathlib import Path
+import xml.etree.ElementTree as ET
+
+defs = {}
+for path in sorted(Path("1.7/Defs").rglob("*.xml")):
+    root = ET.parse(path).getroot()
+    for element in root:
+        kind, name = element.tag, element.findtext("defName")
+        if not name or not name.startswith("PCL10_"):
+            continue
+        key = (kind, name)
+        assert key not in defs, (key, path)
+        defs[key] = element
+abilities = {n: v for (kind, n), v in defs.items() if kind == "AbilityDef"}
+hediffs = {n: v for (kind, n), v in defs.items() if kind == "HediffDef"}
+things = {n: v for (kind, n), v in defs.items() if kind == "ThingDef"}
+assert len(abilities) == 87, f"Expected 87 planned abilities, got {len(abilities)}"
+
+ap4 = ET.parse("1.7/Defs/AbilityDefs/PCL10_AP4Abilities.xml").getroot()
+assert len(ap4) == 27
+expected_modes = set("""timeshunt illusion phase summonblade echo extend embed perfectskip
+summonrifle organskip fertility meteor portal graftskip skilldrain entomb
+gammaray gravitypulse reversegravity multicast mindcontrol reversetime
+annihilate resurrect unmake cataclysm causality""".split())
+modes = set()
+for element in ap4:
+    defname = element.findtext("defName")
+    assert defname in abilities, defname
+    assert element.findtext("description") and element.findtext("label")
+    level = int(element.findtext("level", "0"))
+    assert 4 <= level <= 10
+    comp = element.find("./comps/li[@Class='PsycasterLevel10.CompProperties_AP4Effect']")
+    assert comp is not None, defname
+    mode = comp.findtext("mode")
+    assert mode in expected_modes, (defname, mode)
+    modes.add(mode)
+assert modes == expected_modes, (expected_modes - modes, modes - expected_modes)
+
+for id in (
+    "PCL10_TimeshuntRift", "PCL10_PortalThing",
+    "PCL10_GravityAnchor", "PCL10_ReverseGravityAnchor",
+    "PCL10_EmbedTrap", "PCL10_AP4MeteorSkyfaller",
+    "PCL10_CataclysmSkyfaller", "PCL10_FlameBoltProjectile",
+    "PCL10_DartSkyfaller", "PCL10_ChemfuelPool"
+):
+    assert id in things, id
+
+for id in (
+    "PCL10_MindControlHD", "PCL10_SkillDrainHD",
+    "PCL10_CausalityHD", "PCL10_FertilityHD",
+    "PCL10_EchoHD", "PCL10_ExtendHD", "PCL10_IllusionHD"
+):
+    assert id in hediffs, id
+assert abilities["PCL10_MindControl"].findtext("cooldownTicksRange") == "960000"
+assert abilities["PCL10_MindControl"].findtext("./statBases/Ability_PsyfocusCost") == "0.6"
+assert abilities["PCL10_MindControl"].findtext("./statBases/Ability_EntropyGain") == "80"
+assert abilities["PCL10_ReverseTime"].findtext("cooldownTicksRange") == "420000"
+assert abilities["PCL10_Unmake"].findtext("cooldownTicksRange") == "420000"
+assert abilities["PCL10_PerfectSkip"].findtext("./statBases/Ability_PsyfocusCost") == "0.5"
+assert abilities["PCL10_PerfectSkip"].findtext("cooldownTicksRange") == "60000"
+assert abilities["PCL10_GammaRay"].findtext("./comps/li/damage") == "90"
+
+translations = ET.parse("Languages/German/DefInjected/AbilityDef/PCL10_AP4Abilities.xml").getroot()
+for element in ap4:
+    name = element.findtext("defName")
+    assert translations.findtext(name + ".label"), name
+    assert translations.findtext(name + ".description"), name
+
+# Different related definitions may have their own active durations.
+assert hediffs["PCL10_MindControlHD"].findtext(
+    "./comps/li[@Class='HediffCompProperties_Disappears']/disappearsAfterTicks") == "30000"
+assert hediffs["PCL10_CausalityHD"].findtext(
+    "./comps/li[@Class='HediffCompProperties_Disappears']/disappearsAfterTicks") == "60000"
+print("AP4 static checks passed: 87 total spells, 27 AP4 spells, 10 world objects, "
+      "localized names, key balance targets and all effect modes.")
