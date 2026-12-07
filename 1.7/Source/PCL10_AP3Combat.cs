@@ -37,6 +37,9 @@ public sealed class CompAbilityEffect_AP3Combat : CompAbilityEffect
         Pawn direct = target.Thing as Pawn;
         IntVec3 cell = target.Cell;
         if (!cell.IsValid || !cell.InBounds(map)) return;
+        // A protective psychic barrier negates *this mod's* direct hostile psycasts.
+        // Undirected environmental fires and third-party abilities need separate checks.
+        if (direct != null && PsychicBarrierBlocks(direct, caster)) return;
 
         switch (Props.mode)
         {
@@ -68,12 +71,12 @@ public sealed class CompAbilityEffect_AP3Combat : CompAbilityEffect
             case "burden":
             case "distortion":
             case "armorbreak":
-                if (Props.radius <= 0f && direct != null)
+                if (Props.radius <= 0f && direct != null && EnemyOrAllowed(caster, direct))
                     AddHediff(direct, Props.hediff);
                 else
                     foreach (Pawn pawn in Targets(map, cell, Props.radius, caster))
                         AddHediff(pawn, Props.hediff);
-                if (Props.mode == "armorbreak" && direct != null)
+                if (Props.mode == "armorbreak" && direct != null && EnemyOrAllowed(caster, direct))
                     DamageApparel(direct, (int)Props.damage);
                 break;
             case "despair":
@@ -119,16 +122,21 @@ public sealed class CompAbilityEffect_AP3Combat : CompAbilityEffect
         FleckMaker.Static(cell, map, FleckDefOf.PsycastAreaEffect, 1.4f);
     }
 
+    private static bool PsychicBarrierBlocks(Pawn pawn, Pawn caster) =>
+        pawn != null && pawn.HostileTo(caster) && pawn.health.hediffSet.HasHediff(
+            DefDatabase<HediffDef>.GetNamedSilentFail("PCL10_PsychicBarrierHD"));
+
     private bool EnemyOrAllowed(Pawn caster, Pawn pawn) =>
-        Props.affectAllies || pawn.HostileTo(caster);
+        (Props.affectAllies || pawn.HostileTo(caster)) && !PsychicBarrierBlocks(pawn, caster);
 
     private IEnumerable<Pawn> Targets(Map map, IntVec3 cell, float radius, Pawn caster) =>
         map.mapPawns.AllPawnsSpawned.Where(p => !p.Dead && p.Position.DistanceTo(cell) <= radius
-            && (Props.affectAllies || p.HostileTo(caster))).ToList();
+            && (Props.affectAllies || p.HostileTo(caster)) && !PsychicBarrierBlocks(p, caster)).ToList();
 
     private static void Damage(Thing thing, Pawn caster, string damageName, float amount, string fallback = "Crush")
     {
-        if (thing == null || amount <= 0f) return;
+        if (thing == null || amount <= 0f ||
+            (thing is Pawn targetPawn && PsychicBarrierBlocks(targetPawn, caster))) return;
         DamageDef def = DefDatabase<DamageDef>.GetNamedSilentFail(damageName)
             ?? DefDatabase<DamageDef>.GetNamedSilentFail(fallback);
         if (def == null) return;
