@@ -1,0 +1,610 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <AbilityDef ParentName="PsycastBase">
+    <defName>PCL10_FateWeaving</defName>
+    <label>fate weaving</label>
+    <description>The next violent enemy strike misses the target entirely. Lasts until consumed or for 12 hours.</description>
+    <level>1</level>
+    <iconPath>UI/Abilities/WordOfJoy</iconPath>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
+    <disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
+    
+    <statBases><Ability_EntropyGain>16</Ability_EntropyGain><Ability_PsyfocusCost>0.08</Ability_PsyfocusCost></statBases>
+    <verbProperties><warmupTime>0.65</warmupTime><range>25</range><targetParams><canTargetSelf>true</canTargetSelf><canTargetPawns>true</canTargetPawns><canTargetAnimals>true</canTargetAnimals><canTargetMechs>false</canTargetMechs><canTargetBuildings>false</canTargetBuildings></targetParams></verbProperties>
+    <comps>
+      <li Class="PsycasterLevel10.CompProperties_AP3ShieldCast"><hediff>PCL10_FateShieldHD</hediff></li>
+      <li Class="CompProperties_AbilityFleckOnTarget"><fleckDef>PsycastPsychicEffect</fleckDef></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="PsycastBase">
+    <defName>PCL10_Ignite</defName>
+    <label>ignite</label>
+    <description>Ignites the targeted tile with a visible burst of psychic fire.</description>
+    <level>1</level>
+    <iconPath>UI/Abilities/WordOfJoy</iconPath>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
+    <disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
+    <cooldownTicksRange>250</cooldownTicksRange>
+    <statBases><Ability_EntropyGain>7</Ability_EntropyGain><Ability_PsyfocusCost>0.04</Ability_PsyfocusCost></statBases>
+    <verbProperties><warmupTime>0.65</warmupTime><range>24</range><targetParams><canTargetSelf>false</canTargetSelf><canTargetPawns>false</canTargetPawns><canTargetLocations>true</canTargetLocations></targetParams></verbProperties>
+    <comps>
+      <li Class="PsycasterLevel10.CompProperties_AP3Combat"><mode>ignite</mode><fireSize>1.5</fireSize></li>
+      <li Class="CompProperties_AbilityFleckOnTarget"><fleckDef>PsycastPsychicEffect</fleckDef></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="PsycastBase">
+    <defName>PCL10_Despair</defName>
+    <label>despair</label>
+    <description>Inflicts -20 mood on one enemy for six in-game hours.</description>
+    <level>1</level>
+    <iconPath>UI/Abilities/WordOfJoy</iconPath>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
+    <disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
+    
+    <statBases><Ability_EntropyGain>12</Ability_EntropyGain><Ability_PsyfocusCost>0.08</Ability_PsyfocusCost></statBases>
+    <verbProperties><warmupTime>0.65</warmupTime><range>25</range><targetParams><canTargetSelf>false</canTargetSelf><canTargetPawns>true</canTargetPawns><canTargetAnimals>true</canTargetAnimals><canTargetMechs>true</canTargetMechs><canTargetBuildings>false</canTargetBuildings></targetParams></verbProperties>
+    <comps>
+      <li Class="PsycasterLevel10.CompProperties_AP3Combat"><mode>despair</mode><thought>PCL10_DespairThought</thought></li>
+      <li Class="CompProperties_AbilityFleckOnTarget"><fleckDef>PsycastPsychicEffect</fleckDef></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="PsycastBase">
+    <defName>PCL10_FlameShot</defName>
+    <label>flame shot</label>
+    <description>Blasts an enemy for 18 burn damage and sets its tile on fire.</description>
+    <level>2</level>
+    <iconPath>UI/Abilities/WordOfJoy</iconPath>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
+    <disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
+    <cooldownTicksRange>450</cooldownTicksRange>
+    <statBases><Ability_EntropyGain>18</Ability_EntropyGain><Ability_PsyfocusCost>0.11</Ability_PsyfocusCost></statBases>
+    <verbProperties><warmupTime>0.65</warmupTime><range>30</range><targetParams><canTargetSelf>false</canTargetSelf><canTargetPawns>true</canTargetPawns><canTargetAnimals>true</canTargetAnimals><canTargetMechs>true</canTargetMechs><canTargetBuildings>true</canTargetBuildings></targetParams></verbProperties>
+    <comps>
+      <li Class="PsycasterLevel10.CompProperties_AP3Combat"><mode>firebolt</mode><damage>18</damage><fireSize>1.1</fireSize></li>
+      <li Class="CompProperties_AbilityFleckOnTarget"><fleckDef>PsycastPsychicEffect</fleckDef></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="PsycastBase">
+    <defName>PCL10_Chemfuelskip</defName>
+    <label>chemfuel skip</label>
+    <description>Places 15 physical units of flammable chemfuel near the selected tile for later ignition.</description>
+    <level>2</level>
+    <iconPath>UI/Abilities/WordOfJoy</iconPath>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
+    <disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
+    <cooldownTicksRange>1200</cooldownTicksRange>
+    <statBases><Ability_EntropyGain>18</Ability_EntropyGain><Ability_PsyfocusCost>0.14</Ability_PsyfocusCost></statBases>
+    <verbProperties><warmupTime>0.65</warmupTime><range>25</range><targetParams><canTargetSelf>false</canTargetSelf><canTargetPawns>false</canTargetPawns><canTargetLocations>true</canTargetLocations></targetParams></verbProperties>
+    <comps>
+      <li Class="PsycasterLevel10.CompProperties_AP3Combat"><mode>chemfuel</mode></li>
+      <li Class="CompProperties_AbilityFleckOnTarget"><fleckDef>PsycastPsychicEffect</fleckDef></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="PsycastBase">
+    <defName>PCL10_Distortion</defName>
+    <label>distortion</label>
+    <description>Confuses enemies within 8 cells: halves their shooting accuracy and lengthens aim time for 12 hours.</description>
+    <level>2</level>
+    <iconPath>UI/Abilities/WordOfJoy</iconPath>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
+    <disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
+    <cooldownTicksRange>5000</cooldownTicksRange>
+    <statBases><Ability_EntropyGain>24</Ability_EntropyGain><Ability_PsyfocusCost>0.16</Ability_PsyfocusCost></statBases>
+    <verbProperties><warmupTime>0.65</warmupTime><range>25</range><targetParams><canTargetSelf>false</canTargetSelf><canTargetPawns>false</canTargetPawns><canTargetLocations>true</canTargetLocations></targetParams></verbProperties>
+    <comps>
+      <li Class="PsycasterLevel10.CompProperties_AP3Combat"><mode>distortion</mode><radius>7.9</radius><hediff>PCL10_DistortionHD</hediff></li>
+      <li Class="CompProperties_AbilityFleckOnTarget"><fleckDef>PsycastPsychicEffect</fleckDef></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="PsycastBase">
+    <defName>PCL10_Trapraise</defName>
+    <label>trapraise</label>
+    <description>Summons three hidden psychic traps in open nearby cells. Each deals 24 stab damage to the first hostile stepping on it. Lasts 2 days.</description>
+    <level>2</level>
+    <iconPath>UI/Abilities/WordOfJoy</iconPath>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
+    <disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
+    <cooldownTicksRange>3000</cooldownTicksRange>
+    <statBases><Ability_EntropyGain>22</Ability_EntropyGain><Ability_PsyfocusCost>0.16</Ability_PsyfocusCost></statBases>
+    <verbProperties><warmupTime>0.65</warmupTime><range>25</range><targetParams><canTargetSelf>false</canTargetSelf><canTargetPawns>false</canTargetPawns><canTargetLocations>true</canTargetLocations></targetParams></verbProperties>
+    <comps>
+      <li Class="PsycasterLevel10.CompProperties_AP3Combat"><mode>trapraise</mode><count>3</count></li>
+      <li Class="CompProperties_AbilityFleckOnTarget"><fleckDef>PsycastPsychicEffect</fleckDef></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="PsycastBase">
+    <defName>PCL10_Stun</defName>
+    <label>stun</label>
+    <description>Stuns an enemy for 180 ticks (three seconds).</description>
+    <level>2</level>
+    <iconPath>UI/Abilities/WordOfJoy</iconPath>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
+    <disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
+    <cooldownTicksRange>650</cooldownTicksRange>
+    <statBases><Ability_EntropyGain>12</Ability_EntropyGain><Ability_PsyfocusCost>0.07</Ability_PsyfocusCost></statBases>
+    <verbProperties><warmupTime>0.65</warmupTime><range>25</range><targetParams><canTargetSelf>false</canTargetSelf><canTargetPawns>true</canTargetPawns><canTargetAnimals>true</canTargetAnimals><canTargetMechs>true</canTargetMechs><canTargetBuildings>false</canTargetBuildings></targetParams></verbProperties>
+    <comps>
+      <li Class="PsycasterLevel10.CompProperties_AP3Combat"><mode>stun</mode><stunTicks>180</stunTicks></li>
+      <li Class="CompProperties_AbilityFleckOnTarget"><fleckDef>PsycastPsychicEffect</fleckDef></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="PsycastBase">
+    <defName>PCL10_FireShield</defName>
+    <label>fire shield</label>
+    <description>Blocks burn damage and increases tolerance for extreme heat for 24 hours.</description>
+    <level>3</level>
+    <iconPath>UI/Abilities/WordOfJoy</iconPath>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
+    <disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
+    
+    <statBases><Ability_EntropyGain>22</Ability_EntropyGain><Ability_PsyfocusCost>0.18</Ability_PsyfocusCost></statBases>
+    <verbProperties><warmupTime>0.65</warmupTime><range>25</range><targetParams><canTargetSelf>true</canTargetSelf><canTargetPawns>true</canTargetPawns><canTargetAnimals>true</canTargetAnimals><canTargetMechs>false</canTargetMechs><canTargetBuildings>false</canTargetBuildings></targetParams></verbProperties>
+    <comps>
+      <li Class="PsycasterLevel10.CompProperties_AP3ShieldCast"><hediff>PCL10_FireShieldHD</hediff></li>
+      <li Class="CompProperties_AbilityFleckOnTarget"><fleckDef>PsycastPsychicEffect</fleckDef></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="PsycastBase">
+    <defName>PCL10_KineticShieldI</defName>
+    <label>kinetic shield I</label>
+    <description>Absorbs up to 80 damage points from violent attacks, lasting at most 12 hours.</description>
+    <level>3</level>
+    <iconPath>UI/Abilities/WordOfJoy</iconPath>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
+    <disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
+    
+    <statBases><Ability_EntropyGain>24</Ability_EntropyGain><Ability_PsyfocusCost>0.22</Ability_PsyfocusCost></statBases>
+    <verbProperties><warmupTime>0.65</warmupTime><range>25</range><targetParams><canTargetSelf>true</canTargetSelf><canTargetPawns>true</canTargetPawns><canTargetAnimals>true</canTargetAnimals><canTargetMechs>false</canTargetMechs><canTargetBuildings>false</canTargetBuildings></targetParams></verbProperties>
+    <comps>
+      <li Class="PsycasterLevel10.CompProperties_AP3ShieldCast"><hediff>PCL10_KineticShieldIHD</hediff></li>
+      <li Class="CompProperties_AbilityFleckOnTarget"><fleckDef>PsycastPsychicEffect</fleckDef></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="PsycastBase">
+    <defName>PCL10_Frostbite</defName>
+    <label>frostbite</label>
+    <description>Strikes an enemy with 30 frostbite damage, falling back to cutting damage when frostbite is unavailable.</description>
+    <level>3</level>
+    <iconPath>UI/Abilities/WordOfJoy</iconPath>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
+    <disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
+    <cooldownTicksRange>600</cooldownTicksRange>
+    <statBases><Ability_EntropyGain>20</Ability_EntropyGain><Ability_PsyfocusCost>0.16</Ability_PsyfocusCost></statBases>
+    <verbProperties><warmupTime>0.65</warmupTime><range>25</range><targetParams><canTargetSelf>false</canTargetSelf><canTargetPawns>true</canTargetPawns><canTargetAnimals>true</canTargetAnimals><canTargetMechs>true</canTargetMechs><canTargetBuildings>false</canTargetBuildings></targetParams></verbProperties>
+    <comps>
+      <li Class="PsycasterLevel10.CompProperties_AP3Combat"><mode>frostbite</mode><damage>30</damage></li>
+      <li Class="CompProperties_AbilityFleckOnTarget"><fleckDef>PsycastPsychicEffect</fleckDef></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="PsycastBase">
+    <defName>PCL10_ThermalShock</defName>
+    <label>thermal shock</label>
+    <description>Inflicts 35 direct burn damage in a sudden thermal shock.</description>
+    <level>3</level>
+    <iconPath>UI/Abilities/WordOfJoy</iconPath>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
+    <disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
+    <cooldownTicksRange>600</cooldownTicksRange>
+    <statBases><Ability_EntropyGain>22</Ability_EntropyGain><Ability_PsyfocusCost>0.17</Ability_PsyfocusCost></statBases>
+    <verbProperties><warmupTime>0.65</warmupTime><range>25</range><targetParams><canTargetSelf>false</canTargetSelf><canTargetPawns>true</canTargetPawns><canTargetAnimals>true</canTargetAnimals><canTargetMechs>true</canTargetMechs><canTargetBuildings>true</canTargetBuildings></targetParams></verbProperties>
+    <comps>
+      <li Class="PsycasterLevel10.CompProperties_AP3Combat"><mode>thermalshock</mode><damage>35</damage></li>
+      <li Class="CompProperties_AbilityFleckOnTarget"><fleckDef>PsycastPsychicEffect</fleckDef></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="PsycastBase">
+    <defName>PCL10_MassBurden</defName>
+    <label>mass burden</label>
+    <description>Slows enemies within 5 cells by 50% for two hours.</description>
+    <level>3</level>
+    <iconPath>UI/Abilities/WordOfJoy</iconPath>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
+    <disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
+    <cooldownTicksRange>3000</cooldownTicksRange>
+    <statBases><Ability_EntropyGain>25</Ability_EntropyGain><Ability_PsyfocusCost>0.2</Ability_PsyfocusCost></statBases>
+    <verbProperties><warmupTime>0.65</warmupTime><range>25</range><targetParams><canTargetSelf>false</canTargetSelf><canTargetPawns>false</canTargetPawns><canTargetLocations>true</canTargetLocations></targetParams></verbProperties>
+    <comps>
+      <li Class="PsycasterLevel10.CompProperties_AP3Combat"><mode>burden</mode><radius>5</radius><hediff>PCL10_MassBurdenHD</hediff></li>
+      <li Class="CompProperties_AbilityFleckOnTarget"><fleckDef>PsycastPsychicEffect</fleckDef></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="PsycastBase">
+    <defName>PCL10_StunPulse</defName>
+    <label>stun pulse</label>
+    <description>Stuns enemies in a 4-cell radius for 180 ticks.</description>
+    <level>3</level>
+    <iconPath>UI/Abilities/WordOfJoy</iconPath>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
+    <disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
+    <cooldownTicksRange>2000</cooldownTicksRange>
+    <statBases><Ability_EntropyGain>28</Ability_EntropyGain><Ability_PsyfocusCost>0.19</Ability_PsyfocusCost></statBases>
+    <verbProperties><warmupTime>0.65</warmupTime><range>25</range><targetParams><canTargetSelf>false</canTargetSelf><canTargetPawns>false</canTargetPawns><canTargetLocations>true</canTargetLocations></targetParams></verbProperties>
+    <comps>
+      <li Class="PsycasterLevel10.CompProperties_AP3Combat"><mode>stunArea</mode><radius>4</radius><stunTicks>180</stunTicks></li>
+      <li Class="CompProperties_AbilityFleckOnTarget"><fleckDef>PsycastPsychicEffect</fleckDef></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="PsycastBase">
+    <defName>PCL10_ComfortShield</defName>
+    <label>comfort shield</label>
+    <description>Raises tolerance to heat by 50 °C and to cold by 50 °C for 24 hours.</description>
+    <level>3</level>
+    <iconPath>UI/Abilities/WordOfJoy</iconPath>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
+    <disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
+    
+    <statBases><Ability_EntropyGain>18</Ability_EntropyGain><Ability_PsyfocusCost>0.13</Ability_PsyfocusCost></statBases>
+    <verbProperties><warmupTime>0.65</warmupTime><range>25</range><targetParams><canTargetSelf>true</canTargetSelf><canTargetPawns>true</canTargetPawns><canTargetAnimals>true</canTargetAnimals><canTargetMechs>false</canTargetMechs><canTargetBuildings>false</canTargetBuildings></targetParams></verbProperties>
+    <comps>
+      <li Class="PsycasterLevel10.CompProperties_AP3ShieldCast"><hediff>PCL10_ComfortShieldHD</hediff></li>
+      <li Class="CompProperties_AbilityFleckOnTarget"><fleckDef>PsycastPsychicEffect</fleckDef></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="PsycastBase">
+    <defName>PCL10_FateWeavingGroup</defName>
+    <label>fate weaving: group</label>
+    <description>Each allied pawn in a 6-cell radius independently avoids its next violent enemy hit for up to 12 hours.</description>
+    <level>4</level>
+    <iconPath>UI/Abilities/WordOfJoy</iconPath>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
+    <disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
+    <cooldownTicksRange>10000</cooldownTicksRange>
+    <statBases><Ability_EntropyGain>45</Ability_EntropyGain><Ability_PsyfocusCost>0.35</Ability_PsyfocusCost></statBases>
+    <verbProperties><warmupTime>0.65</warmupTime><range>25</range><targetParams><canTargetSelf>false</canTargetSelf><canTargetPawns>false</canTargetPawns><canTargetLocations>true</canTargetLocations></targetParams></verbProperties>
+    <comps>
+      <li Class="PsycasterLevel10.CompProperties_AP3ShieldCast"><hediff>PCL10_FateShieldHD</hediff><group>true</group><radius>6</radius></li>
+      <li Class="CompProperties_AbilityFleckOnTarget"><fleckDef>PsycastPsychicEffect</fleckDef></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="PsycastBase">
+    <defName>PCL10_Dart</defName>
+    <label>orbital dart</label>
+    <description>Calls down psychic orbital debris, inflicting 55 blast damage to enemies within 3 cells.</description>
+    <level>4</level>
+    <iconPath>UI/Abilities/WordOfJoy</iconPath>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
+    <disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
+    <cooldownTicksRange>6000</cooldownTicksRange>
+    <statBases><Ability_EntropyGain>45</Ability_EntropyGain><Ability_PsyfocusCost>0.29</Ability_PsyfocusCost></statBases>
+    <verbProperties><warmupTime>0.65</warmupTime><range>35</range><targetParams><canTargetSelf>false</canTargetSelf><canTargetPawns>false</canTargetPawns><canTargetLocations>true</canTargetLocations></targetParams></verbProperties>
+    <comps>
+      <li Class="PsycasterLevel10.CompProperties_AP3Combat"><mode>dart</mode><damage>55</damage><radius>3</radius></li>
+      <li Class="CompProperties_AbilityFleckOnTarget"><fleckDef>PsycastPsychicEffect</fleckDef></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="PsycastBase">
+    <defName>PCL10_ArmorBreak</defName>
+    <label>armor break</label>
+    <description>Reduces a target's sharp, blunt and heat armor ratings by 50% for 6 hours; damages worn armor by 20 HP.</description>
+    <level>4</level>
+    <iconPath>UI/Abilities/WordOfJoy</iconPath>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
+    <disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
+    <cooldownTicksRange>4000</cooldownTicksRange>
+    <statBases><Ability_EntropyGain>28</Ability_EntropyGain><Ability_PsyfocusCost>0.24</Ability_PsyfocusCost></statBases>
+    <verbProperties><warmupTime>0.65</warmupTime><range>25</range><targetParams><canTargetSelf>false</canTargetSelf><canTargetPawns>true</canTargetPawns><canTargetAnimals>true</canTargetAnimals><canTargetMechs>true</canTargetMechs><canTargetBuildings>false</canTargetBuildings></targetParams></verbProperties>
+    <comps>
+      <li Class="PsycasterLevel10.CompProperties_AP3Combat"><mode>armorbreak</mode><damage>20</damage><hediff>PCL10_ArmorBreakHD</hediff></li>
+      <li Class="CompProperties_AbilityFleckOnTarget"><fleckDef>PsycastPsychicEffect</fleckDef></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="PsycastBase">
+    <defName>PCL10_Skipscreen</defName>
+    <label>skipscreen</label>
+    <description>Creates a stationary 6-cell interceptor for 12 hours, destroying hostile projectiles crossing its area.</description>
+    <level>4</level>
+    <iconPath>UI/Abilities/WordOfJoy</iconPath>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
+    <disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
+    <cooldownTicksRange>10000</cooldownTicksRange>
+    <statBases><Ability_EntropyGain>42</Ability_EntropyGain><Ability_PsyfocusCost>0.33</Ability_PsyfocusCost></statBases>
+    <verbProperties><warmupTime>0.65</warmupTime><range>25</range><targetParams><canTargetSelf>false</canTargetSelf><canTargetPawns>false</canTargetPawns><canTargetLocations>true</canTargetLocations></targetParams></verbProperties>
+    <comps>
+      <li Class="PsycasterLevel10.CompProperties_AP3ScreenCast"><screenDef>PCL10_SkipscreenThing</screenDef></li>
+      <li Class="CompProperties_AbilityFleckOnTarget"><fleckDef>PsycastPsychicEffect</fleckDef></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="PsycastBase">
+    <defName>PCL10_MassStun</defName>
+    <label>mass stun</label>
+    <description>Stuns enemies within 8 cells for 360 ticks (six seconds).</description>
+    <level>4</level>
+    <iconPath>UI/Abilities/WordOfJoy</iconPath>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
+    <disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
+    <cooldownTicksRange>5500</cooldownTicksRange>
+    <statBases><Ability_EntropyGain>45</Ability_EntropyGain><Ability_PsyfocusCost>0.3</Ability_PsyfocusCost></statBases>
+    <verbProperties><warmupTime>0.65</warmupTime><range>30</range><targetParams><canTargetSelf>false</canTargetSelf><canTargetPawns>false</canTargetPawns><canTargetLocations>true</canTargetLocations></targetParams></verbProperties>
+    <comps>
+      <li Class="PsycasterLevel10.CompProperties_AP3Combat"><mode>stunArea</mode><radius>8</radius><stunTicks>360</stunTicks></li>
+      <li Class="CompProperties_AbilityFleckOnTarget"><fleckDef>PsycastPsychicEffect</fleckDef></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="PsycastBase">
+    <defName>PCL10_Strip</defName>
+    <label>strip</label>
+    <description>Psychically forces an enemy to drop its worn clothing and armor at its feet.</description>
+    <level>4</level>
+    <iconPath>UI/Abilities/WordOfJoy</iconPath>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
+    <disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
+    <cooldownTicksRange>3000</cooldownTicksRange>
+    <statBases><Ability_EntropyGain>30</Ability_EntropyGain><Ability_PsyfocusCost>0.22</Ability_PsyfocusCost></statBases>
+    <verbProperties><warmupTime>0.65</warmupTime><range>24</range><targetParams><canTargetSelf>false</canTargetSelf><canTargetPawns>true</canTargetPawns><canTargetAnimals>true</canTargetAnimals><canTargetMechs>true</canTargetMechs><canTargetBuildings>false</canTargetBuildings></targetParams></verbProperties>
+    <comps>
+      <li Class="PsycasterLevel10.CompProperties_AP3Combat"><mode>strip</mode></li>
+      <li Class="CompProperties_AbilityFleckOnTarget"><fleckDef>PsycastPsychicEffect</fleckDef></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="PsycastBase">
+    <defName>PCL10_PotentialUnleashed</defName>
+    <label>potential unleashed</label>
+    <description>For 6 hours: +40% melee damage, +25% attack tempo, +50% carrying strength and half normal pain; leaves exhaustion afterward (exhaustion pending).</description>
+    <level>5</level>
+    <iconPath>UI/Abilities/WordOfJoy</iconPath>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
+    <disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
+    <cooldownTicksRange>30000</cooldownTicksRange>
+    <statBases><Ability_EntropyGain>35</Ability_EntropyGain><Ability_PsyfocusCost>0.28</Ability_PsyfocusCost></statBases>
+    <verbProperties><warmupTime>0.65</warmupTime><range>20</range><targetParams><canTargetSelf>true</canTargetSelf><canTargetPawns>true</canTargetPawns><canTargetAnimals>true</canTargetAnimals><canTargetMechs>false</canTargetMechs><canTargetBuildings>false</canTargetBuildings></targetParams></verbProperties>
+    <comps>
+      <li Class="PsycasterLevel10.CompProperties_AP3ShieldCast"><hediff>PCL10_PotentialUnleashedHD</hediff></li>
+      <li Class="CompProperties_AbilityFleckOnTarget"><fleckDef>PsycastPsychicEffect</fleckDef></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="PsycastBase">
+    <defName>PCL10_Execute</defName>
+    <label>execute</label>
+    <description>Crushes an enemy at short range for 75 damage. Heavily armored enemies can resist.</description>
+    <level>5</level>
+    <iconPath>UI/Abilities/WordOfJoy</iconPath>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
+    <disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
+    <cooldownTicksRange>10000</cooldownTicksRange>
+    <statBases><Ability_EntropyGain>50</Ability_EntropyGain><Ability_PsyfocusCost>0.4</Ability_PsyfocusCost></statBases>
+    <verbProperties><warmupTime>0.65</warmupTime><range>8</range><targetParams><canTargetSelf>false</canTargetSelf><canTargetPawns>true</canTargetPawns><canTargetAnimals>true</canTargetAnimals><canTargetMechs>true</canTargetMechs><canTargetBuildings>false</canTargetBuildings></targetParams></verbProperties>
+    <comps>
+      <li Class="PsycasterLevel10.CompProperties_AP3Combat"><mode>execute</mode><damage>75</damage></li>
+      <li Class="CompProperties_AbilityFleckOnTarget"><fleckDef>PsycastPsychicEffect</fleckDef></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="PsycastBase">
+    <defName>PCL10_PsychicFeedback</defName>
+    <label>psychic feedback</label>
+    <description>Inflicts 27 damage multiplied by the target's psychic sensitivity, capped at 108.</description>
+    <level>5</level>
+    <iconPath>UI/Abilities/WordOfJoy</iconPath>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
+    <disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
+    <cooldownTicksRange>4000</cooldownTicksRange>
+    <statBases><Ability_EntropyGain>36</Ability_EntropyGain><Ability_PsyfocusCost>0.27</Ability_PsyfocusCost></statBases>
+    <verbProperties><warmupTime>0.65</warmupTime><range>25</range><targetParams><canTargetSelf>false</canTargetSelf><canTargetPawns>true</canTargetPawns><canTargetAnimals>true</canTargetAnimals><canTargetMechs>true</canTargetMechs><canTargetBuildings>false</canTargetBuildings></targetParams></verbProperties>
+    <comps>
+      <li Class="PsycasterLevel10.CompProperties_AP3Combat"><mode>feedback</mode><damage>27</damage></li>
+      <li Class="CompProperties_AbilityFleckOnTarget"><fleckDef>PsycastPsychicEffect</fleckDef></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="PsycastBase">
+    <defName>PCL10_Jitterskip</defName>
+    <label>jitterskip</label>
+    <description>For 12 hours, automatically skips away from incoming violent strikes when a free adjacent cell exists. Consumes 1.5% psyfocus per dodge.</description>
+    <level>5</level>
+    <iconPath>UI/Abilities/WordOfJoy</iconPath>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
+    <disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
+    <cooldownTicksRange>15000</cooldownTicksRange>
+    <statBases><Ability_EntropyGain>25</Ability_EntropyGain><Ability_PsyfocusCost>0.24</Ability_PsyfocusCost></statBases>
+    <verbProperties><warmupTime>0.65</warmupTime><range>15</range><targetParams><canTargetSelf>true</canTargetSelf><canTargetPawns>true</canTargetPawns><canTargetAnimals>true</canTargetAnimals><canTargetMechs>false</canTargetMechs><canTargetBuildings>false</canTargetBuildings></targetParams></verbProperties>
+    <comps>
+      <li Class="PsycasterLevel10.CompProperties_AP3ShieldCast"><hediff>PCL10_JitterskipHD</hediff></li>
+      <li Class="CompProperties_AbilityFleckOnTarget"><fleckDef>PsycastPsychicEffect</fleckDef></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="PsycastBase">
+    <defName>PCL10_Firestorm</defName>
+    <label>firestorm</label>
+    <description>Scorches enemies in an 8-cell area for 55 burn damage and starts widespread fires.</description>
+    <level>6</level>
+    <iconPath>UI/Abilities/WordOfJoy</iconPath>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
+    <disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
+    <cooldownTicksRange>10000</cooldownTicksRange>
+    <statBases><Ability_EntropyGain>70</Ability_EntropyGain><Ability_PsyfocusCost>0.56</Ability_PsyfocusCost></statBases>
+    <verbProperties><warmupTime>0.65</warmupTime><range>35</range><targetParams><canTargetSelf>false</canTargetSelf><canTargetPawns>false</canTargetPawns><canTargetLocations>true</canTargetLocations></targetParams></verbProperties>
+    <comps>
+      <li Class="PsycasterLevel10.CompProperties_AP3Combat"><mode>firestorm</mode><damage>55</damage><radius>8</radius><fireSize>1.4</fireSize></li>
+      <li Class="CompProperties_AbilityFleckOnTarget"><fleckDef>PsycastPsychicEffect</fleckDef></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="PsycastBase">
+    <defName>PCL10_MassReflect</defName>
+    <label>mass reflect</label>
+    <description>Redirects currently flying hostile projectiles within 9 cells toward their original launchers.</description>
+    <level>6</level>
+    <iconPath>UI/Abilities/WordOfJoy</iconPath>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
+    <disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
+    <cooldownTicksRange>5000</cooldownTicksRange>
+    <statBases><Ability_EntropyGain>55</Ability_EntropyGain><Ability_PsyfocusCost>0.43</Ability_PsyfocusCost></statBases>
+    <verbProperties><warmupTime>0.65</warmupTime><range>25</range><targetParams><canTargetSelf>false</canTargetSelf><canTargetPawns>false</canTargetPawns><canTargetLocations>true</canTargetLocations></targetParams></verbProperties>
+    <comps>
+      <li Class="PsycasterLevel10.CompProperties_AP3Combat"><mode>massreflect</mode><radius>9</radius></li>
+      <li Class="CompProperties_AbilityFleckOnTarget"><fleckDef>PsycastPsychicEffect</fleckDef></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="PsycastBase">
+    <defName>PCL10_DespairPulse</defName>
+    <label>despair pulse</label>
+    <description>Inflicts -35 mood on enemies in a 10-cell area for six hours.</description>
+    <level>7</level>
+    <iconPath>UI/Abilities/WordOfJoy</iconPath>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
+    <disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
+    <cooldownTicksRange>9000</cooldownTicksRange>
+    <statBases><Ability_EntropyGain>60</Ability_EntropyGain><Ability_PsyfocusCost>0.45</Ability_PsyfocusCost></statBases>
+    <verbProperties><warmupTime>0.65</warmupTime><range>30</range><targetParams><canTargetSelf>false</canTargetSelf><canTargetPawns>false</canTargetPawns><canTargetLocations>true</canTargetLocations></targetParams></verbProperties>
+    <comps>
+      <li Class="PsycasterLevel10.CompProperties_AP3Combat"><mode>despairArea</mode><radius>10</radius><thought>PCL10_DespairPulseThought</thought></li>
+      <li Class="CompProperties_AbilityFleckOnTarget"><fleckDef>PsycastPsychicEffect</fleckDef></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="PsycastBase">
+    <defName>PCL10_PsychicBarrier</defName>
+    <label>psychic barrier</label>
+    <description>Blocks direct psychic-tagged damage for 12 hours. Non-damage mental attacks from other mods need separate compatibility.</description>
+    <level>8</level>
+    <iconPath>UI/Abilities/WordOfJoy</iconPath>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
+    <disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
+    <cooldownTicksRange>10000</cooldownTicksRange>
+    <statBases><Ability_EntropyGain>45</Ability_EntropyGain><Ability_PsyfocusCost>0.38</Ability_PsyfocusCost></statBases>
+    <verbProperties><warmupTime>0.65</warmupTime><range>25</range><targetParams><canTargetSelf>true</canTargetSelf><canTargetPawns>true</canTargetPawns><canTargetAnimals>true</canTargetAnimals><canTargetMechs>false</canTargetMechs><canTargetBuildings>false</canTargetBuildings></targetParams></verbProperties>
+    <comps>
+      <li Class="PsycasterLevel10.CompProperties_AP3ShieldCast"><hediff>PCL10_PsychicBarrierHD</hediff></li>
+      <li Class="CompProperties_AbilityFleckOnTarget"><fleckDef>PsycastPsychicEffect</fleckDef></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="PsycastBase">
+    <defName>PCL10_KineticShieldII</defName>
+    <label>kinetic shield II</label>
+    <description>Absorbs up to 400 violent damage points, lasting up to 24 hours.</description>
+    <level>8</level>
+    <iconPath>UI/Abilities/WordOfJoy</iconPath>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
+    <disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
+    <cooldownTicksRange>30000</cooldownTicksRange>
+    <statBases><Ability_EntropyGain>70</Ability_EntropyGain><Ability_PsyfocusCost>0.55</Ability_PsyfocusCost></statBases>
+    <verbProperties><warmupTime>0.65</warmupTime><range>25</range><targetParams><canTargetSelf>true</canTargetSelf><canTargetPawns>true</canTargetPawns><canTargetAnimals>true</canTargetAnimals><canTargetMechs>false</canTargetMechs><canTargetBuildings>false</canTargetBuildings></targetParams></verbProperties>
+    <comps>
+      <li Class="PsycasterLevel10.CompProperties_AP3ShieldCast"><hediff>PCL10_KineticShieldIIHD</hediff></li>
+      <li Class="CompProperties_AbilityFleckOnTarget"><fleckDef>PsycastPsychicEffect</fleckDef></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="PsycastBase">
+    <defName>PCL10_ExecutionRange</defName>
+    <label>ranged execution</label>
+    <description>Deals 160 crushing damage to one enemy at very long range. Armor still applies.</description>
+    <level>9</level>
+    <iconPath>UI/Abilities/WordOfJoy</iconPath>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
+    <disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
+    <cooldownTicksRange>60000</cooldownTicksRange>
+    <statBases><Ability_EntropyGain>90</Ability_EntropyGain><Ability_PsyfocusCost>0.75</Ability_PsyfocusCost></statBases>
+    <verbProperties><warmupTime>0.65</warmupTime><range>45</range><targetParams><canTargetSelf>false</canTargetSelf><canTargetPawns>true</canTargetPawns><canTargetAnimals>true</canTargetAnimals><canTargetMechs>true</canTargetMechs><canTargetBuildings>false</canTargetBuildings></targetParams></verbProperties>
+    <comps>
+      <li Class="PsycasterLevel10.CompProperties_AP3Combat"><mode>execute</mode><damage>160</damage></li>
+      <li Class="CompProperties_AbilityFleckOnTarget"><fleckDef>PsycastPsychicEffect</fleckDef></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="PsycastBase">
+    <defName>PCL10_ArchofireBeam</defName>
+    <label>archofire beam</label>
+    <description>Burns through enemies and structures along a straight beam, dealing up to 100 burn damage per target and igniting the path.</description>
+    <level>9</level>
+    <iconPath>UI/Abilities/WordOfJoy</iconPath>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
+    <disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
+    <cooldownTicksRange>45000</cooldownTicksRange>
+    <statBases><Ability_EntropyGain>95</Ability_EntropyGain><Ability_PsyfocusCost>0.8</Ability_PsyfocusCost></statBases>
+    <verbProperties><warmupTime>0.65</warmupTime><range>42</range><targetParams><canTargetSelf>false</canTargetSelf><canTargetPawns>true</canTargetPawns><canTargetAnimals>true</canTargetAnimals><canTargetMechs>true</canTargetMechs><canTargetBuildings>false</canTargetBuildings></targetParams></verbProperties>
+    <comps>
+      <li Class="PsycasterLevel10.CompProperties_AP3Combat"><mode>firebeam</mode><damage>100</damage><fireSize>1.75</fireSize></li>
+      <li Class="CompProperties_AbilityFleckOnTarget"><fleckDef>PsycastPsychicEffect</fleckDef></li>
+    </comps>
+  </AbilityDef>
+</Defs>
