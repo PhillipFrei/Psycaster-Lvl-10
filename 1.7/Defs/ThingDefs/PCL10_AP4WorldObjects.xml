@@ -78,7 +78,7 @@
   <ThingDef ParentName="SkyfallerBase">
     <defName>PCL10_AP4MeteorSkyfaller</defName><label>meteor</label>
     <thingClass>PsycasterLevel10.Skyfaller_AP4Meteor</thingClass>
-    <graphicData><texPath>Things/Skyfaller/DropPodIncoming</texPath>
+    <graphicData><texPath>Things/Skyfaller/Meteorite</texPath>
       <graphicClass>Graphic_Single</graphicClass><shaderType>CutoutFlying</shaderType>
       <drawSize>(2.5,2.5)</drawSize></graphicData>
     <skyfaller><movementType>Decelerate</movementType>
@@ -92,7 +92,7 @@
   <ThingDef ParentName="SkyfallerBase">
     <defName>PCL10_CataclysmSkyfaller</defName><label>archotech cataclysm</label>
     <thingClass>PsycasterLevel10.Skyfaller_AP4Meteor</thingClass>
-    <graphicData><texPath>Things/Skyfaller/DropPodIncoming</texPath>
+    <graphicData><texPath>Things/Skyfaller/Meteorite</texPath>
       <graphicClass>Graphic_Single</graphicClass><shaderType>CutoutFlying</shaderType>
       <drawSize>(5,5)</drawSize></graphicData>
     <skyfaller><movementType>Decelerate</movementType>
