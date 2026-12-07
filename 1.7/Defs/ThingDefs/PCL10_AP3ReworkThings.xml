@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef ParentName="BaseBullet">
+    <defName>PCL10_FlameBoltProjectile</defName>
+    <label>flame shot projectile</label>
+    <thingClass>PsycasterLevel10.Projectile_PCL10FlameBolt</thingClass>
+    <graphicData>
+      <texPath>Things/Projectile/Bullet_Small</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(0.6,0.6)</drawSize>
+      <color>(1,0.3,0.08)</color>
+    </graphicData>
+    <projectile>
+      <damageDef>Burn</damageDef>
+      <damageAmountBase>18</damageAmountBase>
+      <armorPenetrationBase>0.3</armorPenetrationBase>
+      <speed>25</speed>
+    </projectile>
+  </ThingDef>
+  <ThingDef ParentName="SkyfallerBase">
+    <defName>PCL10_DartSkyfaller</defName>
+    <label>orbital debris</label>
+    <thingClass>PsycasterLevel10.Skyfaller_PCL10Dart</thingClass>
+    <graphicData>
+      <texPath>Things/Skyfaller/DropPodIncoming</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2,2)</drawSize>
+    </graphicData>
+    <skyfaller>
+      <movementType>Decelerate</movementType>
+      <ticksToImpactRange>90~120</ticksToImpactRange>
+      <shadowSize>(1.4,1.4)</shadowSize>
+    </skyfaller>
+  </ThingDef>
+  <ThingDef>
+    <defName>PCL10_ChemfuelPool</defName>
+    <label>psychic chemfuel pool</label>
+    <description>Temporary fuel spread on the ground, which can catch fire and burn nearby pawns.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <category>Item</category>
+    <tickerType>Normal</tickerType>
+    <drawerType>MapMeshOnly</drawerType>
+    <altitudeLayer>MoteOverheadLow</altitudeLayer>
+    <selectable>true</selectable>
+    <useHitPoints>false</useHitPoints>
+    <stackLimit>1</stackLimit>
+    <graphicData>
+      <texPath>Things/Filth/Filth_Chemfuel</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(1,1)</drawSize>
+      <color>(0.65,0.55,0.28)</color>
+    </graphicData>
+    <comps>
+      <li Class="PsycasterLevel10.CompProperties_AP4ChemfuelPool">
+        <lifespanTicks>15000</lifespanTicks>
+      </li>
+    </comps>
+  </ThingDef>
+</Defs>
