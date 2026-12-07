@@ -23,6 +23,15 @@ Konzept für eine eigenständige RimWorld-1.7-Psycaster-Mod mit frei wählbaren 
 - Eigene Psycast-Definitionen in verschiedenen Rollen: Kampf, Heilung, Schutz, Bewegung, Arbeit, Psyfocus, Umwelt und Teleportation.
 - Lange, spielrelevante Buffs und Raumkugeln, gut erkennbare Effekte und starke Fähigkeiten mit balancierten Cooldowns.
 
+## Aktueller Stand – AP1
+
+- Nach einem Levelaufstieg wird ein zufälliger neuer Psycast zugunsten einer freien Level-Auswahl entfernt; offene Auswahlrechte überleben Speichern und Laden.
+- Normale Neuroformer sind bei Level 6 begrenzt. Ein Level-6-Psycaster kann einen normalen Neuroformer durch einen unterbrechbaren, 18.000 Ticks langen Archotech-Kanalisierungsauftrag transzendieren.
+- Transzendierte Neuroformer erhöhen bestehende Psylinks von Level 6 bis höchstens 10. Level 7–10 erhalten zusätzliche Entropie-Stat-Stufen.
+- Ein Auswahlfenster erscheint nach dem Aufstieg; bei Abbruch bleibt die Auswahl über einen Pawn-Gizmo verfügbar.
+- Es sind weiterhin nur **vier** Testzauber definiert; die 83 anderen Zauber und Splinter-Mechanik bleiben AP2–AP6.
+- **Teststatus:** Builds und XML-Tests sind nicht gleichbedeutend mit Spieltests; die Integration in RimWorld 1.7 muss geprüft werden.
+
 ## Aktueller Entwicklungsplan
 
 **[Erste vollständige Version – Entwicklungs- und Testplan](docs/Implementierungsplan-1.7.md)**
