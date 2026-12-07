@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <PCL10_SplinterWarning>The psychic field begins to thrum. An archotech splinter is approaching!</PCL10_SplinterWarning>
+  <PCL10_SplinterArrived>An archotech splinter has appeared! It is reaching for {0}.</PCL10_SplinterArrived>
+  <PCL10_SplinterVictory>Archotech splinter defeated! {0} receives permanent archotech resonance instead of a random psycast.</PCL10_SplinterVictory>
+  <PCL10_SplinterEscape>The archotech splinter escaped. {0} receives an archotech brand and psychic shock.</PCL10_SplinterEscape>
+  <PCL10_SplinterCEInactive>Archotech splinter encounters are disabled while Combat Extended is active until compatibility is verified.</PCL10_SplinterCEInactive>
+  <PCL10_ArchotechStatus>Archotech: {0}/3000</PCL10_ArchotechStatus>
+  <PCL10_ArchotechStatusDesc>Shows map-local archotech activity. Successful level 7–10 casts from this mod increase it. Once above 3000, a splinter can emerge after a warning.</PCL10_ArchotechStatusDesc>
+  <PCL10_ArchotechActivityInfo>Archotech activity: {0}/3000. Above 3000, with a suitable level-7 psycaster, the splinter arrives after 6000 ticks. Minimum separation: 120000 ticks.</PCL10_ArchotechActivityInfo>
+  <PCL10_SplinterInspect>Shield: {0}/{1} | Time left: {2} in-game hours | Captive psycaster: {3}</PCL10_SplinterInspect>
+  <PCL10_SplinterDominatedReason>An archotech splinter is temporarily overwriting the psycaster's will.</PCL10_SplinterDominatedReason>
+  <PCL10_SettingsEnable>Enable archotech splinter encounters</PCL10_SettingsEnable>
+  <PCL10_SettingsEnableDesc>Repeated level 7–10 casts can attract a dangerous archotech boss.</PCL10_SettingsEnableDesc>
+  <PCL10_SettingsIntensity>Archotech activity generated per cast: ×{0}</PCL10_SettingsIntensity>
+  <PCL10_SettingsCEInfo>Combat Extended: splinter encounters remain disabled until compatibility is verified. Other psycasts are not affected.</PCL10_SettingsCEInfo>
+</LanguageData>
