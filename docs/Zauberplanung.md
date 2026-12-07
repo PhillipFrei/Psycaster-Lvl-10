@@ -4,11 +4,15 @@
 
 ## Aktueller Quellenstand
 
-**Aktualisiert am 16.11.2026.** Die hochgeladene `CoolerPsycastsTweaks.zip` enthält neuere Änderungen als die zuvor genutzte v4-Dokumentation. Die zweite Referenz-ZIP enthält zudem eine überarbeitete Perfect-Skip-Implementierung. Einzelheiten und Migrations-/Teststatus stehen in **[Importierte Anpassungen](Importierte-Anpassungen.md)**. Die neuen ZIP-Werte ersetzen unten die veralteten Zahlen; sie sind **noch nicht als Teil der neuen Mod gebaut**.
+**Stand der Referenz-ZIPs: 16.11.2026; neuer Gesamtplan: 07.12.2026.** Die hochgeladene `CoolerPsycastsTweaks.zip` enthält neuere Änderungen als die zuvor genutzte v4-Dokumentation. Die zweite Referenz-ZIP enthält zudem eine überarbeitete Perfect-Skip-Implementierung. Einzelheiten und Migrations-/Teststatus stehen in **[Importierte Anpassungen](Importierte-Anpassungen.md)**. Die neuen ZIP-Werte ersetzen unten die veralteten Zahlen; sie sind **noch nicht als Teil der neuen Mod gebaut**.
+
+## Aktuelle Umsetzungsplanung
+
+Die **erste vollständige Version** soll **alle 87** hier genannten Psycasts sowie den Archotech-Splinter-Boss enthalten. Der neue verbindliche Arbeits-/Abnahmeplan ist [Implementierungsplan 1.7](Implementierungsplan-1.7.md). Die nachstehenden Level- und Balancewerte gelten bis zur endgültigen Freigabe als Entwürfe.
 
 ## 1. Kernmechanik
 
-- **Royalty + RimWorld 1.6.** Der Psycaster kann Stufe 1 bis 10 erreichen.
+- **Royalty + RimWorld 1.7 als Zielversion.** Bestehende Quellen und Patches stammen aus 1.6 und werden noch portiert. Der Psycaster kann Stufe 1 bis 10 erreichen.
 - Bei jedem Psylink-Levelaufstieg wird ein **Auswahlfenster** mit Psycasts geöffnet; der Spieler wählt frei und unabhängig von Klassen. Die Zahl der wählbaren Psycasts pro Aufstieg und mögliche spätere Nachlernmechaniken werden noch festgelegt. Bereits vorhandene Psycasts gehen beim Aufstieg nicht verloren.
 - **Level 1–6** werden durch normale Neuroformer freigeschaltet.
 - **Level 7–10** benötigen eine Archotech-Umwandlung von Psylink-Neuroformern in **transzendierte Psylink-Neuroformer**. Die Umwandlung kann z. B. an einem Archotech-Objekt stattfinden; das konkret benutzte Gerät und die Kosten sind noch festzulegen. Ein Level-6-Pawn darf erst durch Anwendung eines solchen transzendierten Neuroformers Level 7 erreichen. Für Aufstieg 8–10 gilt weiterhin der transzendierte Weg.
@@ -108,7 +112,7 @@ Pro Zeile: **Vorschlagslevel**, Psycast, Rolle, bestehende Referenz und gewünsc
 
 | Fähigkeit | Rolle | Bezug | Vorgesehene Funktion / Startwerte |
 |---|---|---|---|
-| Geschwindigkeit III | Buff | Neu / Dash | Bewegung ×2,5; Nah- und Fernkampftempo ×1,75 für 24 Stunden; sichtbare dauerhafte Aura. |
+| Geschwindigkeit III | Buff | Neu / Dash | **Bewegung +300 % (×4)**; **Nah-/Fernkampf-Angriffstempo und Fernkampf-Zieltempo +150 % (×2,5)**; Nahkampf-Abklingzeit **−60 %** (kein zusätzliches Doppel-Buffing); **Terrain-Malus −50 %**; **48 Spielstunden (2 Spieltage)**, Ziel ein Pawn; deutliche Aura. |
 | Deep Regeneration | Heilung | Deep Regeneration | Heilt schwere Verletzungen über längere Zeit; umfasst ausgewählte alte Verletzungen/Narben. |
 | Perfect Skip | Teleport | Perfect Skip | Neue Referenz-ZIP: drehbare Gebäude-Platzierungsvorschau (Q/E), zielgenaues Versetzen, Prüfung freien Platzes und Behandlung von Pflanzen/Monolith-Anbauten; **0,5 Psyfokus, 1 Tag Cooldown**. |
 | Skiprifle | Waffe | Skiprifle | Beschworene Psi-Fernkampfwaffe. |
