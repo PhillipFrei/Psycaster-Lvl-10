@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <PCL10_TransmuteNeuroformer>Neuroformer transzendieren (Archotech-Kanalisierung)</PCL10_TransmuteNeuroformer>
+  <PCL10_NeedsLevelSix>Psylink-Level 6 erforderlich</PCL10_NeedsLevelSix>
+  <PCL10_CannotReach>Neuroformer nicht erreichbar</PCL10_CannotReach>
+  <PCL10_TransmutationProgress>Archotech-Kanalisierung: {0} %</PCL10_TransmutationProgress>
+  <PCL10_TransmutationCompleted>Transzendierter Psylink-Neuroformer erschaffen.</PCL10_TransmutationCompleted>
+  <PCL10_PsycastLearned>Psycast gelernt: {0}</PCL10_PsycastLearned>
+  <PCL10_ChoosePsycast>Psycast wählen (Level {0})</PCL10_ChoosePsycast>
+  <PCL10_ChoosePsycastDesc>Wähle einen noch unbekannten Psycast dieser Stufe. Die Auswahl bleibt bei Abbruch und beim Speichern erhalten.</PCL10_ChoosePsycastDesc>
+  <PCL10_NoPsycastAvailable>Für Level {0} gibt es derzeit keine noch unbekannte Fähigkeit. Das Auswahlrecht bleibt gespeichert.</PCL10_NoPsycastAvailable>
+</LanguageData>
