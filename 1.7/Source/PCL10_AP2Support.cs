@@ -84,7 +84,8 @@ public sealed class CompAbilityEffect_AP2Support : CompAbilityEffect
                 ConvertChunk(target.Thing);
                 break;
             case "rain":
-                map.weatherManager.TransitionTo(WeatherDefOf.Rain);
+                WeatherDef rain = DefDatabase<WeatherDef>.GetNamedSilentFail("Rain");
+                if (rain != null) map.weatherManager.TransitionTo(rain);
                 break;
             case "extinguish":
                 foreach (IntVec3 cell in GenRadial.RadialCellsAround(target.Cell, Props.radius, true))
