@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Independent boss object; no workshop DLL or artwork is required. -->
+  <ThingDef>
+    <defName>PCL10_ArchotechSplinter</defName>
+    <label>archotech splinter</label>
+    <description>A rogue fragment of an archotech drawn by repeated high-level psycasts. It protects itself with an adaptive psychic shield, disrupts the colony and temporarily dominates an experienced psycaster. Defeat it before it withdraws.</description>
+    <thingClass>Building</thingClass>
+    <category>Building</category>
+    <drawerType>MapMeshOnly</drawerType>
+    <tickerType>Normal</tickerType>
+    <altitudeLayer>Building</altitudeLayer>
+    <size>(1,1)</size>
+    <fillPercent>0</fillPercent>
+    <passability>Standable</passability>
+    <canHaveFaction>true</canHaveFaction>
+    <selectable>true</selectable>
+    <destroyable>true</destroyable>
+    <useHitPoints>true</useHitPoints>
+    <graphicData>
+      <texPath>Things/Item/Special/PsylinkNeuroformer</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(2.5,2.5)</drawSize>
+      <color>(0.6,0.9,0.5)</color>
+    </graphicData>
+    <statBases>
+      <MaxHitPoints>2200</MaxHitPoints>
+      <Flammability>0</Flammability>
+      <MarketValue>30000</MarketValue>
+    </statBases>
+    <building>
+      <isEdifice>false</isEdifice>
+    </building>
+    <comps>
+      <li Class="PsycasterLevel10.CompProperties_AP5SplinterBoss">
+        <shieldCapacity>1000</shieldCapacity>
+        <lifespanTicks>12000</lifespanTicks>
+        <attackEveryTicks>360</attackEveryTicks>
+        <interceptRadius>6</interceptRadius>
+        <shieldRegenerationDelay>1800</shieldRegenerationDelay>
+      </li>
+    </comps>
+  </ThingDef>
+</Defs>
