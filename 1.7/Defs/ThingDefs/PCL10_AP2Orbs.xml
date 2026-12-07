@@ -10,6 +10,7 @@
     <altitudeLayer>MoteOverheadLow</altitudeLayer>
     <tickerType>Rare</tickerType>
     <stackLimit>1</stackLimit>
+    <useHitPoints>false</useHitPoints>
     <selectable>true</selectable>
     <alwaysHaulable>false</alwaysHaulable>
     <graphicData>
@@ -40,6 +41,7 @@
     <altitudeLayer>MoteOverheadLow</altitudeLayer>
     <tickerType>Rare</tickerType>
     <stackLimit>1</stackLimit>
+    <useHitPoints>false</useHitPoints>
     <selectable>true</selectable>
     <alwaysHaulable>false</alwaysHaulable>
     <graphicData>
