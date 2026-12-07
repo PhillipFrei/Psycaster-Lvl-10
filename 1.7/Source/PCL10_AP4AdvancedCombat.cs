@@ -88,9 +88,14 @@ public static class AP4AdvancedCombat
         foreach (IntVec3 at in GenRadial.RadialCellsAround(cell, 5f, true))
         {
             if (!at.InBounds(map)) continue;
-            // Do not trap allied pawns, erase the player's home or destroy special quests.
-            if (at.GetThingList(map).Any(t => t is Pawn || t is Building b && b.def.building?.isNaturalRock == false) ||
-                map.areaManager.Home[at]) continue;
+            // Protect occupied cells and player home zones, plus the most important
+            // archotech/quest anchors. Generic quest buildings still need game tests.
+            if (map.areaManager.Home[at] ||
+                at.GetThingList(map).Any(t => t is Pawn ||
+                  t.def.defName.Contains("Monolith", StringComparison.OrdinalIgnoreCase) ||
+                  t.def.defName.Contains("Archotech", StringComparison.OrdinalIgnoreCase) ||
+                  t.def.defName.Contains("Terminal", StringComparison.OrdinalIgnoreCase)))
+                continue;
             foreach (Thing building in at.GetThingList(map).Where(t => t is Building).ToList())
                 building.Destroy(DestroyMode.Vanish);
             map.terrainGrid.SetTerrain(at, terrain);
