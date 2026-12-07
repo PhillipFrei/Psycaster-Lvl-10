@@ -22,7 +22,7 @@
     <label>orbital debris</label>
     <thingClass>PsycasterLevel10.Skyfaller_PCL10Dart</thingClass>
     <graphicData>
-      <texPath>Things/Skyfaller/DropPodIncoming</texPath>
+      <texPath>Things/Skyfaller/Meteorite</texPath>
       <graphicClass>Graphic_Single</graphicClass>
       <drawSize>(2,2)</drawSize>
     </graphicData>
@@ -44,8 +44,9 @@
     <selectable>true</selectable>
     <useHitPoints>false</useHitPoints>
     <stackLimit>1</stackLimit>
+    <statBases><Flammability>1.8</Flammability></statBases>
     <graphicData>
-      <texPath>Things/Filth/Filth_Chemfuel</texPath>
+      <texPath>Things/Filth/LiquidFuel</texPath>
       <graphicClass>Graphic_Single</graphicClass>
       <drawSize>(1,1)</drawSize>
       <color>(0.65,0.55,0.28)</color>
