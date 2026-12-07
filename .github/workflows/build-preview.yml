@@ -28,6 +28,32 @@ jobs:
               ET.parse(path)
           print("Validated", len(paths), "XML files")
           PY
+      - name: Check AP1 progression definitions
+        run: |
+          python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+          from pathlib import Path
+          patch = ET.parse("1.7/Patches/PCL10_PsylinkStages.xml").getroot()
+          paths = {e.text.strip() for e in patch.findall(".//xpath") if e.text}
+          assert 'Defs/HediffDef[defName="PsychicAmplifier"]/maxSeverity' in paths
+          assert 'Defs/ThingDef[defName="PsychicAmplifier"]/comps' in paths
+          assert 'Defs/ThingDef[defName="PsychicAmplifier"]/comps/li[@Class="CompProperties_UseEffectInstallImplant"]' in paths
+          thing = ET.parse("1.7/Defs/ThingDefs/PCL10_TranscendedNeuroformer.xml").getroot()
+          transcended = thing.find(".//ThingDef")
+          assert transcended.findtext("defName") == "PCL10_TranscendedNeuroformer"
+          implant = transcended.find("./comps/li[@Class='CompProperties_UseEffectInstallImplant']")
+          assert implant is not None
+          assert implant.findtext("requiresExistingHediff") == "true"
+          assert implant.findtext("minSeverity") == "6"
+          assert implant.findtext("maxSeverity") == "10"
+          jobs = ET.parse("1.7/Defs/JobDefs/PCL10_TransmutationJob.xml").getroot()
+          assert jobs.findtext(".//JobDef/defName") == "PCL10_TranscendNeuroformer"
+          for language in ("English", "German"):
+              keys = ET.parse(f"Languages/{language}/Keyed/PCL10_Actions.xml").getroot()
+              assert keys.findtext("PCL10_ChoosePsycast")
+              assert keys.findtext("PCL10_TransmuteNeuroformer")
+          print("AP1 progression / transmutation definitions: OK")
+          PY
       - name: Build .NET 10 mod assembly
         run: dotnet build 1.7/Source/PsycasterLevel10.csproj -c Release
       - name: Package internal preview ZIP
