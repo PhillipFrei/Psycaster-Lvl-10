@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Independent reward. Never unlocks or duplicates a psycast selected on level-up. -->
+  <HediffDef>
+    <defName>PCL10_ArchotechResonanceHD</defName>
+    <label>archotech resonance</label>
+    <description>A permanent resonance left after defeating an archotech splinter. Increases neural heat capacity and recovery. You do not gain any random psycast.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <stages>
+      <li>
+        <statOffsets><PsychicEntropyMax>15</PsychicEntropyMax></statOffsets>
+        <statFactors><PsychicEntropyRecoveryRate>1.25</PsychicEntropyRecoveryRate></statFactors>
+      </li>
+    </stages>
+  </HediffDef>
+  <HediffDef>
+    <defName>PCL10_ArchotechBrandHD</defName>
+    <label>archotech brand</label>
+    <description>A permanent brand inflicted when a splinter completes its experiment. Psychic sensitivity is reduced by 100 percentage points; the marked pawn does not attract another splinter.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>true</isBad>
+    <stages>
+      <li>
+        <statOffsets><PsychicSensitivity>-1</PsychicSensitivity></statOffsets>
+      </li>
+    </stages>
+  </HediffDef>
+  <HediffDef>
+    <defName>PCL10_SplinterAvatarHD</defName>
+    <label>splinter avatar</label>
+    <description>An archotech splinter protects and manipulates this psycaster. Violence against the avatar weakens the splinter's shield instead of doing full damage to the pawn.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>true</isBad>
+    <comps>
+      <li Class="PsycasterLevel10.HediffCompProperties_AP5Avatar"/>
+    </comps>
+    <stages>
+      <li><statFactors>
+        <PsychicEntropyRecoveryRate>1.5</PsychicEntropyRecoveryRate>
+      </statFactors></li>
+    </stages>
+  </HediffDef>
+</Defs>
