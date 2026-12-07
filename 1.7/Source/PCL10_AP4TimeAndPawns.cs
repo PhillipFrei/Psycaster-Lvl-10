@@ -129,20 +129,41 @@ public static class AP4TimeAndPawns
         Hediff_Injury wound = injured.health.hediffSet.hediffs
             .OfType<Hediff_Injury>().OrderByDescending(h => h.Severity).FirstOrDefault();
         if (wound == null) return;
-        Pawn recipient = caster.Map.mapPawns.AllPawnsSpawned
-            .Where(p => p != injured && !p.Dead && p.HostileTo(caster) &&
-                        p.Position.DistanceTo(injured.Position) <= 10f)
-            .OrderBy(p => p.Position.DistanceTo(injured.Position)).FirstOrDefault();
-        if (recipient == null) return;
+
+        if (caster.Faction != Faction.OfPlayer)
+        {
+            Pawn nearest = caster.Map.mapPawns.AllPawnsSpawned.Where(p => !p.Dead && p.HostileTo(caster)
+                && p.Position.DistanceTo(injured.Position) <= 10f)
+                .OrderBy(p => p.Position.DistanceTo(injured.Position)).FirstOrDefault();
+            TransferWound(caster, injured, nearest, wound);
+            return;
+        }
+
+        // Separate recipient selection ensures the injury isn't dumped into an arbitrary pawn.
+        var paramsTarget = new TargetingParameters
+        {
+            canTargetPawns = true, canTargetSelf = false, canTargetAnimals = true,
+            canTargetMechs = false
+        };
+        Find.Targeter.BeginTargeting(paramsTarget, destination =>
+            TransferWound(caster, injured, destination.Thing as Pawn, wound));
+    }
+
+    private static void TransferWound(Pawn caster, Pawn source, Pawn recipient, Hediff_Injury wound)
+    {
+        if (caster?.Map == null || source?.Map != caster.Map ||
+            recipient?.Map != caster.Map || source.Dead || recipient.Dead ||
+            !recipient.HostileTo(caster) || !source.health.hediffSet.hediffs.Contains(wound) ||
+            source.Position.DistanceTo(recipient.Position) > 10f) return;
         BodyPartRecord part = recipient.RaceProps.body.AllParts
             .FirstOrDefault(p => p.def == wound.Part?.def);
         if (part == null) return;
         float severity = wound.Severity;
-        recipient.health.AddHediff(HediffMaker.MakeHediff(wound.def, recipient, part));
-        Hediff_Injury transferred = recipient.health.hediffSet.hediffs
-            .OfType<Hediff_Injury>().LastOrDefault(h => h.Part == part && h.def == wound.def);
-        if (transferred != null) transferred.Severity = Math.Min(severity, 50f);
-        injured.health.RemoveHediff(wound);
+        Hediff transferred = recipient.health.AddHediff(wound.def, part);
+        if (transferred is not Hediff_Injury newWound) return;
+        newWound.Severity = Math.Min(severity, 50f);
+        source.health.RemoveHediff(wound);
+        FleckMaker.Static(recipient.Position, recipient.Map, FleckDefOf.PsycastAreaEffect, 1.25f);
     }
 
     public static void MindControl(Pawn caster, LocalTargetInfo target)
