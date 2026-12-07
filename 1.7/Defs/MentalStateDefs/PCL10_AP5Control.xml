@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <MentalStateDef ParentName="BaseMentalState">
+    <defName>PCL10_SplinterControlled</defName>
+    <stateClass>PsycasterLevel10.MentalState_AP5SplinterControlled</stateClass>
+    <label>archotech dominated</label>
+    <category>Aggro</category>
+    <blockNormalThoughts>true</blockNormalThoughts>
+    <blockRandomInteraction>true</blockRandomInteraction>
+    <recoverFromDowned>false</recoverFromDowned>
+    <minTicksBeforeRecovery>12000</minTicksBeforeRecovery>
+    <recoveryMtbDays>50</recoveryMtbDays>
+    <beginLetter>{0} has been seized by an archotech splinter! The pawn may turn psychic powers against the colony until the splinter is defeated or withdraws.</beginLetter>
+    <beginLetterDef>ThreatBig</beginLetterDef>
+    <recoveryMessage>{0} has been released from archotech control.</recoveryMessage>
+    <baseInspectLine>Controlled by an archotech splinter</baseInspectLine>
+  </MentalStateDef>
+</Defs>
