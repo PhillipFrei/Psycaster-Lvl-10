@@ -1,5 +1,7 @@
 # Arbeitspaket 3 – Kampf und Verteidigung für RimWorld 1.7
 
+**Historischer AP3-Stand; siehe [AP4-Nacharbeiten](Arbeitspaket-4.md) für die inzwischen überarbeiteten Flammenschuss-, Dart-, Chemfuel- und Barriere-Funktionen.**
+
 **Stand: 07.12.2026.** AP3 ergänzt 32 eigene Psycast-Definitionen samt C#-Effekten. Zusammen mit AP1/AP2 sind damit **60 von 87** geplanten Psycasts als Quellcode angelegt. Die C#-Kompilierung und Strukturtests ersetzen **keinen RimWorld-Spieltest**.
 
 ## Implementierte AP3-Fähigkeiten
