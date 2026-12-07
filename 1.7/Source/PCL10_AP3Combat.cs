@@ -1,0 +1,294 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using RimWorld;
+using UnityEngine;
+using Verse;
+
+namespace PsycasterLevel10;
+
+/// <summary>AP3 active combat effects. All damage and status changes use normal RimWorld systems.</summary>
+public sealed class CompProperties_AP3Combat : CompProperties_AbilityEffect
+{
+    public string mode = "";
+    public float damage = 0f;
+    public float radius = 0f;
+    public float fireSize = 1f;
+    public int stunTicks = 0;
+    public string hediff = "";
+    public string thought = "";
+    public string thingDef = "";
+    public int count = 3;
+    public bool affectAllies = false;
+
+    public CompProperties_AP3Combat() => compClass = typeof(CompAbilityEffect_AP3Combat);
+}
+
+public sealed class CompAbilityEffect_AP3Combat : CompAbilityEffect
+{
+    public new CompProperties_AP3Combat Props => (CompProperties_AP3Combat)props;
+
+    public override void Apply(LocalTargetInfo target, LocalTargetInfo dest)
+    {
+        base.Apply(target, dest);
+        Pawn caster = parent.pawn;
+        if (caster?.Map == null) return;
+        Map map = caster.Map;
+        Pawn direct = target.Thing as Pawn;
+        IntVec3 cell = target.Cell;
+        if (!cell.IsValid || !cell.InBounds(map)) return;
+
+        switch (Props.mode)
+        {
+            case "ignite":
+                FireUtility.TryStartFireIn(cell, map, Math.Max(.5f, Props.fireSize), caster);
+                break;
+            case "firebolt":
+                Damage(direct ?? target.Thing, caster, "Burn", Props.damage);
+                FireUtility.TryStartFireIn(cell, map, Props.fireSize, caster);
+                break;
+            case "chemfuel":
+                // Creates a real fuel reservoir rather than invisible/missing filth defs.
+                PlaceFuel(caster, cell, map);
+                break;
+            case "frostbite":
+                Damage(direct ?? target.Thing, caster, "Frostbite", Props.damage, "Cut");
+                break;
+            case "thermalshock":
+                Damage(direct ?? target.Thing, caster, "Burn", Props.damage);
+                break;
+            case "stun":
+                if (direct != null && EnemyOrAllowed(caster, direct))
+                    direct.stances?.stunner?.StunFor(Props.stunTicks, caster);
+                break;
+            case "stunArea":
+                foreach (Pawn pawn in Targets(map, cell, Props.radius, caster))
+                    pawn.stances?.stunner?.StunFor(Props.stunTicks, caster);
+                break;
+            case "burden":
+            case "distortion":
+            case "armorbreak":
+                if (Props.radius <= 0f && direct != null)
+                    AddHediff(direct, Props.hediff);
+                else
+                    foreach (Pawn pawn in Targets(map, cell, Props.radius, caster))
+                        AddHediff(pawn, Props.hediff);
+                if (Props.mode == "armorbreak" && direct != null)
+                    DamageApparel(direct, (int)Props.damage);
+                break;
+            case "despair":
+                if (direct != null && EnemyOrAllowed(caster, direct))
+                    ApplyThought(direct, Props.thought);
+                break;
+            case "despairArea":
+                foreach (Pawn pawn in Targets(map, cell, Props.radius, caster))
+                    ApplyThought(pawn, Props.thought);
+                break;
+            case "execute":
+                if (direct != null && EnemyOrAllowed(caster, direct))
+                    Damage(direct, caster, "Crush", Props.damage);
+                break;
+            case "feedback":
+                if (direct != null && EnemyOrAllowed(caster, direct))
+                {
+                    float sensitivity = Mathf.Clamp(direct.GetStatValue(StatDefOf.PsychicSensitivity), 0f, 4f);
+                    Damage(direct, caster, "Crush", Props.damage * sensitivity);
+                }
+                break;
+            case "strip":
+                if (direct != null && EnemyOrAllowed(caster, direct))
+                    StripApparel(direct);
+                break;
+            case "dart":
+                AreaBlast(map, cell, caster, Props.radius, Props.damage, "Bomb", ignite: false);
+                break;
+            case "firestorm":
+                AreaBlast(map, cell, caster, Props.radius, Props.damage, "Burn", ignite: true);
+                break;
+            case "firebeam":
+                FireBeam(map, caster, cell);
+                break;
+            case "trapraise":
+                RaiseTraps(map, caster, cell);
+                break;
+            case "massreflect":
+                ReflectProjectiles(map, caster, cell);
+                break;
+        }
+
+        FleckMaker.Static(cell, map, FleckDefOf.PsycastAreaEffect, 1.4f);
+    }
+
+    private bool EnemyOrAllowed(Pawn caster, Pawn pawn) =>
+        Props.affectAllies || pawn.HostileTo(caster);
+
+    private IEnumerable<Pawn> Targets(Map map, IntVec3 cell, float radius, Pawn caster) =>
+        map.mapPawns.AllPawnsSpawned.Where(p => !p.Dead && p.Position.DistanceTo(cell) <= radius
+            && (Props.affectAllies || p.HostileTo(caster))).ToList();
+
+    private static void Damage(Thing thing, Pawn caster, string damageName, float amount, string fallback = "Crush")
+    {
+        if (thing == null || amount <= 0f) return;
+        DamageDef def = DefDatabase<DamageDef>.GetNamedSilentFail(damageName)
+            ?? DefDatabase<DamageDef>.GetNamedSilentFail(fallback);
+        if (def == null) return;
+        thing.TakeDamage(new DamageInfo(def, amount, 0.3f, instigator: caster));
+    }
+
+    private static void AddHediff(Pawn pawn, string defName)
+    {
+        if (pawn == null || pawn.Dead) return;
+        HediffDef def = DefDatabase<HediffDef>.GetNamedSilentFail(defName);
+        if (def == null) return;
+        foreach (Hediff old in pawn.health.hediffSet.hediffs.Where(h => h.def == def).ToList())
+            pawn.health.RemoveHediff(old);
+        pawn.health.AddHediff(def);
+    }
+
+    private static void ApplyThought(Pawn pawn, string defName)
+    {
+        ThoughtDef thought = DefDatabase<ThoughtDef>.GetNamedSilentFail(defName);
+        if (thought != null)
+            pawn.needs?.mood?.thoughts?.memories?.TryGainMemory(thought);
+    }
+
+    private static void DamageApparel(Pawn pawn, int damage)
+    {
+        if (pawn.apparel == null || damage <= 0) return;
+        foreach (Apparel piece in pawn.apparel.WornApparel.ToList())
+            piece.HitPoints = Math.Max(1, piece.HitPoints - damage);
+    }
+
+    private static void StripApparel(Pawn pawn)
+    {
+        if (pawn.apparel == null || !pawn.Spawned) return;
+        foreach (Apparel piece in pawn.apparel.WornApparel.ToList())
+            pawn.apparel.TryDrop(piece, out _, pawn.Position, forbid: false);
+    }
+
+    private static void PlaceFuel(Pawn caster, IntVec3 cell, Map map)
+    {
+        // Vanilla chemfuel is physical, valuable and flammable; this is a reservoir, not a fire.
+        ThingDef fuel = DefDatabase<ThingDef>.GetNamedSilentFail("Chemfuel");
+        if (fuel == null || !cell.Standable(map)) return;
+        Thing thing = ThingMaker.MakeThing(fuel);
+        thing.stackCount = Math.Min(15, fuel.stackLimit);
+        GenPlace.TryPlaceThing(thing, cell, map, ThingPlaceMode.Near);
+    }
+
+    private void AreaBlast(Map map, IntVec3 cell, Pawn caster, float radius, float damage, string kind, bool ignite)
+    {
+        foreach (Pawn pawn in Targets(map, cell, radius, caster))
+            Damage(pawn, caster, kind, damage);
+        // Firestorm creates a visible field of actual flames; no damage to allies unless intended.
+        if (ignite)
+            foreach (IntVec3 at in GenRadial.RadialCellsAround(cell, radius, true))
+                if (at.InBounds(map) && Rand.Chance(.4f))
+                    FireUtility.TryStartFireIn(at, map, Math.Max(.5f, Props.fireSize), caster);
+    }
+
+    private void FireBeam(Map map, Pawn caster, IntVec3 target)
+    {
+        IntVec3 origin = caster.Position;
+        float len = origin.DistanceTo(target);
+        int steps = Math.Max(1, Mathf.CeilToInt(len * 2f));
+        HashSet<Thing> hit = new();
+        for (int i = 0; i <= steps; i++)
+        {
+            float t = i / (float)steps;
+            IntVec3 cell = new(Mathf.RoundToInt(Mathf.Lerp(origin.x, target.x, t)), 0,
+                               Mathf.RoundToInt(Mathf.Lerp(origin.z, target.z, t)));
+            if (!cell.InBounds(map)) continue;
+            foreach (Thing thing in cell.GetThingList(map).ToList())
+            {
+                if (thing == caster || !hit.Add(thing)) continue;
+                if (thing is Pawn pawn && !EnemyOrAllowed(caster, pawn)) continue;
+                if (thing is Pawn || thing is Building)
+                    Damage(thing, caster, "Burn", Props.damage);
+            }
+            if (i % 3 == 0) FleckMaker.Static(cell, map, FleckDefOf.PsycastAreaEffect, .45f);
+            if (Rand.Chance(.3f)) FireUtility.TryStartFireIn(cell, map, Props.fireSize, caster);
+        }
+    }
+
+    private void RaiseTraps(Map map, Pawn caster, IntVec3 center)
+    {
+        ThingDef trap = DefDatabase<ThingDef>.GetNamedSilentFail("PCL10_PsychicTrap");
+        if (trap == null) return;
+        int made = 0;
+        foreach (IntVec3 cell in GenRadial.RadialCellsAround(center, 3f, true))
+        {
+            if (made >= Props.count) break;
+            if (!cell.InBounds(map) || !cell.Standable(map)) continue;
+            if (cell.GetThingList(map).Any(t => t is Pawn || t.def == trap || t.def.Fillage == FillCategory.Full))
+                continue;
+            Thing placed = GenSpawn.Spawn(ThingMaker.MakeThing(trap), cell, map);
+            var comp = placed.TryGetComp<Comp_AP3PsychicTrap>();
+            if (comp != null) comp.owner = caster;
+            made++;
+        }
+    }
+
+    private void ReflectProjectiles(Map map, Pawn caster, IntVec3 cell)
+    {
+        foreach (IntVec3 at in GenRadial.RadialCellsAround(cell, Props.radius, true))
+        {
+            if (!at.InBounds(map)) continue;
+            foreach (Projectile p in at.GetThingList(map).OfType<Projectile>().ToList())
+            {
+                Thing launcher = p.Launcher;
+                if (launcher == null || launcher.Destroyed || !launcher.HostileTo(caster)) continue;
+                try
+                {
+                    Projectile reflected = GenSpawn.Spawn(ThingMaker.MakeThing(p.def), p.Position, map) as Projectile;
+                    if (reflected == null) continue;
+                    reflected.Launch(caster, p.DrawPos, launcher, launcher, ProjectileHitFlags.IntendedTarget);
+                    p.Destroy(DestroyMode.Vanish);
+                    FleckMaker.Static(at, map, FleckDefOf.PsycastAreaEffect, .65f);
+                }
+                catch (Exception exception)
+                {
+                    Log.Warning("[PCL10] Projectile reflect skipped: " + exception.Message);
+                }
+            }
+        }
+    }
+}
+
+/// <summary>Temporary psychic trap checks pawns on its tile and inflicts genuine damage.</summary>
+public sealed class CompProperties_AP3PsychicTrap : CompProperties
+{
+    public int lifetimeTicks = 120000;
+    public float damage = 24f;
+    public CompProperties_AP3PsychicTrap() => compClass = typeof(Comp_AP3PsychicTrap);
+}
+public sealed class Comp_AP3PsychicTrap : ThingComp
+{
+    public Pawn owner;
+    private int age;
+    public CompProperties_AP3PsychicTrap Props => (CompProperties_AP3PsychicTrap)props;
+
+    public override void PostExposeData()
+    {
+        base.PostExposeData();
+        Scribe_References.Look(ref owner, "PCL10_trapOwner");
+        Scribe_Values.Look(ref age, "PCL10_trapAge", 0);
+    }
+
+    public override void CompTick()
+    {
+        base.CompTick();
+        if (++age >= Props.lifetimeTicks) { parent.Destroy(DestroyMode.Vanish); return; }
+        if (!parent.Spawned || owner == null) return;
+        foreach (Pawn pawn in parent.Position.GetThingList(parent.Map).OfType<Pawn>().ToList())
+        {
+            if (pawn.Dead || !pawn.HostileTo(owner)) continue;
+            DamageDef def = DefDatabase<DamageDef>.GetNamedSilentFail("Stab");
+            if (def != null)
+                pawn.TakeDamage(new DamageInfo(def, Props.damage, instigator: owner));
+            FleckMaker.Static(parent.Position, parent.Map, FleckDefOf.PsycastAreaEffect, 1.2f);
+            parent.Destroy(DestroyMode.Vanish);
+            return;
+        }
+    }
+}
