@@ -64,11 +64,11 @@ public sealed class CompNeuroformerTransmutation : ThingComp
         });
     }
 
-    public void AddProgress(float amount, Pawn caster)
+    public bool AddProgress(float amount, Pawn caster)
     {
-        if (parent == null || !parent.Spawned || caster == null || caster.GetPsylinkLevel() < 6) return;
+        if (parent == null || !parent.Spawned || caster == null || caster.GetPsylinkLevel() < 6) return false;
         progress = Math.Min(Props.workTicks, progress + Math.Max(0f, amount));
-        if (progress < Props.workTicks) return;
+        if (progress < Props.workTicks) return false;
 
         Map map = parent.Map;
         IntVec3 at = parent.Position;
@@ -79,9 +79,12 @@ public sealed class CompNeuroformerTransmutation : ThingComp
         else
             parent.Destroy(DestroyMode.Vanish);
 
+        // A stack must never yield a new item on every following work tick.
+        progress = 0f;
         GenSpawn.Spawn(transcended, at, map);
         FleckMaker.Static(at, map, FleckDefOf.PsycastAreaEffect, 1.5f);
         Messages.Message("Transzendierter Psylink-Neuroformer erschaffen.", caster, MessageTypeDefOf.PositiveEvent);
+        return true;
     }
 }
 
@@ -107,7 +110,11 @@ public sealed class JobDriver_TranscendNeuroformer : JobDriver
         work.tickAction = () =>
         {
             if (Component == null || pawn.GetPsylinkLevel() < 6) return;
-            Component.AddProgress(1f, pawn);
+            if (Component.AddProgress(1f, pawn))
+            {
+                pawn.jobs.EndCurrentJob(JobCondition.Succeeded);
+                return;
+            }
             pawn.rotationTracker.FaceTarget(Target);
         };
         work.defaultCompleteMode = ToilCompleteMode.Never;
