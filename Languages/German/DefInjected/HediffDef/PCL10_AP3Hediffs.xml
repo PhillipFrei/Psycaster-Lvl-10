@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <PCL10_FateShieldHD.label>Schicksalsschutz</PCL10_FateShieldHD.label>
+  <PCL10_FateShieldHD.description>Der nächste feindliche Gewalttreffer wird vollständig verhindert.</PCL10_FateShieldHD.description>
+  <PCL10_FireShieldHD.label>Feuerschild</PCL10_FireShieldHD.label>
+  <PCL10_FireShieldHD.description>Brandschäden werden abgewehrt. Die Hitzetoleranz ist stark erhöht.</PCL10_FireShieldHD.description>
+  <PCL10_KineticShieldIHD.label>Kinetischer Schild I</PCL10_KineticShieldIHD.label>
+  <PCL10_KineticShieldIHD.description>Bis zu 80 Schadenspunkte werden abgefangen.</PCL10_KineticShieldIHD.description>
+  <PCL10_KineticShieldIIHD.label>Kinetischer Schild II</PCL10_KineticShieldIIHD.label>
+  <PCL10_KineticShieldIIHD.description>Bis zu 400 Schadenspunkte werden abgefangen.</PCL10_KineticShieldIIHD.description>
+  <PCL10_ComfortShieldHD.label>Temperaturschild</PCL10_ComfortShieldHD.label>
+  <PCL10_ComfortShieldHD.description>Erweitert den angenehmen Temperaturbereich um ±50 °C.</PCL10_ComfortShieldHD.description>
+  <PCL10_MassBurdenHD.label>Massenbelastung</PCL10_MassBurdenHD.label>
+  <PCL10_MassBurdenHD.description>Die Bewegungsgeschwindigkeit ist um 50 % reduziert.</PCL10_MassBurdenHD.description>
+  <PCL10_DistortionHD.label>Raumverzerrung</PCL10_DistortionHD.label>
+  <PCL10_DistortionHD.description>Schussgenauigkeit halbiert, Zieltempo verringert.</PCL10_DistortionHD.description>
+  <PCL10_ArmorBreakHD.label>Rüstungsbruch</PCL10_ArmorBreakHD.label>
+  <PCL10_ArmorBreakHD.description>Die wirksamen Rüstungswerte sind für 6 Stunden halbiert.</PCL10_ArmorBreakHD.description>
+  <PCL10_JitterskipHD.label>Jitterskip</PCL10_JitterskipHD.label>
+  <PCL10_JitterskipHD.description>Automatischer kurzer Skip bei Gewalttreffern. Verbraucht 1,5 % Psyfokus je Ausweichbewegung.</PCL10_JitterskipHD.description>
+  <PCL10_PsychicBarrierHD.label>Psychische Barriere</PCL10_PsychicBarrierHD.label>
+  <PCL10_PsychicBarrierHD.description>Schirmt psychisch markierte Schadensarten und die feindlichen Psycasts dieser Mod ab.</PCL10_PsychicBarrierHD.description>
+  <PCL10_PotentialUnleashedHD.label>Entfesseltes Potenzial</PCL10_PotentialUnleashedHD.label>
+  <PCL10_PotentialUnleashedHD.description>Erhöht körperliche Kampffähigkeiten deutlich. Nach dem Ablauf tritt Erschöpfung ein.</PCL10_PotentialUnleashedHD.description>
+  <PCL10_ExhaustionHD.label>Psychische Erschöpfung</PCL10_ExhaustionHD.label>
+  <PCL10_ExhaustionHD.description>Bewegung um 20 % und Arbeitstempo um 15 % verringert.</PCL10_ExhaustionHD.description>
+</LanguageData>
