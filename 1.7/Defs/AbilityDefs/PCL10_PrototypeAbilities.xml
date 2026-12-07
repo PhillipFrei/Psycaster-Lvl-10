@@ -23,16 +23,10 @@
       </targetParams>
     </verbProperties>
     <comps>
-      <li Class="CompProperties_AbilityGiveHediff">
-        <compClass>CompAbilityEffect_GiveHediff</compClass>
-        <hediffDef>PCL10_SpeedIHD</hediffDef>
-        <psychic>true</psychic>
-        <applicableToMechs>false</applicableToMechs>
-        <replaceExisting>true</replaceExisting>
+      <li Class="PsycasterLevel10.CompProperties_AP2Support">
+        <mode>buff</mode><effectHediff>PCL10_SpeedIHD</effectHediff>
       </li>
-      <li Class="CompProperties_AbilityFleckOnTarget">
-        <fleckDef>PsycastPsychicEffect</fleckDef>
-      </li>
+      <li Class="CompProperties_AbilityFleckOnTarget"><fleckDef>PsycastPsychicEffect</fleckDef></li>
     </comps>
   </AbilityDef>
 
@@ -91,16 +85,10 @@
       </targetParams>
     </verbProperties>
     <comps>
-      <li Class="CompProperties_AbilityGiveHediff">
-        <compClass>CompAbilityEffect_GiveHediff</compClass>
-        <hediffDef>PCL10_WorkFocusIHD</hediffDef>
-        <psychic>true</psychic>
-        <applicableToMechs>false</applicableToMechs>
-        <replaceExisting>true</replaceExisting>
+      <li Class="PsycasterLevel10.CompProperties_AP2Support">
+        <mode>buff</mode><effectHediff>PCL10_WorkFocusIHD</effectHediff>
       </li>
-      <li Class="CompProperties_AbilityFleckOnTarget">
-        <fleckDef>PsycastPsychicEffect</fleckDef>
-      </li>
+      <li Class="CompProperties_AbilityFleckOnTarget"><fleckDef>PsycastPsychicEffect</fleckDef></li>
     </comps>
   </AbilityDef>
 
@@ -125,16 +113,10 @@
       </targetParams>
     </verbProperties>
     <comps>
-      <li Class="CompProperties_AbilityGiveHediff">
-        <compClass>CompAbilityEffect_GiveHediff</compClass>
-        <hediffDef>PCL10_WorkFocusIIHD</hediffDef>
-        <psychic>true</psychic>
-        <applicableToMechs>false</applicableToMechs>
-        <replaceExisting>true</replaceExisting>
+      <li Class="PsycasterLevel10.CompProperties_AP2Support">
+        <mode>buff</mode><effectHediff>PCL10_WorkFocusIIHD</effectHediff>
       </li>
-      <li Class="CompProperties_AbilityFleckOnTarget">
-        <fleckDef>PsycastPsychicEffect</fleckDef>
-      </li>
+      <li Class="CompProperties_AbilityFleckOnTarget"><fleckDef>PsycastPsychicEffect</fleckDef></li>
     </comps>
   </AbilityDef>
 </Defs>
