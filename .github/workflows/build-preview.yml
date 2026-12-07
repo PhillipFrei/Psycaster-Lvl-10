@@ -1,0 +1,48 @@
+name: Build RimWorld 1.7 internal preview
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - name: Validate XML
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+          paths = list(Path("About").rglob("*.xml")) + list(Path("1.7/Defs").rglob("*.xml")) + list(Path("Languages").rglob("*.xml"))
+          assert paths, "No XML files"
+          for path in paths:
+              ET.parse(path)
+          print("Validated", len(paths), "XML files")
+          PY
+      - name: Build .NET 10 mod assembly
+        run: dotnet build 1.7/Source/PsycasterLevel10.csproj -c Release
+      - name: Package internal preview ZIP
+        run: |
+          mkdir -p dist/Psycaster-Lvl-10/1.7
+          cp -R About dist/Psycaster-Lvl-10/
+          cp -R 1.7/Defs dist/Psycaster-Lvl-10/1.7/
+          cp -R 1.7/Assemblies dist/Psycaster-Lvl-10/1.7/
+          cp -R Languages dist/Psycaster-Lvl-10/
+          test -f dist/Psycaster-Lvl-10/1.7/Assemblies/PsycasterLevel10.dll
+          cd dist
+          zip -qr ../Psycaster-Lvl-10-RW1.7-preview.zip Psycaster-Lvl-10
+      - name: Save preview for testing (not a public release)
+        uses: actions/upload-artifact@v4
+        with:
+          name: Psycaster-Lvl-10-RW1.7-preview
+          path: Psycaster-Lvl-10-RW1.7-preview.zip
+          if-no-files-found: error
