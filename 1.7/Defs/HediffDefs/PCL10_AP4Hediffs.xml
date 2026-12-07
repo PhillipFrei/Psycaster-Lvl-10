@@ -45,7 +45,9 @@
     <defName>PCL10_ExtendHD</defName><label>extended psycast primed</label>
     <description>The next compatible targeted psycast can reach twice as far.</description>
     <hediffClass>HediffWithComps</hediffClass><isBad>false</isBad>
-    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>15000</disappearsAfterTicks></li></comps>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>15000</disappearsAfterTicks></li>
+      <li Class="PsycasterLevel10.HediffCompProperties_AP4Extend"/>
+    </comps>
     <stages><li/></stages>
   </HediffDef>
   <HediffDef>
