@@ -1,7 +1,5 @@
 name: Build RimWorld 1.7 AP5 independent verification
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:
