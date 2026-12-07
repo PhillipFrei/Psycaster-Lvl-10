@@ -10,7 +10,7 @@
 
 - RimWorld 1.7: `.NET 10`, Waylith-Engine (Ludeon Release 03.12.2026).
 - Krafs.Rimworld.Ref `1.7.5028` von NuGet (RimRef publiziert mit Zustimmung von Ludeon).
-- XML-Comp-Typen und Kern-StatDefs wurden anhand der bereitgestellten 1.6-Spielarchive überprüft. Die **1.7-API und das Laufzeitverhalten sind erst nach Build und Spieltest bestätigt**.
+- XML-Comp-Typen und Kern-StatDefs wurden anhand der bereitgestellten 1.6-Spielarchive überprüft. Der **1.7-GitHub-Build ist am 07.12.2026 erfolgreich durchgelaufen** (XML-Parse, .NET-10-Kompilierung und ZIP-Paket). **RimWorld-Laufzeit und Spielbalance sind weiterhin ungetestet**. [Build-Nachweis](https://github.com/PhillipFrei/Psycaster-Lvl-10/actions/runs/47885199253).
 
 ## Verfügbare Testeffekte
 
@@ -30,4 +30,4 @@
 3. Das Archiv entpacken und den enthaltenen Ordner `Psycaster-Lvl-10` in den lokalen RimWorld-Modordner kopieren.
 4. Royalty aktivieren und mit einer **gesonderten Testkolonie** prüfen. Bis zur freien Auswahl ggf. DevMode / bestehende Psylink-Fortschritte zum Erlernen der Fähigkeiten verwenden.
 
-**Noch ausdrücklich nicht fertig:** 1.7-API-Spieltest, alle anderen Zauber, freie Zauberwahl, Levels 7–10, transzendierte Neuroformer, Archotech Splinter, endgültige Icons, Mehrsprachigkeit vollständig, allgemeine Kompatibilität.
+**Noch ausdrücklich nicht fertig:** 1.7-Spieltest, alle anderen Zauber, freie Zauberwahl, Levels 7–10, transzendierte Neuroformer, Archotech Splinter, endgültige Icons, Mehrsprachigkeit vollständig, allgemeine Kompatibilität.
