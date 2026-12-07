@@ -1,63 +1,36 @@
-# Psycaster Level 1–10
+# Psycaster Level 1–10 – RimWorld 1.7
 
-Konzept für eine eigenständige RimWorld-1.7-Psycaster-Mod mit frei wählbaren Psycasts, Archotech-Transzendenz und sichtbaren, dauerhaft wirksamen Fähigkeiten.
+Eigenständiges Psycaster-Projekt mit frei wählbaren Psycasts, Archotech-Neuroformern, 10 Psylink-Leveln und später einem Archotech-Splinter-Boss.
 
-**Status:** **Preview 0.1 – Build erfolgreich**, noch keine vollständige spielbare Mod. **Ziel:** Version 1.0 mit allen 87 Psycasts und Archotech-Splinter-Boss.
+**Status (07.12.2026): AP1 und AP2 als Code umgesetzt und per GitHub Actions kompiliert. 28 von 87 geplanten Psycasts sind definiert. Noch kein RimWorld-Laufzeittest; kein Workshop-Release.**
 
-## Erster erfolgreicher GitHub-Actions-Build
+## Technischer Stand
 
-- **[GitHub Actions – erfolgreicher Lauf (07.12.2026)](https://github.com/PhillipFrei/Psycaster-Lvl-10/actions/runs/47885199253)**
-- Internes **RimWorld-1.7-Testpaket** mit Mod-Ordner `Psycaster-Lvl-10`, gebaut mit **.NET 10** und `Krafs.Rimworld.Ref 1.7.5028`.
-- **Vier XML-basierte Psycasts**: Geschwindigkeit I (1), Guidance (2), Arbeitseifer I (3), Arbeitseifer II (5).
-- Für die Preview werden vorläufig vorhandene Spiel-Icons verwendet.
-- **Nicht vorhanden:** die anderen 83 Fähigkeiten, freie Zauberwahl, Psylink 7–10, Archotech-Neuroformer, Splinter-Boss. **Im-Spiel-Test noch ausstehend**.
-- Die konkrete Liste der Abnahmetests steht in **[Entwicklungsstand](docs/Entwicklungsstand.md)**.
+- **[AP1 – Levels 1–10, freie Auswahl und transzendierte Neuroformer](docs/Arbeitspaket-1.md)**. Normale Neuroformer bis Level 6, danach Archotech-Kanalisierung. Auswahl-Queue und Fortschritt überstehen Speichern und Laden (Code vorhanden, Spieltest fehlt).
+- **[AP2 – Unterstützung und Versorgung](docs/Arbeitspaket-2.md)**. 24 neu definierte Psycasts zusätzlich zu den vier AP1-Prototypen: Raumheizung/-kühlung, Blutstillung, Healing Boost I/II, Deep Regeneration, Psychic Healing, Bloom, Speed I–III, Lernrate, 10.000-XP-Skillwahl, Arbeitseifer I/II, Stimmung/Bedürfnisse, Tierbindung, Akku, Reparatur, Steinblöcke, Regen, Entropic Focus.
+- **[Gesamtplan für Version 1.0](docs/Implementierungsplan-1.7.md)** und **[Liste aller 87 Zauber](docs/Zauberplanung.md)**.
+- **[Untersuchte Änderungen aus deinen Referenz-ZIPs](docs/Importierte-Anpassungen.md)**; Cooler Psycasts und Sleepy's dienen als Referenz, nicht als Pflichtmods.
 
-**Wichtig:** Das Preview-ZIP ist ein interner Test-Build, **kein Release für Steam Workshop**. Keine originalen RimWorld-DLLs werden mitverteilt.
+### Wichtige Balance
 
-## Konzept
+- **Geschwindigkeit III:** Bewegung +300 % (×4); Zieltempo sowie Nah- und Fernkampftempo +150 % (Ziel-/Cooldown-Zeit ×0,4); Terrain-Bewegungsmalus −50 %; 48 Spielstunden.
+- **Hämostase:** Blutungsfaktor exakt 0 für 12 Stunden.
+- **Wärme-/Kältekugeln:** 24 °C / 16 °C als Regelziel des geschlossenen Raums für je drei Spieltage. Tatsächliche Temperatur hängt auch von Raumgröße und Wärmeverlust ab.
+- **Learn:** 10.000 Basis-XP und Fertigkeitsauswahl, multipliziert mit psychischer Sensitivität des Ziels.
 
-- 10 Psylink-Level; pro Levelaufstieg freie Auswahl eines Psycasts.
-- Level 1–6: normale Psylink-Neuroformer.
-- Level 7–10: nur transzendierte Psylink-Neuroformer, die vorher mittels Archotech-Mechanik umgewandelt wurden.
-- Eigene Psycast-Definitionen in verschiedenen Rollen: Kampf, Heilung, Schutz, Bewegung, Arbeit, Psyfocus, Umwelt und Teleportation.
-- Lange, spielrelevante Buffs und Raumkugeln, gut erkennbare Effekte und starke Fähigkeiten mit balancierten Cooldowns.
+### Voraussetzungen und Entwicklungs-Build
 
-## Aktueller Stand – AP1
+- RimWorld **1.7** mit **Royalty** und **Harmony**.
+- GitHub Actions baut den C#-Code mit `.NET 10` und `Krafs.Rimworld.Ref 1.7.5028`; keine proprietären Spiel-DLLs im Repository.
+- Unter **Actions → Build RimWorld 1.7 AP1+AP2 internal test → Artifacts** liegt die interne ZIP. Beim Entpacken bleibt der Ordner `Psycaster-Lvl-10`. **Vor Spieltests keine bisher verwendeten Mods löschen und die Preview nicht als Ersatz installieren.**
+- XML-Syntax, AP1-Protokoll und AP2-Verknüpfungen werden automatisch validiert. Ein grüner Build garantiert noch keine fehlerfreie RimWorld-Ausführung.
 
-**[AP1: Technische Umsetzung und Prüfmatrix](docs/Arbeitspaket-1.md)**
+## Noch ausstehend
 
-- Nach einem Levelaufstieg wird ein zufälliger neuer Psycast zugunsten einer freien Level-Auswahl entfernt; offene Auswahlrechte überleben Speichern und Laden.
-- Normale Neuroformer sind bei Level 6 begrenzt. Ein Level-6-Psycaster kann einen normalen Neuroformer durch einen unterbrechbaren, 18.000 Ticks langen Archotech-Kanalisierungsauftrag transzendieren.
-- Transzendierte Neuroformer erhöhen bestehende Psylinks von Level 6 bis höchstens 10. Level 7–10 erhalten zusätzliche Entropie-Stat-Stufen.
-- Ein Auswahlfenster erscheint nach dem Aufstieg; bei Abbruch bleibt die Auswahl über einen Pawn-Gizmo verfügbar.
-- Es sind weiterhin nur **vier** Testzauber definiert; die 83 anderen Zauber und Splinter-Mechanik bleiben AP2–AP6.
-- **Teststatus:** Builds und XML-Tests sind nicht gleichbedeutend mit Spieltests; die Integration in RimWorld 1.7 muss geprüft werden.
+- AP3: Kampf, Schilde, Fate Weaving, Feuer, Kontrolle und Projektilmanipulation.
+- AP4: verbleibende hochstufige Zauber einschließlich Gamma Ray, Gravity Pulse, Portal, Mind Control, Reverse Time und Unmake.
+- AP5: Archotech Splinter mit Ereigniskette und Belohnung.
+- AP6: endgültige Icons, Namen, VFX und deutsche/englische Kurzbeschreibungen.
+- AP7: Integration, Laufzeittests, Fehlerkorrekturen, Workshop-fertige Version 1.0 mit **allen 87 tatsächlich wirksamen Psycasts**.
 
-## Aktueller Entwicklungsplan
-
-**[Erste vollständige Version – Entwicklungs- und Testplan](docs/Implementierungsplan-1.7.md)**
-
-## Aktuelle Planungsdatei
-
-**[Vollständiger geplanter Zauberkatalog und Mechanik](docs/Zauberplanung.md)**
-
-**[Analyse der bereits vorhandenen Änderungen aus den neuen ZIP-Archiven](docs/Importierte-Anpassungen.md)**: neuere Werte für Gamma Ray, Gravity Pulse, Reverse Gravity, Perfect Skip, Psychic Healing, Learn, Timeshunt, Mind Control u. a. Der Nutzer hat mitgeteilt, dass einige Änderungen getestet wurden; konkrete Testprotokolle sind nicht enthalten.
-
-Die Liste ist ein **Entwurf**. Zahlen in der Planung sind Zielwerte, keine bereits implementierten oder getesteten Funktionen.
-
-## Technische Leitlinien
-
-- Basis: RimWorld 1.7 + Royalty.
-- C# für eigene Effekte und Auswahl-/Neuroformerlogik, XML für AbilityDefs, Hediffs und Balancing, Harmony nur wo nötig.
-- Steam-Workshop-Mods aus dem bereitgestellten Referenzarchiv dienen der Analyse; wir verteilen keine fremden DLLs, Texturen oder ungeprüft kopierten Quellcodes.
-- Die vorhandenen Anpassungen im Projekt [Cooler-Psycasts-Tweaks](https://github.com/PhillipFrei/Cooler-Psycasts-Tweaks) dienen als technische Referenz, insbesondere Learn, Reverse Time, Gamma Ray, Gravity Pulse, Reverse Gravity und Unmake.
-- Die fertige Mod soll per GitHub Actions gebaut und als installierbarer ZIP-Ordner bereitgestellt werden. **1.6-Quellen und die vorhandene 1.6-Spielversion sind Referenz, kein Nachweis für 1.7-Lauffähigkeit.**
-
-## Geplante Umsetzung
-
-1. Grundgerüst, Level 1–10, freie Auswahl und Neuroformer-Transzendenz für 1.7.
-2. Buffs, Zustands-/Heilungslogik, Umweltkugeln und grafische Effekte.
-3. Kampf-, Schild-, Teleport- und Flächeneffekte.
-4. Archotech-Splinter-Boss, sämtliche 87 Fähigkeiten, Balancing, Savegame-Sicherheit und GitHub-Release erst nach Spieltests.
-
+**Mod-Ordner:** `Psycaster-Lvl-10` – **PackageId:** `phillipfrei.psycasterlvl10`. Beide zwischen Versionen nicht ändern.
