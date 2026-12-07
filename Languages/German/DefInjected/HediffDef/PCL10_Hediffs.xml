@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <PCL10_SpeedIHD.label>Geschwindigkeit I</PCL10_SpeedIHD.label>
+  <PCL10_SpeedIHD.description>Psychischer Geschwindigkeitsschub: +25 % Bewegung.</PCL10_SpeedIHD.description>
+  <PCL10_GuidanceHD.label>Guidance</PCL10_GuidanceHD.label>
+  <PCL10_GuidanceHD.description>Die Lernrate aller Fertigkeiten ist verdoppelt.</PCL10_GuidanceHD.description>
+  <PCL10_WorkFocusIHD.label>Arbeitseifer I</PCL10_WorkFocusIHD.label>
+  <PCL10_WorkFocusIHD.description>Die Arbeitsgeschwindigkeit ist um 50 % erhöht.</PCL10_WorkFocusIHD.description>
+  <PCL10_WorkFocusIIHD.label>Arbeitseifer II</PCL10_WorkFocusIIHD.label>
+  <PCL10_WorkFocusIIHD.description>Die Arbeitsgeschwindigkeit ist verdoppelt.</PCL10_WorkFocusIIHD.description>
+</LanguageData>
