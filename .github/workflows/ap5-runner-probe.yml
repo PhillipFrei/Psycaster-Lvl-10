@@ -1,0 +1,17 @@
+name: AP5 runner health probe
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  heartbeat:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Confirm job execution
+        run: |
+          echo "GitHub Actions runner started"
+          uname -a
