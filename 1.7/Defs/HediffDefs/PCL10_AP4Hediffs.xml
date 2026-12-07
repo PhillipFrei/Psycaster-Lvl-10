@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <HediffDef>
+    <defName>PCL10_MindControlHD</defName><label>mind control</label>
+    <description>Temporary takeover; original faction restored on expiration.</description>
+    <hediffClass>HediffWithComps</hediffClass><isBad>true</isBad>
+    <comps>
+      <li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>30000</disappearsAfterTicks></li>
+      <li Class="PsycasterLevel10.HediffCompProperties_AP4Control"/>
+    </comps><stages><li/></stages>
+  </HediffDef>
+  <HediffDef>
+    <defName>PCL10_IllusionHD</defName><label>psychic illusion</label>
+    <description>A temporary decoy with a six-hour lifespan. It fades instead of leaving a corpse.</description>
+    <hediffClass>HediffWithComps</hediffClass><isBad>false</isBad>
+    <comps>
+      <li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>15000</disappearsAfterTicks></li>
+      <li Class="PsycasterLevel10.HediffCompProperties_AP4Illusion"/>
+    </comps><stages><li/></stages>
+  </HediffDef>
+  <HediffDef>
+    <defName>PCL10_SkillDrainHD</defName><label>stolen combat expertise</label>
+    <description>Four Shooting or Melee levels lost temporarily.</description>
+    <hediffClass>HediffWithComps</hediffClass><isBad>true</isBad>
+    <comps>
+      <li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>5000</disappearsAfterTicks></li>
+      <li Class="PsycasterLevel10.HediffCompProperties_AP4SkillDrain"/>
+    </comps><stages><li/></stages>
+  </HediffDef>
+  <HediffDef>
+    <defName>PCL10_FertilityHD</defName><label>fertility skip</label>
+    <description>Psychically increases fertility for one day.</description>
+    <hediffClass>HediffWithComps</hediffClass><isBad>false</isBad>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>60000</disappearsAfterTicks></li></comps>
+    <stages><li><statFactors><Fertility>2</Fertility></statFactors></li></stages>
+  </HediffDef>
+  <HediffDef>
+    <defName>PCL10_EchoHD</defName><label>echo shot primed</label>
+    <description>The next successful projectile launch creates a second identical shot.</description>
+    <hediffClass>HediffWithComps</hediffClass><isBad>false</isBad>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>15000</disappearsAfterTicks></li></comps>
+    <stages><li/></stages>
+  </HediffDef>
+  <HediffDef>
+    <defName>PCL10_ExtendHD</defName><label>extended psycast primed</label>
+    <description>The next compatible targeted psycast can reach twice as far.</description>
+    <hediffClass>HediffWithComps</hediffClass><isBad>false</isBad>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>15000</disappearsAfterTicks></li></comps>
+    <stages><li/></stages>
+  </HediffDef>
+  <HediffDef>
+    <defName>PCL10_CausalityHD</defName><label>transcendent causality</label>
+    <description>Once, prevent a strike that would plausibly be lethal. Lasts one day.</description>
+    <hediffClass>HediffWithComps</hediffClass><isBad>false</isBad>
+    <comps>
+      <li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>60000</disappearsAfterTicks></li>
+      <li Class="PsycasterLevel10.HediffCompProperties_AP4Causality"/>
+    </comps><stages><li/></stages>
+  </HediffDef>
+</Defs>
