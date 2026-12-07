@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <AbilityDef ParentName="PsycastBase">
+    <defName>PCL10_BeastBond</defName>
+    <label>beast bond</label>
+    <description>Temporarily controls a non-colonist animal for 24 in-game hours, after which its original faction is restored.</description>
+    <level>2</level>
+    <iconPath>UI/Abilities/WordOfJoy</iconPath>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <cooldownTicksRange>60000</cooldownTicksRange>
+    <statBases><Ability_EntropyGain>20</Ability_EntropyGain><Ability_PsyfocusCost>0.20</Ability_PsyfocusCost></statBases>
+    <verbProperties><warmupTime>0.75</warmupTime><range>24</range><targetParams><canTargetAnimals>true</canTargetAnimals><canTargetSelf>false</canTargetSelf></targetParams></verbProperties>
+    <comps>
+      <li Class="PsycasterLevel10.CompProperties_AP2BeastBond"/>
+      <li Class="CompProperties_AbilityFleckOnTarget"><fleckDef>PsycastPsychicEffect</fleckDef></li>
+    </comps>
+  </AbilityDef>
+  <HediffDef>
+    <defName>PCL10_BeastBondHD</defName>
+    <label>beast bond</label>
+    <description>Briefly bound to a psycaster's will.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <comps>
+      <li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>60000</disappearsAfterTicks></li>
+      <li Class="PsycasterLevel10.HediffCompProperties_AP2BeastBond"/>
+    </comps>
+    <stages><li></li></stages>
+  </HediffDef>
+</Defs>
