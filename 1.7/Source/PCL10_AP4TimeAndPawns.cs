@@ -109,8 +109,11 @@ public static class AP4TimeAndPawns
         Thing portal = GenSpawn.Spawn(ThingMaker.MakeThing(def), cell, map);
         Comp_AP4Portal comp = portal.TryGetComp<Comp_AP4Portal>();
         if (comp == null) return;
-        Comp_AP4Portal partner = map.listerThings.ThingsOfDef(def)
-            .Where(t => t != portal && t.Spawned).Select(t => t.TryGetComp<Comp_AP4Portal>())
+        // Portals may link across *already loaded* settlement maps, not just one map.
+        Comp_AP4Portal partner = Find.Maps
+            .SelectMany(activeMap => activeMap.listerThings.ThingsOfDef(def))
+            .Where(t => t != portal && t.Spawned)
+            .Select(t => t.TryGetComp<Comp_AP4Portal>())
             .FirstOrDefault(c => c != null && c.linked == null);
         if (partner != null)
         {
@@ -291,14 +294,20 @@ public sealed class Comp_AP4Portal : ThingComp
     {
         base.CompTick();
         if (++age >= Props.lifespanTicks) { parent.Destroy(DestroyMode.Vanish); return; }
-        if (!parent.Spawned || linked?.Spawned != true || parent.Map != linked.Map ||
-            age < blockTransferUntil) return;
+        if (!parent.Spawned || linked?.Spawned != true || age < blockTransferUntil) return;
         foreach (Pawn pawn in parent.Position.GetThingList(parent.Map).OfType<Pawn>().ToList())
         {
             var other = linked.TryGetComp<Comp_AP4Portal>();
-            IntVec3 landing = CellFinder.StandableCellNear(linked.Position, linked.Map, 3f);
-            if (landing == pawn.Position || !landing.InBounds(pawn.Map)) continue;
-            pawn.Position = landing;
+            Map destinationMap = linked.Map;
+            IntVec3 landing = CellFinder.StandableCellNear(linked.Position, destinationMap, 3f);
+            if (!landing.InBounds(destinationMap) ||
+                destinationMap == pawn.Map && landing == pawn.Position) continue;
+            if (destinationMap != pawn.Map)
+            {
+                pawn.DeSpawn(DestroyMode.Vanish);
+                GenSpawn.Spawn(pawn, landing, destinationMap);
+            }
+            else pawn.Position = landing;
             pawn.Notify_Teleported();
             if (other != null) other.blockTransferUntil = other.age + 120;
             blockTransferUntil = age + 120;
