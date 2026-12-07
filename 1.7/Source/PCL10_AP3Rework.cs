@@ -1,0 +1,125 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Reflection;
+using HarmonyLib;
+using RimWorld;
+using UnityEngine;
+using Verse;
+
+namespace PsycasterLevel10;
+
+/// <summary>Actual travelling burn projectile, not an instant invisible impact.</summary>
+public sealed class Projectile_PCL10FlameBolt : Bullet
+{
+    protected override void Impact(Thing hitThing, bool blockedByShield = false)
+    {
+        if (Map != null && Position.IsValid && Position.InBounds(Map))
+            FireUtility.TryStartFireIn(Position, Map, 1.1f, Launcher);
+        base.Impact(hitThing, blockedByShield);
+    }
+}
+
+/// <summary>On-landing debris damages pawns and buildings after a visible aerial descent.</summary>
+public sealed class Skyfaller_PCL10Dart : Skyfaller
+{
+    protected override void Impact()
+    {
+        if (Map != null && Position.InBounds(Map))
+        {
+            foreach (IntVec3 cell in GenRadial.RadialCellsAround(Position, 3f, true))
+            {
+                if (!cell.InBounds(Map)) continue;
+                foreach (Thing target in cell.GetThingList(Map).ToList())
+                {
+                    if (target is not (Pawn or Building)) continue;
+                    if (target is Pawn pawn && !pawn.HostileTo(Faction.OfPlayer)) continue;
+                    DamageDef damage = DefDatabase<DamageDef>.GetNamedSilentFail("Bomb");
+                    if (damage != null) target.TakeDamage(new DamageInfo(damage, 55f, 0.3f));
+                }
+            }
+            FleckMaker.Static(Position, Map, FleckDefOf.PsycastAreaEffect, 2f);
+        }
+        base.Impact();
+    }
+}
+
+/// <summary>Saved flammable field: light it with Ignite, Firestorm or other real fire.</summary>
+public sealed class CompProperties_AP4ChemfuelPool : CompProperties
+{
+    public int lifespanTicks = 15000;
+    public CompProperties_AP4ChemfuelPool() => compClass = typeof(Comp_AP4ChemfuelPool);
+}
+public sealed class Comp_AP4ChemfuelPool : ThingComp
+{
+    private int age;
+    private bool burning;
+    public Pawn owner;
+    public CompProperties_AP4ChemfuelPool Props => (CompProperties_AP4ChemfuelPool)props;
+
+    public override void PostExposeData()
+    {
+        base.PostExposeData();
+        Scribe_Values.Look(ref age, "PCL10_fuelAge", 0);
+        Scribe_Values.Look(ref burning, "PCL10_fuelBurning", false);
+        Scribe_References.Look(ref owner, "PCL10_fuelCaster");
+    }
+
+    public override void CompTick()
+    {
+        base.CompTick();
+        if (!parent.Spawned) return;
+        Map map = parent.Map;
+        if (++age >= Props.lifespanTicks) { parent.Destroy(DestroyMode.Vanish); return; }
+        if (map == null) return;
+
+        if (!burning && parent.Position.GetThingList(map).Any(t => t is Fire))
+            burning = true;
+        if (!burning) return;
+        if (age % 60 != 0) return;
+
+        FireUtility.TryStartFireIn(parent.Position, map, 1.3f, owner);
+        foreach (Thing thing in parent.Position.GetThingList(map).OfType<Pawn>().ToList())
+            thing.TakeDamage(new DamageInfo(DamageDefOf.Burn, 6f, instigator: owner));
+        FleckMaker.Static(parent.Position, map, FleckDefOf.PsycastAreaEffect, .45f);
+    }
+
+    public override string CompInspectStringExtra() =>
+        (burning ? "Brennender Chemfuel" : "Entzündbares Chemfuel") +
+        " — " + Math.Max(0, (Props.lifespanTicks - age) / 2500f).ToString("F1") + " h";
+}
+
+/// <summary>
+/// Broad direct-cast barrier integration. Intercepts native Verb_CastAbility
+/// before non-damage comps run; nonstandard modded invocation paths still need testing.
+/// </summary>
+[HarmonyPatch]
+internal static class Patch_AP4GeneralPsycastBarrier
+{
+    private static MethodBase TargetMethod() =>
+        AccessTools.Method(typeof(Verb_CastAbility), "TryCastShot");
+
+    private static bool Prefix(Verb_CastAbility __instance)
+    {
+        if (__instance?.CasterPawn == null) return true;
+        Pawn target = __instance.CurrentTarget.Thing as Pawn;
+        if (target == null || !target.Spawned || !target.HostileTo(__instance.CasterPawn)) return true;
+        HediffDef barrier = DefDatabase<HediffDef>.GetNamedSilentFail("PCL10_PsychicBarrierHD");
+        if (barrier == null || !target.health.hediffSet.HasHediff(barrier)) return true;
+        try
+        {
+            // Access the active Ability by reflection to remain compatible with
+            // different Royalty wrappers; do not cancel non-psycast technologies.
+            var field = AccessTools.Field(typeof(Verb_CastAbility), "ability");
+            if (field?.GetValue(__instance) is Ability ability &&
+                ability.def != null && ability.def.abilityClass != null &&
+                typeof(Psycast).IsAssignableFrom(ability.def.abilityClass))
+            {
+                FleckMaker.Static(target.Position, target.Map, FleckDefOf.PsycastAreaEffect, 1.2f);
+                return false;
+            }
+        }
+        catch (Exception ex) { Log.Warning("[PCL10] Psychic barrier check: " + ex.Message); }
+        return true;
+    }
+}
