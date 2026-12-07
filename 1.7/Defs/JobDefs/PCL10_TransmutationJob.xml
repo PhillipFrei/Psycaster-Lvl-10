@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <JobDef>
+    <defName>PCL10_TranscendNeuroformer</defName>
+    <driverClass>PsycasterLevel10.JobDriver_TranscendNeuroformer</driverClass>
+    <reportString>transmuting TargetA into an archotech neuroformer.</reportString>
+    <allowOpportunisticPrefix>true</allowOpportunisticPrefix>
+  </JobDef>
+</Defs>
