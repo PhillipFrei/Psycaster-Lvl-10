@@ -18,6 +18,9 @@ abilities = {n: v for (kind, n), v in defs.items() if kind == "AbilityDef"}
 hediffs = {n: v for (kind, n), v in defs.items() if kind == "HediffDef"}
 things = {n: v for (kind, n), v in defs.items() if kind == "ThingDef"}
 assert len(abilities) == 87, f"Expected 87 planned abilities, got {len(abilities)}"
+expected_levels = {1:9,2:10,3:10,4:10,5:12,6:10,7:8,8:8,9:7,10:3}
+actual_levels = Counter(int(a.findtext("level", "0")) for a in abilities.values())
+assert actual_levels == expected_levels, (actual_levels, expected_levels)
 
 ap4 = ET.parse("1.7/Defs/AbilityDefs/PCL10_AP4Abilities.xml").getroot()
 assert len(ap4) == 27
