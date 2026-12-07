@@ -89,7 +89,7 @@ public static class AP4AdvancedCombat
         {
             if (!at.InBounds(map)) continue;
             // Do not trap allied pawns, erase the player's home or destroy special quests.
-            if (at.GetThingList(map).Any(t => t is Pawn || t.def.questTags?.Count > 0) ||
+            if (at.GetThingList(map).Any(t => t is Pawn || t is Building b && b.def.building?.isNaturalRock == false) ||
                 map.areaManager.Home[at]) continue;
             foreach (Thing building in at.GetThingList(map).Where(t => t is Building).ToList())
                 building.Destroy(DestroyMode.Vanish);
@@ -217,9 +217,8 @@ public sealed class Comp_AP4GravityAnchor : ThingComp
                     pawn.Notify_Teleported();
                 }
             }
-            DamageDef def = DefDatabase<DamageDef>.GetNamedSilentFail(Props.reverse ? "Crush" : "Blunt");
-            if (def != null)
-                pawn.TakeDamage(new DamageInfo(def, Props.damage, 10f, instigator: owner));
+            DamageDef def = DamageDefOf.Crush;
+            pawn.TakeDamage(new DamageInfo(def, Props.damage, 10f, instigator: owner));
             pawn.stances?.stunner?.StunFor(Props.stunTicks, owner);
             FleckMaker.Static(pawn.Position, map, FleckDefOf.PsycastAreaEffect, Props.reverse ? 2f : 1f);
         }
