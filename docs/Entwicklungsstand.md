@@ -1,4 +1,6 @@
-# Technischer Entwicklungsstand – Preview 0.1
+# Historischer Entwicklungsstand – Preview 0.1
+
+**Archivierter Stand der ersten Preview. Aktuelle Umsetzung:** [AP1](Arbeitspaket-1.md) und [AP2](Arbeitspaket-2.md) mit 28 von 87 Psycasts. Die nachfolgenden Aussagen beziehen sich ausschließlich auf die **historische Preview 0.1**, nicht auf den heutigen GitHub-Stand.
 
 **07.12.2026.** Dieser Stand enthält die **ersten vier echten XML-basierten Psycasts**: Geschwindigkeit I (Level 1), Guidance (Level 2), Arbeitseifer I (Level 3), Arbeitseifer II (Level 5). Die Effekte verwenden native RimWorld-Komponenten. Es gibt einen C#-Mod-Einstiegspunkt für spätere Systeme. **Keine** der weiteren 83 Fähigkeiten, die freie Levelauswahl oder die Neuroformer-/Splinter-Logik ist schon implementiert.
 
