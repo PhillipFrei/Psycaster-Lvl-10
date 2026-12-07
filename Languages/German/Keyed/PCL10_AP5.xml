@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <PCL10_SplinterWarning>Das psionische Feld beginnt zu dröhnen. Ein Archotech-Splitter wird angelockt!</PCL10_SplinterWarning>
+  <PCL10_SplinterArrived>Ein Archotech-Splitter ist erschienen! Er greift nach {0}.</PCL10_SplinterArrived>
+  <PCL10_SplinterVictory>Archotech-Splitter besiegt! {0} erhält dauerhafte Archotech-Resonanz. Keine zufällige Psycast-Vergabe.</PCL10_SplinterVictory>
+  <PCL10_SplinterEscape>Der Archotech-Splitter ist entkommen. {0} trägt nun ein Archotech-Brandmal und erleidet psychischen Schock.</PCL10_SplinterEscape>
+  <PCL10_SplinterCEInactive>Archotech-Splinter-Ereignisse sind bei aktivem Combat Extended deaktiviert, bis die Kompatibilität geprüft wurde.</PCL10_SplinterCEInactive>
+  <PCL10_ArchotechStatus>Archotech: {0}/3000</PCL10_ArchotechStatus>
+  <PCL10_ArchotechStatusDesc>Zeigt die kartenbezogene Archotech-Aktivität. Erfolgreich gewirkte eigene Psycasts ab Level 7 erhöhen sie. Über 3000 kann nach einer Vorwarnung ein Archotech-Splitter erscheinen.</PCL10_ArchotechStatusDesc>
+  <PCL10_ArchotechActivityInfo>Archotech-Aktivität: {0}/3000. Bei Überschreitung und einem geeigneten Level-7-Psycaster erscheint nach 6000 Ticks ein Splinter. Ereignisabstand mindestens 120000 Ticks.</PCL10_ArchotechActivityInfo>
+  <PCL10_SplinterInspect>Schild: {0}/{1} | Restzeit: {2} Spielstunden | Kontrollierter Pawn: {3}</PCL10_SplinterInspect>
+  <PCL10_SplinterDominatedReason>Ein Archotech-Splitter überschreibt vorübergehend den Willen des Psycasters.</PCL10_SplinterDominatedReason>
+  <PCL10_SettingsEnable>Archotech-Splinter-Ereignisse aktivieren</PCL10_SettingsEnable>
+  <PCL10_SettingsEnableDesc>Bei wiederholtem Einsatz eigener Level-7–10-Psycasts kann ein eigenständiger Boss erscheinen.</PCL10_SettingsEnableDesc>
+  <PCL10_SettingsIntensity>Aktivitätszuwachs je Psycast: ×{0}</PCL10_SettingsIntensity>
+  <PCL10_SettingsCEInfo>Combat Extended: Splinter-Begegnungen bleiben vorsorglich deaktiviert. Alle anderen Psycasts werden dadurch nicht abgeschaltet.</PCL10_SettingsCEInfo>
+</LanguageData>
