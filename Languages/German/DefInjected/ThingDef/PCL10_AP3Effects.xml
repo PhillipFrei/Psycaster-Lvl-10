@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <PCL10_PsychicTrap.label>psychische Falle</PCL10_PsychicTrap.label>
+  <PCL10_PsychicTrap.description>Eine beschworene Falle, die den ersten feindlichen Pawn mit 24 Stichschaden trifft und nach zwei Tagen verschwindet.</PCL10_PsychicTrap.description>
+  <PCL10_SkipscreenThing.label>psychischer Projektilschirm</PCL10_SkipscreenThing.label>
+  <PCL10_SkipscreenThing.description>Verschlingt feindliche Projektile in sechs Feldern Umkreis. Hält zwölf Spielstunden.</PCL10_SkipscreenThing.description>
+</LanguageData>
