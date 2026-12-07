@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <HediffDef>
+    <defName>PCL10_EntropicFocusHD</defName>
+    <label>entropic focus</label>
+    <description>Regenerates psyfocus at a steady rate, generating neural heat until psyfocus is full.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <comps>
+      <li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>15000</disappearsAfterTicks></li>
+      <li Class="PsycasterLevel10.HediffCompProperties_AP2EntropicFocus">
+        <psyfocusPerTick>0.0001</psyfocusPerTick>
+        <heatPerTick>0.003</heatPerTick>
+      </li>
+    </comps>
+    <stages><li></li></stages>
+  </HediffDef>
+</Defs>
