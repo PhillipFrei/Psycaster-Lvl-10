@@ -1,4 +1,4 @@
-name: Build RimWorld 1.7 AP1–AP3 internal test
+name: Build RimWorld 1.7 AP1–AP4 internal test
 on:
   push:
     branches: [main]
@@ -58,6 +58,8 @@ jobs:
         run: python3 scripts/check_ap2.py
       - name: Check AP3 combat and defensive definition contracts
         run: python3 scripts/check_ap3.py
+      - name: Check AP4 full 87-spell catalog
+        run: python3 scripts/check_ap4.py
       - name: Build .NET 10 mod assembly
         run: dotnet build 1.7/Source/PsycasterLevel10.csproj -c Release
       - name: Package internal preview ZIP
