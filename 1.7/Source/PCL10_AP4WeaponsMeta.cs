@@ -19,7 +19,9 @@ public static class AP4WeaponsMeta
         if (def == null) return;
         foreach (Hediff old in caster.health.hediffSet.hediffs.Where(h => h.def == def).ToList())
             caster.health.RemoveHediff(old);
-        caster.health.AddHediff(def);
+        Hediff buff = caster.health.AddHediff(def);
+        var extended = buff?.TryGetComp<HediffComp_AP4Extend>();
+        if (extended != null) extended.startedTick = Find.TickManager.TicksGame;
     }
 
     public static void Summon(Pawn caster, bool blade)
