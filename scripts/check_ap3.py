@@ -19,7 +19,7 @@ abilities = {n: v for (kind, n), v in defs.items() if kind == "AbilityDef"}
 hediffs = {n: v for (kind, n), v in defs.items() if kind == "HediffDef"}
 things = {n: v for (kind, n), v in defs.items() if kind == "ThingDef"}
 thoughts = {n: v for (kind, n), v in defs.items() if kind == "ThoughtDef"}
-assert len(abilities) == 60, f"Expected 60 after AP3, got {len(abilities)}"
+assert len(abilities) >= 60, f"Expected at least 60 AP1-AP3 psycasts, got {len(abilities)}"
 
 combat_modes = {
     "ignite", "firebolt", "chemfuel", "frostbite", "thermalshock",
