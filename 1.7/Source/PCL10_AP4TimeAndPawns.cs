@@ -63,7 +63,7 @@ public static class AP4TimeAndPawns
         if (thing is Building)
         {
             // Validate the ENTIRE rotated building footprint, not just its anchor cell.
-            foreach (IntVec3 footprint in GenAdj.CellsOccupiedBy(thing.def, destination, rot))
+            foreach (IntVec3 footprint in GenAdj.CellsOccupiedBy(destination, rot, thing.def.size))
             {
                 if (!footprint.InBounds(map) || !footprint.Standable(map) ||
                     footprint.GetThingList(map).Any(t => t is Building || t is Pawn))
