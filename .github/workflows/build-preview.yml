@@ -1,4 +1,4 @@
-name: Build RimWorld 1.7 AP1 internal test
+name: Build RimWorld 1.7 AP1+AP2 internal test
 on:
   push:
     branches: [main]
@@ -54,6 +54,8 @@ jobs:
               assert keys.findtext("PCL10_TransmuteNeuroformer")
           print("AP1 progression / transmutation definitions: OK")
           PY
+      - name: Check AP2 ability links and balance
+        run: python3 scripts/check_ap2.py
       - name: Build .NET 10 mod assembly
         run: dotnet build 1.7/Source/PsycasterLevel10.csproj -c Release
       - name: Package internal preview ZIP
