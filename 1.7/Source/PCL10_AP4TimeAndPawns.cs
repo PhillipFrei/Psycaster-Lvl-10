@@ -60,7 +60,16 @@ public static class AP4TimeAndPawns
         if (thing == null || !thing.Spawned || thing.Map != map ||
             !destination.InBounds(map) || !destination.Standable(map)) return;
         if (thing is Pawn && destination.GetThingList(map).OfType<Pawn>().Any()) return;
-        if (thing is Building && destination.GetThingList(map).Any(t => t is Building)) return;
+        if (thing is Building)
+        {
+            // Validate the ENTIRE rotated building footprint, not just its anchor cell.
+            foreach (IntVec3 footprint in GenAdj.CellsOccupiedBy(thing.def, destination, rot))
+            {
+                if (!footprint.InBounds(map) || !footprint.Standable(map) ||
+                    footprint.GetThingList(map).Any(t => t is Building || t is Pawn))
+                    return;
+            }
+        }
 
         // Explicit validation prevents replacing an occupied structure.
         thing.DeSpawn(DestroyMode.Vanish);
