@@ -1,6 +1,6 @@
 """87 individually drawn, deliberately low-detail pictograms for the PCL10 gizmos.
 
-Uniform 64px geometry and the existing 3x antialiasing pipeline. This module
+Uniform 64px geometry and a shared 4x antialiasing pipeline. This module
 draws ONLY the central glyph; the original background, level colors, frames,
 abbreviation and level number remain exactly as before. All art is original.
 """
@@ -26,7 +26,7 @@ Chemfuelskip Annihilate""".split())
 
 
 class Pen:
-    def __init__(self, d, accent, white, aa=3):
+    def __init__(self, d, accent, white, aa=4):
         self.d, self.a, self.w, self.aa = d, accent, white, aa
         self.dark = (21, 32, 48, 255)
 
@@ -34,8 +34,17 @@ class Pen:
         return round(x * self.aa)
 
     def L(self, points, c=None, width=3):
-        self.d.line([(self.u(x), self.u(y)) for x, y in points],
-                    fill=c or self.w, width=self.u(width), joint="curve")
+        # A single line vocabulary: antialiased rounded strokes for bold
+        # silhouettes, with fine 2px detail strokes left uncluttered.
+        color = c or self.w
+        coords = [(self.u(x), self.u(y)) for x, y in points]
+        thickness = max(1, self.u(width))
+        self.d.line(coords, fill=color, width=thickness, joint="curve")
+        if width >= 3 and len(coords) >= 2:
+            radius = thickness / 2
+            for x, y in (coords[0], coords[-1]):
+                self.d.ellipse((round(x-radius), round(y-radius),
+                                round(x+radius), round(y+radius)), fill=color)
 
     def P(self, points, c=None):
         self.d.polygon([(self.u(x), self.u(y)) for x, y in points],
