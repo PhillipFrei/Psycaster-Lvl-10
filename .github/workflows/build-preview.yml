@@ -22,6 +22,12 @@ jobs:
         uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 10.0.x
+      - name: Generate the 87 original ability PNG icons
+        run: |
+          python3 -m venv .iconenv
+          .iconenv/bin/python -m pip install --disable-pip-version-check Pillow==11.3.0
+          .iconenv/bin/python scripts/generate_gizmos.py
+          rm -rf .iconenv
       - name: Validate XML
         run: |
           python3 - <<'PY'
@@ -77,6 +83,8 @@ jobs:
           cp -R 1.7/Patches dist/Psycaster-Lvl-10/1.7/
           cp -R 1.7/Assemblies dist/Psycaster-Lvl-10/1.7/
           cp -R Languages dist/Psycaster-Lvl-10/
+          cp -R Textures dist/Psycaster-Lvl-10/
+          test "$(find dist/Psycaster-Lvl-10/Textures/PCL10/Abilities -type f -name 'PCL10_*.png' | wc -l)" -eq 87
           test -f dist/Psycaster-Lvl-10/1.7/Assemblies/PsycasterLevel10.dll
           cd dist
           zip -qr ../Psycaster-Lvl-10-RW1.7-preview.zip Psycaster-Lvl-10
