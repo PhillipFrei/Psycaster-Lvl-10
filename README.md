@@ -2,6 +2,8 @@
 
 Eigenständiges Psycaster-Projekt mit frei wählbaren Psycasts, Archotech-Neuroformern, 10 Psylink-Leveln und später einem Archotech-Splinter-Boss.
 
+**Neue verbindliche Gizmo-Regeln:** [82er-Katalog, 10 Level-Farben und Korrekturplan](docs/Gizmo-Spezifikation-82.md). Rahmenfolge Türkis → Blau → **Indigo** → Grün → Flieder → Violett → Magenta → Rosé → Rot → **Hellgold**. Die fünf historischen Streichungen und fünf Levelwechsel werden übernommen. Fünf gemischtsprachige Anzeigenamen sind jetzt durch deutsche Labels ersetzt. **Die handgemalten Entwürfe wurden dabei nicht neu generiert oder verändert**; die 13 noch ungeeigneten Motive bleiben als offene Aufgaben markiert.
+
 **Stand 11.12.2026:** **82 aktive Psycasts** nach fünf Streichungen und fünf Psylink-Levelwechseln. Die historischen Arbeitspakete AP1–AP6 umfassten ursprünglich 87, weshalb die dortigen 87er-Angaben archivierte Entwicklungsstände beschreiben. Die bisherigen AP6d-Gizmos werden vorerst für die 82 verbliebenen Fähigkeiten generiert; ein neuer Icon-Stil ist geplant. Archotech Splinter (AP5) ist kompiliert. **Echter RimWorld-Spieltest fehlt; kein Workshop-Release.**
 
 ## Technischer Stand
