@@ -1,4 +1,4 @@
-"""87 individually drawn, deliberately low-detail pictograms for the PCL10 gizmos.
+"""82 active individually drawn, deliberately low-detail pictograms for the PCL10 gizmos.
 
 Uniform 64px geometry and a shared 4x antialiasing pipeline. This module
 draws ONLY the central glyph; the original background, level colors, frames,
@@ -10,18 +10,18 @@ from gizmo_refinements import REFINED_NAMES, draw_refined
 
 MOTIF_NAMES = set("""ColdOrb Frostbite WarmOrb Ignite FlameShot ThermalShock
 FireShield Firestorm ArchofireBeam ArchotechCataclysm Haemostasis
-HealingBoostI HealingBoostII DeepRegeneration HealingBloom
+HealingBoostI HealingBoostII DeepRegeneration
 HealingBloomAscended PsychicHealing PurgeBad Resurrect SpeedI SpeedII
-SpeedIII Phase Jitterskip FateWeaving FateWeavingGroup KineticShieldI
+SpeedIII Phase Jitterskip FateWeaving KineticShieldI
 KineticShieldII PsychicBarrier Skipscreen ComfortShield
 TranscendentCausality PsychicCalm Despair DespairPulse Wohnkomfort
 FullSupply Awaken Guidance Learn SkillDrain WorkFocusI WorkFocusII
 Brickgate EntropicMend Stun StunPulse MassStun PsychicFeedback
 GammaRay EntropicFocus InduceRain Extinguish Distortion Illusion
-MindControl Trapraise EmbedPsycast Entomb Skipblade Execute
-ExecutionRange ArmorBreak Strip Skiprifle Echo Timeshunt Portal
+MindControl Trapraise Entomb Skipblade Execute
+ExecutionRange ArmorBreak Strip Skiprifle Timeshunt Portal
 PerfectSkip MassBurden GravityPulse ReverseGravity Dart Meteor
-Graftskip OrganSkip ReverseTime Unmake VanometricCharge FertilitySkip
+Graftskip ReverseTime Unmake VanometricCharge FertilitySkip
 BeastBond Extend Multicast MassReflect PotentialUnleashed
 Chemfuelskip Annihilate""".split())
 
