@@ -28,6 +28,23 @@ public sealed class MapComponent_AP5ArchotechActivity : MapComponent
     public float Activity => activity;
     public bool Warned => pendingEventTick >= 0;
     public bool HasActiveBoss => activeSplinter != null && activeSplinter.Spawned;
+    // Public, read-only status for the in-game mod settings window.
+    public int TicksUntilArrival =>
+        pendingEventTick < 0 ? 0 : Math.Max(0, pendingEventTick - Find.TickManager.TicksGame);
+    public int TicksUntilNextEncounter =>
+        Math.Max(0, lastEventTick + MinimumRepeatTicks - Find.TickManager.TicksGame);
+
+    /// <summary>
+    /// Reset activity and any upcoming warning on this specific map. A boss
+    /// already on the map is deliberately not removed. The encounter cooldown
+    /// is deliberately not bypassed.
+    /// </summary>
+    public void ResetActivityFromSettings()
+    {
+        activity = 0f;
+        pendingEventTick = -1;
+    }
+
 
     public MapComponent_AP5ArchotechActivity(Map map) : base(map) {}
 
@@ -201,8 +218,7 @@ public sealed class MapComponent_AP5ArchotechActivity : MapComponent
 
     public void DebugReset()
     {
-        activity = 0f;
-        pendingEventTick = -1;
+        ResetActivityFromSettings();
     }
 }
 
