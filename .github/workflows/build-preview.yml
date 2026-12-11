@@ -22,6 +22,8 @@ jobs:
         uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 10.0.x
+      - name: Validate icon roster, German labels and ten level colours (metadata only)
+        run: python3 scripts/check_gizmo_metadata.py
       - name: Generate 82 distinct low-detail ability PNG icons
         run: |
           python3 -m venv .iconenv
