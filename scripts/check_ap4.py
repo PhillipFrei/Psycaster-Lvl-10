@@ -17,15 +17,15 @@ for path in sorted(Path("1.7/Defs").rglob("*.xml")):
 abilities = {n: v for (kind, n), v in defs.items() if kind == "AbilityDef"}
 hediffs = {n: v for (kind, n), v in defs.items() if kind == "HediffDef"}
 things = {n: v for (kind, n), v in defs.items() if kind == "ThingDef"}
-assert len(abilities) == 87, f"Expected 87 planned abilities, got {len(abilities)}"
-expected_levels = {1:9,2:10,3:10,4:10,5:12,6:10,7:8,8:8,9:7,10:3}
+assert len(abilities) == 82, f"Expected 82 active abilities, got {len(abilities)}"
+expected_levels = {1:9,2:9,3:10,4:8,5:9,6:11,7:9,8:8,9:6,10:3}
 actual_levels = Counter(int(a.findtext("level", "0")) for a in abilities.values())
 assert actual_levels == expected_levels, (actual_levels, expected_levels)
 
 ap4 = ET.parse("1.7/Defs/AbilityDefs/PCL10_AP4Abilities.xml").getroot()
-assert len(ap4) == 27
-expected_modes = set("""timeshunt illusion phase summonblade echo extend embed perfectskip
-summonrifle organskip fertility meteor portal graftskip skilldrain entomb
+assert len(ap4) == 24
+expected_modes = set("""timeshunt illusion phase summonblade extend perfectskip
+summonrifle fertility meteor portal graftskip skilldrain entomb
 gammaray gravitypulse reversegravity multicast mindcontrol reversetime
 annihilate resurrect unmake cataclysm causality""".split())
 modes = set()
@@ -77,5 +77,5 @@ assert hediffs["PCL10_MindControlHD"].findtext(
     "./comps/li[@Class='HediffCompProperties_Disappears']/disappearsAfterTicks") == "30000"
 assert hediffs["PCL10_CausalityHD"].findtext(
     "./comps/li[@Class='HediffCompProperties_Disappears']/disappearsAfterTicks") == "60000"
-print("AP4 static checks passed: 87 total spells, 27 AP4 spells, 10 world objects, "
+print("AP4 static checks passed: 82 total spells, 24 AP4 spells, 10 world objects, "
       "localized names, key balance targets and all effect modes.")
