@@ -57,13 +57,10 @@ Alle Psycasts: Mindestabklingzeit 1 Spielstunde = 2500 Ticks. Mächtige Effekte 
 - **60 % Psyfokus**, derzeit **80 Neuralhitze**, 30.000 Ticks (= 12 Spielstunden) Abklingzeit.
 - Die Neuralhitze **80** liegt **5 über dem aktuellen vorgeschlagenen Level-8-Korridor von 50–75**. Die Nutzerentscheidung betraf bislang ausdrücklich nur Radius und Psyfokus; die endgültige Hitzeanpassung ist noch offen.
 
-**Firestorm** (aus `PCL10_AP3Abilities.xml`, `PCL10_AP3Combat.cs`):
-- Bisher Radius 8, `Burn`-Schaden 55 gegen feindliche Pawns, zusätzliche Feuer auf etwa 40 % der Zellen im Gebiet.
-- Bisher `DamageInfo(..., 0.3f, ...)` = 30 Prozentpunkte Armor Penetration; über `ArmorRating_Heat` abwehrbar.
-- Bisher 56 % Psyfokus, 70 Neuralhitze, 10.000 Ticks Abklingzeit; nach dem neuen Level-6-Korridor überschreitet der Psyfokus die Obergrenze von 45 % und die Neuralhitze die Obergrenze von 50.
-
-**Vorgeschlagene, noch nicht bestätigte Firestorm-Einzelwerte (an neuen Kostenrahmen angepasst):**
-100 `Burn`-Grundschaden; Radius 8; Rüstungsdurchschlag 10 % statt 30 %, ungefähr 40 % feuererzeugende Zellen; Psyfokus **40 %**, Neuralhitze **45**, Abklingzeit 24 Spielstunden. Diese Zahlen sind ein Diskussionsvorschlag, nicht beschlossen oder im Code umgesetzt. Hitzerüstung bleibt als Gegenmaßnahme erhalten. Das dauerhafte Feuer selbst kann allerdings auch andere Pawns und Gebäude betreffen.
+**Firestorm / Feuersturm** (aus `PCL10_AP3Abilities.xml`, `PCL10_AP3Combat.cs`):
+- **Kosten seit AP8.6 umgesetzt:** **38 % Psyfokus**, **50 Neuralhitze**, **60.000 Ticks (24 Spielstunden) Abklingzeit**. Frühere Werte waren 56 % / 70 / 10.000 Ticks.
+- **Wirkung weiterhin unverändert:** Radius 8, **55 `Burn`-Grundschaden** gegen feindliche Pawns, dazu Bodenfeuer auf etwa 40 % der Felder. `DamageInfo(..., 0.3f, ...)` = 30 Prozentpunkte Armor Penetration; `ArmorRating_Heat` bleibt relevant.
+- **Noch umzusetzen:** vom Benutzer gewünschte **100 `Burn`-Grundschaden**, mit bewusst wirksamer Hitzerüstung. Als *unbestätigte technische Detailoption* wurde 10 % statt 30 % Durchschlag diskutiert. Die festgelegten Kosten **38 % / 50 / 24 Std.** sind davon getrennt; nach Spieltests ggf. erneut balancieren. Dauerhaftes Bodenfeuer kann auch andere Pawns und Gebäude gefährden.
 
 ## Technische Trennung der Hitze-Systeme
 
@@ -80,6 +77,6 @@ Externe Nachschlagequellen: https://rimworldwiki.com/wiki/Armor_-_Heat , https:/
 1. **Level 1–6 (Kosten, Hitze, Abklingzeit): erledigt.** Als nächstes Level 7–10 bei den Kosten festlegen; Effekte/Wirksamkeit separat finalisieren.
 2. Balanceausnahmen nicht blind einkürzen: Stattdessen Wirkung, Kosten, Hitze, Cooldown und Level gemeinsam abstimmen.
 3. Gameplay-Code: Causality vom tödlichen Treffer auf garantierten ersten Treffer für alle Verbündeten umstellen, einschließlich save/load-sicherer Schutzladungen. Die entfernte Gruppenfähigkeit sauber aus dem Katalog nehmen.
-4. **Katalogbereinigung abgeschlossen:** fünf AbilityDefs entfernt und fünf Levelzuordnungen geändert. **Weiter offen:** individuelle Kosten-/Hitze-/Cooldown-Anpassungen, einschließlich Gravity Pulse Neuralhitze 80 auf Level-8-Spanne 50–75.
-5. Tests/Generatoren von bisher exakt 87 Icons und Fähigkeiten auf die neue Anzahl **82** umstellen, wenn Katalog fixiert ist; außerdem neue Stilicons je Level generieren.
+4. **Katalogbereinigung abgeschlossen:** fünf AbilityDefs entfernt und fünf Levelzuordnungen geändert. **Weiter offen:** individuelle Kosten-/Hitze-/Cooldown-Anpassungen für Level 7–10, einschließlich Gravity Pulse Neuralhitze 80 auf Level-8-Spanne 50–75.
+5. Tests und Icon-Generatoren auf **82** aktive Fähigkeiten umgestellt; die neue handgemalte Gizmo-Serie je Level ist noch zu generieren und visuell zu prüfen.
 6. Im echten RimWorld 1.7 prüfen; GitHub-CI ersetzt keine Spieltests.
