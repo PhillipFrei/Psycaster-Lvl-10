@@ -12,8 +12,8 @@
     <disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
     <cooldownTicksRange>6000</cooldownTicksRange>
     <statBases>
-      <Ability_EntropyGain>8</Ability_EntropyGain>
-      <Ability_PsyfocusCost>0.1</Ability_PsyfocusCost>
+      <Ability_EntropyGain>10</Ability_EntropyGain>
+      <Ability_PsyfocusCost>0.07</Ability_PsyfocusCost>
     </statBases>
     <verbProperties>
       <warmupTime>0.5</warmupTime><range>20</range>
@@ -40,8 +40,8 @@
     <disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
     <cooldownTicksRange>6000</cooldownTicksRange>
     <statBases>
-      <Ability_EntropyGain>8</Ability_EntropyGain>
-      <Ability_PsyfocusCost>0.1</Ability_PsyfocusCost>
+      <Ability_EntropyGain>10</Ability_EntropyGain>
+      <Ability_PsyfocusCost>0.07</Ability_PsyfocusCost>
     </statBases>
     <verbProperties>
       <warmupTime>0.5</warmupTime><range>20</range>
@@ -66,9 +66,10 @@
     <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
     <disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
+    <cooldownTicksRange>5000</cooldownTicksRange>
     
     <statBases>
-      <Ability_EntropyGain>7</Ability_EntropyGain>
+      <Ability_EntropyGain>10</Ability_EntropyGain>
       <Ability_PsyfocusCost>0.07</Ability_PsyfocusCost>
     </statBases>
     <verbProperties>
@@ -94,9 +95,10 @@
     <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
     <disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
+    <cooldownTicksRange>5000</cooldownTicksRange>
     
     <statBases>
-      <Ability_EntropyGain>8</Ability_EntropyGain>
+      <Ability_EntropyGain>12</Ability_EntropyGain>
       <Ability_PsyfocusCost>0.07</Ability_PsyfocusCost>
     </statBases>
     <verbProperties>
@@ -122,10 +124,11 @@
     <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
     <disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
+    <cooldownTicksRange>5000</cooldownTicksRange>
     
     <statBases>
-      <Ability_EntropyGain>8</Ability_EntropyGain>
-      <Ability_PsyfocusCost>0.08</Ability_PsyfocusCost>
+      <Ability_EntropyGain>10</Ability_EntropyGain>
+      <Ability_PsyfocusCost>0.06</Ability_PsyfocusCost>
     </statBases>
     <verbProperties>
       <warmupTime>0.5</warmupTime><range>20</range>
