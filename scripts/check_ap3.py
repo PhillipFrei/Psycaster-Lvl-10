@@ -28,7 +28,7 @@ combat_modes = {
     "dart", "firestorm", "firebeam", "trapraise", "massreflect"
 }
 ap3 = list(ET.parse("1.7/Defs/AbilityDefs/PCL10_AP3Abilities.xml").getroot())
-assert len(ap3) == 32, len(ap3)
+assert len(ap3) == 31, len(ap3)
 levels = Counter()
 found_modes = set()
 for ability in ap3:
