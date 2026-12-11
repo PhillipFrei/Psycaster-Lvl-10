@@ -5,7 +5,7 @@
     <label>fate weaving</label>
     <description>The next violent enemy strike misses the target entirely. Lasts until consumed or for 12 hours.</description>
     <level>1</level>
-    <iconPath>UI/Abilities/WordOfJoy</iconPath>
+    <iconPath>PCL10/Abilities/PCL10_FateWeaving</iconPath>
     <hostile>false</hostile>
     <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
@@ -24,7 +24,7 @@
     <label>ignite</label>
     <description>Ignites the targeted tile with a visible burst of psychic fire.</description>
     <level>1</level>
-    <iconPath>UI/Abilities/WordOfJoy</iconPath>
+    <iconPath>PCL10/Abilities/PCL10_Ignite</iconPath>
     <hostile>true</hostile>
     <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
@@ -43,7 +43,7 @@
     <label>despair</label>
     <description>Inflicts -20 mood on one enemy for six in-game hours.</description>
     <level>1</level>
-    <iconPath>UI/Abilities/WordOfJoy</iconPath>
+    <iconPath>PCL10/Abilities/PCL10_Despair</iconPath>
     <hostile>true</hostile>
     <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
@@ -62,7 +62,7 @@
     <label>flame shot</label>
     <description>Blasts an enemy for 18 burn damage and sets its tile on fire.</description>
     <level>2</level>
-    <iconPath>UI/Abilities/WordOfJoy</iconPath>
+    <iconPath>PCL10/Abilities/PCL10_FlameShot</iconPath>
     <hostile>true</hostile>
     <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
@@ -81,7 +81,7 @@
     <label>chemfuel skip</label>
     <description>Places 15 physical units of flammable chemfuel near the selected tile for later ignition.</description>
     <level>2</level>
-    <iconPath>UI/Abilities/WordOfJoy</iconPath>
+    <iconPath>PCL10/Abilities/PCL10_Chemfuelskip</iconPath>
     <hostile>true</hostile>
     <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
@@ -100,7 +100,7 @@
     <label>distortion</label>
     <description>Confuses enemies within 8 cells: halves their shooting accuracy and lengthens aim time for 12 hours.</description>
     <level>2</level>
-    <iconPath>UI/Abilities/WordOfJoy</iconPath>
+    <iconPath>PCL10/Abilities/PCL10_Distortion</iconPath>
     <hostile>true</hostile>
     <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
@@ -119,7 +119,7 @@
     <label>trapraise</label>
     <description>Summons three hidden psychic traps in open nearby cells. Each deals 24 stab damage to the first hostile stepping on it. Lasts 2 days.</description>
     <level>2</level>
-    <iconPath>UI/Abilities/WordOfJoy</iconPath>
+    <iconPath>PCL10/Abilities/PCL10_Trapraise</iconPath>
     <hostile>true</hostile>
     <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
@@ -138,7 +138,7 @@
     <label>stun</label>
     <description>Stuns an enemy for 180 ticks (three seconds).</description>
     <level>2</level>
-    <iconPath>UI/Abilities/WordOfJoy</iconPath>
+    <iconPath>PCL10/Abilities/PCL10_Stun</iconPath>
     <hostile>true</hostile>
     <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
@@ -157,7 +157,7 @@
     <label>fire shield</label>
     <description>Blocks burn damage and increases tolerance for extreme heat for 24 hours.</description>
     <level>3</level>
-    <iconPath>UI/Abilities/WordOfJoy</iconPath>
+    <iconPath>PCL10/Abilities/PCL10_FireShield</iconPath>
     <hostile>false</hostile>
     <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
@@ -176,7 +176,7 @@
     <label>kinetic shield I</label>
     <description>Absorbs up to 80 damage points from violent attacks, lasting at most 12 hours.</description>
     <level>3</level>
-    <iconPath>UI/Abilities/WordOfJoy</iconPath>
+    <iconPath>PCL10/Abilities/PCL10_KineticShieldI</iconPath>
     <hostile>false</hostile>
     <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
@@ -195,7 +195,7 @@
     <label>frostbite</label>
     <description>Strikes an enemy with 30 frostbite damage, falling back to cutting damage when frostbite is unavailable.</description>
     <level>3</level>
-    <iconPath>UI/Abilities/WordOfJoy</iconPath>
+    <iconPath>PCL10/Abilities/PCL10_Frostbite</iconPath>
     <hostile>true</hostile>
     <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
@@ -214,7 +214,7 @@
     <label>thermal shock</label>
     <description>Inflicts 35 direct burn damage in a sudden thermal shock.</description>
     <level>3</level>
-    <iconPath>UI/Abilities/WordOfJoy</iconPath>
+    <iconPath>PCL10/Abilities/PCL10_ThermalShock</iconPath>
     <hostile>true</hostile>
     <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
@@ -233,7 +233,7 @@
     <label>mass burden</label>
     <description>Slows enemies within 5 cells by 50% for two hours.</description>
     <level>3</level>
-    <iconPath>UI/Abilities/WordOfJoy</iconPath>
+    <iconPath>PCL10/Abilities/PCL10_MassBurden</iconPath>
     <hostile>true</hostile>
     <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
@@ -252,7 +252,7 @@
     <label>stun pulse</label>
     <description>Stuns enemies in a 4-cell radius for 180 ticks.</description>
     <level>3</level>
-    <iconPath>UI/Abilities/WordOfJoy</iconPath>
+    <iconPath>PCL10/Abilities/PCL10_StunPulse</iconPath>
     <hostile>true</hostile>
     <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
@@ -271,7 +271,7 @@
     <label>comfort shield</label>
     <description>Raises tolerance to heat by 50 °C and to cold by 50 °C for 24 hours.</description>
     <level>3</level>
-    <iconPath>UI/Abilities/WordOfJoy</iconPath>
+    <iconPath>PCL10/Abilities/PCL10_ComfortShield</iconPath>
     <hostile>false</hostile>
     <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
@@ -290,7 +290,7 @@
     <label>fate weaving: group</label>
     <description>Each allied pawn in a 6-cell radius independently avoids its next violent enemy hit for up to 12 hours.</description>
     <level>4</level>
-    <iconPath>UI/Abilities/WordOfJoy</iconPath>
+    <iconPath>PCL10/Abilities/PCL10_FateWeavingGroup</iconPath>
     <hostile>false</hostile>
     <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
@@ -309,7 +309,7 @@
     <label>orbital dart</label>
     <description>Calls down psychic orbital debris, inflicting 55 blast damage to enemies within 3 cells.</description>
     <level>4</level>
-    <iconPath>UI/Abilities/WordOfJoy</iconPath>
+    <iconPath>PCL10/Abilities/PCL10_Dart</iconPath>
     <hostile>true</hostile>
     <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
@@ -328,7 +328,7 @@
     <label>armor break</label>
     <description>Reduces a target's sharp, blunt and heat armor ratings by 50% for 6 hours; damages worn armor by 20 HP.</description>
     <level>4</level>
-    <iconPath>UI/Abilities/WordOfJoy</iconPath>
+    <iconPath>PCL10/Abilities/PCL10_ArmorBreak</iconPath>
     <hostile>true</hostile>
     <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
@@ -347,7 +347,7 @@
     <label>skipscreen</label>
     <description>Creates a stationary 6-cell interceptor for 12 hours, destroying hostile projectiles crossing its area.</description>
     <level>4</level>
-    <iconPath>UI/Abilities/WordOfJoy</iconPath>
+    <iconPath>PCL10/Abilities/PCL10_Skipscreen</iconPath>
     <hostile>true</hostile>
     <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
@@ -366,7 +366,7 @@
     <label>mass stun</label>
     <description>Stuns enemies within 8 cells for 360 ticks (six seconds).</description>
     <level>4</level>
-    <iconPath>UI/Abilities/WordOfJoy</iconPath>
+    <iconPath>PCL10/Abilities/PCL10_MassStun</iconPath>
     <hostile>true</hostile>
     <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
@@ -385,7 +385,7 @@
     <label>strip</label>
     <description>Psychically forces an enemy to drop its worn clothing and armor at its feet.</description>
     <level>4</level>
-    <iconPath>UI/Abilities/WordOfJoy</iconPath>
+    <iconPath>PCL10/Abilities/PCL10_Strip</iconPath>
     <hostile>true</hostile>
     <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
@@ -404,7 +404,7 @@
     <label>potential unleashed</label>
     <description>For 6 hours: +40% melee damage, +25% attack tempo, +50% carrying strength and half normal pain; leaves exhaustion afterward (exhaustion pending).</description>
     <level>5</level>
-    <iconPath>UI/Abilities/WordOfJoy</iconPath>
+    <iconPath>PCL10/Abilities/PCL10_PotentialUnleashed</iconPath>
     <hostile>false</hostile>
     <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
@@ -423,7 +423,7 @@
     <label>execute</label>
     <description>Crushes an enemy at short range for 75 damage. Heavily armored enemies can resist.</description>
     <level>5</level>
-    <iconPath>UI/Abilities/WordOfJoy</iconPath>
+    <iconPath>PCL10/Abilities/PCL10_Execute</iconPath>
     <hostile>true</hostile>
     <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
@@ -442,7 +442,7 @@
     <label>psychic feedback</label>
     <description>Inflicts 27 damage multiplied by the target's psychic sensitivity, capped at 108.</description>
     <level>5</level>
-    <iconPath>UI/Abilities/WordOfJoy</iconPath>
+    <iconPath>PCL10/Abilities/PCL10_PsychicFeedback</iconPath>
     <hostile>true</hostile>
     <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
@@ -461,7 +461,7 @@
     <label>jitterskip</label>
     <description>For 12 hours, automatically skips away from incoming violent strikes when a free adjacent cell exists. Consumes 1.5% psyfocus per dodge.</description>
     <level>5</level>
-    <iconPath>UI/Abilities/WordOfJoy</iconPath>
+    <iconPath>PCL10/Abilities/PCL10_Jitterskip</iconPath>
     <hostile>false</hostile>
     <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
@@ -480,7 +480,7 @@
     <label>firestorm</label>
     <description>Scorches enemies in an 8-cell area for 55 burn damage and starts widespread fires.</description>
     <level>6</level>
-    <iconPath>UI/Abilities/WordOfJoy</iconPath>
+    <iconPath>PCL10/Abilities/PCL10_Firestorm</iconPath>
     <hostile>true</hostile>
     <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
@@ -499,7 +499,7 @@
     <label>mass reflect</label>
     <description>Redirects currently flying hostile projectiles within 9 cells toward their original launchers.</description>
     <level>6</level>
-    <iconPath>UI/Abilities/WordOfJoy</iconPath>
+    <iconPath>PCL10/Abilities/PCL10_MassReflect</iconPath>
     <hostile>true</hostile>
     <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
@@ -518,7 +518,7 @@
     <label>despair pulse</label>
     <description>Inflicts -35 mood on enemies in a 10-cell area for six hours.</description>
     <level>7</level>
-    <iconPath>UI/Abilities/WordOfJoy</iconPath>
+    <iconPath>PCL10/Abilities/PCL10_DespairPulse</iconPath>
     <hostile>true</hostile>
     <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
@@ -537,7 +537,7 @@
     <label>psychic barrier</label>
     <description>Blocks direct psychic-tagged damage for 12 hours. Non-damage mental attacks from other mods need separate compatibility.</description>
     <level>8</level>
-    <iconPath>UI/Abilities/WordOfJoy</iconPath>
+    <iconPath>PCL10/Abilities/PCL10_PsychicBarrier</iconPath>
     <hostile>false</hostile>
     <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
@@ -556,7 +556,7 @@
     <label>kinetic shield II</label>
     <description>Absorbs up to 400 violent damage points, lasting up to 24 hours.</description>
     <level>8</level>
-    <iconPath>UI/Abilities/WordOfJoy</iconPath>
+    <iconPath>PCL10/Abilities/PCL10_KineticShieldII</iconPath>
     <hostile>false</hostile>
     <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
@@ -575,7 +575,7 @@
     <label>ranged execution</label>
     <description>Deals 160 crushing damage to one enemy at very long range. Armor still applies.</description>
     <level>9</level>
-    <iconPath>UI/Abilities/WordOfJoy</iconPath>
+    <iconPath>PCL10/Abilities/PCL10_ExecutionRange</iconPath>
     <hostile>true</hostile>
     <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
@@ -594,7 +594,7 @@
     <label>archofire beam</label>
     <description>Burns through enemies and structures along a straight beam, dealing up to 100 burn damage per target and igniting the path.</description>
     <level>9</level>
-    <iconPath>UI/Abilities/WordOfJoy</iconPath>
+    <iconPath>PCL10/Abilities/PCL10_ArchofireBeam</iconPath>
     <hostile>true</hostile>
     <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
