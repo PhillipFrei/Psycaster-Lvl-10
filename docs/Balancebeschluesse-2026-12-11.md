@@ -1,7 +1,7 @@
 # Balanceentscheidungen und offene Punkte – 11.12.2026
 
 **Stand:** Planungsbeschlüsse zur überarbeiteten Datei `Psycaster LEVEL 10.docx`.
-**Wichtig:** Die **fünf Streichungen und fünf Levelwechsel** sind seit dem aktuellen Katalogschritt in GitHub-Spieldefinitionen umgesetzt; Gravity Pulse bleibt bei Radius 10 und 60 % Psyfokus. **Level 1–5 sind inzwischen bei allen 45 Psycasts kostenseitig umgesetzt** (Psyfokus, Neuralhitze, explizite Abklingzeit). Die individuellen Kosten-/Hitze-/Abklingzeitkorrekturen für Level 6–10 und die geänderten Effekte (insbesondere Execute und Transzendente Kausalität) stehen noch aus. Details: [AP8.1 Level-1-Balance](AP8-Balance-Level-1.md), [AP8.2 Level-2-Balance](AP8-Balance-Level-2.md), [AP8.3 Level-3-Balance](AP8-Balance-Level-3.md), [AP8.4 Level-4-Balance](AP8-Balance-Level-4.md) und [AP8.5 Level-5-Balance](AP8-Balance-Level-5.md). Der Mod-Build enthält **82 aktive Psycasts** und die bisherigen AP6d-Gizmos für diese 82. Siehe [aktueller Katalog](Faehigkeitenkatalog-82.md).
+**Wichtig:** Die **fünf Streichungen und fünf Levelwechsel** sind seit dem aktuellen Katalogschritt in GitHub-Spieldefinitionen umgesetzt; Gravity Pulse bleibt bei Radius 10 und 60 % Psyfokus. **Level 1–6 sind inzwischen bei allen 56 Psycasts kostenseitig umgesetzt** (Psyfokus, Neuralhitze, explizite Abklingzeit). Die individuellen Kosten-/Hitze-/Abklingzeitkorrekturen für Level 7–10 und die geänderten Effekte (insbesondere Execute, Feuersturm und Transzendente Kausalität) stehen noch aus. Details: [AP8.1 Level-1-Balance](AP8-Balance-Level-1.md), [AP8.2 Level-2-Balance](AP8-Balance-Level-2.md), [AP8.3 Level-3-Balance](AP8-Balance-Level-3.md), [AP8.4 Level-4-Balance](AP8-Balance-Level-4.md), [AP8.5 Level-5-Balance](AP8-Balance-Level-5.md) und [AP8.6 Level-6-Balance](AP8-Balance-Level-6.md). Der Mod-Build enthält **82 aktive Psycasts** und die bisherigen AP6d-Gizmos für diese 82. Siehe [aktueller Katalog](Faehigkeitenkatalog-82.md).
 
 ## Allgemeine Kosten- und Abklingzeitregeln
 
@@ -20,7 +20,7 @@
 
 Alle Psycasts: Mindestabklingzeit 1 Spielstunde = 2500 Ticks. Mächtige Effekte dürfen längere Sperren haben. Noch offene individuelle Werte sind nicht entschieden.
 
-**Balancepräferenz:** Psyfokus möglichst im unteren Bereich der jeweiligen Levelspanne. Die neue Neuralhitze-Staffelung ist gegenüber dem vorherigen Vorschlag ungefähr halbiert und auf praktikable Werte gerundet. **Level 1 bleibt bewusst bei den zuvor beschlossenen 10–20 Neuralhitze.** **Level 10 endet bei 80–100.** Dies sind *Kostenkorridore*, für die 45 Psycasts der Level 1–5 umgesetzt; die übrigen 37 Fähigkeiten werden Level für Level angepasst.
+**Balancepräferenz:** Psyfokus möglichst im unteren Bereich der jeweiligen Levelspanne. Die neue Neuralhitze-Staffelung ist gegenüber dem vorherigen Vorschlag ungefähr halbiert und auf praktikable Werte gerundet. **Level 1 bleibt bewusst bei den zuvor beschlossenen 10–20 Neuralhitze.** **Level 10 endet bei 80–100.** Dies sind *Kostenkorridore*, für die 56 Psycasts der Level 1–6 umgesetzt; die übrigen 26 Fähigkeiten werden Level für Level angepasst.
 
 **Neuralhitze-Kapazität:** Eine ursprünglich diskutierte Verdoppelung der `PsychicEntropyMax`-Kapazität ist für diesen Vorschlag nicht mehr erforderlich: Die bisherige Größenordnung bei normaler Sensitivität ist etwa 80 auf Psylink 6 und 120 auf Psylink 10; die neuen Obergrenzen von 50 bzw. 100 liegen darunter. Ein bereits gefüllter Hitze-Balken kann den Cast dennoch verhindern. Kapazität und Erholungsrate bleiben vorerst **unverändert**, Spieltests folgen.
 
@@ -77,7 +77,7 @@ Externe Nachschlagequellen: https://rimworldwiki.com/wiki/Armor_-_Heat , https:/
 
 ## Nächste Aufgaben
 
-1. **Level 1–5 (Kosten, Hitze, Abklingzeit): erledigt.** Als nächstes Level 6–10 bei den Kosten festlegen; Effekte/Wirksamkeit separat finalisieren.
+1. **Level 1–6 (Kosten, Hitze, Abklingzeit): erledigt.** Als nächstes Level 7–10 bei den Kosten festlegen; Effekte/Wirksamkeit separat finalisieren.
 2. Balanceausnahmen nicht blind einkürzen: Stattdessen Wirkung, Kosten, Hitze, Cooldown und Level gemeinsam abstimmen.
 3. Gameplay-Code: Causality vom tödlichen Treffer auf garantierten ersten Treffer für alle Verbündeten umstellen, einschließlich save/load-sicherer Schutzladungen. Die entfernte Gruppenfähigkeit sauber aus dem Katalog nehmen.
 4. **Katalogbereinigung abgeschlossen:** fünf AbilityDefs entfernt und fünf Levelzuordnungen geändert. **Weiter offen:** individuelle Kosten-/Hitze-/Cooldown-Anpassungen, einschließlich Gravity Pulse Neuralhitze 80 auf Level-8-Spanne 50–75.
