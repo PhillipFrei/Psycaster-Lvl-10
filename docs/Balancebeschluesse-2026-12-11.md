@@ -8,21 +8,21 @@
 | Level | Psyfokus (%-Punkte) | Neuralhitze |
 | ---: | ---: | ---: |
 | 1 | 5–10 | 10–20 |
-| 2 | 7–14 | 15–30 |
-| 3 | 10–18 | 25–45 |
-| 4 | 12–24 | 35–60 |
-| 5 | 15–30 | 50–80 |
-| 6 | 20–45 | 65–100 |
-| 7 | 25–50 | 80–125 |
-| 8 | 30–60 | 100–150 |
-| 9 | 40–70 | 125–175 |
-| 10 | 60–80 | 150–200 |
+| 2 | 7–14 | 10–20 |
+| 3 | 10–18 | 15–25 |
+| 4 | 12–24 | 20–30 |
+| 5 | 15–30 | 25–40 |
+| 6 | 20–45 | 35–50 |
+| 7 | 25–50 | 40–65 |
+| 8 | 30–60 | 50–75 |
+| 9 | 40–70 | 65–90 |
+| 10 | 60–80 | 80–100 |
 
 Alle Psycasts: Mindestabklingzeit 1 Spielstunde = 2500 Ticks. Mächtige Effekte dürfen längere Sperren haben. Noch offene individuelle Werte sind nicht entschieden.
 
-**Neue Balancepräferenz:** Die einzelnen Psycasts werden im Regelfall im **unteren Bereich des Psyfokus-Korridors** bepreist. Die höhere Neuralhitze der höheren Level ist ausdrücklich gewünscht. Die Tabelle ist die **neue vorgeschlagene** Staffelung: Level 6 reicht ungefähr bis 100 Hitze, Level 10 ungefähr bis 200.
+**Balancepräferenz:** Psyfokus möglichst im unteren Bereich der jeweiligen Levelspanne. Die neue Neuralhitze-Staffelung ist gegenüber dem vorherigen Vorschlag ungefähr halbiert und auf praktikable Werte gerundet. **Level 1 bleibt bewusst bei den zuvor beschlossenen 10–20 Neuralhitze.** **Level 10 endet bei 80–100.** Dies sind *Kostenkorridore*, noch keine in allen 82/87 Spieldefinitionen angewendeten Einzelwerte.
 
-**Technisch zwingend zu berücksichtigen:** Die bisherige Neuralhitze-Kapazität eines Pawns mit 100 % psychischer Sensitivität beträgt etwa 80 bei Psylink 6 und 120 bei Psylink 10 (mit den aktuellen Mod-Stufen 7–10). Ohne passende Erhöhung des `PsychicEntropyMax` würden 100 Hitze auf Level 6 bzw. 200 auf Level 10 bei normalem Heat-Limit die Fähigkeit nicht regulär erlauben. Die Kapazitäts-Skalierung und ggf. Hitzeerholungsrate müssen **vor Umsetzung der hohen Einzelwerte** separat festgelegt und im Spiel geprüft werden. Keine automatische Anhebung der Kapazität ohne explizite Entscheidung.
+**Neuralhitze-Kapazität:** Eine ursprünglich diskutierte Verdoppelung der `PsychicEntropyMax`-Kapazität ist für diesen Vorschlag nicht mehr erforderlich: Die bisherige Größenordnung bei normaler Sensitivität ist etwa 80 auf Psylink 6 und 120 auf Psylink 10; die neuen Obergrenzen von 50 bzw. 100 liegen darunter. Ein bereits gefüllter Hitze-Balken kann den Cast dennoch verhindern. Kapazität und Erholungsrate bleiben vorerst **unverändert**, Spieltests folgen.
 
 ## Festgehaltene Beschlüsse
 
@@ -37,7 +37,7 @@ Alle Psycasts: Mindestabklingzeit 1 Spielstunde = 2500 Ticks. Mächtige Effekte 
 - **Feuersturm Level 6 bleibt** und soll sehr hohen echten `Burn`-Schaden mit Hitzerüstung als Konter verursachen, zusätzlich zu tatsächlichen Bränden.
 - **Verzweiflungswelle Level 7 bleibt**.
 - **Unmake wandert Level 10 → Level 7**.
-- **Gravity Pulse Level 8 bleibt**: **10 Felder Radius statt 14**, **60 % Psyfokus statt 62 %**, Neuralhitze derzeit **80** und Cooldown **12 Spielstunden** unverändert. Wirkungsänderung an der Anchor-Definition und Psyfokus in GitHub umgesetzt. Der 8er-Hitzewert wird erst im Rahmen der neuen Hitze-/Kapazitäts-Balance geprüft.
+- **Gravity Pulse Level 8 bleibt**: **10 Felder Radius statt 14**, **60 % Psyfokus statt 62 %**, Neuralhitze derzeit **80** und Cooldown **12 Spielstunden** unverändert. Wirkungsänderung an der Anchor-Definition und Psyfokus in GitHub umgesetzt. Seine aktuellen 80 Neuralhitze liegen **5 über dem neuen Level-8-Korridor von 50–75** und müssen bei der individuellen Hitzeprüfung noch angepasst werden.
 - **Transzendente Kausalität Level 10** übernimmt die *Funktion von Gruppen-Schicksalsweben*: Jeder verbündete Pawn im Gebiet verhindert seinen nächsten feindlichen Treffer, nicht nur einen potenziell tödlichen Treffer. Bis zur Einzelentscheidung Radius 8 und Dauer 1 Tag aus der aktuellen Version als naheliegende Bestandswerte notiert, aber nicht zusätzlich ausdrücklich entschieden.
 
 ### Bereits aus `Psycaster LEVEL 10.docx` vorgemerkte Änderungen
@@ -55,15 +55,15 @@ Alle Psycasts: Mindestabklingzeit 1 Spielstunde = 2500 Ticks. Mächtige Effekte 
 - Zielbewegung bis 5 Felder näher zum Zentrum pro Welle (Platz erforderlich).
 - Sehr hohe armor penetration: `new DamageInfo(def, Props.damage, 10f,...)`.
 - **60 % Psyfokus**, derzeit **80 Neuralhitze**, 30.000 Ticks (= 12 Spielstunden) Abklingzeit.
-- Die Neuralhitze liegt unter dem *vorgeschlagenen neuen* Level-8-Korridor von 100–150 und wird nach Anpassung der Kapazität gesondert behandelt.
+- Die Neuralhitze **80** liegt **5 über dem aktuellen vorgeschlagenen Level-8-Korridor von 50–75**. Die Nutzerentscheidung betraf bislang ausdrücklich nur Radius und Psyfokus; die endgültige Hitzeanpassung ist noch offen.
 
 **Firestorm** (aus `PCL10_AP3Abilities.xml`, `PCL10_AP3Combat.cs`):
 - Bisher Radius 8, `Burn`-Schaden 55 gegen feindliche Pawns, zusätzliche Feuer auf etwa 40 % der Zellen im Gebiet.
 - Bisher `DamageInfo(..., 0.3f, ...)` = 30 Prozentpunkte Armor Penetration; über `ArmorRating_Heat` abwehrbar.
-- Bisher 56 % Psyfokus, 70 Neuralhitze, 10.000 Ticks Abklingzeit; nach dem neuen Level-6-Korridor überschreitet der Psyfokus die Obergrenze von 45 %, die Hitze liegt innerhalb 65–100.
+- Bisher 56 % Psyfokus, 70 Neuralhitze, 10.000 Ticks Abklingzeit; nach dem neuen Level-6-Korridor überschreitet der Psyfokus die Obergrenze von 45 % und die Neuralhitze die Obergrenze von 50.
 
 **Vorgeschlagene, noch nicht bestätigte Firestorm-Einzelwerte (an neuen Kostenrahmen angepasst):**
-100 `Burn`-Grundschaden; Radius 8; Rüstungsdurchschlag 10 % statt 30 %, ungefähr 40 % feuererzeugende Zellen; Psyfokus **40 %**, Neuralhitze **90**, Abklingzeit 24 Spielstunden. Diese Zahlen sind ein Diskussionsvorschlag, nicht beschlossen oder im Code umgesetzt. Hitzerüstung bleibt als Gegenmaßnahme erhalten. Das dauerhafte Feuer selbst kann allerdings auch andere Pawns und Gebäude betreffen.
+100 `Burn`-Grundschaden; Radius 8; Rüstungsdurchschlag 10 % statt 30 %, ungefähr 40 % feuererzeugende Zellen; Psyfokus **40 %**, Neuralhitze **45**, Abklingzeit 24 Spielstunden. Diese Zahlen sind ein Diskussionsvorschlag, nicht beschlossen oder im Code umgesetzt. Hitzerüstung bleibt als Gegenmaßnahme erhalten. Das dauerhafte Feuer selbst kann allerdings auch andere Pawns und Gebäude betreffen.
 
 ## Technische Trennung der Hitze-Systeme
 
@@ -80,6 +80,6 @@ Externe Nachschlagequellen: https://rimworldwiki.com/wiki/Armor_-_Heat , https:/
 1. Die konkreten Wirkungs- und Kostenwerte levelweise finalisieren.
 2. Balanceausnahmen nicht blind einkürzen: Stattdessen Wirkung, Kosten, Hitze, Cooldown und Level gemeinsam abstimmen.
 3. Gameplay-Code: Causality vom tödlichen Treffer auf garantierten ersten Treffer für alle Verbündeten umstellen, einschließlich save/load-sicherer Schutzladungen. Die entfernte Gruppenfähigkeit sauber aus dem Katalog nehmen.
-4. Timeshunt/Unmake und vorherige Levelwechsel, Entfernen, Kostenschwellen umsetzen.
+4. Timeshunt/Unmake und vorherige Levelwechsel, Entfernen, Kostenschwellen umsetzen; Gravity Pulse Neuralhitze 80 auf Level-8-Spanne 50–75 prüfen.
 5. Tests/Generatoren von bisher exakt 87 Icons und Fähigkeiten auf die neue Anzahl **82** umstellen, wenn Katalog fixiert ist; außerdem neue Stilicons je Level generieren.
 6. Im echten RimWorld 1.7 prüfen; GitHub-CI ersetzt keine Spieltests.
