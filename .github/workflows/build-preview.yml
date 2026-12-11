@@ -98,3 +98,12 @@ jobs:
           name: Psycaster-Lvl-10-RW1.7-preview
           path: Psycaster-Lvl-10-RW1.7-preview.zip
           if-no-files-found: error
+
+      - name: Archive repository source for reproducible handoff
+        run: git archive --format=zip --output=Psycaster-Lvl-10-GitHub-Source.zip HEAD
+      - name: Save source snapshot for project handoff
+        uses: actions/upload-artifact@v4
+        with:
+          name: Psycaster-Lvl-10-GitHub-Source
+          path: Psycaster-Lvl-10-GitHub-Source.zip
+          if-no-files-found: error
