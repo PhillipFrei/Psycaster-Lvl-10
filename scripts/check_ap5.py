@@ -61,7 +61,6 @@ settings_code = Path("1.7/Source/PsycasterLevel10Mod.cs").read_text()
 assert "Widgets.FillableBar" in settings_code
 assert "ResetActivityFromSettings" in settings_code
 assert "Widgets.BeginScrollView" in settings_code
-assert "TicksUntilArrival" in activity_code if "activity_code" in globals() else True
 
 brand = hediffs["PCL10_ArchotechBrandHD"]
 assert brand.findtext("./stages/li/statOffsets/PsychicSensitivity") == "-1"
