@@ -510,8 +510,8 @@
     <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
     <disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
-    <cooldownTicksRange>9000</cooldownTicksRange>
-    <statBases><Ability_EntropyGain>60</Ability_EntropyGain><Ability_PsyfocusCost>0.45</Ability_PsyfocusCost></statBases>
+    <cooldownTicksRange>15000</cooldownTicksRange>
+    <statBases><Ability_EntropyGain>42</Ability_EntropyGain><Ability_PsyfocusCost>0.27</Ability_PsyfocusCost></statBases>
     <verbProperties><warmupTime>0.65</warmupTime><range>30</range><targetParams><canTargetSelf>false</canTargetSelf><canTargetPawns>false</canTargetPawns><canTargetLocations>true</canTargetLocations></targetParams></verbProperties>
     <comps>
       <li Class="PsycasterLevel10.CompProperties_AP3Combat"><mode>despairArea</mode><radius>10</radius><thought>PCL10_DespairPulseThought</thought></li>
