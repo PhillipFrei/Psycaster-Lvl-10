@@ -9,6 +9,8 @@ textures, fonts, icon packs, or external image downloads are used.
 Usage: python3 scripts/generate_gizmos.py
 Requires Pillow (installed by GitHub Actions before packaging).
 """
+raise SystemExit("Disabled: approved AP9 images are immutable. Run scripts/check_ap10.py instead.")
+
 from collections import Counter
 from pathlib import Path
 import math

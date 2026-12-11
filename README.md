@@ -1,3 +1,11 @@
+## AP10 — handelbare Psytrainer und freigegebene AP9-Gizmos
+
+Alle 85 eigenen Psycasts besitzen automatisch erzeugte Psytrainer. Marktwerte Level 1–10: 1.000 / 2.000 / 3.500 / 5.000 / 7.500 / 10.000 / 15.000 / 20.000 / 30.000 / 50.000 Silber. Tatsächliche Handelspreise hängen von Handelsmodifikatoren ab. Exotische Händler, Outlander-/imperiale Siedlungen, imperiale Karawanen und die fünf Vanilla-Orbitalhändler erhalten 1–3 verschiedene eigene Psytrainer pro neuem Sortiment; höhere Level sind seltener. Keine Herstellung. Vanilla-Preise und kostenlose Fähigkeitswahl bleiben unverändert.
+
+Alle 85 PNGs stammen byteidentisch aus AP9; der frühere Bildgenerator ist deaktiviert. Details und offene Spieltests: [AP10-Prüfung](docs/AP10-Psytrainer.md). Ein erfolgreicher Build ersetzt keinen Ingame-Test.
+
+---
+
 # Psycaster Level 1–10 – RimWorld 1.7
 
 Eigenständiges Psycaster-Projekt mit frei wählbaren Psycasts, Archotech-Neuroformern, 10 Psylink-Leveln und später einem Archotech-Splinter-Boss.

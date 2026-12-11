@@ -1,0 +1,6 @@
+1.7/Source/obj/
+1.7/Source/bin/
+1.7/Assemblies/
+dist/
+*.zip
+__pycache__/

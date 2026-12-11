@@ -1,4 +1,4 @@
-name: Build RimWorld 1.7 AP1–AP6 internal test
+name: Build RimWorld 1.7 AP10
 on:
   push:
     branches: [main]
@@ -24,12 +24,8 @@ jobs:
           dotnet-version: 10.0.x
       - name: Validate icon roster, German labels and ten level colours (metadata only)
         run: python3 scripts/check_gizmo_metadata.py
-      - name: Generate 85 distinct low-detail ability PNG icons
-        run: |
-          python3 -m venv .iconenv
-          .iconenv/bin/python -m pip install --disable-pip-version-check Pillow==11.3.0
-          .iconenv/bin/python scripts/generate_gizmos.py
-          rm -rf .iconenv
+      - name: Verify approved AP9 images and AP10 psytrainer contracts
+        run: python3 scripts/check_ap10.py
       - name: Validate XML
         run: |
           python3 - <<'PY'
