@@ -21,7 +21,7 @@ LEVEL_BANDS = {
     9: (40, 70, 65, 90),
     10: (60, 80, 80, 100),
 }
-FINALIZED_LEVELS = {1}
+FINALIZED_LEVELS = {1, 2}
 MIN_COOLDOWN_TICKS = 2500  # 1 in-game hour
 LEVEL_ONE_EXPECTED = {
     "PCL10_ColdOrb": (7, 10, 6000),
@@ -33,6 +33,17 @@ LEVEL_ONE_EXPECTED = {
     "PCL10_Ignite": (5, 10, 2500),
     "PCL10_Despair": (7, 12, 5000),
     "PCL10_SpeedI": (5, 10, 5000),
+}
+LEVEL_TWO_EXPECTED = {
+    "PCL10_PsychicCalm": (8, 12, 5000),
+    "PCL10_InduceRain": (12, 18, 60000),
+    "PCL10_Extinguish": (7, 10, 2500),
+    "PCL10_FlameShot": (9, 15, 2500),
+    "PCL10_Chemfuelskip": (9, 15, 5000),
+    "PCL10_Distortion": (12, 18, 10000),
+    "PCL10_Trapraise": (12, 20, 15000),
+    "PCL10_Stun": (7, 10, 2500),
+    "PCL10_Guidance": (8, 12, 60000),
 }
 abilities = {}
 counts = Counter()
@@ -55,6 +66,7 @@ assert len(abilities) == 82, ("Expected 82 active psycasts", len(abilities))
 assert counts == Counter({1: 9, 2: 9, 3: 10, 4: 8, 5: 9, 6: 11,
                           7: 9, 8: 8, 9: 6, 10: 3}), counts
 assert {n for n, (level, _, _, _) in abilities.items() if level == 1} == set(LEVEL_ONE_EXPECTED)
+assert {n for n, (level, _, _, _) in abilities.items() if level == 2} == set(LEVEL_TWO_EXPECTED)
 
 warnings = []
 for name, (level, focus, heat, cooldown) in abilities.items():
@@ -70,12 +82,13 @@ for name, (level, focus, heat, cooldown) in abilities.items():
         assert not issues, f"Finalized L{level} psycast {name}: {'; '.join(issues)}"
     elif issues:
         warnings.append((level, name, issues))
-for name, (pf, heat, cooldown) in LEVEL_ONE_EXPECTED.items():
-    level, actual_pf, actual_heat, actual_cd = abilities[name]
-    assert level == 1
-    assert abs(actual_pf - pf) < 1e-7 and actual_heat == heat and actual_cd == cooldown, (
-        name, (actual_pf, actual_heat, actual_cd), (pf, heat, cooldown)
-    )
+for checked_level, expected in ((1, LEVEL_ONE_EXPECTED), (2, LEVEL_TWO_EXPECTED)):
+    for name, (pf, heat, cooldown) in expected.items():
+        level, actual_pf, actual_heat, actual_cd = abilities[name]
+        assert level == checked_level
+        assert abs(actual_pf - pf) < 1e-7 and actual_heat == heat and actual_cd == cooldown, (
+            name, (actual_pf, actual_heat, actual_cd), (pf, heat, cooldown)
+        )
 
 print(f"Balanced levels {sorted(FINALIZED_LEVELS)}: "
       f"{sum(counts[l] for l in FINALIZED_LEVELS)} psycasts validated.")
