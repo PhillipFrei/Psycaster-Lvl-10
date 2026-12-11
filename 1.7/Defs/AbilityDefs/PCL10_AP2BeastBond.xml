@@ -9,7 +9,7 @@
     <hostile>false</hostile>
     <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
     <cooldownTicksRange>60000</cooldownTicksRange>
-    <statBases><Ability_EntropyGain>20</Ability_EntropyGain><Ability_PsyfocusCost>0.20</Ability_PsyfocusCost></statBases>
+    <statBases><Ability_EntropyGain>35</Ability_EntropyGain><Ability_PsyfocusCost>0.22</Ability_PsyfocusCost></statBases>
     <verbProperties><warmupTime>0.75</warmupTime><range>24</range><targetParams><canTargetAnimals>true</canTargetAnimals><canTargetSelf>false</canTargetSelf></targetParams></verbProperties>
     <comps>
       <li Class="PsycasterLevel10.CompProperties_AP2BeastBond"/>
