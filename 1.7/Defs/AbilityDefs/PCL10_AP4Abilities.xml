@@ -325,14 +325,14 @@
 
   <AbilityDef ParentName="PsycastBase">
     <defName>PCL10_GravityPulse</defName><label>gravity pulse</label>
-    <description>Draws enemies up to fourteen tiles towards the target through three gravitational pulses dealing 30 damage each, high armor penetration, and 180 ticks stun.</description>
+    <description>Draws enemies up to ten tiles towards the target through three gravitational pulses dealing 30 damage each, high armor penetration, and 180 ticks stun.</description>
     <level>8</level><iconPath>PCL10/Abilities/PCL10_GravityPulse</iconPath>
     <hostile>true</hostile>
     <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
     <disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
     <cooldownTicksRange>30000</cooldownTicksRange>
-    <statBases><Ability_EntropyGain>80</Ability_EntropyGain><Ability_PsyfocusCost>0.62</Ability_PsyfocusCost></statBases>
+    <statBases><Ability_EntropyGain>80</Ability_EntropyGain><Ability_PsyfocusCost>0.60</Ability_PsyfocusCost></statBases>
     <verbProperties><warmupTime>0.75</warmupTime><range>40</range><targetParams><canTargetSelf>false</canTargetSelf><canTargetPawns>false</canTargetPawns><canTargetLocations>true</canTargetLocations></targetParams></verbProperties>
     <comps>
       <li Class="PsycasterLevel10.CompProperties_AP4Effect">
