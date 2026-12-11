@@ -21,7 +21,7 @@ LEVEL_BANDS = {
     9: (40, 70, 65, 90),
     10: (60, 80, 80, 100),
 }
-FINALIZED_LEVELS = {1, 2}
+FINALIZED_LEVELS = {1, 2, 3}
 MIN_COOLDOWN_TICKS = 2500  # 1 in-game hour
 LEVEL_ONE_EXPECTED = {
     "PCL10_ColdOrb": (7, 10, 6000),
@@ -45,6 +45,18 @@ LEVEL_TWO_EXPECTED = {
     "PCL10_Stun": (7, 10, 2500),
     "PCL10_Guidance": (8, 12, 60000),
 }
+LEVEL_THREE_EXPECTED = {
+    "PCL10_SpeedII": (12, 18, 10000),
+    "PCL10_EntropicMend": (12, 18, 10000),
+    "PCL10_FireShield": (14, 22, 60000),
+    "PCL10_KineticShieldI": (16, 24, 30000),
+    "PCL10_Frostbite": (12, 19, 5000),
+    "PCL10_ThermalShock": (13, 20, 5000),
+    "PCL10_MassBurden": (15, 23, 15000),
+    "PCL10_StunPulse": (16, 25, 10000),
+    "PCL10_ComfortShield": (11, 16, 30000),
+    "PCL10_WorkFocusI": (11, 17, 60000),
+}
 abilities = {}
 counts = Counter()
 for file in sorted(ROOT.glob("*.xml")):
@@ -67,6 +79,7 @@ assert counts == Counter({1: 9, 2: 9, 3: 10, 4: 8, 5: 9, 6: 11,
                           7: 9, 8: 8, 9: 6, 10: 3}), counts
 assert {n for n, (level, _, _, _) in abilities.items() if level == 1} == set(LEVEL_ONE_EXPECTED)
 assert {n for n, (level, _, _, _) in abilities.items() if level == 2} == set(LEVEL_TWO_EXPECTED)
+assert {n for n, (level, _, _, _) in abilities.items() if level == 3} == set(LEVEL_THREE_EXPECTED)
 
 warnings = []
 for name, (level, focus, heat, cooldown) in abilities.items():
@@ -82,7 +95,7 @@ for name, (level, focus, heat, cooldown) in abilities.items():
         assert not issues, f"Finalized L{level} psycast {name}: {'; '.join(issues)}"
     elif issues:
         warnings.append((level, name, issues))
-for checked_level, expected in ((1, LEVEL_ONE_EXPECTED), (2, LEVEL_TWO_EXPECTED)):
+for checked_level, expected in ((1, LEVEL_ONE_EXPECTED), (2, LEVEL_TWO_EXPECTED), (3, LEVEL_THREE_EXPECTED)):
     for name, (pf, heat, cooldown) in expected.items():
         level, actual_pf, actual_heat, actual_cd = abilities[name]
         assert level == checked_level
