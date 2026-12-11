@@ -4,9 +4,15 @@
   <HediffDef>
     <defName>PCL10_ArchotechResonanceHD</defName>
     <label>archotech resonance</label>
-    <description>A permanent resonance left after defeating an archotech splinter. Increases neural heat capacity and recovery. You do not gain any random psycast.</description>
+    <description>Permanent resonance after defeating an archotech splinter. Grants +15 neural heat capacity, +25% neural heat recovery, and 10% automatic psyfocus recovery every half in-game hour. No random psycast is awarded.</description>
     <hediffClass>HediffWithComps</hediffClass>
     <isBad>false</isBad>
+    <comps>
+      <li Class="PsycasterLevel10.HediffCompProperties_AP5PassivePsyfocus">
+        <intervalTicks>1250</intervalTicks>
+        <psyfocusAmount>0.10</psyfocusAmount>
+      </li>
+    </comps>
     <stages>
       <li>
         <statOffsets><PsychicEntropyMax>15</PsychicEntropyMax></statOffsets>
