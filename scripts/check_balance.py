@@ -21,7 +21,7 @@ LEVEL_BANDS = {
     9: (40, 70, 65, 90),
     10: (60, 80, 80, 100),
 }
-FINALIZED_LEVELS = {1, 2, 3, 4, 5, 6}
+FINALIZED_LEVELS = {1, 2, 3, 4, 5, 6, 7}
 MIN_COOLDOWN_TICKS = 2500  # 1 in-game hour
 LEVEL_ONE_EXPECTED = {
     "PCL10_ColdOrb": (7, 10, 6000),
@@ -91,6 +91,17 @@ LEVEL_SIX_EXPECTED = {
     "PCL10_Skiprifle": (24, 38, 60000),
     "PCL10_FertilitySkip": (22, 35, 30000),
 }
+LEVEL_SEVEN_EXPECTED = {
+    "PCL10_HealingBloomAscended": (40, 62, 180000),
+    "PCL10_Learn": (29, 42, 60000),
+    "PCL10_DespairPulse": (27, 42, 15000),
+    "PCL10_Meteor": (40, 60, 60000),
+    "PCL10_Portal": (34, 50, 120000),
+    "PCL10_Graftskip": (28, 42, 30000),
+    "PCL10_SkillDrain": (25, 40, 60000),
+    "PCL10_Entomb": (29, 45, 30000),
+    "PCL10_Unmake": (30, 45, 420000),
+}
 abilities = {}
 counts = Counter()
 for file in sorted(ROOT.glob("*.xml")):
@@ -117,6 +128,7 @@ assert {n for n, (level, _, _, _) in abilities.items() if level == 3} == set(LEV
 assert {n for n, (level, _, _, _) in abilities.items() if level == 4} == set(LEVEL_FOUR_EXPECTED)
 assert {n for n, (level, _, _, _) in abilities.items() if level == 5} == set(LEVEL_FIVE_EXPECTED)
 assert {n for n, (level, _, _, _) in abilities.items() if level == 6} == set(LEVEL_SIX_EXPECTED)
+assert {n for n, (level, _, _, _) in abilities.items() if level == 7} == set(LEVEL_SEVEN_EXPECTED)
 
 warnings = []
 for name, (level, focus, heat, cooldown) in abilities.items():
@@ -132,7 +144,7 @@ for name, (level, focus, heat, cooldown) in abilities.items():
         assert not issues, f"Finalized L{level} psycast {name}: {'; '.join(issues)}"
     elif issues:
         warnings.append((level, name, issues))
-for checked_level, expected in ((1, LEVEL_ONE_EXPECTED), (2, LEVEL_TWO_EXPECTED), (3, LEVEL_THREE_EXPECTED), (4, LEVEL_FOUR_EXPECTED), (5, LEVEL_FIVE_EXPECTED), (6, LEVEL_SIX_EXPECTED)):
+for checked_level, expected in ((1, LEVEL_ONE_EXPECTED), (2, LEVEL_TWO_EXPECTED), (3, LEVEL_THREE_EXPECTED), (4, LEVEL_FOUR_EXPECTED), (5, LEVEL_FIVE_EXPECTED), (6, LEVEL_SIX_EXPECTED), (7, LEVEL_SEVEN_EXPECTED)):
     for name, (pf, heat, cooldown) in expected.items():
         level, actual_pf, actual_heat, actual_cd = abilities[name]
         assert level == checked_level
