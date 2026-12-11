@@ -2,7 +2,7 @@
 
 Eigenständiges Psycaster-Projekt mit frei wählbaren Psycasts, Archotech-Neuroformern, 10 Psylink-Leveln und später einem Archotech-Splinter-Boss.
 
-**Stand 11.12.2026:** 87/87 Psycasts als Definitions- und C#-Code angelegt, Archotech Splinter (AP5) kompiliert. AP6a ergänzt minimalistische Bilder für alle 87 Gizmos, ein türkis schimmerndes transzendiertes Neuroformer-Item, Live-Aktivität/Reset im Mod-Menü und +10 % passiven Psyfokus je halbe Spielstunde als Splinter-Siegbelohnung. **Echter RimWorld-Spieltest fehlt; kein Workshop-Release.**
+**Stand 11.12.2026:** **82 aktive Psycasts** nach fünf Streichungen und fünf Psylink-Levelwechseln. Die historischen Arbeitspakete AP1–AP6 umfassten ursprünglich 87, weshalb die dortigen 87er-Angaben archivierte Entwicklungsstände beschreiben. Die bisherigen AP6d-Gizmos werden vorerst für die 82 verbliebenen Fähigkeiten generiert; ein neuer Icon-Stil ist geplant. Archotech Splinter (AP5) ist kompiliert. **Echter RimWorld-Spieltest fehlt; kein Workshop-Release.**
 
 ## Technischer Stand
 
@@ -15,7 +15,7 @@ Eigenständiges Psycaster-Projekt mit frei wählbaren Psycasts, Archotech-Neurof
 - **[AP6b – 87 unverwechselbare Hauptsymbole](docs/Arbeitspaket-6b.md)**. Die vorherigen 62 überzähligen Wiederholungen sind durch 87 individuell gezeichnete, bewusst gleich einfache Motive ersetzt. Farben, Rahmen, Größe und Kennungen bleiben unverändert.
 - **[AP6c – Feinschliff der 87 Gizmos](docs/Arbeitspaket-6c.md)**. Alle Motive bleiben erhalten; einheitliche Bildgrößen und Zentrierung, sauberere gerundete Konturen und 4× Kantenglättung verbessern die Lesbarkeit. Alle 87 PNGs werden ohne Änderung an den Psycast-Effekten neu erzeugt.
 - **[AP6d – bessere Lesbarkeit der Gizmos](docs/Arbeitspaket-6d.md)**. 22 bisher schwer erkennbare oder leicht verwechselbare Piktogramme wurden gezielt vereinfacht; Motividee, Level-Farben, Rahmen und Beschriftungen bleiben erhalten. Die Bilder wurden zusätzlich in 32×32 und 48×48 begutachtet.
-- **[Gesamtplan für Version 1.0](docs/Implementierungsplan-1.7.md)** und **[Liste aller 87 Zauber](docs/Zauberplanung.md)**.
+- **[Aktueller Katalog: 82 Psycasts](docs/Faehigkeitenkatalog-82.md)** und **[Balanceentscheidungen](docs/Balancebeschluesse-2026-12-11.md)**. [Historischer 87er-Plan](docs/Zauberplanung.md) und [älterer Gesamtplan](docs/Implementierungsplan-1.7.md) bleiben als Referenz erhalten.
 - **[Untersuchte Änderungen aus deinen Referenz-ZIPs](docs/Importierte-Anpassungen.md)**; Cooler Psycasts und Sleepy's dienen als Referenz, nicht als Pflichtmods.
 
 ### Wichtige Balance
@@ -30,14 +30,14 @@ Eigenständiges Psycaster-Projekt mit frei wählbaren Psycasts, Archotech-Neurof
 - RimWorld **1.7** mit **Royalty**, **Biotech** (Fertility-Stat) und **Harmony**.
 - GitHub Actions baut den C#-Code mit `.NET 10` und `Krafs.Rimworld.Ref 1.7.5028`; keine proprietären Spiel-DLLs im Repository.
 - Unter **Actions → Build RimWorld 1.7 AP1–AP5 internal test → Artifacts** liegt die interne ZIP. Beim Entpacken bleibt der Ordner `Psycaster-Lvl-10`. **Vor Spieltests keine bisher verwendeten Mods löschen und die Preview nicht als Ersatz installieren.**
-- XML-Syntax, AP1-Protokoll und AP2-/AP3-/AP4-/AP5-Verknüpfungen, die 87er-Levelverteilung, 87 erzeugte Icon-PNGs, die neuen Resonanzwerte und Splinter-Parameter werden automatisch validiert. Ein grüner Build garantiert noch keine fehlerfreie RimWorld-Ausführung.
+- XML-Syntax, AP1-Protokoll und AP2-/AP3-/AP4-/AP5-Verknüpfungen, die neue 82er-Levelverteilung, 82 erzeugte Icon-PNGs, die neuen Resonanzwerte und Splinter-Parameter werden automatisch validiert. Ein grüner Build garantiert noch keine fehlerfreie RimWorld-Ausführung.
 
 ## Noch ausstehend
 
-- AP3: **Als Code angelegt (32 Fähigkeiten)**, Gameplay- und Kompatibilitätstests stehen aus.
-- AP4: **27 Fähigkeiten als Code angelegt**; offene Fidelity-Aufgaben sind in [AP4](docs/Arbeitspaket-4.md) dokumentiert (u. a. fliegender Reverse-Gravity-Flyer, Perfect-Skip-Ghostrotation, echter Phase-Dauerzustand, vollständiger Barrier-Drittmodschutz).
+- AP3: **31 aktive AP3-Fähigkeiten** nach Entfernen von Gruppen-Schicksalsweben; Gameplay- und Kompatibilitätstests stehen aus.
+- AP4: **24 aktive AP4-Fähigkeiten** nach drei Streichungen; offene Fidelity-Aufgaben sind in [AP4](docs/Arbeitspaket-4.md) dokumentiert (u. a. fliegender Reverse-Gravity-Flyer, Perfect-Skip-Ghostrotation, echter Phase-Dauerzustand, vollständiger Barrier-Drittmodschutz).
 - AP5: Archotech Splinter als C#-/XML-Code vorhanden. Originalmodell und umfassende CE-/Spielstand-/Boss-Verifikation fehlen. Referenz: [AP5-Testmatrix](docs/Arbeitspaket-5.md).
-- AP6: **87 verschieden gezeichnete minimalistische Basis-Gizmos werden beim Build automatisch erzeugt und auf identische Silhouetten geprüft**. AP6d vereinfacht 22 Motive für eine bessere Lesbarkeit. Hochwertige Spezial-VFX, Boss-/Psycast-Animationen und abschließende UI-Sichtung fehlen noch.
-- AP7: Integration, Laufzeittests, Fehlerkorrekturen, Workshop-fertige Version 1.0 erst nach tatsächlichem Nachweis der korrekten Funktion **aller 87 Psycasts** und AP5-Splinter.
+- AP6: **82 verschieden gezeichnete minimalistische Basis-Gizmos werden beim Build automatisch erzeugt und auf identische Silhouetten geprüft**. AP6d vereinfacht 22 Motive für eine bessere Lesbarkeit. Hochwertige Spezial-VFX, Boss-/Psycast-Animationen und abschließende UI-Sichtung fehlen noch.
+- AP7: Integration, Laufzeittests, Fehlerkorrekturen, Workshop-fertige Version 1.0 erst nach tatsächlichem Nachweis der korrekten Funktion **aller 82 Psycasts** und AP5-Splinter.
 
 **Mod-Ordner:** `Psycaster-Lvl-10` – **PackageId:** `phillipfrei.psycasterlvl10`. Beide zwischen Versionen nicht ändern.
