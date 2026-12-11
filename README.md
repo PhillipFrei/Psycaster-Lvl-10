@@ -13,6 +13,7 @@ Eigenständiges Psycaster-Projekt mit frei wählbaren Psycasts, Archotech-Neurof
 - **[AP5 – Archotech Splinter](docs/Arbeitspaket-5.md)**. Kartenlokale Aktivität durch Level-7–10-Casts, 3000er-Schwelle, Warnung, eigener Bosskampf mit Schild, kontrolliertem Psycaster, dauerhafter Resonanzbelohnung oder Brandmal. Bei Combat Extended deaktiviert. **RimWorld-Spieltest fehlt.**
 - **[AP6a – 87 einfache Gizmo-Bilder, transzendierter Neuroformer und Archotech-UI](docs/Arbeitspaket-6a.md)**. Jeder Psycast hat ein eigenes 64×64-PNG, transzendierte Neuroformer sind helltürkis mit schwachem Glow, im Mod-Menü stehen Aktivitätsbalken und Reset pro Karte zur Verfügung. Splinter-Sieg gewährt zusätzlich permanent 10 % Psyfokus je halbe Spielstunde.
 - **[AP6b – 87 unverwechselbare Hauptsymbole](docs/Arbeitspaket-6b.md)**. Die vorherigen 62 überzähligen Wiederholungen sind durch 87 individuell gezeichnete, bewusst gleich einfache Motive ersetzt. Farben, Rahmen, Größe und Kennungen bleiben unverändert.
+- **[AP6c – Feinschliff der 87 Gizmos](docs/Arbeitspaket-6c.md)**. Alle Motive bleiben erhalten; einheitliche Bildgrößen und Zentrierung, sauberere gerundete Konturen und 4× Kantenglättung verbessern die Lesbarkeit. Alle 87 PNGs werden ohne Änderung an den Psycast-Effekten neu erzeugt.
 - **[Gesamtplan für Version 1.0](docs/Implementierungsplan-1.7.md)** und **[Liste aller 87 Zauber](docs/Zauberplanung.md)**.
 - **[Untersuchte Änderungen aus deinen Referenz-ZIPs](docs/Importierte-Anpassungen.md)**; Cooler Psycasts und Sleepy's dienen als Referenz, nicht als Pflichtmods.
 
