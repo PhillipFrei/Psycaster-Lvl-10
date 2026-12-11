@@ -377,10 +377,10 @@
     <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
     <disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
-    <cooldownTicksRange>60000</cooldownTicksRange>
+    <cooldownTicksRange>30000</cooldownTicksRange>
     <statBases>
-      <Ability_EntropyGain>24</Ability_EntropyGain>
-      <Ability_PsyfocusCost>0.25</Ability_PsyfocusCost>
+      <Ability_EntropyGain>25</Ability_EntropyGain>
+      <Ability_PsyfocusCost>0.16</Ability_PsyfocusCost>
     </statBases>
     <verbProperties>
       <warmupTime>0.5</warmupTime><range>24</range>
