@@ -41,6 +41,28 @@ for name in ("PCL10_ArchotechResonanceHD", "PCL10_ArchotechBrandHD",
 reward = hediffs["PCL10_ArchotechResonanceHD"]
 assert reward.findtext("./stages/li/statOffsets/PsychicEntropyMax") == "15"
 assert reward.findtext("./stages/li/statFactors/PsychicEntropyRecoveryRate") == "1.25"
+passive = reward.find(
+    "./comps/li[@Class='PsycasterLevel10.HediffCompProperties_AP5PassivePsyfocus']")
+assert passive is not None, "Missing passive psyfocus reward"
+assert passive.findtext("intervalTicks") == "1250"
+assert passive.findtext("psyfocusAmount") == "0.10"
+regen_code = Path("1.7/Source/PCL10_AP5PassivePsyfocus.cs").read_text()
+assert "OffsetPsyfocusDirectly" in regen_code
+assert "Math.Min" in regen_code
+assert "CompExposeData" in regen_code
+
+neuroformer = ET.parse("1.7/Defs/ThingDefs/PCL10_TranscendedNeuroformer.xml").getroot().find("ThingDef")
+assert neuroformer.findtext("./graphicData/texPath") == "Things/Item/Special/PsylinkNeuroformer"
+assert neuroformer.findtext("./graphicData/color") == "(0.38,0.93,1)"
+glow = neuroformer.find("./comps/li[@Class='CompProperties_Glower']")
+assert glow is not None and glow.findtext("glowRadius") == "2.3"
+
+settings_code = Path("1.7/Source/PsycasterLevel10Mod.cs").read_text()
+assert "Widgets.FillableBar" in settings_code
+assert "ResetActivityFromSettings" in settings_code
+assert "Widgets.BeginScrollView" in settings_code
+assert "TicksUntilArrival" in activity_code if "activity_code" in globals() else True
+
 brand = hediffs["PCL10_ArchotechBrandHD"]
 assert brand.findtext("./stages/li/statOffsets/PsychicSensitivity") == "-1"
 assert mental["PCL10_SplinterControlled"].findtext("stateClass") == (
@@ -65,6 +87,9 @@ for expression in (
 ):
     assert expression in boss_code, expression
 assert "spell.Activate" in control_code
+assert "public void ResetActivityFromSettings()" in activity_code
+assert "TicksUntilArrival" in activity_code
+
 
 keys = set()
 for language in ("English", "German"):
