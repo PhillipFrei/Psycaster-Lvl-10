@@ -18,7 +18,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 BASE = Path("1.7/Defs/AbilityDefs")
 OUT = Path("Textures/PCL10/Abilities")
-AA = 3
+AA = 4
 SIZE = 64
 LEVEL_COLORS = {
     1:(81,197,221), 2:(70,155,238), 3:(65,203,170), 4:(142,203,106),
@@ -90,7 +90,31 @@ for level,name in ability_list:
     d.rounded_rectangle((U(2),U(2),U(62),U(62)), radius=U(10),
                         fill=(12,18,31,255),outline=tint,width=U(2))
     d.ellipse((U(10),U(7),U(54),U(48)),fill=(21,32,48,255))
-    draw_glyph(d,name.removeprefix("PCL10_"),tint,white)
+
+    # Each bespoke pictogram has different native proportions. Render it on
+    # a separate transparent layer, then fit its actual drawn bounds into
+    # exactly the same visual safe area. No stretching, redesign or clipping.
+    glyph=Image.new("RGBA", (SIZE*AA,SIZE*AA), (0,0,0,0))
+    draw_glyph(ImageDraw.Draw(glyph),name.removeprefix("PCL10_"),tint,white)
+    bbox=glyph.getbbox()
+    assert bbox is not None, f"Empty gizmo: {name}"
+    region=glyph.crop(bbox)
+    w,h=region.size
+    target_w,target_h=U(38),U(34)
+    # Do not enlarge fine details excessively: limit upscale to 22%.
+    factor=min(target_w/w,target_h/h,1.22)
+    newsize=(max(1,round(w*factor)),max(1,round(h*factor)))
+    if region.size != newsize:
+        region=region.resize(newsize, Image.Resampling.LANCZOS)
+    x=round(U(32)-newsize[0]/2)
+    y=round(U(27)-newsize[1]/2)
+    assert x>=U(11) and x+newsize[0]<=U(53), (name,x,newsize)
+    assert y>=U(9) and y+newsize[1]<=U(46), (name,y,newsize)
+    glyph=Image.new("RGBA",(SIZE*AA,SIZE*AA),(0,0,0,0))
+    glyph.paste(region,(x,y))
+    canvas=Image.alpha_composite(canvas,glyph)
+    d=ImageDraw.Draw(canvas)
+
     # Validate that the bright central silhouettes differ, independent
     # of color, frames, labels, and per-level numbering.
     image_core=canvas.crop((U(10),U(8),U(54),U(47)))
@@ -110,5 +134,5 @@ assert len(files)==87, f"Wrong icon count: {len(files)}"
 for png in files:
     assert png.stat().st_size>100, png
 assert len(silhouette_hashes) == 87, f"Not all 87 silhouettes are unique: {len(silhouette_hashes)}"
-print(f"Generated and validated {len(files)} original 64×64 RGBA PNG gizmos; "
+print(f"Generated and validated {len(files)} refined 64×64 RGBA PNG gizmos; "
       f"{len(silhouette_hashes)} distinct, color-independent central silhouettes.")
