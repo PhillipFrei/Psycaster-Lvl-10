@@ -6,6 +6,7 @@ abbreviation and level number remain exactly as before. All art is original.
 """
 import math
 from PIL import ImageDraw
+from gizmo_refinements import REFINED_NAMES, draw_refined
 
 MOTIF_NAMES = set("""ColdOrb Frostbite WarmOrb Ignite FlameShot ThermalShock
 FireShield Firestorm ArchofireBeam ArchotechCataclysm Haemostasis
@@ -195,6 +196,9 @@ class Pen:
 
 def draw_glyph(d, name, accent, white):
     p=Pen(d,accent,white)
+    if name in REFINED_NAMES:
+        draw_refined(p, name)
+        return
     a,w=p.a,p.w
     L,C,E,P,R,A,arc=p.L,p.C,p.E,p.P,p.R,p.A,p.arc
 
