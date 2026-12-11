@@ -163,8 +163,8 @@
     <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
     <disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
-    <cooldownTicksRange>40000</cooldownTicksRange>
-    <statBases><Ability_EntropyGain>65</Ability_EntropyGain><Ability_PsyfocusCost>0.54</Ability_PsyfocusCost></statBases>
+    <cooldownTicksRange>60000</cooldownTicksRange>
+    <statBases><Ability_EntropyGain>60</Ability_EntropyGain><Ability_PsyfocusCost>0.4</Ability_PsyfocusCost></statBases>
     <verbProperties><warmupTime>0.75</warmupTime><range>35</range><targetParams><canTargetSelf>false</canTargetSelf><canTargetPawns>false</canTargetPawns><canTargetLocations>true</canTargetLocations></targetParams></verbProperties>
     <comps>
       <li Class="PsycasterLevel10.CompProperties_AP4Effect">
@@ -182,8 +182,8 @@
     <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
     <disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
-    <cooldownTicksRange>60000</cooldownTicksRange>
-    <statBases><Ability_EntropyGain>55</Ability_EntropyGain><Ability_PsyfocusCost>0.55</Ability_PsyfocusCost></statBases>
+    <cooldownTicksRange>120000</cooldownTicksRange>
+    <statBases><Ability_EntropyGain>50</Ability_EntropyGain><Ability_PsyfocusCost>0.34</Ability_PsyfocusCost></statBases>
     <verbProperties><warmupTime>0.75</warmupTime><range>40</range><targetParams><canTargetSelf>false</canTargetSelf><canTargetPawns>false</canTargetPawns><canTargetLocations>true</canTargetLocations></targetParams></verbProperties>
     <comps>
       <li Class="PsycasterLevel10.CompProperties_AP4Effect">
@@ -201,8 +201,8 @@
     <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
     <disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
-    <cooldownTicksRange>15000</cooldownTicksRange>
-    <statBases><Ability_EntropyGain>45</Ability_EntropyGain><Ability_PsyfocusCost>0.37</Ability_PsyfocusCost></statBases>
+    <cooldownTicksRange>30000</cooldownTicksRange>
+    <statBases><Ability_EntropyGain>42</Ability_EntropyGain><Ability_PsyfocusCost>0.28</Ability_PsyfocusCost></statBases>
     <verbProperties><warmupTime>0.75</warmupTime><range>24</range><targetParams><canTargetSelf>true</canTargetSelf><canTargetAnimals>true</canTargetAnimals><canTargetMechs>false</canTargetMechs></targetParams></verbProperties>
     <comps>
       <li Class="PsycasterLevel10.CompProperties_AP4Effect">
@@ -221,7 +221,7 @@
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
     <disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
     <cooldownTicksRange>60000</cooldownTicksRange>
-    <statBases><Ability_EntropyGain>28</Ability_EntropyGain><Ability_PsyfocusCost>0.22</Ability_PsyfocusCost></statBases>
+    <statBases><Ability_EntropyGain>40</Ability_EntropyGain><Ability_PsyfocusCost>0.25</Ability_PsyfocusCost></statBases>
     <verbProperties><warmupTime>0.75</warmupTime><range>25</range><targetParams><canTargetSelf>true</canTargetSelf><canTargetAnimals>true</canTargetAnimals><canTargetMechs>false</canTargetMechs></targetParams></verbProperties>
     <comps>
       <li Class="PsycasterLevel10.CompProperties_AP4Effect">
@@ -239,8 +239,8 @@
     <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
     <disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
-    <cooldownTicksRange>15000</cooldownTicksRange>
-    <statBases><Ability_EntropyGain>50</Ability_EntropyGain><Ability_PsyfocusCost>0.45</Ability_PsyfocusCost></statBases>
+    <cooldownTicksRange>30000</cooldownTicksRange>
+    <statBases><Ability_EntropyGain>45</Ability_EntropyGain><Ability_PsyfocusCost>0.29</Ability_PsyfocusCost></statBases>
     <verbProperties><warmupTime>0.75</warmupTime><range>25</range><targetParams><canTargetSelf>true</canTargetSelf><canTargetAnimals>true</canTargetAnimals><canTargetMechs>false</canTargetMechs></targetParams></verbProperties>
     <comps>
       <li Class="PsycasterLevel10.CompProperties_AP4Effect">
@@ -411,7 +411,7 @@
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
     <disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
     <cooldownTicksRange>420000</cooldownTicksRange>
-    <statBases><Ability_EntropyGain>80</Ability_EntropyGain><Ability_PsyfocusCost>0.55</Ability_PsyfocusCost></statBases>
+    <statBases><Ability_EntropyGain>45</Ability_EntropyGain><Ability_PsyfocusCost>0.3</Ability_PsyfocusCost></statBases>
     <verbProperties><warmupTime>0.75</warmupTime><range>25</range><targetParams><canTargetSelf>false</canTargetSelf><canTargetPawns>true</canTargetPawns><canTargetItems>true</canTargetItems><canTargetBuildings>true</canTargetBuildings></targetParams></verbProperties>
     <comps>
       <li Class="PsycasterLevel10.CompProperties_AP4Effect">
