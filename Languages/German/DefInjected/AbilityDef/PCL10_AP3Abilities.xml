@@ -30,8 +30,6 @@
   <PCL10_StunPulse.description>Betäubt feindliche Pawns im Radius von 4 Feldern für 180 Ticks.</PCL10_StunPulse.description>
   <PCL10_ComfortShield.label>Temperaturschild</PCL10_ComfortShield.label>
   <PCL10_ComfortShield.description>Erweitert den verträglichen Temperaturbereich für 24 Stunden um jeweils 50 °C nach oben und unten.</PCL10_ComfortShield.description>
-  <PCL10_FateWeavingGroup.label>Fate Weaving – Gruppe</PCL10_FateWeavingGroup.label>
-  <PCL10_FateWeavingGroup.description>Jeder Verbündete innerhalb von 6 Feldern erhält einen eigenen Schutz vor dem nächsten feindlichen Treffer. Dauer: höchstens 12 Stunden.</PCL10_FateWeavingGroup.description>
   <PCL10_Dart.label>Weltraumschrott-Einschlag</PCL10_Dart.label>
   <PCL10_Dart.description>Verursacht 55 Explosionsschaden an feindlichen Pawns im Umkreis von 3 Feldern.</PCL10_Dart.description>
   <PCL10_ArmorBreak.label>Rüstungsbruch</PCL10_ArmorBreak.label>
