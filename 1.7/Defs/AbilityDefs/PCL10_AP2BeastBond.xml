@@ -4,7 +4,7 @@
     <defName>PCL10_BeastBond</defName>
     <label>beast bond</label>
     <description>Temporarily controls a non-colonist animal for 24 in-game hours, after which its original faction is restored.</description>
-    <level>2</level>
+    <level>6</level>
     <iconPath>PCL10/Abilities/PCL10_BeastBond</iconPath>
     <hostile>false</hostile>
     <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
