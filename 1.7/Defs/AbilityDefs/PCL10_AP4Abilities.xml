@@ -3,7 +3,7 @@
   <AbilityDef ParentName="PsycastBase">
     <defName>PCL10_Timeshunt</defName><label>timeshunt</label>
     <description>Temporarily removes one hostile pawn from the battlefield for six hours, then restores it at its original map location.</description>
-    <level>4</level><iconPath>PCL10/Abilities/PCL10_Timeshunt</iconPath>
+    <level>6</level><iconPath>PCL10/Abilities/PCL10_Timeshunt</iconPath>
     <hostile>false</hostile>
     <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
@@ -76,29 +76,11 @@
     </comps>
   </AbilityDef>
 
-  <AbilityDef ParentName="PsycastBase">
-    <defName>PCL10_Echo</defName><label>echo</label>
-    <description>For six hours, duplicates a single following suitable ranged projectile attack.</description>
-    <level>5</level><iconPath>PCL10/Abilities/PCL10_Echo</iconPath>
-    <hostile>false</hostile>
-    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
-    <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
-    <disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
-    <cooldownTicksRange>15000</cooldownTicksRange>
-    <statBases><Ability_EntropyGain>36</Ability_EntropyGain><Ability_PsyfocusCost>0.3</Ability_PsyfocusCost></statBases>
-    <verbProperties><warmupTime>0.75</warmupTime><range>0</range><targetParams><canTargetSelf>true</canTargetSelf><canTargetPawns>true</canTargetPawns><canTargetAnimals>false</canTargetAnimals></targetParams></verbProperties>
-    <comps>
-      <li Class="PsycasterLevel10.CompProperties_AP4Effect">
-        <mode>echo</mode>
-      </li>
-      <li Class="CompProperties_AbilityFleckOnTarget"><fleckDef>PsycastPsychicEffect</fleckDef></li>
-    </comps>
-  </AbilityDef>
 
   <AbilityDef ParentName="PsycastBase">
     <defName>PCL10_Extend</defName><label>extend</label>
     <description>Empowers the next compatible psycast to reach up to twice its normal range.</description>
-    <level>5</level><iconPath>PCL10/Abilities/PCL10_Extend</iconPath>
+    <level>6</level><iconPath>PCL10/Abilities/PCL10_Extend</iconPath>
     <hostile>false</hostile>
     <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
@@ -114,24 +96,6 @@
     </comps>
   </AbilityDef>
 
-  <AbilityDef ParentName="PsycastBase">
-    <defName>PCL10_EmbedPsycast</defName><label>embed psycast</label>
-    <description>Places a psychic spell trap for one day; a nearby hostile triggers one stored known psycast.</description>
-    <level>5</level><iconPath>PCL10/Abilities/PCL10_EmbedPsycast</iconPath>
-    <hostile>false</hostile>
-    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
-    <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
-    <disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
-    <cooldownTicksRange>60000</cooldownTicksRange>
-    <statBases><Ability_EntropyGain>34</Ability_EntropyGain><Ability_PsyfocusCost>0.27</Ability_PsyfocusCost></statBases>
-    <verbProperties><warmupTime>0.75</warmupTime><range>25</range><targetParams><canTargetSelf>false</canTargetSelf><canTargetPawns>false</canTargetPawns><canTargetLocations>true</canTargetLocations></targetParams></verbProperties>
-    <comps>
-      <li Class="PsycasterLevel10.CompProperties_AP4Effect">
-        <mode>embed</mode>
-      </li>
-      <li Class="CompProperties_AbilityFleckOnTarget"><fleckDef>PsycastPsychicEffect</fleckDef></li>
-    </comps>
-  </AbilityDef>
 
   <AbilityDef ParentName="PsycastBase">
     <defName>PCL10_PerfectSkip</defName><label>perfect skip</label>
@@ -171,24 +135,6 @@
     </comps>
   </AbilityDef>
 
-  <AbilityDef ParentName="PsycastBase">
-    <defName>PCL10_OrganSkip</defName><label>organ skip</label>
-    <description>Restores one missing or badly damaged natural organ and inflicts temporary neural shock on the target.</description>
-    <level>6</level><iconPath>PCL10/Abilities/PCL10_OrganSkip</iconPath>
-    <hostile>false</hostile>
-    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
-    <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
-    <disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
-    <cooldownTicksRange>60000</cooldownTicksRange>
-    <statBases><Ability_EntropyGain>50</Ability_EntropyGain><Ability_PsyfocusCost>0.4</Ability_PsyfocusCost></statBases>
-    <verbProperties><warmupTime>0.75</warmupTime><range>18</range><targetParams><canTargetSelf>true</canTargetSelf><canTargetAnimals>true</canTargetAnimals><canTargetMechs>false</canTargetMechs></targetParams></verbProperties>
-    <comps>
-      <li Class="PsycasterLevel10.CompProperties_AP4Effect">
-        <mode>organskip</mode>
-      </li>
-      <li Class="CompProperties_AbilityFleckOnTarget"><fleckDef>PsycastPsychicEffect</fleckDef></li>
-    </comps>
-  </AbilityDef>
 
   <AbilityDef ParentName="PsycastBase">
     <defName>PCL10_FertilitySkip</defName><label>fertility skip</label>
@@ -459,7 +405,7 @@
   <AbilityDef ParentName="PsycastBase">
     <defName>PCL10_Unmake</defName><label>unmake</label>
     <description>Returns nominal construction or recipe ingredients from a targeted item or building, destroying the original without extra drops.</description>
-    <level>10</level><iconPath>PCL10/Abilities/PCL10_Unmake</iconPath>
+    <level>7</level><iconPath>PCL10/Abilities/PCL10_Unmake</iconPath>
     <hostile>false</hostile>
     <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
