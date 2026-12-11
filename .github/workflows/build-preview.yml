@@ -22,7 +22,7 @@ jobs:
         uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 10.0.x
-      - name: Generate 87 distinct low-detail ability PNG icons
+      - name: Generate 82 distinct low-detail ability PNG icons
         run: |
           python3 -m venv .iconenv
           .iconenv/bin/python -m pip install --disable-pip-version-check Pillow==11.3.0
@@ -69,7 +69,7 @@ jobs:
         run: python3 scripts/check_ap2.py
       - name: Check AP3 combat and defensive definition contracts
         run: python3 scripts/check_ap3.py
-      - name: Check AP4 full 87-spell catalog
+      - name: Check AP4 full 82-spell catalog
         run: python3 scripts/check_ap4.py
       - name: Check AP5 archotech splinter lifecycle
         run: python3 scripts/check_ap5.py
@@ -84,7 +84,7 @@ jobs:
           cp -R 1.7/Assemblies dist/Psycaster-Lvl-10/1.7/
           cp -R Languages dist/Psycaster-Lvl-10/
           cp -R Textures dist/Psycaster-Lvl-10/
-          test "$(find dist/Psycaster-Lvl-10/Textures/PCL10/Abilities -type f -name 'PCL10_*.png' | wc -l)" -eq 87
+          test "$(find dist/Psycaster-Lvl-10/Textures/PCL10/Abilities -type f -name 'PCL10_*.png' | wc -l)" -eq 82
           test -f dist/Psycaster-Lvl-10/1.7/Assemblies/PsycasterLevel10.dll
           cd dist
           zip -qr ../Psycaster-Lvl-10-RW1.7-preview.zip Psycaster-Lvl-10
