@@ -22,14 +22,13 @@ def draw_refined(p, name):
     L,P,C,E,R,A,arc = p.L,p.P,p.C,p.E,p.R,p.A,p.arc
 
     if name == "DeepRegeneration":
-        # A clearly split wound stitched CLOSED, not a row of fence slats.
-        P([(15,13),(27,13),(27,21),(24,25),(27,29),
-           (25,34),(27,42),(15,42)],w)
-        P([(49,13),(37,13),(37,21),(40,25),(37,29),
-           (39,34),(37,42),(49,42)],w)
-        for y in (19,29,39):
-            L([(27,y),(37,y)],a,4)
-        A(30,26,34,26,w,2,3)
+        # A large, visibly repaired BONE and a single healing cross,
+        # not multiple parallel stitches resembling a fence.
+        L([(20,20),(44,35)],w,9)
+        for x,y in ((17,19),(23,16),(41,39),(47,36)):
+            C(x,y,6,fill=w,width=1)
+        L([(28,23),(33,26),(30,30),(35,33)],a,3)
+        p.plus(44,17,5,a,3)
 
     elif name == "OrganSkip":
         # The organ is now the primary recognizable shape; the two skip
@@ -73,13 +72,13 @@ def draw_refined(p, name):
         L([(38,36),(46,36)],w,3)
 
     elif name == "MassStun":
-        # Three larger heads, unmistakable single branching lightning bolt.
+        # Three distinct pawn busts and ONE shared bolt, rather than a cloud.
         for x in (20,32,44):
-            C(x,34,7,fill=w,width=1)
-            L([(x-5,41),(x+5,41)],a,2)
-        p.bolt(32,15,.45)
-        L([(27,19),(21,26)],a,3)
-        L([(37,19),(43,26)],a,3)
+            C(x,30,6,fill=w,width=1)
+            R(x-5,36,x+5,43,fill=w,radius=2,width=2)
+        p.bolt(32,14,.44)
+        L([(27,17),(21,23)],a,3)
+        L([(37,17),(43,23)],a,3)
 
     elif name == "Entomb":
         # Thick left/right brick walls, one large trapped person.
@@ -127,12 +126,14 @@ def draw_refined(p, name):
         L([(41,11),(38,25)],a,3)
 
     elif name == "TranscendentCausality":
-        # One clearly visible pawn behind a vertical protection barrier;
-        # deadly projectile is stopped at an impact burst.
-        p.person(23,28,.91)
+        # One pawn, one solid psychic barrier, and one stopped projectile.
+        # Avoid a star burst that looks like a second tiny character.
+        p.person(22,28,.94)
         L([(38,13),(38,43)],a,5)
-        A(52,26,44,26,w,4,5)
-        p.star(40,26,7)
+        A(53,26,45,26,w,4,5)
+        C(40,26,4,fill=w,width=1)
+        L([(38,17),(41,19)],w,2)
+        L([(38,35),(41,33)],w,2)
 
     elif name == "GammaRay":
         # A thin, precise, uninterrupted ray, not a target sight.
