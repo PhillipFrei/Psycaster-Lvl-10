@@ -46,6 +46,7 @@ GROUPS = {
     "cycle": "Graftskip OrganSkip ReverseTime Unmake",
     "battery": "VanometricCharge",
     "plant": "FertilitySkip",
+    "paw": "BeastBond",
     "arrows": "Extend Multicast MassReflect",
     "star": "PotentialUnleashed",
     "drop": "Chemfuelskip",
@@ -191,6 +192,11 @@ def draw_glyph(d, glyph, a, white):
         box(19,15,45,43,fill=None,radius=3)
         box(26,12,38,15,fill=white,radius=1)
         poly([(34,19),(26,32),(33,32),(30,40),(41,27),(34,27)],white)
+    elif glyph == "paw":
+        for x,y in [(19,19),(28,15),(38,15),(46,20)]:
+            circle(x,y,4,white,white,2)
+        d.ellipse((U(21),U(26),U(43),U(43)),fill=white)
+        circle(32,34,4,a,a)
     elif glyph == "plant":
         line([(32,42),(32,22)],w=3)
         d.ellipse((U(15),U(16),U(33),U(29)),outline=white,fill=a,width=U(2))
