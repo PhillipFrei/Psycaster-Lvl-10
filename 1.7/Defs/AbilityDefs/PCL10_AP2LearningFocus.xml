@@ -12,8 +12,8 @@
     <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
     <cooldownTicksRange>60000</cooldownTicksRange>
     <statBases>
-      <Ability_EntropyGain>30</Ability_EntropyGain>
-      <Ability_PsyfocusCost>0.35</Ability_PsyfocusCost>
+      <Ability_EntropyGain>42</Ability_EntropyGain>
+      <Ability_PsyfocusCost>0.29</Ability_PsyfocusCost>
     </statBases>
     <verbProperties>
       <range>24</range>
