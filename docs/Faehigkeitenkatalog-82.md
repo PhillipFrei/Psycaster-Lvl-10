@@ -19,7 +19,7 @@ Die Namen der bestehenden Defs bleiben unverändert. Psyfokuskosten, Neuralhitze
 | Steinblöcke | `PCL10_Brickgate` |
 | Kältekugel | `PCL10_ColdOrb` |
 | Verzweiflung | `PCL10_Despair` |
-| Fate Weaving | `PCL10_FateWeaving` |
+| Schicksalsweben | `PCL10_FateWeaving` |
 | Hämostase | `PCL10_Haemostasis` |
 | Heilungsboost I | `PCL10_HealingBoostI` |
 | Entzünden | `PCL10_Ignite` |
@@ -30,11 +30,11 @@ Die Namen der bestehenden Defs bleiben unverändert. Psyfokuskosten, Neuralhitze
 
 | Anzeigename (aktuelle deutsche Lokalisierung) | Interner DefName |
 |---|---|
-| Chemfuel-Skip | `PCL10_Chemfuelskip` |
+| Treibstoff beschwören | `PCL10_Chemfuelskip` |
 | Raumverzerrung | `PCL10_Distortion` |
 | Feuer löschen | `PCL10_Extinguish` |
 | Flammenschuss | `PCL10_FlameShot` |
-| Guidance | `PCL10_Guidance` |
+| Lernhilfe | `PCL10_Guidance` |
 | Regen beschwören | `PCL10_InduceRain` |
 | Psychische Ruhe | `PCL10_PsychicCalm` |
 | Betäubung | `PCL10_Stun` |
@@ -64,7 +64,7 @@ Die Namen der bestehenden Defs bleiben unverändert. Psyfokuskosten, Neuralhitze
 | Weltraumschrott-Einschlag | `PCL10_Dart` |
 | Heilungsboost II | `PCL10_HealingBoostII` |
 | Massenbetäubung | `PCL10_MassStun` |
-| Skipscreen | `PCL10_Skipscreen` |
+| Skip-Schirm | `PCL10_Skipscreen` |
 | Entkleiden | `PCL10_Strip` |
 | Vanometrische Ladung | `PCL10_VanometricCharge` |
 
@@ -74,7 +74,7 @@ Die Namen der bestehenden Defs bleiben unverändert. Psyfokuskosten, Neuralhitze
 |---|---|
 | Hinrichtung | `PCL10_Execute` |
 | Illusion | `PCL10_Illusion` |
-| Jitterskip | `PCL10_Jitterskip` |
+| Zitterskip | `PCL10_Jitterskip` |
 | Phasensprung | `PCL10_Phase` |
 | Entfesseltes Potenzial | `PCL10_PotentialUnleashed` |
 | Psychische Rückkopplung | `PCL10_PsychicFeedback` |
