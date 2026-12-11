@@ -406,10 +406,10 @@
     <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
     <disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
-    <cooldownTicksRange>60000</cooldownTicksRange>
+    <cooldownTicksRange>180000</cooldownTicksRange>
     <statBases>
-      <Ability_EntropyGain>70</Ability_EntropyGain>
-      <Ability_PsyfocusCost>0.45</Ability_PsyfocusCost>
+      <Ability_EntropyGain>45</Ability_EntropyGain>
+      <Ability_PsyfocusCost>0.32</Ability_PsyfocusCost>
     </statBases>
     <verbProperties>
       <warmupTime>0.5</warmupTime><range>25</range>
@@ -434,10 +434,10 @@
     <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
     <disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
-    <cooldownTicksRange>60000</cooldownTicksRange>
+    <cooldownTicksRange>180000</cooldownTicksRange>
     <statBases>
-      <Ability_EntropyGain>55</Ability_EntropyGain>
-      <Ability_PsyfocusCost>0.4</Ability_PsyfocusCost>
+      <Ability_EntropyGain>45</Ability_EntropyGain>
+      <Ability_PsyfocusCost>0.32</Ability_PsyfocusCost>
     </statBases>
     <verbProperties>
       <warmupTime>0.5</warmupTime><range>20</range>
@@ -455,7 +455,7 @@
   <AbilityDef ParentName="PsycastBase">
     <defName>PCL10_PsychicHealing</defName>
     <label>psychic healing</label>
-    <description>Instantly cures the single worst healable injury, illness or lost part. Costs 80% psyfocus and generates 100 neural heat.</description>
+    <description>Instantly cures the single worst healable injury, illness or lost part. Costs 40% psyfocus and generates 50 neural heat.</description>
     <level>6</level>
     <iconPath>PCL10/Abilities/PCL10_PsychicHealing</iconPath>
     <hostile>false</hostile>
@@ -464,8 +464,8 @@
     <disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
     <cooldownTicksRange>180000</cooldownTicksRange>
     <statBases>
-      <Ability_EntropyGain>100</Ability_EntropyGain>
-      <Ability_PsyfocusCost>0.8</Ability_PsyfocusCost>
+      <Ability_EntropyGain>50</Ability_EntropyGain>
+      <Ability_PsyfocusCost>0.4</Ability_PsyfocusCost>
     </statBases>
     <verbProperties>
       <warmupTime>0.5</warmupTime><range>12</range>
