@@ -1,5 +1,7 @@
 # Balanceprüfung – Iststand gegen neue Kostenregeln (11.12.2026)
 
+> **Historische Momentaufnahme.** Diese Prüfung bezieht sich auf frühere Kostenkorridore. Die inzwischen vereinbarten aktuellen Bereiche stehen in [Balancebeschluesse-2026-12-11.md](Balancebeschluesse-2026-12-11.md): Level 1 = 10–20 Neuralhitze, Level 10 = 80–100; die früher gezählten Regelabweichungen (58/87) sind **nicht mehr die aktuelle Abweichungszahl**. Eine neue vollständige Einzelwertprüfung folgt nach der Katalogbereinigung.
+
 **Status: Analyse und Änderungskandidaten, noch keine Balancing-Änderung im Code.**
 Grundlage: die sechs XML-Dateien unter `1.7/Defs/AbilityDefs/` (Stand GitHub `main` vom 11.12.2026), relevante Hediff-/C#-Mechaniken sowie die vom Benutzer überarbeitete Dokumentation `Psycaster LEVEL 10.docx`.
 
