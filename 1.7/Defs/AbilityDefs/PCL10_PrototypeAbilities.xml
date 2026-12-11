@@ -72,11 +72,12 @@
     <description>Increases global work speed by 50% for 24 in-game hours.</description>
     <level>3</level>
     <iconPath>PCL10/Abilities/PCL10_WorkFocusI</iconPath>
+    <cooldownTicksRange>60000</cooldownTicksRange>
     <hostile>false</hostile>
     <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
     <statBases>
-      <Ability_EntropyGain>14</Ability_EntropyGain>
-      <Ability_PsyfocusCost>0.09</Ability_PsyfocusCost>
+      <Ability_EntropyGain>17</Ability_EntropyGain>
+      <Ability_PsyfocusCost>0.11</Ability_PsyfocusCost>
       <Ability_Duration>1000</Ability_Duration>
     </statBases>
     <verbProperties>
