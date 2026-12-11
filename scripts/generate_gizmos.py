@@ -20,10 +20,20 @@ BASE = Path("1.7/Defs/AbilityDefs")
 OUT = Path("Textures/PCL10/Abilities")
 AA = 4
 SIZE = 64
+# Level progression: turquoise -> blue -> indigo -> green ->
+# lilac -> violet -> magenta -> rose -> red -> light gold.
+# All frames, including future approved hand-painted art, use this palette.
 LEVEL_COLORS = {
-    1:(81,197,221), 2:(70,155,238), 3:(65,203,170), 4:(142,203,106),
-    5:(179,134,241), 6:(126,143,249), 7:(247,193,85),
-    8:(255,152,85), 9:(241,102,121), 10:(249,225,164)
+    1:(81,197,221),    # #51C5DD Türkis
+    2:(70,155,238),    # #469BEE Blau
+    3:(93,105,215),    # #5D69D7 Indigo
+    4:(110,198,107),   # #6EC66B Grün
+    5:(154,122,217),   # #9A7AD9 Flieder
+    6:(174,99,221),    # #AE63DD Violett
+    7:(206,88,193),    # #CE58C1 Magenta
+    8:(232,124,150),   # #E87C96 Rosé
+    9:(236,82,96),     # #EC5260 Rot
+    10:(249,225,164),  # #F9E1A4 Hellgold
 }
 # Every ability has a distinct, hand-composed central silhouette.
 # Frame, level colors, glyph dimensions and lower caption remain unchanged.
