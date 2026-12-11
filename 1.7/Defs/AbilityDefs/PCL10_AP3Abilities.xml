@@ -285,24 +285,6 @@
     </comps>
   </AbilityDef>
 
-  <AbilityDef ParentName="PsycastBase">
-    <defName>PCL10_FateWeavingGroup</defName>
-    <label>fate weaving: group</label>
-    <description>Each allied pawn in a 6-cell radius independently avoids its next violent enemy hit for up to 12 hours.</description>
-    <level>4</level>
-    <iconPath>PCL10/Abilities/PCL10_FateWeavingGroup</iconPath>
-    <hostile>false</hostile>
-    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
-    <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
-    <disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
-    <cooldownTicksRange>10000</cooldownTicksRange>
-    <statBases><Ability_EntropyGain>45</Ability_EntropyGain><Ability_PsyfocusCost>0.35</Ability_PsyfocusCost></statBases>
-    <verbProperties><warmupTime>0.65</warmupTime><range>25</range><targetParams><canTargetSelf>false</canTargetSelf><canTargetPawns>false</canTargetPawns><canTargetLocations>true</canTargetLocations></targetParams></verbProperties>
-    <comps>
-      <li Class="PsycasterLevel10.CompProperties_AP3ShieldCast"><hediff>PCL10_FateShieldHD</hediff><group>true</group><radius>6</radius></li>
-      <li Class="CompProperties_AbilityFleckOnTarget"><fleckDef>PsycastPsychicEffect</fleckDef></li>
-    </comps>
-  </AbilityDef>
 
   <AbilityDef ParentName="PsycastBase">
     <defName>PCL10_Dart</defName>
@@ -574,7 +556,7 @@
     <defName>PCL10_ExecutionRange</defName>
     <label>ranged execution</label>
     <description>Deals 160 crushing damage to one enemy at very long range. Armor still applies.</description>
-    <level>9</level>
+    <level>10</level>
     <iconPath>PCL10/Abilities/PCL10_ExecutionRange</iconPath>
     <hostile>true</hostile>
     <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
