@@ -71,6 +71,8 @@ jobs:
         run: python3 scripts/check_ap3.py
       - name: Check AP4 full 82-spell catalog
         run: python3 scripts/check_ap4.py
+      - name: Check finalized level-1 costs and audit remaining levels
+        run: python3 scripts/check_balance.py
       - name: Check AP5 archotech splinter lifecycle
         run: python3 scripts/check_ap5.py
       - name: Build .NET 10 mod assembly
