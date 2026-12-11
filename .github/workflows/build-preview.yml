@@ -1,4 +1,4 @@
-name: Build RimWorld 1.7 AP1–AP5 internal test
+name: Build RimWorld 1.7 AP1–AP6 internal test
 on:
   push:
     branches: [main]
@@ -22,7 +22,7 @@ jobs:
         uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 10.0.x
-      - name: Generate the 87 original ability PNG icons
+      - name: Generate 87 distinct low-detail ability PNG icons
         run: |
           python3 -m venv .iconenv
           .iconenv/bin/python -m pip install --disable-pip-version-check Pillow==11.3.0
