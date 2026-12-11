@@ -101,10 +101,11 @@
     <description>Doubles global work speed for 24 in-game hours.</description>
     <level>5</level>
     <iconPath>PCL10/Abilities/PCL10_WorkFocusII</iconPath>
+    <cooldownTicksRange>60000</cooldownTicksRange>
     <hostile>false</hostile>
     <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
     <statBases>
-      <Ability_EntropyGain>28</Ability_EntropyGain>
+      <Ability_EntropyGain>30</Ability_EntropyGain>
       <Ability_PsyfocusCost>0.16</Ability_PsyfocusCost>
       <Ability_Duration>1000</Ability_Duration>
     </statBases>
