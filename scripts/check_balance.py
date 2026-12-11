@@ -21,7 +21,7 @@ LEVEL_BANDS = {
     9: (40, 70, 65, 90),
     10: (60, 80, 80, 100),
 }
-FINALIZED_LEVELS = {1, 2, 3, 4}
+FINALIZED_LEVELS = {1, 2, 3, 4, 5}
 MIN_COOLDOWN_TICKS = 2500  # 1 in-game hour
 LEVEL_ONE_EXPECTED = {
     "PCL10_ColdOrb": (7, 10, 6000),
@@ -67,6 +67,17 @@ LEVEL_FOUR_EXPECTED = {
     "PCL10_MassStun": (20, 30, 30000),
     "PCL10_Strip": (15, 24, 15000),
 }
+LEVEL_FIVE_EXPECTED = {
+    "PCL10_Wohnkomfort": (16, 25, 30000),
+    "PCL10_PotentialUnleashed": (20, 35, 60000),
+    "PCL10_Execute": (30, 40, 900000),
+    "PCL10_PsychicFeedback": (19, 34, 10000),
+    "PCL10_Jitterskip": (18, 30, 30000),
+    "PCL10_Illusion": (20, 32, 30000),
+    "PCL10_Phase": (16, 25, 5000),
+    "PCL10_Skipblade": (20, 30, 60000),
+    "PCL10_WorkFocusII": (16, 30, 60000),
+}
 abilities = {}
 counts = Counter()
 for file in sorted(ROOT.glob("*.xml")):
@@ -91,6 +102,7 @@ assert {n for n, (level, _, _, _) in abilities.items() if level == 1} == set(LEV
 assert {n for n, (level, _, _, _) in abilities.items() if level == 2} == set(LEVEL_TWO_EXPECTED)
 assert {n for n, (level, _, _, _) in abilities.items() if level == 3} == set(LEVEL_THREE_EXPECTED)
 assert {n for n, (level, _, _, _) in abilities.items() if level == 4} == set(LEVEL_FOUR_EXPECTED)
+assert {n for n, (level, _, _, _) in abilities.items() if level == 5} == set(LEVEL_FIVE_EXPECTED)
 
 warnings = []
 for name, (level, focus, heat, cooldown) in abilities.items():
@@ -106,7 +118,7 @@ for name, (level, focus, heat, cooldown) in abilities.items():
         assert not issues, f"Finalized L{level} psycast {name}: {'; '.join(issues)}"
     elif issues:
         warnings.append((level, name, issues))
-for checked_level, expected in ((1, LEVEL_ONE_EXPECTED), (2, LEVEL_TWO_EXPECTED), (3, LEVEL_THREE_EXPECTED), (4, LEVEL_FOUR_EXPECTED)):
+for checked_level, expected in ((1, LEVEL_ONE_EXPECTED), (2, LEVEL_TWO_EXPECTED), (3, LEVEL_THREE_EXPECTED), (4, LEVEL_FOUR_EXPECTED), (5, LEVEL_FIVE_EXPECTED)):
     for name, (pf, heat, cooldown) in expected.items():
         level, actual_pf, actual_heat, actual_cd = abilities[name]
         assert level == checked_level
