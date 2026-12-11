@@ -2,7 +2,7 @@
 <LanguageData>
   <PCL10_SplinterWarning>The psychic field begins to thrum. An archotech splinter is approaching!</PCL10_SplinterWarning>
   <PCL10_SplinterArrived>An archotech splinter has appeared! It is reaching for {0}.</PCL10_SplinterArrived>
-  <PCL10_SplinterVictory>Archotech splinter defeated! {0} receives permanent archotech resonance instead of a random psycast.</PCL10_SplinterVictory>
+  <PCL10_SplinterVictory>Archotech splinter defeated! {0} receives permanent archotech resonance: +10% psyfocus every half in-game hour, plus neural heat bonuses.</PCL10_SplinterVictory>
   <PCL10_SplinterEscape>The archotech splinter escaped. {0} receives an archotech brand and psychic shock.</PCL10_SplinterEscape>
   <PCL10_SplinterCEInactive>Archotech splinter encounters are disabled while Combat Extended is active until compatibility is verified.</PCL10_SplinterCEInactive>
   <PCL10_ArchotechStatus>Archotech: {0}/3000</PCL10_ArchotechStatus>
@@ -14,4 +14,17 @@
   <PCL10_SettingsEnableDesc>Repeated level 7–10 casts can attract a dangerous archotech boss.</PCL10_SettingsEnableDesc>
   <PCL10_SettingsIntensity>Archotech activity generated per cast: ×{0}</PCL10_SettingsIntensity>
   <PCL10_SettingsCEInfo>Combat Extended: splinter encounters remain disabled until compatibility is verified. Other psycasts are not affected.</PCL10_SettingsCEInfo>
+  <PCL10_SettingsActivityHeader>Archotech activity by loaded map</PCL10_SettingsActivityHeader>
+  <PCL10_SettingsNoActiveGame>Activity is available in mod settings only after loading a game.</PCL10_SettingsNoActiveGame>
+  <PCL10_SettingsMapLabel>Map {0}</PCL10_SettingsMapLabel>
+  <PCL10_SettingsCurrentMap>(current map)</PCL10_SettingsCurrentMap>
+  <PCL10_SettingsActivityValue>{0} / {1} activity</PCL10_SettingsActivityValue>
+  <PCL10_SettingsBossActive>Archotech Splinter is already on this map!</PCL10_SettingsBossActive>
+  <PCL10_SettingsWarningActive>Splinter announced – arrival in {0} in-game hours</PCL10_SettingsWarningActive>
+  <PCL10_SettingsCooldown>Next encounter at least {0} in-game days away</PCL10_SettingsCooldown>
+  <PCL10_SettingsReady>No splinter encounter pending.</PCL10_SettingsReady>
+  <PCL10_SettingsResetActivity>Reset activity</PCL10_SettingsResetActivity>
+  <PCL10_SettingsResetDone>Archotech activity reset on {0}.</PCL10_SettingsResetDone>
+  <PCL10_SettingsResetExplanation>Only this map is reset: activity and an upcoming warning are cleared. An active boss and encounter cooldown remain unchanged.</PCL10_SettingsResetExplanation>
+  <PCL10_ResonanceFocusTooltip>Automatic psyfocus regeneration: +{0} percentage points every {1} in-game hours.</PCL10_ResonanceFocusTooltip>
 </LanguageData>
