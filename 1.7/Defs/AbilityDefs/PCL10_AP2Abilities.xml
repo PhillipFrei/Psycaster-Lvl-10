@@ -473,34 +473,6 @@
     </comps>
   </AbilityDef>
 
-  <AbilityDef ParentName="PsycastBase">
-    <defName>PCL10_HealingBloom</defName>
-    <label>healing bloom</label>
-    <description>Grants allied non-mechanical pawns within 7 cells 3x healing and 2x immunity gain for 24 hours.</description>
-    <level>6</level>
-    <iconPath>PCL10/Abilities/PCL10_HealingBloom</iconPath>
-    <hostile>false</hostile>
-    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
-    <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
-    <disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
-    <cooldownTicksRange>60000</cooldownTicksRange>
-    <statBases>
-      <Ability_EntropyGain>60</Ability_EntropyGain>
-      <Ability_PsyfocusCost>0.55</Ability_PsyfocusCost>
-    </statBases>
-    <verbProperties>
-      <warmupTime>0.5</warmupTime><range>24</range>
-      <targetParams><canTargetSelf>false</canTargetSelf><canTargetPawns>false</canTargetPawns><canTargetLocations>true</canTargetLocations></targetParams>
-    </verbProperties>
-    <comps>
-      <li Class="PsycasterLevel10.CompProperties_AP2Support">
-          <mode>bloom</mode>
-          <effectHediff>PCL10_HealingBloomHD</effectHediff>
-          <radius>7</radius>
-      </li>
-      <li Class="CompProperties_AbilityFleckOnTarget"><fleckDef>PsycastPsychicEffect</fleckDef></li>
-    </comps>
-  </AbilityDef>
 
   <AbilityDef ParentName="PsycastBase">
     <defName>PCL10_HealingBloomAscended</defName>
