@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check active 82-Psycast icon planning metadata WITHOUT drawing/altering images.
+"""Check active 85-Psycast icon planning metadata WITHOUT drawing/altering images.
 
 Run from repository root: python3 scripts/check_gizmo_metadata.py
 """
@@ -11,7 +11,7 @@ import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
 CSV = ROOT / "docs" / "Gizmo-Anordnung-82.csv"
-EXPECTED_COUNTS = {1:9, 2:9, 3:10, 4:8, 5:9, 6:11, 7:9, 8:8, 9:6, 10:3}
+EXPECTED_COUNTS = {1:9, 2:9, 3:10, 4:10, 5:9, 6:9, 7:9, 8:8, 9:7, 10:5}
 PALETTE = {
     1:(81,197,221), 2:(70,155,238), 3:(93,105,215),
     4:(142,128,232), 5:(179,134,241), 6:(166,99,217),
@@ -22,7 +22,8 @@ REMOVED = {"PCL10_FateWeavingGroup", "PCL10_Echo", "PCL10_EmbedPsycast",
            "PCL10_OrganSkip", "PCL10_HealingBloom"}
 MOVE_FROM = {
     "PCL10_BeastBond": (2,6),
-    "PCL10_Timeshunt": (4,6),
+    "PCL10_Timeshunt": (4,9),
+    "PCL10_PerfectSkip": (6,10),
     "PCL10_Extend": (5,6),
     "PCL10_Unmake": (10,7),
     "PCL10_ExecutionRange": (9,10),
@@ -34,15 +35,16 @@ REWORK = {"Brickgate", "EntropicMend", "ComfortShield", "Dart",
 
 with CSV.open("r", encoding="utf-8-sig", newline="") as stream:
     items = list(csv.DictReader(stream))
-assert len(items) == 82, len(items)
-assert len({r["defName"] for r in items}) == 82
+assert len(items) == 85, len(items)
+assert len({r["defName"] for r in items}) == 85
 assert set(REWORK).issubset({r["defName"].removeprefix("PCL10_") for r in items})
 assert not {r["defName"] for r in items} & REMOVED
 by_level = Counter(int(r["level"]) for r in items)
 assert by_level == EXPECTED_COUNTS, by_level
 positions = Counter((int(r["level"]), int(r["position"])) for r in items)
-assert len(positions) == 82 and max(positions.values()) == 1
-sources = Counter((int(r["alte_Stufe"]), int(r["alter_Bildplatz"])) for r in items)
+assert len(positions) == 85 and max(positions.values()) == 1
+NEW = {"PCL10_FrostOrb", "PCL10_EmberOrb", "PCL10_Phasing"}
+sources = Counter((int(r["alte_Stufe"]), int(r["alter_Bildplatz"])) for r in items if r["defName"] not in NEW)
 assert len(sources) == 82 and max(sources.values()) == 1
 
 ability_defs = {}
@@ -54,7 +56,7 @@ for path in (ROOT / "1.7" / "Defs" / "AbilityDefs").glob("*.xml"):
         assert name not in ability_defs, ("Duplicate AbilityDef", name)
         ability_defs[name] = (int(element.findtext("level", "0")),
                               element.findtext("iconPath"))
-assert len(ability_defs) == 82
+assert len(ability_defs) == 85
 assert set(ability_defs) == {r["defName"] for r in items}
 
 de_names = {}
@@ -87,12 +89,16 @@ for r in items:
     assert r["neue_Rahmenfarbe_Hex"].upper() == "#" + "".join(f"{c:02X}" for c in PALETTE[level])
     assert (r["Freigabestatus"] == "MOTIV_NEUZEICHNEN") == (
         name.removeprefix("PCL10_") in REWORK)
+    if name in NEW:
+        assert source_level == 0 and int(r["alter_Bildplatz"]) == 0
+        assert r["Freigabestatus"] == "NEUES_MOTIV_OFFEN"
+        continue
     assert 1 <= int(r["alter_Bildplatz"]) <= 12
     if name not in MOVE_FROM:
         assert source_level == level, (name, source_level, level)
     else:
         assert (source_level, level) == MOVE_FROM[name]
 
-print("PASS: 82 IDs, ten level colours, 5 historical moves, 5 exclusions, "
+print("PASS: 85 IDs, ten level colours, 6 historical moves, 5 exclusions, "
       "13 pending motif redraws, German labels, source archive slots, "
       "AbilityDef/iconPath links. No images read or generated.")

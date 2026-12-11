@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <HediffDef>
+    <defName>PCL10_PhasingHD</defName>
+    <label>phasing</label>
+    <description>Walking through solid walls and closed doors.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <comps>
+      <li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>60000</disappearsAfterTicks></li>
+      <li><compClass>VEF.Hediffs.HediffComp_Phasing</compClass></li>
+    </comps>
+  </HediffDef>
+</Defs>

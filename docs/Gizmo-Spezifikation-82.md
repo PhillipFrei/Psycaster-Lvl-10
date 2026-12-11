@@ -1,4 +1,4 @@
-# Verbindliche Gizmo-Spezifikation für 82 aktive Psycasts
+# Verbindliche Gizmo-Spezifikation für 85 aktive Psycasts
 
 **Stand: 11.12.2026 · RimWorld 1.7 · Freigabe für Planung, nicht für die Bildmotive.**
 
@@ -6,7 +6,7 @@ Die `AbilityDef`-Einträge in `1.7/Defs/AbilityDefs/` und die aktuelle
 Datei [Faehigkeitenkatalog-82.md](Faehigkeitenkatalog-82.md) sind die
 einzigen maßgeblichen Quellen für aktive Fähigkeiten und Level.
 `Zauberplanung.md`, AP6a–AP6d und die handgemalten 87er-Bildtafeln sind
-historische Referenzen. Bei Widersprüchen gilt der 82er-Katalog.
+historische Referenzen. Bei Widersprüchen gilt der 85er-Katalog.
 Die deutschen Bezeichnungen sind verbindliche Anzeigetexte; englische
 Übersetzungen folgen später, technische `defName`-IDs bleiben bestehen.
 
@@ -22,14 +22,14 @@ Arbeitsschritt **nicht neu gezeichnet, eingefärbt oder generiert**.
 | 1 | Türkis | `#51C5DD` | 9 |
 | 2 | Blau | `#469BEE` | 9 |
 | 3 | Indigo | `#5D69D7` | 10 |
-| 4 | Lavendel | `#8E80E8` | 8 |
+| 4 | Lavendel | `#8E80E8` | 10 |
 | 5 | Flieder | `#B386F1` | 9 |
-| 6 | Violett | `#A663D9` | 11 |
+| 6 | Violett | `#A663D9` | 9 |
 | 7 | Magenta | `#CE58C1` | 9 |
 | 8 | Rosé | `#E87C96` | 8 |
-| 9 | Rot | `#EC5260` | 6 |
-| 10 | Hellgold | `#F9E1A4` | 3 |
-| **Summe** | | | **82** |
+| 9 | Rot | `#EC5260` | 7 |
+| 10 | Hellgold | `#F9E1A4` | 5 |
+| **Summe** | | | **85** |
 
 Verlauf: **Türkis → Blau → Indigo → Lavendel → Flieder → Violett → Magenta
 → Rosé → Rot → Hellgold**. Level 3 ist ausdrücklich Indigo unmittelbar
@@ -40,10 +40,10 @@ Die technische Farbdefinition für die bisherigen, algorithmisch gezeichneten
 Provisorien ist `scripts/generate_gizmos.py::LEVEL_COLORS`. Die neuen
 handgemalten Motive werden separat nach den gleichen Farben gerahmt.
 
-## 2. Abgleich der alten 87 Kacheln gegen 82 aktive Fähigkeiten
+## 2. Abgleich der alten 87 Kacheln gegen 85 aktive Fähigkeiten
 
 Die Sammlung `Psycaster_87_Handgemalte_Gizmos_Entwurfskacheln.zip`
-enthält 87 historische Kacheln. Es werden nur die 82 aktiven Einträge
+enthält 87 historische Kacheln. Es werden nur die 85 aktiven Einträge
 weitergeführt. Die alten Einzelbilder dürfen vorerst als **unveränderte
 Quellreferenz** archiviert werden; das Entfernen eines Eintrags aus der
 aktiven Liste ist kein Auftrag, Bilddateien dauerhaft zu löschen.
@@ -66,7 +66,7 @@ erhalten.
 | Fähigkeit | Bisher | Aktuell |
 |---|---:|---:|
 | Tierbindung / `PCL10_BeastBond` | 2 | 6 |
-| Zeitversatz / `PCL10_Timeshunt` | 4 | 6 |
+| Zeitversatz / `PCL10_Timeshunt` | 4 | 9 |
 | Reichweite erweitern / `PCL10_Extend` | 5 | 6 |
 | Auflösen / `PCL10_Unmake` | 10 | 7 |
 | Fernhinrichtung / `PCL10_ExecutionRange` | 9 | 10 |
@@ -126,9 +126,9 @@ werden nicht neu generiert.
    vermerkten Motive; fehlerhafte Motive in einer expliziten Prüfliste führen.
 4. Normierte Rahmen nach Levelpalette; reale Darstellung bei 64×64,
    48×48 und 32×32 kontrollieren.
-5. Levelübersicht programmatisch aus 82er-Katalog und freigegebenen
+5. Levelübersicht programmatisch aus 85er-Katalog und freigegebenen
    Einzelbildern zusammensetzen, nie generative Beschriftungen.
-6. Bei jeder Publikation überprüfen: 82 IDs, 82 Bildzuordnungen, keine
+6. Bei jeder Publikation überprüfen: 85 IDs, 85 Bildzuordnungen, keine
    Dubletten von IDs, kein Bild einer gestrichenen Fähigkeit,
    korrekte Levelverteilung, Farbschema und deutsche Texte.
 7. Keine lokalen referenzierten RimWorld-/Workshop-Dateien verändern.
@@ -137,7 +137,7 @@ werden nicht neu generiert.
 ## 6. Aktueller Bearbeitungsstatus
 
 **Jetzt umgesetzt (ohne handgemalte Bilder anzufassen):** Palette im
-generatorseitigen Quellcode, deutsche Labels, aktiver 82er-Katalog,
+generatorseitigen Quellcode, deutsche Labels, aktiver 85er-Katalog,
 Korrektur-/Zuordnungsvorgaben und diese Richtlinie.
 
 **Noch offen:** Individuelle Neuzeichnung der fehlerhaften Motive,
@@ -145,3 +145,7 @@ Freigabe der restlichen 69 Bilder, Anwendung der neuen Rahmenfarben
 auf die handgemalten PNGs, Übernahme als 64×64-Mod-Texturen und
 Ingame-Prüfung in RimWorld 1.7. Ein erfolgreicher CI-Build belegt
 nicht die Bildqualität und ersetzt keinen Spieltest.
+
+## AP8.8 – Ergänzung
+
+Drei neue Motive (Frostkugel, Glutkugel, Phasing) haben keine historischen Bildplätze und sind noch nicht grafisch freigegeben. Perfekter Skip L6 → L10, Zeitversatz L6 → L9. Die CSV-Datei führt neue historische Plätze mit 0/0. Alte Dateinamen mit 82 bleiben als stabile Links erhalten.

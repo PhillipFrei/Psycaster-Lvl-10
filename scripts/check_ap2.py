@@ -71,7 +71,7 @@ for stat, value in expected.items():
 assert speed.findtext("./comps/li[@Class='HediffCompProperties_Disappears']/disappearsAfterTicks") == "120000"
 assert hediffs["PCL10_HaemostasisHD"].findtext("./stages/li/totalBleedFactor") == "0"
 
-for id, temp in [("PCL10_ColdOrbThing", "16"), ("PCL10_WarmOrbThing", "24")]:
+for id, temp in [("PCL10_ColdOrbThing", "16"), ("PCL10_WarmOrbThing", "24"), ("PCL10_FrostOrbThing", "-20"), ("PCL10_EmberOrbThing", "100")]:
     t = things[id]
     comp = t.find("./comps/li[@Class='PsycasterLevel10.CompProperties_ThermalOrb']")
     assert comp.findtext("targetTemperature") == temp

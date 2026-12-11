@@ -3,7 +3,7 @@
   <AbilityDef ParentName="PsycastBase">
     <defName>PCL10_Timeshunt</defName><label>timeshunt</label>
     <description>Temporarily removes one hostile pawn from the battlefield for six hours, then restores it at its original map location.</description>
-    <level>6</level><iconPath>PCL10/Abilities/PCL10_Timeshunt</iconPath>
+    <level>9</level><iconPath>PCL10/Abilities/PCL10_Timeshunt</iconPath>
     <hostile>false</hostile>
     <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
@@ -100,7 +100,7 @@
   <AbilityDef ParentName="PsycastBase">
     <defName>PCL10_PerfectSkip</defName><label>perfect skip</label>
     <description>Move a selected pawn or building to a new valid location; placement can be rotated for buildings.</description>
-    <level>6</level><iconPath>PCL10/Abilities/PCL10_PerfectSkip</iconPath>
+    <level>10</level><iconPath>PCL10/Abilities/PCL10_PerfectSkip</iconPath>
     <hostile>false</hostile>
     <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>

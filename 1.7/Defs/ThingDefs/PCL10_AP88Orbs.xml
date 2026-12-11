@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThingDef>
+    <defName>PCL10_FrostOrbThing</defName>
+    <label>frost orb</label>
+    <description>A visible psychic temperature source that lasts three days and stabilizes the room temperature.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <category>Item</category>
+    <drawerType>MapMeshOnly</drawerType>
+    <altitudeLayer>MoteOverheadLow</altitudeLayer>
+    <tickerType>Rare</tickerType>
+    <stackLimit>1</stackLimit>
+    <useHitPoints>false</useHitPoints>
+    <selectable>true</selectable>
+    <alwaysHaulable>false</alwaysHaulable>
+    <graphicData>
+      <texPath>Things/Item/Special/PsylinkNeuroformer</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(0.95,0.95)</drawSize>
+      <color>(0.35,0.65,1)</color>
+    </graphicData>
+    <comps>
+      <li Class="PsycasterLevel10.CompProperties_ThermalOrb">
+        <targetTemperature>-20</targetTemperature>
+        <durationTicks>180000</durationTicks>
+      </li>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(65,155,255,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <ThingDef>
+    <defName>PCL10_EmberOrbThing</defName>
+    <label>ember orb</label>
+    <description>A visible psychic temperature source that lasts three days and stabilizes the room temperature.</description>
+    <thingClass>ThingWithComps</thingClass>
+    <category>Item</category>
+    <drawerType>MapMeshOnly</drawerType>
+    <altitudeLayer>MoteOverheadLow</altitudeLayer>
+    <tickerType>Rare</tickerType>
+    <stackLimit>1</stackLimit>
+    <useHitPoints>false</useHitPoints>
+    <selectable>true</selectable>
+    <alwaysHaulable>false</alwaysHaulable>
+    <graphicData>
+      <texPath>Things/Item/Special/PsylinkNeuroformer</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>(0.95,0.95)</drawSize>
+      <color>(1,0.64,0.30)</color>
+    </graphicData>
+    <comps>
+      <li Class="PsycasterLevel10.CompProperties_ThermalOrb">
+        <targetTemperature>100</targetTemperature>
+        <durationTicks>180000</durationTicks>
+      </li>
+      <li Class="CompProperties_Glower">
+        <glowRadius>3</glowRadius>
+        <glowColor>(255,135,45,0)</glowColor>
+      </li>
+    </comps>
+  </ThingDef>
+</Defs>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <PCL10_FrostOrb.label>Frostkugel</PCL10_FrostOrb.label>
+  <PCL10_FrostOrb.description>Beschwört eine sichtbare Kugel, die den geschlossenen Raum drei Spieltage lang auf eine Zieltemperatur von -20 °C kühlt. Alle Pawns sind unabhängig von der Fraktion betroffen; die Temperatur nähert sich dem Ziel durch Wärmeaustausch.</PCL10_FrostOrb.description>
+
+  <PCL10_EmberOrb.label>Glutkugel</PCL10_EmberOrb.label>
+  <PCL10_EmberOrb.description>Beschwört eine sichtbare Kugel, die den geschlossenen Raum drei Spieltage lang auf eine Zieltemperatur von 100 °C erwärmt. Alle Pawns sind unabhängig von der Fraktion betroffen; die Temperatur nähert sich dem Ziel durch Wärmeaustausch.</PCL10_EmberOrb.description>
+
+  <PCL10_Phasing.label>Phasing</PCL10_Phasing.label>
+  <PCL10_Phasing.description>Der Zauberer durchquert 24 Spielstunden lang Wände und geschlossene Türen durch normale Bewegung, ohne sie zu zerstören. Vanilla Expanded Framework übernimmt die Wegfindung und die Rückkehr auf begehbare Felder.</PCL10_Phasing.description>
+</LanguageData>

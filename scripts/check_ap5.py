@@ -19,7 +19,7 @@ for path in root.rglob("*.xml"):
             assert name not in table, f"Duplicate {element.tag}: {name}"
             table[name] = element
 
-assert len(abilities) == 82, f"Expected 82 active psycasts, got {len(abilities)}"
+assert len(abilities) == 85, f"Expected 85 active psycasts, got {len(abilities)}"
 boss = things["PCL10_ArchotechSplinter"]
 assert boss.findtext("thingClass") == "Building"
 assert boss.findtext("tickerType") == "Normal"
@@ -102,5 +102,5 @@ for language in ("English", "German"):
     } <= found
     keys |= found
 
-print("AP5 checks passed: 82 active psycasts, boss core / shield / encounter "
+print("AP5 checks passed: 85 active psycasts, boss core / shield / encounter "
       "cadence / control / reward / 2 languages linked.")

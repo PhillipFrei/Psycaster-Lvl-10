@@ -1,20 +1,12 @@
-# Aktiver Psycast-Katalog – RimWorld 1.7 (82 Fähigkeiten)
+# Aktiver Psycast-Katalog – RimWorld 1.7 (85 Fähigkeiten)
 
-**Stand: 11.12.2026.** Dieser aktuelle Katalog ist aus den `AbilityDef`-Einträgen im GitHub-Branch `main` abgeleitet. `Zauberplanung.md` dokumentiert den historischen 87er-Plan.
+AP8.8: Frostkugel und Glutkugel L4; Zeitversatz L9; Perfekter Skip und neues Phasing L10. Frühere fünf Streichungen bleiben gültig. Historische 87er- und 82er-Angaben sind nicht der aktuelle Stand.
 
-## Gegenüber dem 87er-Katalog geändert
-
-**Entfallen:** Echo (`PCL10_Echo`), Embed Psycast (`PCL10_EmbedPsycast`), Organ Skip (`PCL10_OrganSkip`), Heilungsblüte Level 6 (`PCL10_HealingBloom`), Schicksalsweben – Gruppe (`PCL10_FateWeavingGroup`). Die transzendente Heilungsblüte (`PCL10_HealingBloomAscended`) bleibt.
-
-**Verlegt:** Beast Bond L2 → L6; Extend L5 → L6; Timeshunt L4 → L6; Unmake L10 → L7; Execution – Fernwirkung L9 → L10.
-
-Die Namen der bestehenden Defs bleiben unverändert. Psyfokuskosten, Neuralhitze, Abklingzeiten, Mechaniken und die Icon-Neugestaltung sind separate Arbeitsschritte.
-
-**Neue Levelverteilung:** L1: 9 · L2: 9 · L3: 10 · L4: 8 · L5: 9 · L6: 11 · L7: 9 · L8: 8 · L9: 6 · L10: 3. **Gesamt: 82**.
+**Levelverteilung:** L1: 9 · L2: 9 · L3: 10 · L4: 10 · L5: 9 · L6: 9 · L7: 9 · L8: 8 · L9: 7 · L10: 5. **Gesamt: 85.**
 
 ## Level 1 (9)
 
-| Anzeigename (aktuelle deutsche Lokalisierung) | Interner DefName |
+| Anzeigename | Interner DefName |
 |---|---|
 | Steinblöcke | `PCL10_Brickgate` |
 | Kältekugel | `PCL10_ColdOrb` |
@@ -28,7 +20,7 @@ Die Namen der bestehenden Defs bleiben unverändert. Psyfokuskosten, Neuralhitze
 
 ## Level 2 (9)
 
-| Anzeigename (aktuelle deutsche Lokalisierung) | Interner DefName |
+| Anzeigename | Interner DefName |
 |---|---|
 | Treibstoff beschwören | `PCL10_Chemfuelskip` |
 | Raumverzerrung | `PCL10_Distortion` |
@@ -42,7 +34,7 @@ Die Namen der bestehenden Defs bleiben unverändert. Psyfokuskosten, Neuralhitze
 
 ## Level 3 (10)
 
-| Anzeigename (aktuelle deutsche Lokalisierung) | Interner DefName |
+| Anzeigename | Interner DefName |
 |---|---|
 | Temperaturschild | `PCL10_ComfortShield` |
 | Entropische Reparatur | `PCL10_EntropicMend` |
@@ -55,9 +47,9 @@ Die Namen der bestehenden Defs bleiben unverändert. Psyfokuskosten, Neuralhitze
 | Thermischer Schock | `PCL10_ThermalShock` |
 | Arbeitseifer I | `PCL10_WorkFocusI` |
 
-## Level 4 (8)
+## Level 4 (10)
 
-| Anzeigename (aktuelle deutsche Lokalisierung) | Interner DefName |
+| Anzeigename | Interner DefName |
 |---|---|
 | Rüstungsbruch | `PCL10_ArmorBreak` |
 | Erwecken | `PCL10_Awaken` |
@@ -67,10 +59,12 @@ Die Namen der bestehenden Defs bleiben unverändert. Psyfokuskosten, Neuralhitze
 | Skip-Schirm | `PCL10_Skipscreen` |
 | Entkleiden | `PCL10_Strip` |
 | Vanometrische Ladung | `PCL10_VanometricCharge` |
+| Frostkugel | `PCL10_FrostOrb` |
+| Glutkugel | `PCL10_EmberOrb` |
 
 ## Level 5 (9)
 
-| Anzeigename (aktuelle deutsche Lokalisierung) | Interner DefName |
+| Anzeigename | Interner DefName |
 |---|---|
 | Hinrichtung | `PCL10_Execute` |
 | Illusion | `PCL10_Illusion` |
@@ -82,9 +76,9 @@ Die Namen der bestehenden Defs bleiben unverändert. Psyfokuskosten, Neuralhitze
 | Wohlbefinden | `PCL10_Wohnkomfort` |
 | Arbeitseifer II | `PCL10_WorkFocusII` |
 
-## Level 6 (11)
+## Level 6 (9)
 
-| Anzeigename (aktuelle deutsche Lokalisierung) | Interner DefName |
+| Anzeigename | Interner DefName |
 |---|---|
 | Tierbindung | `PCL10_BeastBond` |
 | Tiefenregeneration | `PCL10_DeepRegeneration` |
@@ -92,15 +86,13 @@ Die Namen der bestehenden Defs bleiben unverändert. Psyfokuskosten, Neuralhitze
 | Fruchtbarkeits-Skip | `PCL10_FertilitySkip` |
 | Feuersturm | `PCL10_Firestorm` |
 | Massenreflexion | `PCL10_MassReflect` |
-| Perfekter Skip | `PCL10_PerfectSkip` |
 | Psychische Heilung | `PCL10_PsychicHealing` |
 | Skipgewehr | `PCL10_Skiprifle` |
 | Geschwindigkeit III | `PCL10_SpeedIII` |
-| Zeitversatz | `PCL10_Timeshunt` |
 
 ## Level 7 (9)
 
-| Anzeigename (aktuelle deutsche Lokalisierung) | Interner DefName |
+| Anzeigename | Interner DefName |
 |---|---|
 | Verzweiflungswelle | `PCL10_DespairPulse` |
 | Einschließen | `PCL10_Entomb` |
@@ -114,7 +106,7 @@ Die Namen der bestehenden Defs bleiben unverändert. Psyfokuskosten, Neuralhitze
 
 ## Level 8 (8)
 
-| Anzeigename (aktuelle deutsche Lokalisierung) | Interner DefName |
+| Anzeigename | Interner DefName |
 |---|---|
 | Entropischer Fokus | `PCL10_EntropicFocus` |
 | Vollständige Versorgung | `PCL10_FullSupply` |
@@ -125,9 +117,9 @@ Die Namen der bestehenden Defs bleiben unverändert. Psyfokuskosten, Neuralhitze
 | Psychische Barriere | `PCL10_PsychicBarrier` |
 | Umgekehrte Gravitation | `PCL10_ReverseGravity` |
 
-## Level 9 (6)
+## Level 9 (7)
 
-| Anzeigename (aktuelle deutsche Lokalisierung) | Interner DefName |
+| Anzeigename | Interner DefName |
 |---|---|
 | Vernichtung | `PCL10_Annihilate` |
 | Archofeuerstrahl | `PCL10_ArchofireBeam` |
@@ -135,19 +127,14 @@ Die Namen der bestehenden Defs bleiben unverändert. Psyfokuskosten, Neuralhitze
 | Große Heilung – Reinigung | `PCL10_PurgeBad` |
 | Wiederbeleben | `PCL10_Resurrect` |
 | Zeit zurückdrehen | `PCL10_ReverseTime` |
+| Zeitversatz | `PCL10_Timeshunt` |
 
-## Level 10 (3)
+## Level 10 (5)
 
-| Anzeigename (aktuelle deutsche Lokalisierung) | Interner DefName |
+| Anzeigename | Interner DefName |
 |---|---|
 | Archotech-Kataklysmus | `PCL10_ArchotechCataclysm` |
 | Fernhinrichtung | `PCL10_ExecutionRange` |
 | Transzendente Kausalität | `PCL10_TranscendentCausality` |
-
-## Weitere Aufgaben
-
-- Individuelle Psyfokus-, Neuralhitze- und Abklingzeitwerte gemäß `Balancebeschluesse-2026-12-11.md`.
-- Effektprüfung: Heilung, Schaden, Schilde, Zeitversatz, Hinrichtung und Transzendente Kausalität.
-- Verbleibende deutschen Namen festlegen und Beschreibungen an die tatsächlichen Effekte anpassen; Englisch später.
-- Neuer freigegebener Icon-Stil für alle 82 verbleibenden Fähigkeiten.
-- RimWorld-1.7-Lade- und Spielstandtests; erfolgreiche GitHub-CI-Builds ersetzen diese Tests nicht.
+| Perfekter Skip | `PCL10_PerfectSkip` |
+| Phasing | `PCL10_Phasing` |

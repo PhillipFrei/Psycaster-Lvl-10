@@ -19,6 +19,12 @@
       <packageId>ludeon.rimworld.biotech</packageId>
       <displayName>RimWorld - Biotech</displayName>
     </li>
+    <li>
+      <packageId>OskarPotocki.VanillaFactionsExpanded.Core</packageId>
+      <displayName>Vanilla Expanded Framework</displayName>
+      <steamWorkshopUrl>https://steamcommunity.com/sharedfiles/filedetails/?id=2023507013</steamWorkshopUrl>
+    </li>
   </modDependencies>
-  <description>Internal RimWorld 1.7 AP1-AP5 development build. Includes psylink 1-10, free psycast choice, transcended neuroformers, 87 defined psycasts and a custom archotech splinter boss. Complex effects and the boss still require RimWorld gameplay verification. Requires Royalty, Biotech and Harmony. NOT a public Workshop release.</description>
+  <loadAfter><li>OskarPotocki.VanillaFactionsExpanded.Core</li></loadAfter>
+  <description>Internal RimWorld 1.7 AP8.8 development build. Includes 85 psycasts, psylink 1–10, free psycast choice, transcended neuroformers and an archotech splinter boss. Requires Royalty, Biotech, Harmony and Vanilla Expanded Framework. Gameplay verification pending. NOT a public Workshop release.</description>
 </ModMetaData>

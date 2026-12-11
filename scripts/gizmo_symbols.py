@@ -1,4 +1,4 @@
-"""82 active individually drawn, deliberately low-detail pictograms for the PCL10 gizmos.
+"""85 active individually drawn, deliberately low-detail pictograms for the PCL10 gizmos.
 
 Uniform 64px geometry and a shared 4x antialiasing pipeline. This module
 draws ONLY the central glyph; the original background, level colors, frames,
@@ -8,7 +8,7 @@ import math
 from PIL import ImageDraw
 from gizmo_refinements import REFINED_NAMES, draw_refined
 
-MOTIF_NAMES = set("""ColdOrb Frostbite WarmOrb Ignite FlameShot ThermalShock
+MOTIF_NAMES = set("""FrostOrb EmberOrb Phasing ColdOrb Frostbite WarmOrb Ignite FlameShot ThermalShock
 FireShield Firestorm ArchofireBeam ArchotechCataclysm Haemostasis
 HealingBoostI HealingBoostII DeepRegeneration
 HealingBloomAscended PsychicHealing PurgeBad Resurrect SpeedI SpeedII
@@ -203,7 +203,18 @@ def draw_glyph(d, name, accent, white):
     L,C,E,P,R,A,arc=p.L,p.C,p.E,p.P,p.R,p.A,p.arc
 
     # Level 1 & 2: self-evident pictograms; no more repeated central glyphs.
-    if name=="ColdOrb":
+    if name=="FrostOrb":
+        R(16,12,48,44,fill=None,radius=2,width=2)
+        p.snow(32,26,12);L([(22,39),(42,39)],a,3)
+    elif name=="EmberOrb":
+        R(16,12,48,44,fill=None,radius=2,width=2)
+        p.flame(32,28,.77);L([(21,39),(43,39)],a,3)
+    elif name=="Phasing":
+        R(25,11,30,44,fill=a,radius=1,width=2)
+        R(39,11,44,44,fill=a,radius=1,width=2)
+        p.person(18,28,.52);p.person(35,28,.58)
+        A(12,43,51,43,w,2,4)
+    elif name=="ColdOrb":
         C(32,27,18,width=3);p.snow(32,27,10)
     elif name=="Frostbite":
         R(22,20,40,40,fill=w,radius=5)

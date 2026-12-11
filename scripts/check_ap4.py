@@ -17,8 +17,8 @@ for path in sorted(Path("1.7/Defs").rglob("*.xml")):
 abilities = {n: v for (kind, n), v in defs.items() if kind == "AbilityDef"}
 hediffs = {n: v for (kind, n), v in defs.items() if kind == "HediffDef"}
 things = {n: v for (kind, n), v in defs.items() if kind == "ThingDef"}
-assert len(abilities) == 82, f"Expected 82 active abilities, got {len(abilities)}"
-expected_levels = {1:9,2:9,3:10,4:8,5:9,6:11,7:9,8:8,9:6,10:3}
+assert len(abilities) == 85, f"Expected 85 active abilities, got {len(abilities)}"
+expected_levels = {1:9,2:9,3:10,4:10,5:9,6:9,7:9,8:8,9:7,10:5}
 actual_levels = Counter(int(a.findtext("level", "0")) for a in abilities.values())
 assert actual_levels == expected_levels, (actual_levels, expected_levels)
 
@@ -31,7 +31,8 @@ assert retired.isdisjoint(abilities), "A retired psycast has returned"
 moved = {
     "PCL10_BeastBond": 6,
     "PCL10_Extend": 6,
-    "PCL10_Timeshunt": 6,
+    "PCL10_Timeshunt": 9,
+    "PCL10_PerfectSkip": 10,
     "PCL10_Unmake": 7,
     "PCL10_ExecutionRange": 10,
 }
@@ -94,5 +95,5 @@ assert hediffs["PCL10_MindControlHD"].findtext(
     "./comps/li[@Class='HediffCompProperties_Disappears']/disappearsAfterTicks") == "30000"
 assert hediffs["PCL10_CausalityHD"].findtext(
     "./comps/li[@Class='HediffCompProperties_Disappears']/disappearsAfterTicks") == "60000"
-print("AP4 static checks passed: 82 total spells, 24 AP4 spells, 10 world objects, "
+print("AP4 static checks passed: 85 total spells, 24 AP4 spells, 10 world objects, "
       "localized names, key balance targets and all effect modes.")

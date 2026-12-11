@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate 82 active, original, reproducible, original RimWorld gizmo textures.
+"""Generate 85 active, original, reproducible, original RimWorld gizmo textures.
 
 One visual vocabulary: transparent corners, dark rounded background,
 a level-specific accent, a prominent semantic pictogram, and a tiny
@@ -52,18 +52,18 @@ for path in sorted(BASE.glob("*.xml")):
             assert icon_path == "PCL10/Abilities/" + name, (name, icon_path)
             ability_list.append((level, name))
 
-assert len(ability_list) == 82, f"Expected exactly 82 active icons: {len(ability_list)}"
-assert len(set(name for _, name in ability_list)) == 82, "Duplicate ability names"
+assert len(ability_list) == 85, f"Expected exactly 85 active icons: {len(ability_list)}"
+assert len(set(name for _, name in ability_list)) == 85, "Duplicate ability names"
 names_from_defs = {name.removeprefix("PCL10_") for _, name in ability_list}
 missing = names_from_defs - MOTIF_NAMES
 extra = MOTIF_NAMES - names_from_defs
-assert not missing and not extra, f"82 unique glyph designs required: missing={missing}, extra={extra}"
+assert not missing and not extra, f"85 unique glyph designs required: missing={missing}, extra={extra}"
 
 ability_list.sort()
 by_level = Counter()
 for level, _ in ability_list:
     by_level[level] += 1
-assert by_level == {1:9, 2:9, 3:10, 4:8, 5:9, 6:11, 7:9, 8:8, 9:6, 10:3}
+assert by_level == {1:9, 2:9, 3:10, 4:10, 5:9, 6:9, 7:9, 8:8, 9:7, 10:5}
 
 def U(v):
     return int(round(v * AA))
@@ -140,9 +140,9 @@ for level,name in ability_list:
     canvas.save(OUT/(name+".png"),optimize=True)
 
 files=sorted(OUT.glob("PCL10_*.png"))
-assert len(files)==82, f"Wrong icon count: {len(files)}"
+assert len(files)==85, f"Wrong icon count: {len(files)}"
 for png in files:
     assert png.stat().st_size>100, png
-assert len(silhouette_hashes) == 82, f"Not all 82 silhouettes are unique: {len(silhouette_hashes)}"
+assert len(silhouette_hashes) == 85, f"Not all 85 silhouettes are unique: {len(silhouette_hashes)}"
 print(f"Generated and validated {len(files)} refined 64×64 RGBA PNG gizmos; "
       f"{len(silhouette_hashes)} distinct, color-independent central silhouettes.")

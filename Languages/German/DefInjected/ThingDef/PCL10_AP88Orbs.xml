@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <PCL10_FrostOrbThing.label>Frostkugel</PCL10_FrostOrbThing.label>
+  <PCL10_FrostOrbThing.description>Beschwört eine sichtbare Kugel, die den geschlossenen Raum drei Spieltage lang auf eine Zieltemperatur von -20 °C kühlt. Alle Pawns sind unabhängig von der Fraktion betroffen; die Temperatur nähert sich dem Ziel durch Wärmeaustausch.</PCL10_FrostOrbThing.description>
+
+  <PCL10_EmberOrbThing.label>Glutkugel</PCL10_EmberOrbThing.label>
+  <PCL10_EmberOrbThing.description>Beschwört eine sichtbare Kugel, die den geschlossenen Raum drei Spieltage lang auf eine Zieltemperatur von 100 °C erwärmt. Alle Pawns sind unabhängig von der Fraktion betroffen; die Temperatur nähert sich dem Ziel durch Wärmeaustausch.</PCL10_EmberOrbThing.description>
+</LanguageData>

@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <AbilityDef ParentName="PsycastBase">
+    <defName>PCL10_FrostOrb</defName>
+    <label>frost orb</label>
+    <description>Summons a visible orb that cools its enclosed room to -20 °C for 3 days.</description>
+    <level>4</level>
+    <iconPath>PCL10/Abilities/PCL10_FrostOrb</iconPath>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
+    <disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
+    <cooldownTicksRange>6000</cooldownTicksRange>
+    <statBases>
+      <Ability_EntropyGain>50</Ability_EntropyGain>
+      <Ability_PsyfocusCost>0.14</Ability_PsyfocusCost>
+    </statBases>
+    <verbProperties>
+      <warmupTime>0.5</warmupTime><range>20</range>
+      <targetParams><canTargetSelf>false</canTargetSelf><canTargetPawns>false</canTargetPawns><canTargetLocations>true</canTargetLocations></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="PsycasterLevel10.CompProperties_AP2Support">
+          <mode>orb</mode>
+          <spawnDef>PCL10_FrostOrbThing</spawnDef>
+      </li>
+      <li Class="CompProperties_AbilityFleckOnTarget"><fleckDef>PsycastPsychicEffect</fleckDef></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="PsycastBase">
+    <defName>PCL10_EmberOrb</defName>
+    <label>ember orb</label>
+    <description>Summons a visible orb that warms its enclosed room to 100 °C for 3 days.</description>
+    <level>4</level>
+    <iconPath>PCL10/Abilities/PCL10_EmberOrb</iconPath>
+    <hostile>true</hostile>
+    <casterMustBeCapableOfViolence>true</casterMustBeCapableOfViolence>
+    <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
+    <disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
+    <cooldownTicksRange>6000</cooldownTicksRange>
+    <statBases>
+      <Ability_EntropyGain>50</Ability_EntropyGain>
+      <Ability_PsyfocusCost>0.14</Ability_PsyfocusCost>
+    </statBases>
+    <verbProperties>
+      <warmupTime>0.5</warmupTime><range>20</range>
+      <targetParams><canTargetSelf>false</canTargetSelf><canTargetPawns>false</canTargetPawns><canTargetLocations>true</canTargetLocations></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="PsycasterLevel10.CompProperties_AP2Support">
+          <mode>orb</mode>
+          <spawnDef>PCL10_EmberOrbThing</spawnDef>
+      </li>
+      <li Class="CompProperties_AbilityFleckOnTarget"><fleckDef>PsycastPsychicEffect</fleckDef></li>
+    </comps>
+  </AbilityDef>
+
+  <AbilityDef ParentName="PsycastBase">
+    <defName>PCL10_Phasing</defName>
+    <label>phasing</label>
+    <description>For one in-game day, the caster can walk through solid walls and closed doors without destroying them. Requires Vanilla Expanded Framework.</description>
+    <level>10</level>
+    <iconPath>PCL10/Abilities/PCL10_Phasing</iconPath>
+    <hostile>false</hostile>
+    <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
+    <targetRequired>false</targetRequired>
+    <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
+    <disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
+    <cooldownTicksRange>60000</cooldownTicksRange>
+    <statBases>
+      <Ability_EntropyGain>90</Ability_EntropyGain>
+      <Ability_PsyfocusCost>0.75</Ability_PsyfocusCost>
+      <Ability_Duration>1000</Ability_Duration>
+    </statBases>
+    <verbProperties>
+      <warmupTime>1</warmupTime>
+      <range>0</range>
+      <targetParams><canTargetSelf>true</canTargetSelf><canTargetLocations>false</canTargetLocations><canTargetAnimals>false</canTargetAnimals><canTargetMechs>false</canTargetMechs></targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="CompProperties_AbilityGiveHediff">
+        <compClass>CompAbilityEffect_GiveHediff</compClass>
+        <hediffDef>PCL10_PhasingHD</hediffDef>
+        <onlyBrain>true</onlyBrain>
+        <psychic>true</psychic>
+        <applicableToMechs>false</applicableToMechs>
+        <replaceExisting>true</replaceExisting>
+        <goodwillImpact>0</goodwillImpact>
+      </li>
+    </comps>
+  </AbilityDef>
+</Defs>
