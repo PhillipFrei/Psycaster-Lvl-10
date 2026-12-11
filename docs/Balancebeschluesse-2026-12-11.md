@@ -1,7 +1,7 @@
 # Balanceentscheidungen und offene Punkte – 11.12.2026
 
 **Stand:** Planungsbeschlüsse zur überarbeiteten Datei `Psycaster LEVEL 10.docx`.
-**Wichtig:** Bis auf Gravity Pulse (Radius 10, 60 % Psyfokus) sind die Balancebeschlüsse *noch nicht* in den spielbaren AbilityDefs/HediffDefs/C#-Mechaniken umgesetzt. Der aktuelle Mod-Build enthält weiterhin 87 Fähigkeiten und AP6d-Gizmos.
+**Wichtig:** Die **fünf Streichungen und fünf Levelwechsel** sind seit dem aktuellen Katalogschritt in GitHub-Spieldefinitionen umgesetzt; Gravity Pulse bleibt bei Radius 10 und 60 % Psyfokus. Die individuellen Kosten-/Hitze-/Abklingzeitkorrekturen und die geänderten Effekte (insbesondere Transzendente Kausalität) stehen noch aus. Der Mod-Build enthält **82 aktive Psycasts** und die bisherigen AP6d-Gizmos für diese 82. Siehe [aktueller Katalog](Faehigkeitenkatalog-82.md).
 
 ## Allgemeine Kosten- und Abklingzeitregeln
 
@@ -20,7 +20,7 @@
 
 Alle Psycasts: Mindestabklingzeit 1 Spielstunde = 2500 Ticks. Mächtige Effekte dürfen längere Sperren haben. Noch offene individuelle Werte sind nicht entschieden.
 
-**Balancepräferenz:** Psyfokus möglichst im unteren Bereich der jeweiligen Levelspanne. Die neue Neuralhitze-Staffelung ist gegenüber dem vorherigen Vorschlag ungefähr halbiert und auf praktikable Werte gerundet. **Level 1 bleibt bewusst bei den zuvor beschlossenen 10–20 Neuralhitze.** **Level 10 endet bei 80–100.** Dies sind *Kostenkorridore*, noch keine in allen 82/87 Spieldefinitionen angewendeten Einzelwerte.
+**Balancepräferenz:** Psyfokus möglichst im unteren Bereich der jeweiligen Levelspanne. Die neue Neuralhitze-Staffelung ist gegenüber dem vorherigen Vorschlag ungefähr halbiert und auf praktikable Werte gerundet. **Level 1 bleibt bewusst bei den zuvor beschlossenen 10–20 Neuralhitze.** **Level 10 endet bei 80–100.** Dies sind *Kostenkorridore*, noch nicht als Einzelwerte für alle 82 aktiven Fähigkeiten angewendet.
 
 **Neuralhitze-Kapazität:** Eine ursprünglich diskutierte Verdoppelung der `PsychicEntropyMax`-Kapazität ist für diesen Vorschlag nicht mehr erforderlich: Die bisherige Größenordnung bei normaler Sensitivität ist etwa 80 auf Psylink 6 und 120 auf Psylink 10; die neuen Obergrenzen von 50 bzw. 100 liegen darunter. Ein bereits gefüllter Hitze-Balken kann den Cast dennoch verhindern. Kapazität und Erholungsrate bleiben vorerst **unverändert**, Spieltests folgen.
 
@@ -40,11 +40,11 @@ Alle Psycasts: Mindestabklingzeit 1 Spielstunde = 2500 Ticks. Mächtige Effekte 
 - **Gravity Pulse Level 8 bleibt**: **10 Felder Radius statt 14**, **60 % Psyfokus statt 62 %**, Neuralhitze derzeit **80** und Cooldown **12 Spielstunden** unverändert. Wirkungsänderung an der Anchor-Definition und Psyfokus in GitHub umgesetzt. Seine aktuellen 80 Neuralhitze liegen **5 über dem neuen Level-8-Korridor von 50–75** und müssen bei der individuellen Hitzeprüfung noch angepasst werden.
 - **Transzendente Kausalität Level 10** übernimmt die *Funktion von Gruppen-Schicksalsweben*: Jeder verbündete Pawn im Gebiet verhindert seinen nächsten feindlichen Treffer, nicht nur einen potenziell tödlichen Treffer. Bis zur Einzelentscheidung Radius 8 und Dauer 1 Tag aus der aktuellen Version als naheliegende Bestandswerte notiert, aber nicht zusätzlich ausdrücklich entschieden.
 
-### Bereits aus `Psycaster LEVEL 10.docx` vorgemerkte Änderungen
+### Änderungen aus `Psycaster LEVEL 10.docx` – Katalogbereinigung umgesetzt
 
-- **Entfernen**: Echo, EmbedPsycast, OrganSkip, HealingBloom (nicht die Level-7-Variante).
-- **Levelwechsel**: BeastBond Level 2 → 6, Extend Level 5 → 6, ExecutionRange Level 9 → 10.
-- Nach allen fünf vorgesehenen Streichungen wäre der Katalog bei **82 aktiven Casts**. Es sind dann voraussichtlich 9/9/10/8/9/11/9/8/6/3 Casts über die Level 1 bis 10 verteilt. Diese Zählung betrifft nur den Zielkatalog, nicht den aktuellen GitHub-Code.
+- **Entfernt**: Echo, EmbedPsycast, OrganSkip, HealingBloom (nicht die Level-7-Variante), FateWeavingGroup.
+- **Umgesetzt**: BeastBond Level 2 → 6, Extend Level 5 → 6, ExecutionRange Level 9 → 10, Timeshunt Level 4 → 6 und Unmake Level 10 → 7.
+- Der aktive Katalog enthält jetzt **82 Psycasts**, verteilt auf Level 1–10: **9/9/10/8/9/11/9/8/6/3**. Die C#-Implementierung und einzelne historische Defs können aus Gründen der Save-Kompatibilität noch unbenutzte frühere Effekte enthalten.
 
 ## Verifizierter Stand der beiden offensiven Fähigkeiten
 
@@ -80,6 +80,6 @@ Externe Nachschlagequellen: https://rimworldwiki.com/wiki/Armor_-_Heat , https:/
 1. Die konkreten Wirkungs- und Kostenwerte levelweise finalisieren.
 2. Balanceausnahmen nicht blind einkürzen: Stattdessen Wirkung, Kosten, Hitze, Cooldown und Level gemeinsam abstimmen.
 3. Gameplay-Code: Causality vom tödlichen Treffer auf garantierten ersten Treffer für alle Verbündeten umstellen, einschließlich save/load-sicherer Schutzladungen. Die entfernte Gruppenfähigkeit sauber aus dem Katalog nehmen.
-4. Timeshunt/Unmake und vorherige Levelwechsel, Entfernen, Kostenschwellen umsetzen; Gravity Pulse Neuralhitze 80 auf Level-8-Spanne 50–75 prüfen.
+4. **Katalogbereinigung abgeschlossen:** fünf AbilityDefs entfernt und fünf Levelzuordnungen geändert. **Weiter offen:** individuelle Kosten-/Hitze-/Cooldown-Anpassungen, einschließlich Gravity Pulse Neuralhitze 80 auf Level-8-Spanne 50–75.
 5. Tests/Generatoren von bisher exakt 87 Icons und Fähigkeiten auf die neue Anzahl **82** umstellen, wenn Katalog fixiert ist; außerdem neue Stilicons je Level generieren.
 6. Im echten RimWorld 1.7 prüfen; GitHub-CI ersetzt keine Spieltests.
