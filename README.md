@@ -12,6 +12,7 @@ Eigenständiges Psycaster-Projekt mit frei wählbaren Psycasts, Archotech-Neurof
 - **[AP4 – 27 fehlende Psycasts und AP3-Nacharbeiten](docs/Arbeitspaket-4.md)**. Zeitversatz, Portale, Mind Control, Gamma Ray, Gravity Pulse, Reverse Time, Unmake und Level 10; realer Flammenschuss-Projektilflug, Dart-Skyfaller und chemische Brennfelder. Nicht sämtliche Wirkungen entsprechen schon in jedem Detail dem ursprünglichen Ziel.
 - **[AP5 – Archotech Splinter](docs/Arbeitspaket-5.md)**. Kartenlokale Aktivität durch Level-7–10-Casts, 3000er-Schwelle, Warnung, eigener Bosskampf mit Schild, kontrolliertem Psycaster, dauerhafter Resonanzbelohnung oder Brandmal. Bei Combat Extended deaktiviert. **RimWorld-Spieltest fehlt.**
 - **[AP6a – 87 einfache Gizmo-Bilder, transzendierter Neuroformer und Archotech-UI](docs/Arbeitspaket-6a.md)**. Jeder Psycast hat ein eigenes 64×64-PNG, transzendierte Neuroformer sind helltürkis mit schwachem Glow, im Mod-Menü stehen Aktivitätsbalken und Reset pro Karte zur Verfügung. Splinter-Sieg gewährt zusätzlich permanent 10 % Psyfokus je halbe Spielstunde.
+- **[AP6b – 87 unverwechselbare Hauptsymbole](docs/Arbeitspaket-6b.md)**. Die vorherigen 62 überzähligen Wiederholungen sind durch 87 individuell gezeichnete, bewusst gleich einfache Motive ersetzt. Farben, Rahmen, Größe und Kennungen bleiben unverändert.
 - **[Gesamtplan für Version 1.0](docs/Implementierungsplan-1.7.md)** und **[Liste aller 87 Zauber](docs/Zauberplanung.md)**.
 - **[Untersuchte Änderungen aus deinen Referenz-ZIPs](docs/Importierte-Anpassungen.md)**; Cooler Psycasts und Sleepy's dienen als Referenz, nicht als Pflichtmods.
 
@@ -34,7 +35,7 @@ Eigenständiges Psycaster-Projekt mit frei wählbaren Psycasts, Archotech-Neurof
 - AP3: **Als Code angelegt (32 Fähigkeiten)**, Gameplay- und Kompatibilitätstests stehen aus.
 - AP4: **27 Fähigkeiten als Code angelegt**; offene Fidelity-Aufgaben sind in [AP4](docs/Arbeitspaket-4.md) dokumentiert (u. a. fliegender Reverse-Gravity-Flyer, Perfect-Skip-Ghostrotation, echter Phase-Dauerzustand, vollständiger Barrier-Drittmodschutz).
 - AP5: Archotech Splinter als C#-/XML-Code vorhanden. Originalmodell und umfassende CE-/Spielstand-/Boss-Verifikation fehlen. Referenz: [AP5-Testmatrix](docs/Arbeitspaket-5.md).
-- AP6: **87 individuelle minimalistische Basis-Gizmos werden beim Build automatisch erzeugt**. Hochwertige Spezial-VFX, Boss-/Psycast-Animationen und abschließende UI-Sichtung fehlen noch.
+- AP6: **87 verschieden gezeichnete minimalistische Basis-Gizmos werden beim Build automatisch erzeugt und auf identische Silhouetten geprüft**. Hochwertige Spezial-VFX, Boss-/Psycast-Animationen und abschließende UI-Sichtung fehlen noch.
 - AP7: Integration, Laufzeittests, Fehlerkorrekturen, Workshop-fertige Version 1.0 erst nach tatsächlichem Nachweis der korrekten Funktion **aller 87 Psycasts** und AP5-Splinter.
 
 **Mod-Ordner:** `Psycaster-Lvl-10` – **PackageId:** `phillipfrei.psycasterlvl10`. Beide zwischen Versionen nicht ändern.
