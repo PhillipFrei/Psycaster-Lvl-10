@@ -20,16 +20,16 @@ BASE = Path("1.7/Defs/AbilityDefs")
 OUT = Path("Textures/PCL10/Abilities")
 AA = 4
 SIZE = 64
-# Level progression: turquoise -> blue -> indigo -> green ->
-# lilac -> violet -> magenta -> rose -> red -> light gold.
+# Level progression: turquoise -> blue -> indigo -> lavender ->
+# lilac -> violet -> magenta -> rose -> red -> light gold. No green.
 # All frames, including future approved hand-painted art, use this palette.
 LEVEL_COLORS = {
     1:(81,197,221),    # #51C5DD Türkis
     2:(70,155,238),    # #469BEE Blau
     3:(93,105,215),    # #5D69D7 Indigo
-    4:(110,198,107),   # #6EC66B Grün
-    5:(154,122,217),   # #9A7AD9 Flieder
-    6:(174,99,221),    # #AE63DD Violett
+    4:(142,128,232),   # #8E80E8 Lavendel
+    5:(179,134,241),   # #B386F1 Flieder
+    6:(166,99,217),    # #A663D9 Violett
     7:(206,88,193),    # #CE58C1 Magenta
     8:(232,124,150),   # #E87C96 Rosé
     9:(236,82,96),     # #EC5260 Rot
