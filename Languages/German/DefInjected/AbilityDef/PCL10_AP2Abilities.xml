@@ -33,7 +33,7 @@
   <PCL10_DeepRegeneration.label>Tiefenregeneration</PCL10_DeepRegeneration.label>
   <PCL10_DeepRegeneration.description>Heilt Verletzungen zwei Spieltage lang sehr schnell. Nach 12 Stunden ununterbrochener Wirkung wird zusätzlich ein schwerer dauerhafter Schaden regeneriert.</PCL10_DeepRegeneration.description>
   <PCL10_PsychicHealing.label>Psychische Heilung</PCL10_PsychicHealing.label>
-  <PCL10_PsychicHealing.description>Behebt sofort den schwersten heilbaren Gesundheitszustand. Kostet 80 % Psyfokus und erzeugt 100 Neuralhitze.</PCL10_PsychicHealing.description>
+  <PCL10_PsychicHealing.description>Behebt sofort den schwersten heilbaren Gesundheitszustand. Kostet 40 % Psyfokus und erzeugt 50 Neuralhitze.</PCL10_PsychicHealing.description>
   <PCL10_HealingBloomAscended.label>Transzendente Heilungsblüte</PCL10_HealingBloomAscended.label>
   <PCL10_HealingBloomAscended.description>Verbündete im Umkreis von zehn Feldern heilen fünfmal schneller, erhalten dreifache Immunitätsentwicklung und zusätzliche Wundregeneration.</PCL10_HealingBloomAscended.description>
   <PCL10_FullSupply.label>Vollständige Versorgung</PCL10_FullSupply.label>
