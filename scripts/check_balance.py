@@ -1,0 +1,84 @@
+#!/usr/bin/env python3
+"""Stagewise balance contract for the active 82-Psycast catalog.
+
+RimWorld runtime/UX must still be tested in game. Levels outside
+FINALIZED_LEVELS are reported, not failed, until individually balanced.
+"""
+from collections import Counter
+from pathlib import Path
+import xml.etree.ElementTree as ET
+
+ROOT = Path("1.7/Defs/AbilityDefs")
+LEVEL_BANDS = {
+    1: (5, 10, 10, 20),
+    2: (7, 14, 10, 20),
+    3: (10, 18, 15, 25),
+    4: (12, 24, 20, 30),
+    5: (15, 30, 25, 40),
+    6: (20, 45, 35, 50),
+    7: (25, 50, 40, 65),
+    8: (30, 60, 50, 75),
+    9: (40, 70, 65, 90),
+    10: (60, 80, 80, 100),
+}
+FINALIZED_LEVELS = {1}
+MIN_COOLDOWN_TICKS = 2500  # 1 in-game hour
+LEVEL_ONE_EXPECTED = {
+    "PCL10_ColdOrb": (7, 10, 6000),
+    "PCL10_WarmOrb": (7, 10, 6000),
+    "PCL10_Haemostasis": (7, 10, 5000),
+    "PCL10_HealingBoostI": (7, 12, 5000),
+    "PCL10_Brickgate": (6, 10, 5000),
+    "PCL10_FateWeaving": (8, 16, 7500),
+    "PCL10_Ignite": (5, 10, 2500),
+    "PCL10_Despair": (7, 12, 5000),
+    "PCL10_SpeedI": (5, 10, 5000),
+}
+abilities = {}
+counts = Counter()
+for file in sorted(ROOT.glob("*.xml")):
+    for definition in ET.parse(file).getroot().findall("AbilityDef"):
+        name = definition.findtext("defName")
+        if not name or not name.startswith("PCL10_"):
+            continue
+        assert name not in abilities, ("Duplicate", name, file)
+        level = int(definition.findtext("level"))
+        assert level in LEVEL_BANDS, (name, level)
+        focus = float(definition.findtext("./statBases/Ability_PsyfocusCost")) * 100
+        heat = float(definition.findtext("./statBases/Ability_EntropyGain"))
+        cooldown_raw = definition.findtext("cooldownTicksRange")
+        cooldown = int(cooldown_raw) if cooldown_raw else None
+        abilities[name] = (level, focus, heat, cooldown)
+        counts[level] += 1
+
+assert len(abilities) == 82, ("Expected 82 active psycasts", len(abilities))
+assert counts == Counter({1: 9, 2: 9, 3: 10, 4: 8, 5: 9, 6: 11,
+                          7: 9, 8: 8, 9: 6, 10: 3}), counts
+assert {n for n, (level, _, _, _) in abilities.items() if level == 1} == set(LEVEL_ONE_EXPECTED)
+
+warnings = []
+for name, (level, focus, heat, cooldown) in abilities.items():
+    min_focus, max_focus, min_heat, max_heat = LEVEL_BANDS[level]
+    issues = []
+    if not min_focus - 1e-7 <= focus <= max_focus + 1e-7:
+        issues.append(f"focus {focus:g}% outside {min_focus}–{max_focus}%")
+    if not min_heat <= heat <= max_heat:
+        issues.append(f"heat {heat:g} outside {min_heat}–{max_heat}")
+    if cooldown is None or cooldown < MIN_COOLDOWN_TICKS:
+        issues.append(f"cooldown {cooldown} < {MIN_COOLDOWN_TICKS}")
+    if level in FINALIZED_LEVELS:
+        assert not issues, f"Finalized L{level} psycast {name}: {'; '.join(issues)}"
+    elif issues:
+        warnings.append((level, name, issues))
+for name, (pf, heat, cooldown) in LEVEL_ONE_EXPECTED.items():
+    level, actual_pf, actual_heat, actual_cd = abilities[name]
+    assert level == 1
+    assert abs(actual_pf - pf) < 1e-7 and actual_heat == heat and actual_cd == cooldown, (
+        name, (actual_pf, actual_heat, actual_cd), (pf, heat, cooldown)
+    )
+
+print(f"Balanced levels {sorted(FINALIZED_LEVELS)}: "
+      f"{sum(counts[l] for l in FINALIZED_LEVELS)} psycasts validated.")
+print(f"{len(warnings)} abilities in not-yet-finalized levels still need price/heat/cooldown review.")
+for level, name, issues in sorted(warnings):
+    print(f"  L{level} {name}: {', '.join(issues)}")
