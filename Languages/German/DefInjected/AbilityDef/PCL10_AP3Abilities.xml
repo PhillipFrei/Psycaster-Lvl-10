@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
-  <PCL10_FateWeaving.label>Fate Weaving</PCL10_FateWeaving.label>
+  <PCL10_FateWeaving.label>Schicksalsweben</PCL10_FateWeaving.label>
   <PCL10_FateWeaving.description>Der nächste feindliche Gewalttreffer gegen einen Pawn wird vollständig verhindert. Dauer: höchstens 12 Spielstunden.</PCL10_FateWeaving.description>
   <PCL10_Ignite.label>Entzünden</PCL10_Ignite.label>
   <PCL10_Ignite.description>Entzündet das ausgewählte Feld mit einem sichtbaren psychischen Feuerstoß.</PCL10_Ignite.description>
@@ -8,7 +8,7 @@
   <PCL10_Despair.description>Senkt die Stimmung eines feindlichen Pawns für 6 Spielstunden um 20 Punkte.</PCL10_Despair.description>
   <PCL10_FlameShot.label>Flammenschuss</PCL10_FlameShot.label>
   <PCL10_FlameShot.description>Verursacht 18 Brandschaden und entzündet das Zielfeld.</PCL10_FlameShot.description>
-  <PCL10_Chemfuelskip.label>Chemfuel-Skip</PCL10_Chemfuelskip.label>
+  <PCL10_Chemfuelskip.label>Treibstoff beschwören</PCL10_Chemfuelskip.label>
   <PCL10_Chemfuelskip.description>Erzeugt 15 Einheiten entzündbaren Chemfuel am Zielort. Kann anschließend entzündet werden.</PCL10_Chemfuelskip.description>
   <PCL10_Distortion.label>Raumverzerrung</PCL10_Distortion.label>
   <PCL10_Distortion.description>Halbiert 12 Spielstunden lang die Schussgenauigkeit von Gegnern im Umkreis von 8 Feldern und verlängert ihre Zielzeit.</PCL10_Distortion.description>
@@ -34,7 +34,7 @@
   <PCL10_Dart.description>Verursacht 55 Explosionsschaden an feindlichen Pawns im Umkreis von 3 Feldern.</PCL10_Dart.description>
   <PCL10_ArmorBreak.label>Rüstungsbruch</PCL10_ArmorBreak.label>
   <PCL10_ArmorBreak.description>Halbiert die wirksamen Rüstungswerte eines Gegners für 6 Stunden und beschädigt jedes getragene Rüstungsteil um 20 Trefferpunkte.</PCL10_ArmorBreak.description>
-  <PCL10_Skipscreen.label>Skipscreen</PCL10_Skipscreen.label>
+  <PCL10_Skipscreen.label>Skip-Schirm</PCL10_Skipscreen.label>
   <PCL10_Skipscreen.description>Erschafft ein stationäres Schutzfeld mit 6 Feldern Radius. Es zerstört feindliche Projektile innerhalb des Bereichs. Dauer: 12 Stunden.</PCL10_Skipscreen.description>
   <PCL10_MassStun.label>Massenbetäubung</PCL10_MassStun.label>
   <PCL10_MassStun.description>Betäubt Gegner im Umkreis von 8 Feldern für 360 Ticks (6 Sekunden).</PCL10_MassStun.description>
@@ -46,7 +46,7 @@
   <PCL10_Execute.description>Fügt einem Gegner in kurzer Entfernung 75 Punkte Quetschschaden zu. Rüstung wirkt weiterhin.</PCL10_Execute.description>
   <PCL10_PsychicFeedback.label>Psychische Rückkopplung</PCL10_PsychicFeedback.label>
   <PCL10_PsychicFeedback.description>Fügt einem Gegner 27 Schadenspunkte multipliziert mit seiner psychischen Sensitivität zu (maximal 108).</PCL10_PsychicFeedback.description>
-  <PCL10_Jitterskip.label>Jitterskip</PCL10_Jitterskip.label>
+  <PCL10_Jitterskip.label>Zitterskip</PCL10_Jitterskip.label>
   <PCL10_Jitterskip.description>Weicht feindlichen Gewalttreffern mit einem kurzen Skip aus, wenn ein freies Nachbarfeld vorhanden ist. Jeder Sprung kostet 1,5 % Psyfokus.</PCL10_Jitterskip.description>
   <PCL10_Firestorm.label>Feuersturm</PCL10_Firestorm.label>
   <PCL10_Firestorm.description>Verursacht 55 Brandschaden an Gegnern in 8 Feldern Radius und entzündet zahlreiche Felder.</PCL10_Firestorm.description>
