@@ -79,7 +79,7 @@ assert abilities["PCL10_MindControl"].findtext("./statBases/Ability_PsyfocusCost
 assert abilities["PCL10_MindControl"].findtext("./statBases/Ability_EntropyGain") == "80"
 assert abilities["PCL10_ReverseTime"].findtext("cooldownTicksRange") == "420000"
 assert abilities["PCL10_Unmake"].findtext("cooldownTicksRange") == "420000"
-assert abilities["PCL10_PerfectSkip"].findtext("./statBases/Ability_PsyfocusCost") == "0.5"
+assert abilities["PCL10_PerfectSkip"].findtext("./statBases/Ability_PsyfocusCost") == "0.38"
 assert abilities["PCL10_PerfectSkip"].findtext("cooldownTicksRange") == "60000"
 assert abilities["PCL10_GammaRay"].findtext("./comps/li/damage") == "90"
 
