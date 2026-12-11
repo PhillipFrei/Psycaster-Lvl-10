@@ -5,7 +5,7 @@
     <label>beast bond</label>
     <description>Temporarily controls a non-colonist animal for 24 in-game hours, after which its original faction is restored.</description>
     <level>2</level>
-    <iconPath>UI/Abilities/WordOfJoy</iconPath>
+    <iconPath>PCL10/Abilities/PCL10_BeastBond</iconPath>
     <hostile>false</hostile>
     <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
     <cooldownTicksRange>60000</cooldownTicksRange>
