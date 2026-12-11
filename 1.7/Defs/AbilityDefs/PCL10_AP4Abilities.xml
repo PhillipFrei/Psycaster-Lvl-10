@@ -3,7 +3,7 @@
   <AbilityDef ParentName="PsycastBase">
     <defName>PCL10_Timeshunt</defName><label>timeshunt</label>
     <description>Temporarily removes one hostile pawn from the battlefield for six hours, then restores it at its original map location.</description>
-    <level>4</level><iconPath>UI/Abilities/WordOfJoy</iconPath>
+    <level>4</level><iconPath>PCL10/Abilities/PCL10_Timeshunt</iconPath>
     <hostile>false</hostile>
     <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
@@ -22,7 +22,7 @@
   <AbilityDef ParentName="PsycastBase">
     <defName>PCL10_Illusion</defName><label>illusion</label>
     <description>Creates a temporary controllable psychic decoy for six hours; the decoy vanishes after its duration.</description>
-    <level>5</level><iconPath>UI/Abilities/WordOfJoy</iconPath>
+    <level>5</level><iconPath>PCL10/Abilities/PCL10_Illusion</iconPath>
     <hostile>false</hostile>
     <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
@@ -41,7 +41,7 @@
   <AbilityDef ParentName="PsycastBase">
     <defName>PCL10_Phase</defName><label>phase</label>
     <description>Skips the caster through obstacles to the selected unobstructed cell, up to 18 tiles away.</description>
-    <level>5</level><iconPath>UI/Abilities/WordOfJoy</iconPath>
+    <level>5</level><iconPath>PCL10/Abilities/PCL10_Phase</iconPath>
     <hostile>false</hostile>
     <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
@@ -60,7 +60,7 @@
   <AbilityDef ParentName="PsycastBase">
     <defName>PCL10_Skipblade</defName><label>skipblade</label>
     <description>Conjures a temporary psionic melee weapon for 24 hours, then dissipates.</description>
-    <level>5</level><iconPath>UI/Abilities/WordOfJoy</iconPath>
+    <level>5</level><iconPath>PCL10/Abilities/PCL10_Skipblade</iconPath>
     <hostile>false</hostile>
     <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
@@ -79,7 +79,7 @@
   <AbilityDef ParentName="PsycastBase">
     <defName>PCL10_Echo</defName><label>echo</label>
     <description>For six hours, duplicates a single following suitable ranged projectile attack.</description>
-    <level>5</level><iconPath>UI/Abilities/WordOfJoy</iconPath>
+    <level>5</level><iconPath>PCL10/Abilities/PCL10_Echo</iconPath>
     <hostile>false</hostile>
     <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
@@ -98,7 +98,7 @@
   <AbilityDef ParentName="PsycastBase">
     <defName>PCL10_Extend</defName><label>extend</label>
     <description>Empowers the next compatible psycast to reach up to twice its normal range.</description>
-    <level>5</level><iconPath>UI/Abilities/WordOfJoy</iconPath>
+    <level>5</level><iconPath>PCL10/Abilities/PCL10_Extend</iconPath>
     <hostile>false</hostile>
     <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
@@ -117,7 +117,7 @@
   <AbilityDef ParentName="PsycastBase">
     <defName>PCL10_EmbedPsycast</defName><label>embed psycast</label>
     <description>Places a psychic spell trap for one day; a nearby hostile triggers one stored known psycast.</description>
-    <level>5</level><iconPath>UI/Abilities/WordOfJoy</iconPath>
+    <level>5</level><iconPath>PCL10/Abilities/PCL10_EmbedPsycast</iconPath>
     <hostile>false</hostile>
     <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
@@ -136,7 +136,7 @@
   <AbilityDef ParentName="PsycastBase">
     <defName>PCL10_PerfectSkip</defName><label>perfect skip</label>
     <description>Move a selected pawn or building to a new valid location; placement can be rotated for buildings.</description>
-    <level>6</level><iconPath>UI/Abilities/WordOfJoy</iconPath>
+    <level>6</level><iconPath>PCL10/Abilities/PCL10_PerfectSkip</iconPath>
     <hostile>false</hostile>
     <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
@@ -155,7 +155,7 @@
   <AbilityDef ParentName="PsycastBase">
     <defName>PCL10_Skiprifle</defName><label>skiprifle</label>
     <description>Conjures a temporary psionic ranged weapon for one day, then dissipates.</description>
-    <level>6</level><iconPath>UI/Abilities/WordOfJoy</iconPath>
+    <level>6</level><iconPath>PCL10/Abilities/PCL10_Skiprifle</iconPath>
     <hostile>false</hostile>
     <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
@@ -174,7 +174,7 @@
   <AbilityDef ParentName="PsycastBase">
     <defName>PCL10_OrganSkip</defName><label>organ skip</label>
     <description>Restores one missing or badly damaged natural organ and inflicts temporary neural shock on the target.</description>
-    <level>6</level><iconPath>UI/Abilities/WordOfJoy</iconPath>
+    <level>6</level><iconPath>PCL10/Abilities/PCL10_OrganSkip</iconPath>
     <hostile>false</hostile>
     <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
@@ -193,7 +193,7 @@
   <AbilityDef ParentName="PsycastBase">
     <defName>PCL10_FertilitySkip</defName><label>fertility skip</label>
     <description>Improves a target's fertility for one day. Exact Fertility/Fatality Skip naming remains provisional.</description>
-    <level>6</level><iconPath>UI/Abilities/WordOfJoy</iconPath>
+    <level>6</level><iconPath>PCL10/Abilities/PCL10_FertilitySkip</iconPath>
     <hostile>false</hostile>
     <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
@@ -212,7 +212,7 @@
   <AbilityDef ParentName="PsycastBase">
     <defName>PCL10_Meteor</defName><label>meteor</label>
     <description>Calls a real incoming meteor that explodes on impact for severe area damage.</description>
-    <level>7</level><iconPath>UI/Abilities/WordOfJoy</iconPath>
+    <level>7</level><iconPath>PCL10/Abilities/PCL10_Meteor</iconPath>
     <hostile>false</hostile>
     <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
@@ -231,7 +231,7 @@
   <AbilityDef ParentName="PsycastBase">
     <defName>PCL10_Portal</defName><label>portal</label>
     <description>Creates two linked portals on any loaded colony maps. Pawns stepping through travel between the linked maps; destinations must already be loaded.</description>
-    <level>7</level><iconPath>UI/Abilities/WordOfJoy</iconPath>
+    <level>7</level><iconPath>PCL10/Abilities/PCL10_Portal</iconPath>
     <hostile>false</hostile>
     <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
@@ -250,7 +250,7 @@
   <AbilityDef ParentName="PsycastBase">
     <defName>PCL10_Graftskip</defName><label>graftskip</label>
     <description>Transfers one healable injury from an allied target to a nearby hostile pawn.</description>
-    <level>7</level><iconPath>UI/Abilities/WordOfJoy</iconPath>
+    <level>7</level><iconPath>PCL10/Abilities/PCL10_Graftskip</iconPath>
     <hostile>false</hostile>
     <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
@@ -269,7 +269,7 @@
   <AbilityDef ParentName="PsycastBase">
     <defName>PCL10_SkillDrain</defName><label>skill drain</label>
     <description>Lowers the enemy's Shooting or Melee skill by four for two hours and restores 50 percentage points of caster psyfocus.</description>
-    <level>7</level><iconPath>UI/Abilities/WordOfJoy</iconPath>
+    <level>7</level><iconPath>PCL10/Abilities/PCL10_SkillDrain</iconPath>
     <hostile>true</hostile>
     <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
@@ -288,7 +288,7 @@
   <AbilityDef ParentName="PsycastBase">
     <defName>PCL10_Entomb</defName><label>entomb</label>
     <description>Temporarily surrounds one hostile pawn with psychic stone walls, which fade after six hours.</description>
-    <level>7</level><iconPath>UI/Abilities/WordOfJoy</iconPath>
+    <level>7</level><iconPath>PCL10/Abilities/PCL10_Entomb</iconPath>
     <hostile>true</hostile>
     <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
@@ -307,7 +307,7 @@
   <AbilityDef ParentName="PsycastBase">
     <defName>PCL10_GammaRay</defName><label>gamma ray</label>
     <description>Deals 90 direct Burn damage to the targeted enemy in a single powerful gamma ray.</description>
-    <level>8</level><iconPath>UI/Abilities/WordOfJoy</iconPath>
+    <level>8</level><iconPath>PCL10/Abilities/PCL10_GammaRay</iconPath>
     <hostile>true</hostile>
     <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
@@ -326,7 +326,7 @@
   <AbilityDef ParentName="PsycastBase">
     <defName>PCL10_GravityPulse</defName><label>gravity pulse</label>
     <description>Draws enemies up to fourteen tiles towards the target through three gravitational pulses dealing 30 damage each, high armor penetration, and 180 ticks stun.</description>
-    <level>8</level><iconPath>UI/Abilities/WordOfJoy</iconPath>
+    <level>8</level><iconPath>PCL10/Abilities/PCL10_GravityPulse</iconPath>
     <hostile>true</hostile>
     <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
@@ -345,7 +345,7 @@
   <AbilityDef ParentName="PsycastBase">
     <defName>PCL10_ReverseGravity</defName><label>reverse gravity</label>
     <description>Lifts enemies in a six-tile area and slams them down with falling impact damage.</description>
-    <level>8</level><iconPath>UI/Abilities/WordOfJoy</iconPath>
+    <level>8</level><iconPath>PCL10/Abilities/PCL10_ReverseGravity</iconPath>
     <hostile>true</hostile>
     <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
@@ -364,7 +364,7 @@
   <AbilityDef ParentName="PsycastBase">
     <defName>PCL10_Multicast</defName><label>multicast</label>
     <description>Choose one already known compatible offensive psycast to apply simultaneously to hostile pawns in a small area.</description>
-    <level>8</level><iconPath>UI/Abilities/WordOfJoy</iconPath>
+    <level>8</level><iconPath>PCL10/Abilities/PCL10_Multicast</iconPath>
     <hostile>false</hostile>
     <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
@@ -383,7 +383,7 @@
   <AbilityDef ParentName="PsycastBase">
     <defName>PCL10_MindControl</defName><label>mind control</label>
     <description>Temporarily takes direct control of an enemy pawn for twelve hours. Restores its previous faction on expiry.</description>
-    <level>9</level><iconPath>UI/Abilities/WordOfJoy</iconPath>
+    <level>9</level><iconPath>PCL10/Abilities/PCL10_MindControl</iconPath>
     <hostile>true</hostile>
     <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
@@ -402,7 +402,7 @@
   <AbilityDef ParentName="PsycastBase">
     <defName>PCL10_ReverseTime</defName><label>reverse time</label>
     <description>Restores a pawn to its natural uninjured body by clearing ALL hediffs, including helpful implants, psylink and mechlink.</description>
-    <level>9</level><iconPath>UI/Abilities/WordOfJoy</iconPath>
+    <level>9</level><iconPath>PCL10/Abilities/PCL10_ReverseTime</iconPath>
     <hostile>false</hostile>
     <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
@@ -421,7 +421,7 @@
   <AbilityDef ParentName="PsycastBase">
     <defName>PCL10_Annihilate</defName><label>annihilate</label>
     <description>Shatters hostile structures and transforms terrain in a limited area into impassable deep water.</description>
-    <level>9</level><iconPath>UI/Abilities/WordOfJoy</iconPath>
+    <level>9</level><iconPath>PCL10/Abilities/PCL10_Annihilate</iconPath>
     <hostile>true</hostile>
     <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
@@ -440,7 +440,7 @@
   <AbilityDef ParentName="PsycastBase">
     <defName>PCL10_Resurrect</defName><label>resurrect</label>
     <description>Resurrects a dead pawn from its corpse, if the corpse can be resurrected.</description>
-    <level>9</level><iconPath>UI/Abilities/WordOfJoy</iconPath>
+    <level>9</level><iconPath>PCL10/Abilities/PCL10_Resurrect</iconPath>
     <hostile>false</hostile>
     <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
@@ -459,7 +459,7 @@
   <AbilityDef ParentName="PsycastBase">
     <defName>PCL10_Unmake</defName><label>unmake</label>
     <description>Returns nominal construction or recipe ingredients from a targeted item or building, destroying the original without extra drops.</description>
-    <level>10</level><iconPath>UI/Abilities/WordOfJoy</iconPath>
+    <level>10</level><iconPath>PCL10/Abilities/PCL10_Unmake</iconPath>
     <hostile>false</hostile>
     <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
@@ -478,7 +478,7 @@
   <AbilityDef ParentName="PsycastBase">
     <defName>PCL10_ArchotechCataclysm</defName><label>archotech cataclysm</label>
     <description>Unleashes a meteor, gravitational shock and firestorm over a wide area. Very long cooldown.</description>
-    <level>10</level><iconPath>UI/Abilities/WordOfJoy</iconPath>
+    <level>10</level><iconPath>PCL10/Abilities/PCL10_ArchotechCataclysm</iconPath>
     <hostile>true</hostile>
     <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
@@ -497,7 +497,7 @@
   <AbilityDef ParentName="PsycastBase">
     <defName>PCL10_TranscendentCausality</defName><label>transcendent causality</label>
     <description>Grants allied pawns in an eight-cell area a one-use protection against a potentially lethal strike, lasting one day.</description>
-    <level>10</level><iconPath>UI/Abilities/WordOfJoy</iconPath>
+    <level>10</level><iconPath>PCL10/Abilities/PCL10_TranscendentCausality</iconPath>
     <hostile>false</hostile>
     <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
