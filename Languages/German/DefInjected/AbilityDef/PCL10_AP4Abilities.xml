@@ -35,7 +35,7 @@
   <PCL10_GammaRay.label>Gammastrahl</PCL10_GammaRay.label>
   <PCL10_GammaRay.description>Verursacht 90 direkte Brandschadenspunkte mit sehr hoher Rüstungsdurchdringung an einem feindlichen Pawn.</PCL10_GammaRay.description>
   <PCL10_GravityPulse.label>Gravitationsimpuls</PCL10_GravityPulse.label>
-  <PCL10_GravityPulse.description>Zieht feindliche Pawns in 14 Feldern Radius zum Ziel. Drei Impulse verursachen jeweils 30 Quetschschaden mit hoher Rüstungsdurchdringung und betäuben 180 Ticks.</PCL10_GravityPulse.description>
+  <PCL10_GravityPulse.description>Zieht feindliche Pawns in 10 Feldern Radius zum Ziel. Drei Impulse verursachen jeweils 30 Quetschschaden mit hoher Rüstungsdurchdringung und betäuben 180 Ticks.</PCL10_GravityPulse.description>
   <PCL10_ReverseGravity.label>Umgekehrte Gravitation</PCL10_ReverseGravity.label>
   <PCL10_ReverseGravity.description>Feindliche Pawns in sechs Feldern Radius werden kurz von der Gravitation erfasst und erleiden nach der Verzögerung 50 Quetschschaden.</PCL10_ReverseGravity.description>
   <PCL10_Multicast.label>Mehrfachzauber</PCL10_Multicast.label>
