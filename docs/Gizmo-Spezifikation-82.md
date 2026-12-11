@@ -22,18 +22,19 @@ Arbeitsschritt **nicht neu gezeichnet, eingefärbt oder generiert**.
 | 1 | Türkis | `#51C5DD` | 9 |
 | 2 | Blau | `#469BEE` | 9 |
 | 3 | Indigo | `#5D69D7` | 10 |
-| 4 | Grün | `#6EC66B` | 8 |
-| 5 | Flieder | `#9A7AD9` | 9 |
-| 6 | Violett | `#AE63DD` | 11 |
+| 4 | Lavendel | `#8E80E8` | 8 |
+| 5 | Flieder | `#B386F1` | 9 |
+| 6 | Violett | `#A663D9` | 11 |
 | 7 | Magenta | `#CE58C1` | 9 |
 | 8 | Rosé | `#E87C96` | 8 |
 | 9 | Rot | `#EC5260` | 6 |
 | 10 | Hellgold | `#F9E1A4` | 3 |
 | **Summe** | | | **82** |
 
-Verlauf: **Türkis → Blau → Indigo → Grün → Flieder → Violett → Magenta
+Verlauf: **Türkis → Blau → Indigo → Lavendel → Flieder → Violett → Magenta
 → Rosé → Rot → Hellgold**. Level 3 ist ausdrücklich Indigo unmittelbar
-nach Blau; von Level 4 Grün bis Level 9 Rot verläuft die Farbe über Lila.
+nach Blau; Grün entfällt vollständig. Von Indigo über Lavendel und Flieder
+führt der Verlauf über Violett, Magenta und Rosé bis Rot.
 
 Die technische Farbdefinition für die bisherigen, algorithmisch gezeichneten
 Provisorien ist `scripts/generate_gizmos.py::LEVEL_COLORS`. Die neuen
