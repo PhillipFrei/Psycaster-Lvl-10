@@ -5,7 +5,7 @@
     <label>cold orb</label>
     <description>Summons a visible orb that cools its enclosed room to 16 °C for 3 days.</description>
     <level>1</level>
-    <iconPath>UI/Abilities/WordOfJoy</iconPath>
+    <iconPath>PCL10/Abilities/PCL10_ColdOrb</iconPath>
     <hostile>false</hostile>
     <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
@@ -33,7 +33,7 @@
     <label>warm orb</label>
     <description>Summons a visible orb that warms its enclosed room to 24 °C for 3 days.</description>
     <level>1</level>
-    <iconPath>UI/Abilities/WordOfJoy</iconPath>
+    <iconPath>PCL10/Abilities/PCL10_WarmOrb</iconPath>
     <hostile>false</hostile>
     <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
@@ -61,7 +61,7 @@
     <label>haemostasis</label>
     <description>Stops all bleeding from existing wounds completely for 12 hours. Does not restore lost blood or heal wounds.</description>
     <level>1</level>
-    <iconPath>UI/Abilities/WordOfJoy</iconPath>
+    <iconPath>PCL10/Abilities/PCL10_Haemostasis</iconPath>
     <hostile>false</hostile>
     <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
@@ -89,7 +89,7 @@
     <label>healing boost I</label>
     <description>Increases natural wound healing 50% and reduces bleeding by half for 12 hours.</description>
     <level>1</level>
-    <iconPath>UI/Abilities/WordOfJoy</iconPath>
+    <iconPath>PCL10/Abilities/PCL10_HealingBoostI</iconPath>
     <hostile>false</hostile>
     <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
@@ -117,7 +117,7 @@
     <label>brickgate</label>
     <description>Transforms one stone chunk into 20 matching stone blocks without material duplication.</description>
     <level>1</level>
-    <iconPath>UI/Abilities/WordOfJoy</iconPath>
+    <iconPath>PCL10/Abilities/PCL10_Brickgate</iconPath>
     <hostile>false</hostile>
     <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
@@ -144,7 +144,7 @@
     <label>psychic calm</label>
     <description>Psychically calms a pawn, providing a +20 mood memory for 12 hours.</description>
     <level>2</level>
-    <iconPath>UI/Abilities/WordOfJoy</iconPath>
+    <iconPath>PCL10/Abilities/PCL10_PsychicCalm</iconPath>
     <hostile>false</hostile>
     <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
@@ -172,7 +172,7 @@
     <label>induce rain</label>
     <description>Calls down rain across the current map. Weather rules may later override it.</description>
     <level>2</level>
-    <iconPath>UI/Abilities/WordOfJoy</iconPath>
+    <iconPath>PCL10/Abilities/PCL10_InduceRain</iconPath>
     <hostile>false</hostile>
     <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
@@ -199,7 +199,7 @@
     <label>extinguish</label>
     <description>Immediately extinguishes fires in a radius of 8 cells. Short cooldown.</description>
     <level>2</level>
-    <iconPath>UI/Abilities/WordOfJoy</iconPath>
+    <iconPath>PCL10/Abilities/PCL10_Extinguish</iconPath>
     <hostile>false</hostile>
     <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
@@ -227,7 +227,7 @@
     <label>speed II</label>
     <description>Grants +50% movement and +25% effective melee, ranged firing and aiming speed for 12 hours.</description>
     <level>3</level>
-    <iconPath>UI/Abilities/WordOfJoy</iconPath>
+    <iconPath>PCL10/Abilities/PCL10_SpeedII</iconPath>
     <hostile>false</hostile>
     <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
@@ -255,7 +255,7 @@
     <label>entropic mend</label>
     <description>Restores up to 150 hit points to a damaged item, apparel piece or armor without changing quality.</description>
     <level>3</level>
-    <iconPath>UI/Abilities/WordOfJoy</iconPath>
+    <iconPath>PCL10/Abilities/PCL10_EntropicMend</iconPath>
     <hostile>false</hostile>
     <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
@@ -283,7 +283,7 @@
     <label>healing boost II</label>
     <description>Triples wound healing and doubles immunity gain for 24 hours; reduces bleeding by 70%.</description>
     <level>4</level>
-    <iconPath>UI/Abilities/WordOfJoy</iconPath>
+    <iconPath>PCL10/Abilities/PCL10_HealingBoostII</iconPath>
     <hostile>false</hostile>
     <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
@@ -311,7 +311,7 @@
     <label>awaken</label>
     <description>Restores full rest and ends anesthesia. Cannot cure irreversible brain damage or an unrelated coma.</description>
     <level>4</level>
-    <iconPath>UI/Abilities/WordOfJoy</iconPath>
+    <iconPath>PCL10/Abilities/PCL10_Awaken</iconPath>
     <hostile>false</hostile>
     <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
@@ -338,7 +338,7 @@
     <label>vanometric charge</label>
     <description>Recharges batteries by 5000 Wd or fully restores the energy need of a suitable mechanoid.</description>
     <level>4</level>
-    <iconPath>UI/Abilities/WordOfJoy</iconPath>
+    <iconPath>PCL10/Abilities/PCL10_VanometricCharge</iconPath>
     <hostile>false</hostile>
     <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
@@ -366,7 +366,7 @@
     <label>living comfort</label>
     <description>Restores 50% comfort, recreation and rest and grants a +10 mood memory for 12 hours.</description>
     <level>5</level>
-    <iconPath>UI/Abilities/WordOfJoy</iconPath>
+    <iconPath>PCL10/Abilities/PCL10_Wohnkomfort</iconPath>
     <hostile>false</hostile>
     <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
@@ -395,7 +395,7 @@
     <label>speed III</label>
     <description>For 2 days: +300% movement; +150% attack and aiming tempo (60% shorter cooldown/warmup); halves terrain path penalties.</description>
     <level>6</level>
-    <iconPath>UI/Abilities/WordOfJoy</iconPath>
+    <iconPath>PCL10/Abilities/PCL10_SpeedIII</iconPath>
     <hostile>false</hostile>
     <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
@@ -423,7 +423,7 @@
     <label>deep regeneration</label>
     <description>For 2 days, heals wounds rapidly and gradually restores a severe permanent condition if treatment lasts 12 hours.</description>
     <level>6</level>
-    <iconPath>UI/Abilities/WordOfJoy</iconPath>
+    <iconPath>PCL10/Abilities/PCL10_DeepRegeneration</iconPath>
     <hostile>false</hostile>
     <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
@@ -451,7 +451,7 @@
     <label>psychic healing</label>
     <description>Instantly cures the single worst healable injury, illness or lost part. Costs 80% psyfocus and generates 100 neural heat.</description>
     <level>6</level>
-    <iconPath>UI/Abilities/WordOfJoy</iconPath>
+    <iconPath>PCL10/Abilities/PCL10_PsychicHealing</iconPath>
     <hostile>false</hostile>
     <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
@@ -478,7 +478,7 @@
     <label>healing bloom</label>
     <description>Grants allied non-mechanical pawns within 7 cells 3x healing and 2x immunity gain for 24 hours.</description>
     <level>6</level>
-    <iconPath>UI/Abilities/WordOfJoy</iconPath>
+    <iconPath>PCL10/Abilities/PCL10_HealingBloom</iconPath>
     <hostile>false</hostile>
     <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
@@ -507,7 +507,7 @@
     <label>transcendent healing bloom</label>
     <description>Allies in a 10-cell area gain 5x healing, 3x immunity and periodic injury healing for one day.</description>
     <level>7</level>
-    <iconPath>UI/Abilities/WordOfJoy</iconPath>
+    <iconPath>PCL10/Abilities/PCL10_HealingBloomAscended</iconPath>
     <hostile>false</hostile>
     <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
@@ -536,7 +536,7 @@
     <label>complete replenishment</label>
     <description>Completely refills a pawn's rest, recreation and comfort and grants +30 mood for 24 hours.</description>
     <level>8</level>
-    <iconPath>UI/Abilities/WordOfJoy</iconPath>
+    <iconPath>PCL10/Abilities/PCL10_FullSupply</iconPath>
     <hostile>false</hostile>
     <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
@@ -565,7 +565,7 @@
     <label>total healing</label>
     <description>Immediately removes all negative health conditions, diseases and permanent injuries; positive hediffs and implants are preserved.</description>
     <level>9</level>
-    <iconPath>UI/Abilities/WordOfJoy</iconPath>
+    <iconPath>PCL10/Abilities/PCL10_PurgeBad</iconPath>
     <hostile>false</hostile>
     <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
