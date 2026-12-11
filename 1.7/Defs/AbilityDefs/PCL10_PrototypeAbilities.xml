@@ -37,6 +37,7 @@
     <description>Doubles learning speed for all skills for 24 in-game hours.</description>
     <level>2</level>
     <iconPath>PCL10/Abilities/PCL10_Guidance</iconPath>
+    <cooldownTicksRange>60000</cooldownTicksRange>
     <hostile>false</hostile>
     <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
     <statBases>
