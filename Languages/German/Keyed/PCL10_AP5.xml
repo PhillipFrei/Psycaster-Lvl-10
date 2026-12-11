@@ -2,7 +2,7 @@
 <LanguageData>
   <PCL10_SplinterWarning>Das psionische Feld beginnt zu dröhnen. Ein Archotech-Splitter wird angelockt!</PCL10_SplinterWarning>
   <PCL10_SplinterArrived>Ein Archotech-Splitter ist erschienen! Er greift nach {0}.</PCL10_SplinterArrived>
-  <PCL10_SplinterVictory>Archotech-Splitter besiegt! {0} erhält dauerhafte Archotech-Resonanz. Keine zufällige Psycast-Vergabe.</PCL10_SplinterVictory>
+  <PCL10_SplinterVictory>Archotech-Splitter besiegt! {0} erhält Archotech-Resonanz mit +10 % Psyfokus je halbe Spielstunde und den bisherigen Neuralhitze-Boni.</PCL10_SplinterVictory>
   <PCL10_SplinterEscape>Der Archotech-Splitter ist entkommen. {0} trägt nun ein Archotech-Brandmal und erleidet psychischen Schock.</PCL10_SplinterEscape>
   <PCL10_SplinterCEInactive>Archotech-Splinter-Ereignisse sind bei aktivem Combat Extended deaktiviert, bis die Kompatibilität geprüft wurde.</PCL10_SplinterCEInactive>
   <PCL10_ArchotechStatus>Archotech: {0}/3000</PCL10_ArchotechStatus>
@@ -14,4 +14,17 @@
   <PCL10_SettingsEnableDesc>Bei wiederholtem Einsatz eigener Level-7–10-Psycasts kann ein eigenständiger Boss erscheinen.</PCL10_SettingsEnableDesc>
   <PCL10_SettingsIntensity>Aktivitätszuwachs je Psycast: ×{0}</PCL10_SettingsIntensity>
   <PCL10_SettingsCEInfo>Combat Extended: Splinter-Begegnungen bleiben vorsorglich deaktiviert. Alle anderen Psycasts werden dadurch nicht abgeschaltet.</PCL10_SettingsCEInfo>
+  <PCL10_SettingsActivityHeader>Archotech-Aktivität der geladenen Karten</PCL10_SettingsActivityHeader>
+  <PCL10_SettingsNoActiveGame>Aktivitätsanzeige ist nur in einem geladenen Spiel verfügbar.</PCL10_SettingsNoActiveGame>
+  <PCL10_SettingsMapLabel>Karte {0}</PCL10_SettingsMapLabel>
+  <PCL10_SettingsCurrentMap>(aktuelle Karte)</PCL10_SettingsCurrentMap>
+  <PCL10_SettingsActivityValue>{0} / {1} Aktivität</PCL10_SettingsActivityValue>
+  <PCL10_SettingsBossActive>Archotech-Splitter ist bereits auf der Karte!</PCL10_SettingsBossActive>
+  <PCL10_SettingsWarningActive>Splinter angekündigt – Ankunft in {0} Spielstunden</PCL10_SettingsWarningActive>
+  <PCL10_SettingsCooldown>Nächstes Ereignis frühestens in {0} Spieltagen</PCL10_SettingsCooldown>
+  <PCL10_SettingsReady>Kein Splinter-Ereignis angekündigt.</PCL10_SettingsReady>
+  <PCL10_SettingsResetActivity>Aktivität zurücksetzen</PCL10_SettingsResetActivity>
+  <PCL10_SettingsResetDone>Archotech-Aktivität auf {0} wurde zurückgesetzt.</PCL10_SettingsResetDone>
+  <PCL10_SettingsResetExplanation>Reset nur für die gewählte Karte: Aktivität und Vorwarnung werden gelöscht. Ein aktiver Boss und die Begegnungssperre bleiben bestehen.</PCL10_SettingsResetExplanation>
+  <PCL10_ResonanceFocusTooltip>Automatische Psyfokus-Regeneration: +{0} Prozentpunkte alle {1} Spielstunden.</PCL10_ResonanceFocusTooltip>
 </LanguageData>
