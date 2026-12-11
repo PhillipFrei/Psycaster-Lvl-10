@@ -24,8 +24,15 @@
     <graphicData>
       <texPath>Things/Item/Special/PsylinkNeuroformer</texPath>
       <graphicClass>Graphic_Single</graphicClass>
+      <!-- Same recognizable vanilla outline, but obviously cyan/archotech tinted. -->
+      <color>(0.38,0.93,1)</color>
     </graphicData>
     <comps>
+      <!-- Gentle map glow; distinguishes the item without shipping/repainting vanilla art. -->
+      <li Class="CompProperties_Glower">
+        <glowRadius>2.3</glowRadius>
+        <glowColor>(65,200,245,0)</glowColor>
+      </li>
       <li Class="CompProperties_Usable">
         <compClass>CompUsableImplant</compClass>
         <useJob>UseItem</useJob>
