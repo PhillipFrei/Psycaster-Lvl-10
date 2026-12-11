@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <PCL10_ArchotechResonanceHD.label>Archotech-Resonanz</PCL10_ArchotechResonanceHD.label>
-  <PCL10_ArchotechResonanceHD.description>Bleibende Belohnung für den Sieg über einen Archotech-Splitter: +15 Neuralhitze-Kapazität und +25 % Neuralhitze-Erholung. Keine zusätzlichen zufälligen Psycasts.</PCL10_ArchotechResonanceHD.description>
+  <PCL10_ArchotechResonanceHD.description>Bleibende Belohnung für den Sieg über einen Archotech-Splitter: +15 Neuralhitze-Kapazität und +25 % Neuralhitze-Erholung sowie automatische Regeneration von 10 Prozentpunkten Psyfokus alle 1.250 Ticks (eine halbe Spielstunde). Keine zusätzlichen zufälligen Psycasts.</PCL10_ArchotechResonanceHD.description>
   <PCL10_ArchotechBrandHD.label>Archotech-Brandmal</PCL10_ArchotechBrandHD.label>
   <PCL10_ArchotechBrandHD.description>Bleibende Folge einer gescheiterten Splinter-Begegnung: psychische Sensitivität −100 Prozentpunkte. Ein gebrandmarkter Pawn wird nicht erneut als Ziel dieses Ereignisses ausgewählt.</PCL10_ArchotechBrandHD.description>
   <PCL10_SplinterAvatarHD.label>Archotech-Avatar</PCL10_SplinterAvatarHD.label>
