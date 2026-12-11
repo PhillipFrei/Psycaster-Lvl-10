@@ -1,5 +1,7 @@
 # Zauberplanung – Psycaster Level 1–10
 
+> **Historischer 87er-Entwurf (nicht mehr der aktive Katalog).** Der aktuelle Mod-Stand enthält seit 11.12.2026 **82 aktive Psycasts** nach fünf Streichungen und fünf Levelwechseln. Verbindlich für die aktuelle Einordnung ist [Faehigkeitenkatalog-82.md](Faehigkeitenkatalog-82.md); die aktuelle Kostenplanung steht in [Balancebeschluesse-2026-12-11.md](Balancebeschluesse-2026-12-11.md). Der nachfolgende Text bleibt als früherer Planungsstand erhalten.
+
 **Implementierungsstatus (07.12.2026):** [AP1](Arbeitspaket-1.md), [AP2](Arbeitspaket-2.md), [AP3](Arbeitspaket-3.md) und [AP4](Arbeitspaket-4.md) enthalten nun XML/C# für 87 von 87 Fähigkeiten. **Die exakte ursprüngliche Zielfunktion einiger Fähigkeiten ist weiterhin unvollständig; es gab noch keine RimWorld-Spieltests.** Die folgenden Beschreibungen dokumentieren Zielwerte; für bereits angelegte Fähigkeiten ist **der tatsächliche XML/C#-Code maßgeblich**, sofern dieser abweicht. Ingame-Tests stehen noch aus.
 
 **Status: Entwurf vom 15.11.2026.** Diese Datei dokumentiert die Wünsche, überprüfte Referenzen und **vorgeschlagene** Level/Werte. Die ursprünglichen Entwurfszeilen wurden inzwischen teilweise programmiert; nicht alle Zielfunktionen sind erreicht oder im Spiel getestet. Details siehe Arbeitspaket 4.
