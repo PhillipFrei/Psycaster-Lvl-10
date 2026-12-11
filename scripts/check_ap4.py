@@ -22,6 +22,23 @@ expected_levels = {1:9,2:9,3:10,4:8,5:9,6:11,7:9,8:8,9:6,10:3}
 actual_levels = Counter(int(a.findtext("level", "0")) for a in abilities.values())
 assert actual_levels == expected_levels, (actual_levels, expected_levels)
 
+# The agreed catalog cleanup must survive all future refactors.
+retired = {
+    "PCL10_Echo", "PCL10_EmbedPsycast", "PCL10_OrganSkip",
+    "PCL10_HealingBloom", "PCL10_FateWeavingGroup",
+}
+assert retired.isdisjoint(abilities), "A retired psycast has returned"
+moved = {
+    "PCL10_BeastBond": 6,
+    "PCL10_Extend": 6,
+    "PCL10_Timeshunt": 6,
+    "PCL10_Unmake": 7,
+    "PCL10_ExecutionRange": 10,
+}
+for name, level in moved.items():
+    assert int(abilities[name].findtext("level", "0")) == level, (name, level)
+
+
 ap4 = ET.parse("1.7/Defs/AbilityDefs/PCL10_AP4Abilities.xml").getroot()
 assert len(ap4) == 24
 expected_modes = set("""timeshunt illusion phase summonblade extend perfectskip
