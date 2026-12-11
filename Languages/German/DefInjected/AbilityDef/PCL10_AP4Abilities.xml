@@ -11,7 +11,7 @@
   <PCL10_Extend.label>Reichweite erweitern</PCL10_Extend.label>
   <PCL10_Extend.description>Verdoppelt die zulässige Reichweite des nächsten geeigneten Psycasts, sofern die Sichtlinie frei ist. Wirkung höchstens sechs Stunden.</PCL10_Extend.description>
   <PCL10_PerfectSkip.label>Perfekter Skip</PCL10_PerfectSkip.label>
-  <PCL10_PerfectSkip.description>Versetzt einen ausgewählten Pawn oder ein Gebäude an einen freien Zielort. Bei Gebäuden wählst du die Drehung vor der Platzierung. 50 % Psyfokus, ein Tag Abklingzeit.</PCL10_PerfectSkip.description>
+  <PCL10_PerfectSkip.description>Versetzt einen ausgewählten Pawn oder ein Gebäude an einen freien Zielort. Bei Gebäuden wählst du die Drehung vor der Platzierung. 38 % Psyfokus, ein Tag Abklingzeit.</PCL10_PerfectSkip.description>
   <PCL10_Skiprifle.label>Skipgewehr</PCL10_Skiprifle.label>
   <PCL10_Skiprifle.description>Beschwört eine temporäre Fernkampfwaffe am Standort des Zauberers. Nach einem Spieltag löst sie sich auf.</PCL10_Skiprifle.description>
   <PCL10_FertilitySkip.label>Fruchtbarkeits-Skip</PCL10_FertilitySkip.label>
