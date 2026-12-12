@@ -21,7 +21,7 @@ internal static class PCL10_AP137PawnEditor
     private static ConstructorInfo? rangeConstructor, toggleConstructor;
     private static object? rangeFilter, currentLevelFilter;
     private static HashSet<AbilityDef> genes = new();
-    private static WeakReference<Pawn>? currentPawn;
+    private static System.WeakReference<Pawn>? currentPawn;
     private static bool filterWarning;
 
     internal static void Install()
@@ -84,7 +84,7 @@ internal static class PCL10_AP137PawnEditor
         try
         {
             genes = AP13PsycastCatalog.GeneAbilities();
-            currentPawn = __0 == null ? null : new WeakReference<Pawn>(__0);
+            currentPawn = __0 == null ? null : new System.WeakReference<Pawn>(__0);
             if (filtersField?.GetValue(null) is not IList filters) return;
             // Keep the same filter instances after first replacement: Pawn Editor
             // caches active filters between openings. The window is single-instance.
