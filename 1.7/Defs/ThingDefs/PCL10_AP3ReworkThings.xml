@@ -5,10 +5,9 @@
     <label>flame shot projectile</label>
     <thingClass>PsycasterLevel10.Projectile_PCL10FlameBolt</thingClass>
     <graphicData>
-      <texPath>Things/Projectile/Bullet_Small</texPath>
-      <graphicClass>Graphic_Single</graphicClass>
+      <texPath>PCL10/World/FlameBolt</texPath>
+      <graphicClass>Graphic_Single</graphicClass><shaderType>Transparent</shaderType>
       <drawSize>(0.6,0.6)</drawSize>
-      <color>(1,0.3,0.08)</color>
     </graphicData>
     <projectile>
       <damageDef>Burn</damageDef>
@@ -22,8 +21,8 @@
     <label>orbital debris</label>
     <thingClass>PsycasterLevel10.Skyfaller_PCL10Dart</thingClass>
     <graphicData>
-      <texPath>Things/Skyfaller/Meteorite</texPath>
-      <graphicClass>Graphic_Single</graphicClass>
+      <texPath>PCL10/World/DartSkyfaller</texPath>
+      <graphicClass>Graphic_Single</graphicClass><shaderType>Transparent</shaderType>
       <drawSize>(2,2)</drawSize>
     </graphicData>
     <skyfaller>
