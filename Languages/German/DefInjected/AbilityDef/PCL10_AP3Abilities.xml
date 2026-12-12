@@ -43,7 +43,7 @@
   <PCL10_PotentialUnleashed.label>Entfesseltes Potenzial</PCL10_PotentialUnleashed.label>
   <PCL10_PotentialUnleashed.description>6 Stunden: +40 % Nahkampfschaden, +25 % Angriffstempo, +50 % Tragkraft und halbe Schmerzempfindlichkeit. Danach folgt Erschöpfung.</PCL10_PotentialUnleashed.description>
   <PCL10_Execute.label>Hinrichtung</PCL10_Execute.label>
-  <PCL10_Execute.description>Fügt einem Gegner in kurzer Entfernung 75 Punkte Quetschschaden zu. Rüstung wirkt weiterhin.</PCL10_Execute.description>
+  <PCL10_Execute.description>Tötet einen feindlichen Pawn in Nahkampfreichweite sofort, ohne Schaden zu verursachen. Wirkt nicht gegen Mechanoiden.</PCL10_Execute.description>
   <PCL10_PsychicFeedback.label>Psychische Rückkopplung</PCL10_PsychicFeedback.label>
   <PCL10_PsychicFeedback.description>Fügt einem Gegner 27 Schadenspunkte multipliziert mit seiner psychischen Sensitivität zu (maximal 108).</PCL10_PsychicFeedback.description>
   <PCL10_Jitterskip.label>Zitterskip</PCL10_Jitterskip.label>

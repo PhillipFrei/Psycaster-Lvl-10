@@ -28,6 +28,27 @@ public sealed class CompAbilityEffect_AP3Combat : CompAbilityEffect
 {
     public new CompProperties_AP3Combat Props => (CompProperties_AP3Combat)props;
 
+    // AP13.8: hostile non-mechanoid pawns only, within one adjacent tile
+    // (including diagonals). Use the same rule for UI and direct comp calls.
+    private static bool CanExecute(Pawn caster, Pawn victim) =>
+        caster != null && caster.Spawned && !caster.Dead &&
+        victim != null && victim != caster && victim.Spawned && !victim.Dead &&
+        victim.Map == caster.Map && !victim.RaceProps.IsMechanoid &&
+        victim.HostileTo(caster) && caster.Position.DistanceTo(victim.Position) <= 1.5f &&
+        !PsychicBarrierBlocks(victim, caster);
+
+    public override bool Valid(LocalTargetInfo target, bool throwMessages = false)
+    {
+        if (!base.Valid(target, throwMessages)) return false;
+        return Props.mode != "execute" || CanExecute(parent.pawn, target.Thing as Pawn);
+    }
+
+    public override bool CanApplyOn(LocalTargetInfo target, LocalTargetInfo dest)
+    {
+        if (!base.CanApplyOn(target, dest)) return false;
+        return Props.mode != "execute" || CanExecute(parent.pawn, target.Thing as Pawn);
+    }
+
     public override void Apply(LocalTargetInfo target, LocalTargetInfo dest)
     {
         base.Apply(target, dest);
@@ -86,8 +107,8 @@ public sealed class CompAbilityEffect_AP3Combat : CompAbilityEffect
                     ApplyThought(pawn, Props.thought);
                 break;
             case "execute":
-                if (direct != null && EnemyOrAllowed(caster, direct))
-                    Damage(direct, caster, "Crush", Props.damage);
+                if (CanExecute(caster, direct))
+                    direct.Kill(null);
                 break;
             case "feedback":
                 if (direct != null && EnemyOrAllowed(caster, direct))

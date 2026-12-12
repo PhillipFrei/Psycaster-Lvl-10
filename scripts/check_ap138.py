@@ -27,4 +27,17 @@ assert "__result <= 0f" in fields
 assert "ReflectProjectiles(map, f.owner, f.center, f.radius)" in fields
 assert "MaxHitPoints * Props.amount" in Path("1.7/Source/PCL10_AP2Support.cs").read_text()
 assert "AddGrowth(target.Cell)" in Path("1.7/Source/PCL10_AP4WeaponsMeta.cs").read_text()
-print("AP13.8: three agreed effect contracts checked; runtime and Execute target decision pending")
+execute = ability("PCL10_AP3Abilities.xml", "PCL10_Execute")
+assert execute.findtext("level") == "5"
+assert execute.findtext("./statBases/Ability_PsyfocusCost") == "0.3"
+assert execute.findtext("./statBases/Ability_EntropyGain") == "40"
+assert execute.findtext("cooldownTicksRange") == "900000"
+assert execute.findtext("./verbProperties/range") == "1.5"
+assert execute.findtext("./verbProperties/targetParams/canTargetMechs") == "false"
+assert execute.findtext("./comps/li/damage") is None
+combat = Path("1.7/Source/PCL10_AP3Combat.cs").read_text()
+assert "victim.HostileTo(caster)" in combat and "!victim.RaceProps.IsMechanoid" in combat
+assert "caster.Position.DistanceTo(victim.Position) <= 1.5f" in combat
+assert combat.count('Props.mode != "execute" || CanExecute(parent.pawn, target.Thing as Pawn)') == 2
+assert 'case "execute":\n                if (CanExecute(caster, direct))\n                    direct.Kill(null);' in combat
+print("AP13.8: four agreed effect contracts checked; runtime tests pending")
