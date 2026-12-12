@@ -52,8 +52,8 @@ assert "Math.Min" in regen_code
 assert "CompExposeData" in regen_code
 
 neuroformer = ET.parse("1.7/Defs/ThingDefs/PCL10_TranscendedNeuroformer.xml").getroot().find("ThingDef")
-assert neuroformer.findtext("./graphicData/texPath") == "Things/Item/Special/PsylinkNeuroformer"
-assert neuroformer.findtext("./graphicData/color") == "(0.38,0.93,1)"
+assert neuroformer.findtext("./graphicData/texPath") == "PCL10/World/TranscendedNeuroformer"
+assert neuroformer.findtext("./graphicData/color") in (None, "(1,1,1)")
 glow = neuroformer.find("./comps/li[@Class='CompProperties_Glower']")
 assert glow is not None and glow.findtext("glowRadius") == "2.3"
 
