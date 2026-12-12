@@ -35,3 +35,6 @@ Die Weltgrafiken sind erst nach Produktion, Integration, technischer Prüfung un
 
 ## Aktiver Katalog
 Aus tatsächlichen AbilityDefs: L1 9, L2 9, L3 10, L4 10, L5 9, L6 9, L7 9, L8 8, L9 7, L10 5 = 85. Historische 87er-Listen nicht als aktive Liste verwenden.
+
+## Freigaben und Arbeitsstand – 12.12.2026
+Vier Temperaturkugeln und jeweils die zweite Einzelversion von Stachelfalle und Feuerprojektil sind vom Nutzer freigegeben. Sechs 256×256-RGBA-PNGs im Chat-Arbeitsarchiv AP14-Welttexturen-6.zip (ColdOrb, WarmOrb, FrostOrb, EmberOrb, PsychicTrap, FlameBolt). Noch nicht im Git-Texturverzeichnis integriert. Feuerprojektil bei Integration auf native Rotationskonvention prüfen; Level-Blau der psychischen Begleiteffekte separat umsetzen. Nächste Motive: Skip-Schirm und Anflug des Weltraumschrotts. Landende Trümmer verwenden native ShipChunk-Grafik. Der Quellcode für 5–6 native 2×2-Raumschifftrümmer nach Einschlag wurde in 6a2526160fb1b0e64d1b0b897ff1e01547cb7a26 ergänzt. Nur freie begehbare Flächen innerhalb von 12 Feldern; bei Platzmangel weniger Teile und Logwarnung. Seltene Archotech-/Exoschreiter-Beute bleibt offen, bis Defs und Wahrscheinlichkeit verifiziert sind. Bisheriger Schaden unverändert; globale Fraktionsfilter-Überarbeitung noch offen. Keine Kompilierungs- oder Spielabnahme dieser Änderung.
