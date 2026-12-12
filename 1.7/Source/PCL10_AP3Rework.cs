@@ -33,6 +33,8 @@ public sealed class Skyfaller_PCL10Dart : Skyfaller
 
     protected override void Impact()
     {
+        Map landingMap = Map;
+        IntVec3 landingCell = Position;
         if (Map != null && Position.InBounds(Map))
         {
             HashSet<Thing> hit = new();
@@ -52,6 +54,36 @@ public sealed class Skyfaller_PCL10Dart : Skyfaller
             FleckMaker.Static(Position, Map, FleckDefOf.PsycastAreaEffect, 2f);
         }
         base.Impact();
+        if (landingMap != null && landingCell.InBounds(landingMap))
+            LeaveShipChunks(landingMap, landingCell);
+    }
+
+    // Native 2x2 wrecks, placed after impact so the spell cannot damage its own loot.
+    // Refuse occupied footprints rather than wiping buildings, pawns or items.
+    private static void LeaveShipChunks(Map map, IntVec3 origin)
+    {
+        ThingDef chunk = DefDatabase<ThingDef>.GetNamedSilentFail("ShipChunk");
+        if (chunk == null)
+        {
+            Log.Warning("[PCL10] Orbital debris: native ShipChunk definition unavailable.");
+            return;
+        }
+
+        int requested = Rand.RangeInclusive(5, 6);
+        int placed = 0;
+        foreach (IntVec3 at in GenRadial.RadialCellsAround(origin, 12f, true)
+                     .Where(c => c.InBounds(map)).OrderBy(c => c.DistanceTo(origin)))
+        {
+            if (placed >= requested) break;
+            if (!GenAdj.OccupiedRect(at, Rot4.North, chunk.size).Cells.All(
+                    c => c.InBounds(map) && c.Standable(map) && c.GetThingList(map).Count == 0))
+                continue;
+            GenSpawn.Spawn(chunk, at, map, Rot4.North);
+            placed++;
+        }
+        if (placed < requested)
+            Log.Warning("[PCL10] Orbital debris: only " + placed + "/" + requested +
+                        " native wrecks fit safely at the impact site.");
     }
 }
 
