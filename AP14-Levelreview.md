@@ -1,0 +1,27 @@
+# AP14 – erneute inhaltliche und grafische Fähigkeitsprüfung
+Stand: 12.12.2026. Basis: Build 291 (AP14.1-G01), Commit 29f91665a6b3284d81edb955e5580e7b53d04de1.
+
+Der Nutzer verlangt vor dem Fähigkeitenspieltest einen vollständigen Durchgang aller 85 Fähigkeiten und die Korrektur wesentlicher fehlender Wirkungen und Weltgrafiken. Levelweise besprechen, Freigaben festhalten, anschließend gezielt implementieren und prüfen. G01-Retest bleibt offen. Keine vorsorglichen Fremdmod-, KI- oder sonstigen Balanceänderungen. 85 freigegebene Gizmos, technische IDs und nicht ausdrücklich geänderte Werte erhalten. Neue Weltgrafiken getrennt von Gizmos. Keine Spielabnahme aus statischer Prüfung ableiten.
+
+## Level 1 – 9/9 besprochen und freigegeben
+| ID | Freigegebene Änderung |
+|---|---|
+| PCL10_SpeedI | Dezente psychische Laufspur nur bei Bewegung während der Wirkung. |
+| PCL10_ColdOrb | Eigene schwebende Eiskugel statt Neuroformer, blaues Leuchten und Frostpartikel. Nur kühlen bis 16 °C. |
+| PCL10_WarmOrb | Eigene schwebende Feuer-/Energiekugel statt Neuroformer, warmes Leuchten und leichte Flammenanimation. Nur heizen bis 24 °C. |
+| PCL10_Haemostasis | Bestehende Blutungen dauerhaft stillen, zusätzlich 12 Spielstunden vollständiger Blutungsschutz, auch für neu entstehende Verletzungen; keine Wundheilung oder Blutregeneration. Interpretation der Nutzerformulierung „12 stunden plus bestehende“. Kurzer rötlich-weißer Heilungsimpuls. |
+| PCL10_HealingBoostI | Schwach pulsierende grüne Heilaura für die Wirkungsdauer; bestehende Wirkung behalten. |
+| PCL10_Brickgate | Zielprüfung auf tatsächlich umwandelbare Steinbrocken, sichtbare kurze Steinzerfallsanimation. Bestehende Menge und Gesteinsart behalten. |
+| PCL10_FateWeaving | Drei statt eines qualifizierenden Treffers abfangen, maximal 12 Stunden, sichtbarer Schimmer, Anzeige der verbleibenden Ladungen. Ladungen beim Speichern/Laden erhalten. Andere Schutzfähigkeiten, insbesondere Transzendente Kausalität, nicht ändern. |
+| PCL10_Ignite | Pawns und Bodenfelder gezielt entzünden, sichtbarer Flammenstoß bei Aktivierung. |
+| PCL10_Despair | Nur feindliche Pawns mit Stimmungsbedürfnis als Ziele, dunkelvioletter Impuls und dezente Zustandsaura. |
+
+Alle neun freigegeben; Umsetzung, Grafikproduktion, Build, Spieltest und Abnahme noch offen. Wirkungs-/Zieländerungen mit DE/EN-Beschreibungen, Testverträgen und Save/Load prüfen; existierende native APIs anhand bereitgestellter RimWorld-1.7-Referenzen verifizieren. Keine fremden Dateien ins Repository übernehmen.
+
+## Übergreifende offene Anforderungen
+- Alle eingefärbten Neuroformer-Platzhalter für beschworene Objekte durch passende Weltgrafiken ersetzen; tatsächlichen transzendierten Neuroformer gesondert beurteilen. Vollständiges Inventar am aktuellen Quellcode verifizieren. Keine ungenutzten Fähigkeiten reaktivieren.
+- Weltraumschrott: eigene metallische Einschlagsgrafik; verwertbare Schrottteile und genaue Wirkung gesondert besprechen.
+- Meteor: nach Einschlag abbaubaren Erzbrocken erzeugen (verbindlich); Erzart, Menge und Verteilung beim zuständigen Level besprechen. Nicht automatisch auf andere Skyfaller-Fähigkeiten übertragen.
+- Flammenschuss: sichtbares Feuerprojektil besprechen.
+
+Nächster Review: Level 2 (9 Fähigkeiten laut verbindlicher AP13.9-Testmatrix). Stand inhaltliche Freigabe: 9/85. Spielabnahme: 0/85.
