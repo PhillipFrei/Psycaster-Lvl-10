@@ -47,7 +47,8 @@
     <statBases><Flammability>1.8</Flammability></statBases>
     <graphicData>
       <texPath>Things/Filth/LiquidFuel</texPath>
-      <graphicClass>Graphic_Single</graphicClass>
+      <graphicClass>Graphic_Cluster</graphicClass>
+      <shaderType>Transparent</shaderType>
       <drawSize>(1,1)</drawSize>
       <color>(0.65,0.55,0.28)</color>
     </graphicData>
