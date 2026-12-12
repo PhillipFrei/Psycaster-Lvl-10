@@ -6,9 +6,17 @@
     <value><maxSeverity>10</maxSeverity></value>
   </Operation>
 
-  <Operation Class="PatchOperationAdd">
-    <xpath>Defs/ThingDef[defName="PsychicAmplifier"]/comps/li[@Class="CompProperties_UseEffectInstallImplant"]</xpath>
-    <value><maxSeverity>6</maxSeverity></value>
+  <!-- Do not append a second maxSeverity when Royalty or another XML patch already supplies it. -->
+  <Operation Class="PatchOperationConditional">
+    <xpath>Defs/ThingDef[defName="PsychicAmplifier"]/comps/li[@Class="CompProperties_UseEffectInstallImplant"]/maxSeverity</xpath>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs/ThingDef[defName="PsychicAmplifier"]/comps/li[@Class="CompProperties_UseEffectInstallImplant"]/maxSeverity</xpath>
+      <value><maxSeverity>6</maxSeverity></value>
+    </match>
+    <nomatch Class="PatchOperationAdd">
+      <xpath>Defs/ThingDef[defName="PsychicAmplifier"]/comps/li[@Class="CompProperties_UseEffectInstallImplant"]</xpath>
+      <value><maxSeverity>6</maxSeverity></value>
+    </nomatch>
   </Operation>
 
   <!-- On-ground vanilla neuroformers gain a resumable channeling job. -->
