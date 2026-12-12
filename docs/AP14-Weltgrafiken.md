@@ -1,0 +1,37 @@
+# AP14 – Weltgrafik-Inventar
+Basis: AP14.1-G01 Build 291 (29f91665a6b3284d81edb955e5580e7b53d04de1), Abgleich sämtlicher ThingDefs im Installations-ZIP und C# im AP13.9-Quellarchiv. 85 aktive AbilityDefs, 85 PNG-Gizmos, keine eigenen Welt-PNGs im Installationspaket. Keine Ingame-Abnahme.
+
+## Produktionsliste
+| ThingDef | Zuordnung | Größe in Zellen | Geplantes Motiv | Status |
+|---|---|---|---|---|
+| PCL10_ColdOrbThing | Kältekugel L1 | .95 | schwebende Eiskugel | fehlt |
+| PCL10_WarmOrbThing | Wärmekugel L1 | .95 | schwebende warme Energiekugel | fehlt |
+| PCL10_PsychicTrap | Fallen beschwören L2 | .6 | magische Stachelfalle, klar sichtbare Bodenform | fehlt |
+| PCL10_FlameBoltProjectile | Flammenschuss L2 | .6 | Feuerprojektil | fehlt |
+| PCL10_FrostOrbThing | Frostkugel L4 | .95 | stark gefrorene Kristallkugel | fehlt |
+| PCL10_EmberOrbThing | Glutkugel L4 | .95 | glühender Feuerkern | fehlt |
+| PCL10_SkipscreenThing | Skip-Schirm L4 | 1.2 | Schutzfeldkern, separater Feld-Effekt | fehlt |
+| PCL10_DartSkyfaller | Weltraumschrott L4 | 2 | fallende Metalltrümmer | fehlt |
+| PCL10_PortalThing | Portal L7 | 1.6 | offener Energiedurchgang | fehlt |
+| PCL10_GravityAnchor | Gravitationsimpuls L8 | 1.6 | nach innen gerichteter Wirbel | fehlt |
+| PCL10_ReverseGravityAnchor | Umgekehrte Gravitation L8 | 1.7 | nach außen/oben gerichteter Wirbel | fehlt |
+| PCL10_TimeshuntRift | Zeitversatz L9 | 1.4 | Raum-Zeit-Riss | fehlt |
+| PCL10_ArchotechSplinter | Boss, kein eigener Psylink-Level | 2.5 | eigenständiger Archotech-Kristall | fehlt |
+| PCL10_TranscendedNeuroformer | Transzendierter Neuroformer, kein eigener Psylink-Level | nativ | erkennbar weiterentwickelter Neuroformer | fehlt |
+| PCL10_CataclysmSkyfaller | Archotech-Kataklysmus L10 | 5 | eigenständiger gewaltiger Archotech-Einschlagkörper | Vorschlag, fehlt |
+
+Weitere drei ThingDefs:
+- PCL10_EmbedTrap: verbliebene Definition ohne aktive Fähigkeit PCL10_EmbedPsycast. Keine Reaktivierung; eigene Bodenrune bei Bedarf als separates Asset vorsehen.
+- PCL10_ChemfuelPool: native LiquidFuel-Cluster-Grafik, G01 korrigiert; im Spiel verifizieren.
+- PCL10_AP4MeteorSkyfaller: native Meteor-Grafik bewusst behalten; native Erz-Haufen-Generierung noch umzusetzen.
+
+## Stil und technische Vorgaben
+Einzelne freigestellte Weltobjekte, keine beschrifteten Icons, keine Rahmen; klare Silhouette in RimWorld-Kartenansicht. Natürliche Elementfarbe mit psychischen Akzenten in Level-Farbe. Verbindliche Palette aus docs/Gizmo-Spezifikation-82.md: L1 #51C5DD, L2 #469BEE, L3 #5D69D7, L4 #8E80E8, L5 #B386F1, L6 #A663D9, L7 #CE58C1, L8 #E87C96, L9 #EC5260, L10 #F9E1A4. Boss und Gegenstand ohne fest zugeordnetes Level erhalten keine erfundene Level-Zuordnung. Originale 85 Gizmos bleiben bytegleich. Geplante Texturen unter Textures/PCL10/World/; eigene farbige Motive nicht erneut mit altem XML-Farbwert multiplizieren. Größen zunächst erhalten. PNG-Alpha und Waylith-Kompatibilität prüfen.
+
+## Code- und Effektprüfung
+PCL10_PsylinkChoice.cs AP133Resources.SharedGraphicIds umfasst alle 13 Neuroformer-Pfade; BindNeuroformerPaths bindet nur alte Pfade an native PsychicAmplifier-Grafik um. Neue eigene Pfade müssen erhalten bleiben; DEV-Ressourcendiagnose nach Anpassung prüfen.
+AP2Support, AP3Combat/Defense/Rework, AP4AdvancedCombat/TimeAndPawns, AP5Activity/Control/Splinter und Transmutation verwenden vielfach native PsycastAreaEffect-Flecks. Diese sind von statischen Weltobjekten zu unterscheiden. Neue Level-Farb-Effekte (Laufspur, Auren, Schimmer, Impulse, Partikel) über kompatible native APIs oder eigene Effektgrafiken implementieren, ohne bestehende nicht genehmigte Wirkungen zu ändern. Weitere native Objekte (Pawns, Waffen, Erz, Feuer) behalten ihre echten Grafiken, sofern kein konkreter Bedarf besteht.
+Die Weltgrafiken sind erst nach Produktion, Integration, technischer Prüfung und Spieltest fertig. Dieses Inventar ist keine Behauptung, dass bereits Assets erstellt wurden.
+
+## Aktiver Katalog
+Aus tatsächlichen AbilityDefs: L1 9, L2 9, L3 10, L4 10, L5 9, L6 9, L7 9, L8 8, L9 7, L10 5 = 85. Historische 87er-Listen nicht als aktive Liste verwenden.
