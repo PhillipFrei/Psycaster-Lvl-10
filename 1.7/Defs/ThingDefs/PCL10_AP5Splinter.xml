@@ -13,7 +13,6 @@
     <size>(1,1)</size>
     <fillPercent>0</fillPercent>
     <passability>Standable</passability>
-    <canHaveFaction>true</canHaveFaction>
     <selectable>true</selectable>
     <destroyable>true</destroyable>
     <useHitPoints>true</useHitPoints>
