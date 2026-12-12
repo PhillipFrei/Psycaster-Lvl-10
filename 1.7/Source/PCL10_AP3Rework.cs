@@ -51,6 +51,7 @@ public sealed class Skyfaller_PCL10Dart : Skyfaller
                     if (damage != null) target.TakeDamage(new DamageInfo(damage, 55f, 0.3f));
                 }
             }
+            AP14WorldFx.Impact(Map, Position, 4, 3f);
             FleckMaker.Static(Position, Map, FleckDefOf.PsycastAreaEffect, 2f);
         }
         base.Impact();
