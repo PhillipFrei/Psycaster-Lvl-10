@@ -25,7 +25,7 @@ public static class PCL10_PsytrainerTrade
 }
 
 // Decorate the game's implied definitions before registration/resolution; never create duplicates.
-[HarmonyPatch(typeof(ThingDefGenerator_Neurotrainer), nameof(ThingDefGenerator_Neurotrainer.ImpliedThingDefs))]
+[HarmonyPatch(typeof(ThingDefGenerator_Neurotrainer), nameof(ThingDefGenerator_Neurotrainer.ImpliedThingDefs), new[] { typeof(bool) })]
 public static class Patch_PCL10_PsytrainerDefinitions
 {
     public static IEnumerable<ThingDef> Postfix(IEnumerable<ThingDef> __result)
@@ -50,7 +50,7 @@ public static class Patch_PCL10_PsytrainerDefinitions
     }
 }
 
-[HarmonyPatch(typeof(DefGenerator), nameof(DefGenerator.GenerateImpliedDefs_PreResolve))]
+[HarmonyPatch(typeof(DefGenerator), nameof(DefGenerator.GenerateImpliedDefs_PreResolve), new[] { typeof(bool) })]
 public static class Patch_PCL10_PsytrainerCategoryStock
 {
     private static readonly FieldInfo ExcludedDefs =
@@ -58,7 +58,7 @@ public static class Patch_PCL10_PsytrainerCategoryStock
 
     public static void Postfix()
     {
-        if (ExcludedDefs == null)
+        if (ExcludedDefs == null || ExcludedDefs.FieldType != typeof(List<ThingDef>))
         {
             Log.Warning("[PCL10/AP13.4/TRAINER] Category stock exclusion field unavailable; no foreign stock generator modified.");
             return;

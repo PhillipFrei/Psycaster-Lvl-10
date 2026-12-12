@@ -31,3 +31,15 @@ for p in (root/'1.7/Defs').rglob('*.xml'):
   if d.tag=='RecipeDef':
    assert not any(n.tag.startswith('Psytrainer_PCL10_') for n in d.iter())
 print('AP10: 85 approved AP9 PNG hashes/dimensions, prices 1–10, decreasing level weights, 9 traders, no duplicate trainer defs/recipes: OK')
+
+# AP13.7: native use-effect uniqueness, strict order and non-destructive mismatch audit.
+use = (root/'1.7/Source/PCL10_Transmutation.cs').read_text()
+assert 'effectCount != 1 || destroyCount != 1' in use
+assert '!(effect.OrderPriority > destroy.OrderPriority)' in use
+assert 'state.stackBefore - remaining' in use
+assert 'Native transaction mismatch; inspect foreign patches.' in use
+assert 'nameof(ThingDefGenerator_Neurotrainer.ImpliedThingDefs), new[] { typeof(bool) }' in source
+assert 'ExcludedDefs.FieldType != typeof(List<ThingDef>)' in source
+progress = (root/'1.7/Source/PCL10_PsylinkChoice.cs').read_text()
+assert 'nameof(CompUseEffect_InstallImplant.DoEffect), new[] { typeof(Pawn) }' in progress
+assert 'TranscendGate.PermittedFor(pawn) ||\n            !PsylinkLevelChange.NativeOnly(pawn)' in progress

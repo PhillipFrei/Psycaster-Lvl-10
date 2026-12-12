@@ -221,7 +221,8 @@ internal static class Patch_PawnUtilityPsylink
     private static bool Prefix(Pawn pawn, ref int levelOffset, ref PsylinkSnapshot __state)
     {
         __state = PsylinkLevelChange.Capture(pawn);
-        if (pawn == null || levelOffset <= 0 || TranscendGate.PermittedFor(pawn)) return true;
+        if (pawn == null || levelOffset <= 0 || TranscendGate.PermittedFor(pawn) ||
+            !PsylinkLevelChange.NativeOnly(pawn)) return true;
         // A multi-level quest reward must not skip the threshold at level six.
         levelOffset = (int)Math.Min(levelOffset, Math.Max(0L, 6L - (pawn.GetMainPsylinkSource()?.level ?? 0)));
         return levelOffset > 0;
@@ -238,7 +239,7 @@ internal static class Patch_PawnUtilityPsylink
 }
 
 // Royalty neuroformers upgrade the hediff directly. Capture that path separately.
-[HarmonyPatch(typeof(CompUseEffect_InstallImplant), nameof(CompUseEffect_InstallImplant.DoEffect))]
+[HarmonyPatch(typeof(CompUseEffect_InstallImplant), nameof(CompUseEffect_InstallImplant.DoEffect), new[] { typeof(Pawn) })]
 internal static class Patch_InstallNeuroformer
 {
     private sealed class ImplantState

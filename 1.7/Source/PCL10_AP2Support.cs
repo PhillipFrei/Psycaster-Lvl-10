@@ -325,7 +325,18 @@ internal static class Patch_AP2SpeedTerrain
         AccessTools.Method(typeof(Pawn_PathFollower), "CostToMoveIntoCell",
             new[] { typeof(Pawn), typeof(IntVec3) });
 
-    private static void Postfix(Pawn pawn, IntVec3 c, ref int __result)
+    // Do not let an incompatible game build abort the other PatchAll registrations.
+    [HarmonyPrepare]
+    private static bool Prepare()
+    {
+        if (TargetMethod() is System.Reflection.MethodInfo method && method.ReturnType == typeof(float))
+            return true;
+        Log.Warning("[PCL10/AP13.7] Speed III terrain patch skipped: expected float CostToMoveIntoCell(Pawn, IntVec3).");
+        return false;
+    }
+
+    // RimWorld 1.7.5028 returns Single, not Int32. Harmony by-ref results must match.
+    private static void Postfix(Pawn pawn, IntVec3 c, ref float __result)
     {
         if (pawn?.Map == null || !c.InBounds(pawn.Map)) return;
         if (!pawn.health.hediffSet.HasHediff(
@@ -333,6 +344,8 @@ internal static class Patch_AP2SpeedTerrain
         TerrainDef terrain = c.GetTerrain(pawn.Map);
         if (terrain == null) return;
         int penalty = Math.Max(0, terrain.pathCost);
-        __result = Math.Max(1, __result - Mathf.RoundToInt(penalty * 0.5f));
+        // Do not increase an already lower cost supplied by another patch.
+        if (__result > 1f)
+            __result = Math.Max(1f, __result - Mathf.RoundToInt(penalty * 0.5f));
     }
 }

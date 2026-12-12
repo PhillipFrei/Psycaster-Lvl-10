@@ -103,3 +103,12 @@ orb_source = Path("1.7/Source/PCL10_AP2Support.cs").read_text()
 assert "room != null && !room.UsesOutdoorTemperature" in orb_source
 assert orb_source.count('Props.mode != "orb" || IsValidOrbCell') == 2
 assert "def == null || !IsValidOrbCell(map, cell)" in orb_source
+
+# AP13.7: Harmony result type verified against the supplied 1.7.5028 Assembly-CSharp metadata.
+terrain_patch = Path("1.7/Source/PCL10_AP2Support.cs").read_text().split("class Patch_AP2SpeedTerrain", 1)[1]
+assert "new[] { typeof(Pawn), typeof(IntVec3) }" in terrain_patch
+assert "ref float __result" in terrain_patch and "ref int __result" not in terrain_patch
+assert "if (__result > 1f)" in terrain_patch
+
+assert "method.ReturnType == typeof(float)" in terrain_patch
+assert "[HarmonyPrepare]" in terrain_patch

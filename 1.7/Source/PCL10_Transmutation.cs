@@ -251,7 +251,15 @@ internal static class AP134ItemUse
             ? (CompUseEffect)item.TryGetComp<CompUseEffect_InstallImplant>()
             : item.TryGetComp<CompUseEffect_GainAbility>();
         var destroy = item.TryGetComp<CompUseEffect_DestroySelf>();
-        if (effect == null || destroy == null || destroy.OrderPriority >= effect.OrderPriority)
+        var comps = (item as ThingWithComps)?.AllComps;
+        int effectCount = IsNeuroformer(item.def)
+            ? (comps?.OfType<CompUseEffect_InstallImplant>().Count() ?? 0)
+            : (comps?.OfType<CompUseEffect_GainAbility>().Count() ?? 0);
+        int destroyCount = comps?.OfType<CompUseEffect_DestroySelf>().Count() ?? 0;
+        // The native pipeline invokes every use-effect comp. Reject duplicate
+        // upgrade/consume comps on these items rather than executing them twice.
+        if (effect == null || destroy == null || effectCount != 1 || destroyCount != 1 ||
+            !(effect.OrderPriority > destroy.OrderPriority))
             reason ??= "PCL10: Unvereinbare Verwendungseffekte; Item nicht verbraucht.";
         if (reason != null)
         {
@@ -272,8 +280,13 @@ internal static class AP134ItemUse
         try
         {
             int remaining = state.item.Destroyed ? 0 : state.item.stackCount;
+            bool succeeded = state.EffectSucceeded();
+            int consumed = state.stackBefore - remaining;
+            if ((succeeded && consumed != 1) || (!succeeded && consumed != 0))
+                Log.Warning("[PCL10/AP13.4/USE] Native transaction mismatch; inspect foreign patches. " +
+                    state.item.def.defName + " | effectSucceeded=" + succeeded + " | consumed=" + consumed);
             Log.Message("[PCL10/AP13.4/USE] " + state.item.def.defName + " | beforeLevel=" + state.levelBefore +
-                " | afterLevel=" + state.pawn.GetPsylinkLevel() + " | effectSucceeded=" + state.EffectSucceeded() +
+                " | afterLevel=" + state.pawn.GetPsylinkLevel() + " | effectSucceeded=" + succeeded +
                 " | consumeAuthorized=" + state.consumptionAuthorized + " | stackBefore=" + state.stackBefore +
                 " | stackAfter=" + remaining);
         }

@@ -132,3 +132,10 @@ assert "(thing is Pawn or Building) && hit.Add(thing)" in advanced
 meta = Path("1.7/Source/PCL10_AP4WeaponsMeta.cs").read_text()
 assert "comp is CompProperties_AP3Combat or CompProperties_AP4Effect" in meta
 assert "victim.Map == caster.Map" in meta
+
+# AP13.7: Extend cannot affect or be consumed by native non-psycast abilities.
+meta = Path("1.7/Source/PCL10_AP4MetamagicPatches.cs").read_text()
+assert "verb?.Ability is Psycast" in meta
+assert "distance <= range || distance > range * 2f" in meta
+assert meta.count("AP137ExtendTarget.Compatible(") == 2
+assert "targ.Thing.Map != caster.Map" in meta
