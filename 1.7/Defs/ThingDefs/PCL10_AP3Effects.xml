@@ -7,18 +7,18 @@
     <thingClass>ThingWithComps</thingClass>
     <category>Item</category>
     <tickerType>Normal</tickerType>
-    <drawerType>MapMeshOnly</drawerType>
+    <drawerType>RealtimeOnly</drawerType>
     <stackLimit>1</stackLimit>
     <useHitPoints>false</useHitPoints>
     <selectable>true</selectable>
     <altitudeLayer>MoteOverheadLow</altitudeLayer>
     <graphicData>
-      <texPath>Things/Item/Special/PsylinkNeuroformer</texPath>
-      <graphicClass>Graphic_Single</graphicClass>
+      <texPath>PCL10/World/PsychicTrap</texPath>
+      <graphicClass>Graphic_Single</graphicClass><shaderType>Transparent</shaderType>
       <drawSize>(0.6,0.6)</drawSize>
-      <color>(1,0.35,0.35)</color>
     </graphicData>
     <comps>
+      <li Class="PsycasterLevel10.CompProperties_AP14WorldVisual"><mode>trap</mode><level>2</level></li>
       <li Class="PsycasterLevel10.CompProperties_AP3PsychicTrap">
         <lifetimeTicks>120000</lifetimeTicks>
         <damage>24</damage>
@@ -32,18 +32,18 @@
     <thingClass>ThingWithComps</thingClass>
     <category>Item</category>
     <tickerType>Normal</tickerType>
-    <drawerType>MapMeshOnly</drawerType>
+    <drawerType>RealtimeOnly</drawerType>
     <stackLimit>1</stackLimit>
     <useHitPoints>false</useHitPoints>
     <selectable>true</selectable>
     <altitudeLayer>MoteOverheadLow</altitudeLayer>
     <graphicData>
-      <texPath>Things/Item/Special/PsylinkNeuroformer</texPath>
-      <graphicClass>Graphic_Single</graphicClass>
+      <texPath>PCL10/World/SkipScreen</texPath>
+      <graphicClass>Graphic_Single</graphicClass><shaderType>Transparent</shaderType>
       <drawSize>(1.2,1.2)</drawSize>
-      <color>(0.35,0.75,1)</color>
     </graphicData>
     <comps>
+      <li Class="PsycasterLevel10.CompProperties_AP14WorldVisual"><mode>screen</mode><level>4</level></li>
       <li Class="PsycasterLevel10.CompProperties_AP3SkipScreen">
         <durationTicks>30000</durationTicks>
         <radius>6</radius>
