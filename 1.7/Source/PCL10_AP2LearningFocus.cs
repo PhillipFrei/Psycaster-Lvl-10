@@ -80,7 +80,11 @@ public sealed class HediffComp_AP2EntropicFocus : HediffComp
 
         float toAdd = Math.Min(Props.psyfocusPerTick,
             Math.Max(0f, 1f - pawn.psychicEntropy.CurrentPsyfocus));
+        // Preserve the agreed per-tick cost. If the native tracker rejects heat,
+        // pause this effect until heat can be accepted; do not grant free focus.
+        if (toAdd <= 0f) return;
+        if (Props.heatPerTick > 0f && !pawn.psychicEntropy.TryAddEntropy(Props.heatPerTick))
+            return;
         pawn.psychicEntropy.OffsetPsyfocusDirectly(toAdd);
-        if (Props.heatPerTick > 0) pawn.psychicEntropy.TryAddEntropy(Props.heatPerTick);
     }
 }

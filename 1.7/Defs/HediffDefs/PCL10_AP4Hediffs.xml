@@ -52,7 +52,7 @@
   </HediffDef>
   <HediffDef>
     <defName>PCL10_CausalityHD</defName><label>transcendent causality</label>
-    <description>Once, prevent a strike that would plausibly be lethal. Lasts one day.</description>
+    <description>Prevent the next qualifying hostile strike once. Lasts one day.</description>
     <hediffClass>HediffWithComps</hediffClass><isBad>false</isBad>
     <comps>
       <li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>60000</disappearsAfterTicks></li>

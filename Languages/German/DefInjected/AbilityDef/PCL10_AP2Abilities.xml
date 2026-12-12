@@ -29,7 +29,7 @@
   <PCL10_Wohnkomfort.label>Wohlbefinden</PCL10_Wohnkomfort.label>
   <PCL10_Wohnkomfort.description>Füllt Komfort, Erholung und Schlafbedürfnis jeweils um 50 Prozentpunkte auf und verbessert Stimmung 12 Stunden lang um +10.</PCL10_Wohnkomfort.description>
   <PCL10_SpeedIII.label>Geschwindigkeit III</PCL10_SpeedIII.label>
-  <PCL10_SpeedIII.description>Bewegung +300 %, Angriffstempo und Fernkampf-Zieltempo +150 %. Nahkampfabklingzeit −60 %, Terrainmalus −50 %. Dauer: 2 Spieltage.</PCL10_SpeedIII.description>
+  <PCL10_SpeedIII.description>Bewegung 250 %, Angriffstempo und Fernkampf-Zieltempo 175 % des Normalwerts. Terrainmalus −50 %. Dauer: 1 Spieltag.</PCL10_SpeedIII.description>
   <PCL10_DeepRegeneration.label>Tiefenregeneration</PCL10_DeepRegeneration.label>
   <PCL10_DeepRegeneration.description>Heilt Verletzungen zwei Spieltage lang sehr schnell. Nach 12 Stunden ununterbrochener Wirkung wird zusätzlich ein schwerer dauerhafter Schaden regeneriert.</PCL10_DeepRegeneration.description>
   <PCL10_PsychicHealing.label>Psychische Heilung</PCL10_PsychicHealing.label>

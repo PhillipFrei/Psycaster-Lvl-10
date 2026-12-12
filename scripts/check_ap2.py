@@ -61,14 +61,14 @@ assert modes_seen == required_modes, (modes_seen, required_modes)
 speed = hediffs["PCL10_SpeedIIIHD"]
 factor = speed.find("./stages/li/statFactors")
 expected = {
-    "MoveSpeed": "4",
-    "MeleeCooldownFactor": "0.4",
-    "RangedCooldownFactor": "0.4",
-    "AimingDelayFactor": "0.4",
+    "MoveSpeed": "2.5",
+    "MeleeCooldownFactor": "0.5714286",
+    "RangedCooldownFactor": "0.5714286",
+    "AimingDelayFactor": "0.5714286",
 }
 for stat, value in expected.items():
     assert factor.findtext(stat) == value, (stat, factor.findtext(stat))
-assert speed.findtext("./comps/li[@Class='HediffCompProperties_Disappears']/disappearsAfterTicks") == "120000"
+assert speed.findtext("./comps/li[@Class='HediffCompProperties_Disappears']/disappearsAfterTicks") == "60000"
 assert hediffs["PCL10_HaemostasisHD"].findtext("./stages/li/totalBleedFactor") == "0"
 
 for id, temp in [("PCL10_ColdOrbThing", "16"), ("PCL10_WarmOrbThing", "24"), ("PCL10_FrostOrbThing", "-20"), ("PCL10_EmberOrbThing", "100")]:
@@ -83,6 +83,10 @@ assert abilities["PCL10_Learn"].findtext(
     "./comps/li[@Class='PsycasterLevel10.CompProperties_AP2Learn']/baseExperience"
 ) == "10000"
 
+# AP13.5: no focus grant when native heat is rejected; no overflow override.
+focus_source = Path("1.7/Source/PCL10_AP2LearningFocus.cs").read_text()
+assert "Props.heatPerTick > 0f && !pawn.psychicEntropy.TryAddEntropy(Props.heatPerTick)" in focus_source
+assert focus_source.index("!pawn.psychicEntropy.TryAddEntropy") < focus_source.index("OffsetPsyfocusDirectly(toAdd)")
 for filename in [
     "Languages/German/DefInjected/AbilityDef/PCL10_AP2Abilities.xml",
     "Languages/German/DefInjected/AbilityDef/PCL10_AP2LearningFocus.xml",

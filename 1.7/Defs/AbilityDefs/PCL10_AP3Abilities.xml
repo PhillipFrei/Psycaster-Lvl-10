@@ -465,7 +465,7 @@
   <AbilityDef ParentName="PsycastBase">
     <defName>PCL10_Firestorm</defName>
     <label>firestorm</label>
-    <description>Scorches enemies in an 8-cell area for 55 burn damage and starts widespread fires.</description>
+    <description>Scorches enemies in an 8-cell area for 100 burn damage and starts widespread fires.</description>
     <level>6</level>
     <iconPath>PCL10/Abilities/PCL10_Firestorm</iconPath>
     <hostile>true</hostile>
@@ -476,7 +476,7 @@
     <statBases><Ability_EntropyGain>50</Ability_EntropyGain><Ability_PsyfocusCost>0.38</Ability_PsyfocusCost></statBases>
     <verbProperties><warmupTime>0.65</warmupTime><range>35</range><targetParams><canTargetSelf>false</canTargetSelf><canTargetPawns>false</canTargetPawns><canTargetLocations>true</canTargetLocations></targetParams></verbProperties>
     <comps>
-      <li Class="PsycasterLevel10.CompProperties_AP3Combat"><mode>firestorm</mode><damage>55</damage><radius>8</radius><fireSize>1.4</fireSize></li>
+      <li Class="PsycasterLevel10.CompProperties_AP3Combat"><mode>firestorm</mode><damage>100</damage><radius>8</radius><fireSize>1.4</fireSize></li>
       <li Class="CompProperties_AbilityFleckOnTarget"><fleckDef>PsycastPsychicEffect</fleckDef></li>
     </comps>
   </AbilityDef>

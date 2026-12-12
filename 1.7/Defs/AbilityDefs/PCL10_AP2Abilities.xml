@@ -399,7 +399,7 @@
   <AbilityDef ParentName="PsycastBase">
     <defName>PCL10_SpeedIII</defName>
     <label>speed III</label>
-    <description>For 2 days: +300% movement; +150% attack and aiming tempo (60% shorter cooldown/warmup); halves terrain path penalties.</description>
+    <description>For one day: 250% movement speed and 175% attack and aiming tempo; halves terrain path penalties.</description>
     <level>6</level>
     <iconPath>PCL10/Abilities/PCL10_SpeedIII</iconPath>
     <hostile>false</hostile>

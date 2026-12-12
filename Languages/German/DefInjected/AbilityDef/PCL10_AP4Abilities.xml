@@ -47,5 +47,5 @@
   <PCL10_ArchotechCataclysm.label>Archotech-Kataklysmus</PCL10_ArchotechCataclysm.label>
   <PCL10_ArchotechCataclysm.description>Beschwört einen besonders starken Meteoriteneinschlag, einen Gravitationsimpuls und einen großflächigen Feuersturm. Abklingzeit: sieben Tage.</PCL10_ArchotechCataclysm.description>
   <PCL10_TranscendentCausality.label>Transzendente Kausalität</PCL10_TranscendentCausality.label>
-  <PCL10_TranscendentCausality.description>Verleiht verbündeten Pawns in acht Feldern Radius eine einmalige Rettung vor einem vermutlich tödlichen Treffer. Dauer: ein Tag.</PCL10_TranscendentCausality.description>
+  <PCL10_TranscendentCausality.description>Verleiht verbündeten Pawns in acht Feldern Radius einen einmaligen Schutz vor dem nächsten feindlichen Treffer. Dauer: ein Tag.</PCL10_TranscendentCausality.description>
 </LanguageData>

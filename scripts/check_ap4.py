@@ -95,5 +95,11 @@ assert hediffs["PCL10_MindControlHD"].findtext(
     "./comps/li[@Class='HediffCompProperties_Disappears']/disappearsAfterTicks") == "30000"
 assert hediffs["PCL10_CausalityHD"].findtext(
     "./comps/li[@Class='HediffCompProperties_Disappears']/disappearsAfterTicks") == "60000"
+# AP13.6: group Fate Weaving, no lethal-hit threshold.
+causality_source = Path("1.7/Source/PCL10_AP4AdvancedCombat.cs").read_text().split("public sealed class HediffComp_AP4Causality", 1)[1]
+assert "ExternalViolenceFor(pawn)" in causality_source
+assert "!info.Instigator.HostileTo(pawn)" in causality_source
+assert "RemoveHediff(parent)" in causality_source
+assert "SummaryHealthPercent" not in causality_source
 print("AP4 static checks passed: 85 total spells, 24 AP4 spells, 10 world objects, "
       "localized names, key balance targets and all effect modes.")

@@ -84,6 +84,12 @@ for id, effect in [("PCL10_DespairThought","-20"),
     assert thoughts[id].findtext("./stages/li/baseMoodEffect") == effect
     assert thoughts[id].findtext("durationDays") == "0.25"
 
+# AP13.6: previously approved Firestorm base damage, keep Burn and existing armor pipeline.
+assert abilities["PCL10_Firestorm"].findtext("./comps/li/damage") == "100"
+assert abilities["PCL10_Firestorm"].findtext("./comps/li/radius") == "8"
+combat_source = Path("1.7/Source/PCL10_AP3Combat.cs").read_text()
+assert 'AreaBlast(map, cell, caster, Props.radius, Props.damage, "Burn", ignite: true)' in combat_source
+
 translations = ET.parse("Languages/German/DefInjected/AbilityDef/PCL10_AP3Abilities.xml").getroot()
 for ability in ap3:
     name = ability.findtext("defName")

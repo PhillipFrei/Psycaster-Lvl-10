@@ -75,16 +75,16 @@
   <HediffDef>
     <defName>PCL10_SpeedIIIHD</defName>
     <label>speed III</label>
-    <description>Movement ×4, melee/ranged cooldown and aiming delay ×0.4, terrain slowdown halved.</description>
+    <description>Movement ×2.5, melee/ranged cooldown and aiming delay ×0.5714286, terrain slowdown halved.</description>
     <hediffClass>HediffWithComps</hediffClass>
     <isBad>false</isBad>
     <comps>
-      <li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>120000</disappearsAfterTicks></li>
+      <li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>60000</disappearsAfterTicks></li>
       
     </comps>
     <stages>
       <li>
-        <statFactors><MoveSpeed>4</MoveSpeed><MeleeCooldownFactor>0.4</MeleeCooldownFactor><RangedCooldownFactor>0.4</RangedCooldownFactor><AimingDelayFactor>0.4</AimingDelayFactor></statFactors>
+        <statFactors><MoveSpeed>2.5</MoveSpeed><MeleeCooldownFactor>0.5714286</MeleeCooldownFactor><RangedCooldownFactor>0.5714286</RangedCooldownFactor><AimingDelayFactor>0.5714286</AimingDelayFactor></statFactors>
         
       </li>
     </stages>

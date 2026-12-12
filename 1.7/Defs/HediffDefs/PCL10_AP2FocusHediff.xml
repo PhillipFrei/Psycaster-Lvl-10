@@ -3,7 +3,7 @@
   <HediffDef>
     <defName>PCL10_EntropicFocusHD</defName>
     <label>entropic focus</label>
-    <description>Regenerates psyfocus at a steady rate, generating neural heat until psyfocus is full.</description>
+    <description>Regenerates psyfocus while neural heat can be accepted, until psyfocus is full or the existing six-hour duration expires.</description>
     <hediffClass>HediffWithComps</hediffClass>
     <isBad>false</isBad>
     <comps>

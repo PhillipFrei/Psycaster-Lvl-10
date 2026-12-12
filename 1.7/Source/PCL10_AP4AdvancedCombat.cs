@@ -255,7 +255,7 @@ public sealed class Skyfaller_AP4Meteor : Skyfaller
     }
 }
 
-/// <summary>Protects one pawn once when a strike is plausibly lethal. Runtime refinement required.</summary>
+/// <summary>Protects one pawn once against the next qualifying hostile strike, matching Fate Weaving.</summary>
 public sealed class HediffCompProperties_AP4Causality : HediffCompProperties
 {
     public HediffCompProperties_AP4Causality() => compClass = typeof(HediffComp_AP4Causality);
@@ -264,13 +264,14 @@ public sealed class HediffComp_AP4Causality : HediffComp
 {
     public bool TrySave(Pawn pawn, DamageInfo info)
     {
-        if (info.Amount <= 0f || pawn.Dead) return false;
-        // Conservative prediction, not an unconditional first-hit shield.
-        float coreHealth = pawn.health.hediffSet.GetPartHealth(pawn.RaceProps.body.corePart);
-        if (info.Amount < coreHealth && pawn.health.summaryHealth.SummaryHealthPercent > .22f)
-            return false;
+        // Same qualification as individual Fate Weaving; no lethality prediction.
+        if (pawn == null || pawn.Dead || info.Def == null || info.Amount <= 0f ||
+            !info.Def.ExternalViolenceFor(pawn)) return false;
+        if (info.Instigator != null && !info.Instigator.HostileTo(pawn)) return false;
+        if (info.HitPart != null && info.HitPart.depth != BodyPartDepth.Outside) return false;
         pawn.health.RemoveHediff(parent);
-        FleckMaker.Static(pawn.Position, pawn.Map, FleckDefOf.PsycastAreaEffect, 2f);
+        if (pawn.Spawned)
+            FleckMaker.Static(pawn.Position, pawn.Map, FleckDefOf.PsycastAreaEffect, 2f);
         return true;
     }
 }

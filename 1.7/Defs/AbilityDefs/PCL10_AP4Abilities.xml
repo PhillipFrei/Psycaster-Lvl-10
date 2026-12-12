@@ -442,7 +442,7 @@
 
   <AbilityDef ParentName="PsycastBase">
     <defName>PCL10_TranscendentCausality</defName><label>transcendent causality</label>
-    <description>Grants allied pawns in an eight-cell area a one-use protection against a potentially lethal strike, lasting one day.</description>
+    <description>Grants allied pawns in an eight-cell area one-use protection against the next qualifying hostile strike, lasting one day.</description>
     <level>10</level><iconPath>PCL10/Abilities/PCL10_TranscendentCausality</iconPath>
     <hostile>false</hostile>
     <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>

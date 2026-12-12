@@ -29,7 +29,7 @@
   <AbilityDef ParentName="PsycastBase">
     <defName>PCL10_EntropicFocus</defName>
     <label>entropic focus</label>
-    <description>Restores psyfocus from empty to full in four in-game hours while building controlled neural heat. Automatically ends at full focus.</description>
+    <description>Restores psyfocus from empty to full in four in-game hours if uninterrupted. Pauses when neural heat is rejected. Ends at full focus or after six in-game hours.</description>
     <level>8</level>
     <iconPath>PCL10/Abilities/PCL10_EntropicFocus</iconPath>
     <hostile>false</hostile>

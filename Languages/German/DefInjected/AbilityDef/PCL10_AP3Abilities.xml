@@ -49,7 +49,7 @@
   <PCL10_Jitterskip.label>Zitterskip</PCL10_Jitterskip.label>
   <PCL10_Jitterskip.description>Weicht feindlichen Gewalttreffern mit einem kurzen Skip aus, wenn ein freies Nachbarfeld vorhanden ist. Jeder Sprung kostet 1,5 % Psyfokus.</PCL10_Jitterskip.description>
   <PCL10_Firestorm.label>Feuersturm</PCL10_Firestorm.label>
-  <PCL10_Firestorm.description>Verursacht 55 Brandschaden an Gegnern in 8 Feldern Radius und entzündet zahlreiche Felder.</PCL10_Firestorm.description>
+  <PCL10_Firestorm.description>Verursacht 100 Brandschaden an Gegnern in 8 Feldern Radius und entzündet zahlreiche Felder.</PCL10_Firestorm.description>
   <PCL10_MassReflect.label>Massenreflexion</PCL10_MassReflect.label>
   <PCL10_MassReflect.description>Lenkt feindliche Projektile, die sich bereits im Umkreis von 9 Feldern befinden, zu ihren Abschusspositionen zurück.</PCL10_MassReflect.description>
   <PCL10_DespairPulse.label>Verzweiflungswelle</PCL10_DespairPulse.label>
