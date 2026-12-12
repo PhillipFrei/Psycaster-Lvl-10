@@ -17,8 +17,14 @@ public sealed class PsycasterLevel10Mod : Mod
 
     public PsycasterLevel10Mod(ModContentPack content) : base(content)
     {
+        var assembly = typeof(PsycasterLevel10Mod).Assembly;
+        var terrainPostfix = typeof(Patch_AP2SpeedTerrain).GetMethod("Postfix",
+            System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.NonPublic);
+        Log.Message("[PCL10/AP14.1/G01] startup | mvid=" + assembly.ManifestModule.ModuleVersionId +
+            " | terrainPostfix=" + terrainPostfix);
         Settings = GetSettings<PCL10_SplinterSettings>();
         new Harmony("phillipfrei.psycasterlvl10").PatchAll();
+        Log.Message("[PCL10/AP14.1/G01] PatchAll completed");
         PCL10_AP137PawnEditor.Install();
         if (!ModsConfig.IsActive(PCL10_AP12AI.PowerfulPackage)) PCL10_AP11OptionalAI.Install();
         PCL10_AP12AI.Install();
