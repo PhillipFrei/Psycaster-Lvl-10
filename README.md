@@ -55,3 +55,7 @@ Eigenständiges Psycaster-Projekt mit frei wählbaren Psycasts, Archotech-Neurof
 ## AP8.8 – Temperatur und Phasing
 
 Siehe [AP8.8](docs/AP8.8-Temperatur-Phasing.md). Vanilla Expanded Framework ist jetzt eine Pflichtabhängigkeit. Phasensprung bleibt unverändert. Kein Ingame-Test.
+
+## AP11 – Optionale KI-Kompatibilität
+
+[KI-Brücke, Positivliste, Stufen 7–10 und offene Tests](docs/AP11-KI-Kompatibilitaet.md). AI Can Use Psycasts ist optional. AP9-Gizmos und AP10-Psytrainer unverändert.

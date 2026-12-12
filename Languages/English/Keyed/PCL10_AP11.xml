@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <PCL10_AdvancedEnemyPsylinks>AI: allow rare enemy psylink levels 7–10</PCL10_AdvancedEnemyPsylinks>
+  <PCL10_AdvancedEnemyPsylinksDesc>Only with AI Can Use Psycasts active and its maximum set to 6. Respects its growth interval and enabled ability selections. Existing pawns and player progression are unchanged.</PCL10_AdvancedEnemyPsylinksDesc>
+</LanguageData>

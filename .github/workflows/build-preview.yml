@@ -1,4 +1,4 @@
-name: Build RimWorld 1.7 AP10
+name: Build RimWorld 1.7 AP11
 on:
   push:
     branches: [main]
@@ -26,6 +26,8 @@ jobs:
         run: python3 scripts/check_gizmo_metadata.py
       - name: Verify approved AP9 images and AP10 psytrainer contracts
         run: python3 scripts/check_ap10.py
+      - name: Check optional AP11 AI bridge contracts
+        run: python3 scripts/check_ap11.py
       - name: Validate XML
         run: |
           python3 - <<'PY'

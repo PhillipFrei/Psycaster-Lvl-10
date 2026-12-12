@@ -15,6 +15,7 @@ public sealed class PsycasterLevel10Mod : Mod
     {
         Settings = GetSettings<PCL10_SplinterSettings>();
         new Harmony("phillipfrei.psycasterlvl10").PatchAll();
+        PCL10_AP11OptionalAI.Install();
     }
 
     public override string SettingsCategory() => "Psycaster Level 1–10";
@@ -31,6 +32,12 @@ public sealed class PsycasterLevel10Mod : Mod
         Settings.archotechIntensity = ui.Slider(Settings.archotechIntensity, .25f, 3f);
         ui.Gap(12f);
         ui.Label("PCL10_SettingsCEInfo".Translate());
+        if (ModsConfig.IsActive(PCL10_AP11OptionalAI.ForeignPackage))
+        {
+            ui.Gap(6f);
+            ui.CheckboxLabeled("PCL10_AdvancedEnemyPsylinks".Translate(), ref Settings.enableAdvancedEnemyPsylinks,
+                "PCL10_AdvancedEnemyPsylinksDesc".Translate());
+        }
         ui.Gap(16f);
         ui.Label("PCL10_SettingsActivityHeader".Translate());
 
@@ -41,7 +48,7 @@ public sealed class PsycasterLevel10Mod : Mod
         else
         {
             var maps = Find.Maps;
-            float viewHeight = Mathf.Min(270f, Mathf.Max(115f, inRect.height - 155f));
+            float viewHeight = Mathf.Min(270f, Mathf.Max(115f, inRect.height - (ModsConfig.IsActive(PCL10_AP11OptionalAI.ForeignPackage) ? 190f : 155f)));
             Rect viewport = ui.GetRect(viewHeight);
             float lineHeight = 93f;
             Rect content = new Rect(0f, 0f, Mathf.Max(200f, viewport.width - 18f),
@@ -96,11 +103,13 @@ public sealed class PsycasterLevel10Mod : Mod
 public sealed class PCL10_SplinterSettings : ModSettings
 {
     public bool enableArchotechSplinter = true;
+    public bool enableAdvancedEnemyPsylinks = true;
     public float archotechIntensity = 1f;
 
     public override void ExposeData()
     {
         base.ExposeData();
+        Scribe_Values.Look(ref enableAdvancedEnemyPsylinks, "PCL10_advancedEnemyPsylinks", true);
         Scribe_Values.Look(ref enableArchotechSplinter, "PCL10_splinterEnabled", true);
         Scribe_Values.Look(ref archotechIntensity, "PCL10_splinterIntensity", 1f);
         archotechIntensity = Mathf.Clamp(archotechIntensity, .25f, 3f);
