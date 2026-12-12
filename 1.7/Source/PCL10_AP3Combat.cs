@@ -40,13 +40,13 @@ public sealed class CompAbilityEffect_AP3Combat : CompAbilityEffect
     public override bool Valid(LocalTargetInfo target, bool throwMessages = false)
     {
         if (!base.Valid(target, throwMessages)) return false;
-        return Props.mode != "execute" || CanExecute(parent.pawn, target.Thing as Pawn);
+        return Props.mode != "executeMelee" || CanExecute(parent.pawn, target.Thing as Pawn);
     }
 
     public override bool CanApplyOn(LocalTargetInfo target, LocalTargetInfo dest)
     {
         if (!base.CanApplyOn(target, dest)) return false;
-        return Props.mode != "execute" || CanExecute(parent.pawn, target.Thing as Pawn);
+        return Props.mode != "executeMelee" || CanExecute(parent.pawn, target.Thing as Pawn);
     }
 
     public override void Apply(LocalTargetInfo target, LocalTargetInfo dest)
@@ -106,9 +106,13 @@ public sealed class CompAbilityEffect_AP3Combat : CompAbilityEffect
                 foreach (Pawn pawn in Targets(map, cell, Props.radius, caster))
                     ApplyThought(pawn, Props.thought);
                 break;
-            case "execute":
+            case "executeMelee":
                 if (CanExecute(caster, direct))
                     direct.Kill(null);
+                break;
+            case "execute":
+                if (direct != null && EnemyOrAllowed(caster, direct))
+                    Damage(direct, caster, "Crush", Props.damage);
                 break;
             case "feedback":
                 if (direct != null && EnemyOrAllowed(caster, direct))

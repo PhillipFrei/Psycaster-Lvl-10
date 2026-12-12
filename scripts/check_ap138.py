@@ -38,6 +38,15 @@ assert execute.findtext("./comps/li/damage") is None
 combat = Path("1.7/Source/PCL10_AP3Combat.cs").read_text()
 assert "victim.HostileTo(caster)" in combat and "!victim.RaceProps.IsMechanoid" in combat
 assert "caster.Position.DistanceTo(victim.Position) <= 1.5f" in combat
-assert combat.count('Props.mode != "execute" || CanExecute(parent.pawn, target.Thing as Pawn)') == 2
-assert 'case "execute":\n                if (CanExecute(caster, direct))\n                    direct.Kill(null);' in combat
+assert combat.count('Props.mode != "executeMelee" || CanExecute(parent.pawn, target.Thing as Pawn)') == 2
+assert 'case "executeMelee":\n                if (CanExecute(caster, direct))\n                    direct.Kill(null);' in combat
 print("AP13.8: four agreed effect contracts checked; runtime tests pending")
+
+# AP13.9: separate melee instant kill from the existing level-10 ranged spell.
+assert execute.findtext("./comps/li/mode") == "executeMelee"
+ranged = ability("PCL10_AP3Abilities.xml", "PCL10_ExecutionRange")
+assert ranged.findtext("./comps/li/mode") == "execute"
+assert ranged.findtext("./comps/li/damage") == "160"
+assert ranged.findtext("./verbProperties/range") == "45"
+assert ranged.findtext("./verbProperties/targetParams/canTargetMechs") == "true"
+assert 'case "execute":\n                if (direct != null && EnemyOrAllowed(caster, direct))\n                    Damage(direct, caster, "Crush", Props.damage);' in combat

@@ -24,7 +24,7 @@ assert len(abilities) >= 60, f"Expected at least 60 AP1-AP3 psycasts, got {len(a
 combat_modes = {
     "ignite", "firebolt", "chemfuel", "frostbite", "thermalshock",
     "stun", "stunArea", "burden", "distortion", "armorbreak",
-    "despair", "despairArea", "execute", "feedback", "strip",
+    "despair", "despairArea", "execute", "executeMelee", "feedback", "strip",
     "dart", "firestorm", "firebeam", "trapraise", "massreflect"
 }
 ap3 = list(ET.parse("1.7/Defs/AbilityDefs/PCL10_AP3Abilities.xml").getroot())

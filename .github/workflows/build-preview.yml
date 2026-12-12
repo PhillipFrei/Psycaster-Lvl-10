@@ -1,4 +1,4 @@
-name: Build RimWorld 1.7 AP12.1
+name: Build RimWorld 1.7 AP13.9
 on:
   push:
     branches: [main]
@@ -98,15 +98,16 @@ jobs:
           test -f dist/Psycaster-Lvl-10/1.7/Assemblies/PsycasterLevel10.dll
           cd dist
           zip -qr ../Psycaster-Lvl-10-RW1.7-preview.zip Psycaster-Lvl-10
+      - name: Archive repository source for reproducible handoff
+        run: git archive --format=zip --output=Psycaster-Lvl-10-GitHub-Source.zip HEAD
+      - name: AP13.9 verify exact source, package and approved icon hashes
+        run: python3 scripts/check_ap139_package.py
       - name: Save preview for testing (not a public release)
         uses: actions/upload-artifact@v4
         with:
           name: Psycaster-Lvl-10-RW1.7-preview
           path: Psycaster-Lvl-10-RW1.7-preview.zip
           if-no-files-found: error
-
-      - name: Archive repository source for reproducible handoff
-        run: git archive --format=zip --output=Psycaster-Lvl-10-GitHub-Source.zip HEAD
       - name: Save source snapshot for project handoff
         uses: actions/upload-artifact@v4
         with:
