@@ -1,7 +1,7 @@
-name: Build RimWorld 1.7 AP14.1-G01
+name: AP14 world visuals – compile and validate source
 on:
   push:
-    branches: [main]
+    branches: [ap14-spell-review]
   workflow_dispatch:
 
 permissions:
@@ -102,10 +102,10 @@ jobs:
         run: git archive --format=zip --output=Psycaster-Lvl-10-GitHub-Source.zip HEAD
       - name: AP13.9 verify exact source, package and approved icon hashes
         run: python3 scripts/check_ap139_package.py
-      - name: Save preview for testing (not a public release)
+      - name: Save compile-only package (requires external world PNG overlay)
         uses: actions/upload-artifact@v4
         with:
-          name: Psycaster-Lvl-10-RW1.7-preview
+          name: Psycaster-Lvl-10-AP14-compile-only
           path: Psycaster-Lvl-10-RW1.7-preview.zip
           if-no-files-found: error
       - name: Save source snapshot for project handoff
