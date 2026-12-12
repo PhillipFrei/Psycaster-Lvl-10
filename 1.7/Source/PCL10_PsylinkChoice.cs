@@ -224,9 +224,9 @@ internal static class Patch_PawnUtilityPsylink
     private static bool Prefix(Pawn pawn, ref int levelOffset, ref PsylinkSnapshot __state)
     {
         __state = PsylinkLevelChange.Capture(pawn);
-        if (pawn == null || levelOffset <= 0 || TranscendGate.PermittedFor(pawn) || !PsylinkLevelChange.NativeOnly(pawn)) return true;
+        if (pawn == null || levelOffset <= 0 || TranscendGate.PermittedFor(pawn)) return true;
         // A multi-level quest reward must not skip the threshold at level six.
-        levelOffset = (int)Math.Min(levelOffset, Math.Max(0L, 6L - pawn.GetPsylinkLevel()));
+        levelOffset = (int)Math.Min(levelOffset, Math.Max(0L, 6L - (pawn.GetMainPsylinkSource()?.level ?? 0)));
         return levelOffset > 0;
     }
 
@@ -294,8 +294,8 @@ internal static class Patch_DirectPsylinkChange
         var pawn = __instance.pawn;
         if (__instance.def != HediffDefOf.PsychicAmplifier) return true;
         __state = PsylinkLevelChange.Capture(pawn);
-        if (pawn == null || __0 <= 0 || TranscendGate.PermittedFor(pawn) || !PsylinkLevelChange.NativeOnly(pawn)) return true;
-        __0 = (int)Math.Min(__0, Math.Max(0L, 6L - pawn.GetPsylinkLevel()));
+        if (pawn == null || __0 <= 0 || TranscendGate.PermittedFor(pawn)) return true;
+        __0 = (int)Math.Min(__0, Math.Max(0L, 6L - __instance.level));
         return __0 > 0;
     }
 
@@ -472,8 +472,9 @@ internal static class AP13Debug
         if (links.Count > 1 || links.Any(x => x.def != HediffDefOf.PsychicAmplifier))
         { Notice(p, "Leveländerung gesperrt: mehrere oder fremde Psylink-Quellen. Erst Diagnose auswerten."); return; }
         int previous = p.GetPsylinkLevel();
-        if (previous < 0 || previous > 10)
-        { Notice(p, "Ungültiger Ist-Level " + previous + ": zuerst Diagnose, keine automatische Reparatur."); return; }
+        int native = links.Count == 0 ? 0 : links[0].level;
+        if (previous < 0 || previous > 10 || native != previous)
+        { Notice(p, "Ungültiger/abweichender Ist-Level " + previous + " (native Quelle " + native + "): zuerst Diagnose, keine automatische Reparatur."); return; }
         if (previous == level) { Notice(p, "Psylink bereits " + level + "."); return; }
         var before = p.abilities.AllAbilitiesForReading.Select(a => a.def).ToHashSet();
         ChangingPawn = p;
@@ -492,7 +493,7 @@ internal static class AP13Debug
                 if (p.GetMainPsylinkSource() == null)
                     PawnUtility.ChangePsylinkLevel(p, 0, false);
                 int current = p.GetPsylinkLevel();
-                if (p.GetMainPsylinkSource() != null && current >= 1 && current <= 10 && current != level)
+                if (p.GetMainPsylinkSource()?.level == current && current >= 1 && current <= 10 && current != level)
                     PawnUtility.ChangePsylinkLevel(p, level - current, false);
             }
         }
@@ -570,11 +571,25 @@ internal static class AP13Debug
             " | pending=" + Choices?.PendingLevels(p));
         var links = p.health.hediffSet.hediffs.OfType<Hediff_Psylink>().ToList();
         Log.Message("[PCL10/AP13/LEVEL] nativeOnly=" + PsylinkLevelChange.NativeOnly(p) + " | sources=" + links.Count +
+            " | rawLevelSum=" + links.Sum(x => (long)x.level) +
             " | nativeMaxSeverity=" + HediffDefOf.PsychicAmplifier.maxSeverity +
-            " | nativeStages=" + string.Join(",", HediffDefOf.PsychicAmplifier.stages.Select(s => s.minSeverity)));
+            " | nativeStages=" + string.Join(",", HediffDefOf.PsychicAmplifier.stages?.Select(s => s.minSeverity) ?? Enumerable.Empty<float>()));
         foreach (var link in links)
-            Log.Message("[PCL10/AP13/LEVELSOURCE] " + link.def.defName + " | severity=" + link.Severity +
+            Log.Message("[PCL10/AP13/LEVELSOURCE] " + link.def.defName + " | rawLevel=" + link.level + " | severity=" + link.Severity +
                 " | maxSeverity=" + link.def.maxSeverity + " | stage=" + link.CurStageIndex + " | package=" + link.def.modContentPack?.PackageId);
+        foreach (var method in new MethodBase[] {
+            AccessTools.Method(typeof(PawnUtility), nameof(PawnUtility.GetPsylinkLevel), new[] { typeof(Pawn) }),
+            AccessTools.Method(typeof(PawnUtility), nameof(PawnUtility.ChangePsylinkLevel), new[] { typeof(Pawn), typeof(int), typeof(bool) }),
+            AccessTools.Method(typeof(Hediff_Psylink), nameof(Hediff_Psylink.ChangeLevel), new[] { typeof(int), typeof(bool) }),
+            AccessTools.Method(typeof(Hediff_Psylink), "TryGiveAbilityOfLevel", new[] { typeof(int), typeof(bool) }),
+            AccessTools.PropertyGetter(typeof(Pawn_PsychicEntropyTracker), nameof(Pawn_PsychicEntropyTracker.MaxAbilityLevel)),
+            AccessTools.PropertyGetter(typeof(AbilityDef), nameof(AbilityDef.IsPsycast)) })
+        {
+            if (method == null) continue;
+            var patches = Harmony.GetPatchInfo(method);
+            Log.Message("[PCL10/AP13/LEVELPATCH] " + method.DeclaringType?.FullName + "." + method.Name +
+                " | owners=" + (patches == null ? "(none)" : string.Join(",", patches.Owners)));
+        }
         foreach (var x in p.health.hediffSet.hediffs)
             Log.Message("[PCL10/AP13/HEDIFF] " + x.def.defName + " | severity=" + x.Severity + " | stage=" + x.CurStageIndex);
         foreach (var a in p.abilities.AllAbilitiesForReading)
