@@ -6,7 +6,7 @@
     <description>A visible psychic temperature source that lasts three days and stabilizes the room temperature.</description>
     <thingClass>ThingWithComps</thingClass>
     <category>Item</category>
-    <drawerType>MapMeshOnly</drawerType>
+    <drawerType>RealtimeOnly</drawerType>
     <altitudeLayer>MoteOverheadLow</altitudeLayer>
     <tickerType>Rare</tickerType>
     <stackLimit>1</stackLimit>
@@ -14,12 +14,12 @@
     <selectable>true</selectable>
     <alwaysHaulable>false</alwaysHaulable>
     <graphicData>
-      <texPath>Things/Item/Special/PsylinkNeuroformer</texPath>
-      <graphicClass>Graphic_Single</graphicClass>
+      <texPath>PCL10/World/ColdOrb</texPath>
+      <graphicClass>Graphic_Single</graphicClass><shaderType>Transparent</shaderType>
       <drawSize>(0.95,0.95)</drawSize>
-      <color>(0.35,0.65,1)</color>
     </graphicData>
     <comps>
+      <li Class="PsycasterLevel10.CompProperties_AP14WorldVisual"><mode>cold</mode><level>1</level></li>
       <li Class="PsycasterLevel10.CompProperties_ThermalOrb">
         <targetTemperature>16</targetTemperature>
         <durationTicks>180000</durationTicks>
@@ -37,7 +37,7 @@
     <description>A visible psychic temperature source that lasts three days and stabilizes the room temperature.</description>
     <thingClass>ThingWithComps</thingClass>
     <category>Item</category>
-    <drawerType>MapMeshOnly</drawerType>
+    <drawerType>RealtimeOnly</drawerType>
     <altitudeLayer>MoteOverheadLow</altitudeLayer>
     <tickerType>Rare</tickerType>
     <stackLimit>1</stackLimit>
@@ -45,12 +45,12 @@
     <selectable>true</selectable>
     <alwaysHaulable>false</alwaysHaulable>
     <graphicData>
-      <texPath>Things/Item/Special/PsylinkNeuroformer</texPath>
-      <graphicClass>Graphic_Single</graphicClass>
+      <texPath>PCL10/World/WarmOrb</texPath>
+      <graphicClass>Graphic_Single</graphicClass><shaderType>Transparent</shaderType>
       <drawSize>(0.95,0.95)</drawSize>
-      <color>(1,0.64,0.30)</color>
     </graphicData>
     <comps>
+      <li Class="PsycasterLevel10.CompProperties_AP14WorldVisual"><mode>warm</mode><level>1</level></li>
       <li Class="PsycasterLevel10.CompProperties_ThermalOrb">
         <targetTemperature>24</targetTemperature>
         <durationTicks>180000</durationTicks>
