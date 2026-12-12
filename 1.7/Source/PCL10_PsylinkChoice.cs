@@ -62,7 +62,8 @@ public sealed class GameComponent_PsycastChoices : GameComponent
     internal string PendingLevels(Pawn pawn) => string.Join(",", pending?.Where(e => e.pawn == pawn).Select(e => e.level) ?? Enumerable.Empty<int>());
 
     public PendingPsycastChoice FirstFor(Pawn pawn) =>
-        pending?.FirstOrDefault(entry => entry.pawn == pawn);
+        pending?.Where(entry => entry.pawn == pawn && entry.level <= pawn.GetPsylinkLevel())
+            .OrderBy(entry => entry.level).FirstOrDefault();
 
     public override void GameComponentTick()
     {
@@ -72,7 +73,8 @@ public sealed class GameComponent_PsycastChoices : GameComponent
         if (Find.CurrentMap == null || Find.WindowStack.IsOpen(typeof(FloatMenu))) return;
         foreach (var choice in pending)
         {
-            if (choice.promptedThisSession || choice.pawn == null || choice.pawn.Map != Find.CurrentMap || !choice.pawn.IsColonist)
+            if (choice.promptedThisSession || choice.pawn == null || choice.pawn.Map != Find.CurrentMap || !choice.pawn.IsColonist ||
+                choice.pawn.abilities == null || choice.level > choice.pawn.GetPsylinkLevel())
                 continue;
             choice.promptedThisSession = true;
             OpenSelection(choice);
@@ -82,7 +84,8 @@ public sealed class GameComponent_PsycastChoices : GameComponent
 
     public void OpenSelection(PendingPsycastChoice choice)
     {
-        if (choice == null || choice.pawn == null || !pending.Contains(choice)) return;
+        if (choice == null || choice.pawn == null || choice.pawn.abilities == null ||
+            !choice.pawn.IsColonist || choice.level > choice.pawn.GetPsylinkLevel() || !pending.Contains(choice)) return;
         var pawn = choice.pawn;
         var available = DefDatabase<AbilityDef>.AllDefsListForReading
             .Where(def => def.level == choice.level &&
@@ -101,6 +104,7 @@ public sealed class GameComponent_PsycastChoices : GameComponent
                     if (pawn.DestroyedOrNull() || pawn.GetPsylinkLevel() < choice.level || !pending.Contains(choice)) return;
                     if (pawn.abilities.AllAbilitiesForReading.Any(known => known.def == selected)) return;
                     pawn.abilities.GainAbility(selected);
+                    if (!pawn.abilities.AllAbilitiesForReading.Any(known => known.def == selected)) return;
                     pending.Remove(choice);
                     Messages.Message("PCL10_PsycastLearned".Translate(selected.LabelCap), pawn, MessageTypeDefOf.PositiveEvent);
                 }));
@@ -131,14 +135,49 @@ internal sealed class PsylinkSnapshot
 
 internal static class PsylinkLevelChange
 {
-    public static PsylinkSnapshot Capture(Pawn pawn) => pawn == null ? null : new PsylinkSnapshot(pawn);
+    // Three native paths can nest. Only the outermost native progression for this
+    // pawn owns the snapshot. No shared cross-pawn suppression; finalizers release on errors.
+    [ThreadStatic] private static Dictionary<Pawn, PsylinkSnapshot> active;
 
-    public static void Commit(Pawn pawn, PsylinkSnapshot before)
+    internal static bool NativeOnly(Pawn pawn) => pawn?.health != null &&
+        pawn.health.hediffSet.hediffs.OfType<Hediff_Psylink>().All(h => h.def == HediffDefOf.PsychicAmplifier) &&
+        pawn.health.hediffSet.hediffs.OfType<Hediff_Psylink>().Count() <= 1;
+
+    public static PsylinkSnapshot Capture(Pawn pawn)
+    {
+        if (pawn == null || !pawn.IsColonist || pawn.abilities == null || Current.Game == null ||
+            AP13Debug.ChangingPawn == pawn || !NativeOnly(pawn)) return null;
+        int level = pawn.GetPsylinkLevel();
+        if (level < 0 || level > 10) return null;
+        active ??= new Dictionary<Pawn, PsylinkSnapshot>();
+        if (active.ContainsKey(pawn)) return null;
+        var state = new PsylinkSnapshot(pawn);
+        active.Add(pawn, state);
+        return state;
+    }
+
+    internal static bool ActiveFor(Pawn pawn) => pawn != null && active?.ContainsKey(pawn) == true;
+
+    public static void Release(Pawn pawn, PsylinkSnapshot state)
+    {
+        if (state != null && pawn != null && active != null &&
+            active.TryGetValue(pawn, out var current) && ReferenceEquals(current, state))
+            active.Remove(pawn);
+    }
+
+    public static void Finish(Pawn pawn, PsylinkSnapshot state)
+    {
+        if (state == null) return;
+        try { Commit(pawn, state); }
+        finally { Release(pawn, state); }
+    }
+
+    private static void Commit(Pawn pawn, PsylinkSnapshot before)
     {
         if (pawn == null || before == null || AP13Debug.ChangingPawn == pawn || !pawn.IsColonist || pawn.abilities == null || Current.Game == null)
             return;
         int newLevel = pawn.GetPsylinkLevel();
-        if (newLevel <= before.level) return;
+        if (!NativeOnly(pawn) || newLevel < 0 || newLevel > 10 || newLevel <= before.level) return;
 
         // Vanilla (and other extensions) may have already awarded a random power.
         // Remove ONLY new psycasts, never already learned powers or non-psycast abilities.
@@ -162,50 +201,83 @@ internal static class TranscendGate
 {
     [ThreadStatic] public static int PermitCount;
     public static bool Permitted => PermitCount > 0;
+    [ThreadStatic] private static Dictionary<Pawn, int> implantPermits;
+    internal static bool PermittedFor(Pawn pawn) => Permitted || AP13Debug.ChangingPawn == pawn ||
+        (pawn != null && implantPermits?.ContainsKey(pawn) == true);
+    internal static void EnterImplant(Pawn pawn)
+    {
+        implantPermits ??= new Dictionary<Pawn, int>();
+        implantPermits.TryGetValue(pawn, out int n);
+        implantPermits[pawn] = n + 1;
+    }
+    internal static void LeaveImplant(Pawn pawn)
+    {
+        if (implantPermits == null || pawn == null || !implantPermits.TryGetValue(pawn, out int n)) return;
+        if (n <= 1) implantPermits.Remove(pawn); else implantPermits[pawn] = n - 1;
+    }
 }
 
 // Royalty ceremonies, anima linking and several direct level-granting effects use this.
-[HarmonyPatch(typeof(PawnUtility), nameof(PawnUtility.ChangePsylinkLevel))]
+[HarmonyPatch(typeof(PawnUtility), nameof(PawnUtility.ChangePsylinkLevel), new[] { typeof(Pawn), typeof(int), typeof(bool) })]
 internal static class Patch_PawnUtilityPsylink
 {
     private static bool Prefix(Pawn pawn, ref int levelOffset, ref PsylinkSnapshot __state)
     {
         __state = PsylinkLevelChange.Capture(pawn);
-        if (pawn == null || levelOffset <= 0 || TranscendGate.Permitted || AP13Debug.ChangingPawn == pawn) return true;
+        if (pawn == null || levelOffset <= 0 || TranscendGate.PermittedFor(pawn) || !PsylinkLevelChange.NativeOnly(pawn)) return true;
         // A multi-level quest reward must not skip the threshold at level six.
-        levelOffset = Math.Min(levelOffset, Math.Max(0, 6 - pawn.GetPsylinkLevel()));
+        levelOffset = (int)Math.Min(levelOffset, Math.Max(0L, 6L - pawn.GetPsylinkLevel()));
         return levelOffset > 0;
     }
 
     private static void Postfix(Pawn pawn, PsylinkSnapshot __state) =>
-        PsylinkLevelChange.Commit(pawn, __state);
+        PsylinkLevelChange.Finish(pawn, __state);
+
+    private static Exception Finalizer(Pawn pawn, PsylinkSnapshot __state, Exception __exception)
+    {
+        PsylinkLevelChange.Release(pawn, __state);
+        return __exception;
+    }
 }
 
 // Royalty neuroformers upgrade the hediff directly. Capture that path separately.
 [HarmonyPatch(typeof(CompUseEffect_InstallImplant), nameof(CompUseEffect_InstallImplant.DoEffect))]
 internal static class Patch_InstallNeuroformer
 {
-    private static void Prefix(CompUseEffect_InstallImplant __instance, Pawn user,
-        ref PsylinkSnapshot __state)
+    private sealed class ImplantState
     {
-        __state = __instance.Props.hediffDef == HediffDefOf.PsychicAmplifier
-            ? PsylinkLevelChange.Capture(user) : null;
-        if (__instance.parent.def == PCL10_DefOf.PCL10_TranscendedNeuroformer)
-            TranscendGate.PermitCount++;
+        internal PsylinkSnapshot snapshot;
+        internal bool permit;
     }
 
-    private static void Postfix(CompUseEffect_InstallImplant __instance, Pawn user, PsylinkSnapshot __state)
+    private static void Prefix(CompUseEffect_InstallImplant __instance, Pawn user, ref ImplantState __state)
     {
+        if (user == null || __instance.Props.hediffDef != HediffDefOf.PsychicAmplifier) return;
+        __state = new ImplantState { snapshot = PsylinkLevelChange.Capture(user) };
         if (__instance.parent.def == PCL10_DefOf.PCL10_TranscendedNeuroformer)
-            TranscendGate.PermitCount = Math.Max(0, TranscendGate.PermitCount - 1);
-        PsylinkLevelChange.Commit(user, __state);
+        {
+            TranscendGate.EnterImplant(user);
+            __state.permit = true;
+        }
     }
 
-    // Revoke the temporary permit even if another mod's implant-use logic throws.
-    private static Exception Finalizer(CompUseEffect_InstallImplant __instance, Exception __exception)
+    private static void Close(Pawn user, ImplantState state)
     {
-        if (__exception != null && __instance.parent.def == PCL10_DefOf.PCL10_TranscendedNeuroformer)
-            TranscendGate.PermitCount = Math.Max(0, TranscendGate.PermitCount - 1);
+        if (state?.permit != true) return;
+        state.permit = false;
+        TranscendGate.LeaveImplant(user);
+    }
+
+    private static void Postfix(Pawn user, ImplantState __state)
+    {
+        Close(user, __state);
+        PsylinkLevelChange.Finish(user, __state?.snapshot);
+    }
+
+    private static Exception Finalizer(Pawn user, ImplantState __state, Exception __exception)
+    {
+        Close(user, __state);
+        PsylinkLevelChange.Release(user, __state?.snapshot);
         return __exception;
     }
 }
@@ -220,14 +292,35 @@ internal static class Patch_DirectPsylinkChange
     private static bool Prefix(Hediff_Psylink __instance, ref int __0, ref PsylinkSnapshot __state)
     {
         var pawn = __instance.pawn;
+        if (__instance.def != HediffDefOf.PsychicAmplifier) return true;
         __state = PsylinkLevelChange.Capture(pawn);
-        if (pawn == null || __0 <= 0 || TranscendGate.Permitted || AP13Debug.ChangingPawn == pawn) return true;
-        __0 = Math.Min(__0, Math.Max(0, 6 - pawn.GetPsylinkLevel()));
+        if (pawn == null || __0 <= 0 || TranscendGate.PermittedFor(pawn) || !PsylinkLevelChange.NativeOnly(pawn)) return true;
+        __0 = (int)Math.Min(__0, Math.Max(0L, 6L - pawn.GetPsylinkLevel()));
         return __0 > 0;
     }
 
     private static void Postfix(Hediff_Psylink __instance, PsylinkSnapshot __state) =>
-        PsylinkLevelChange.Commit(__instance.pawn, __state);
+        PsylinkLevelChange.Finish(__instance.pawn, __state);
+
+    private static Exception Finalizer(Hediff_Psylink __instance, PsylinkSnapshot __state, Exception __exception)
+    {
+        PsylinkLevelChange.Release(__instance.pawn, __state);
+        return __exception;
+    }
+}
+
+// The native helper both awards a random cast and sends its letter. During our
+// native free-choice transaction, suppress that helper, not the level/entropy changes.
+// Direct additions outside these transactions and all NPC/foreign psylinks stay native.
+[HarmonyPatch]
+internal static class Patch_AP13NativeRandomGrant
+{
+    private static MethodBase TargetMethod() =>
+        AccessTools.Method(typeof(Hediff_Psylink), "TryGiveAbilityOfLevel", new[] { typeof(int), typeof(bool) });
+
+    private static bool Prefix(Hediff_Psylink __instance) =>
+        __instance.def != HediffDefOf.PsychicAmplifier ||
+        (!PsylinkLevelChange.ActiveFor(__instance.pawn) && AP13Debug.ChangingPawn != __instance.pawn);
 }
 
 [HarmonyPatch(typeof(Pawn), nameof(Pawn.GetGizmos))]
@@ -379,6 +472,8 @@ internal static class AP13Debug
         if (links.Count > 1 || links.Any(x => x.def != HediffDefOf.PsychicAmplifier))
         { Notice(p, "Leveländerung gesperrt: mehrere oder fremde Psylink-Quellen. Erst Diagnose auswerten."); return; }
         int previous = p.GetPsylinkLevel();
+        if (previous < 0 || previous > 10)
+        { Notice(p, "Ungültiger Ist-Level " + previous + ": zuerst Diagnose, keine automatische Reparatur."); return; }
         if (previous == level) { Notice(p, "Psylink bereits " + level + "."); return; }
         var before = p.abilities.AllAbilitiesForReading.Select(a => a.def).ToHashSet();
         ChangingPawn = p;
@@ -390,7 +485,16 @@ internal static class AP13Debug
                 var h = p.GetMainPsylinkSource();
                 if (h != null && h.def == HediffDefOf.PsychicAmplifier) p.health.RemoveHediff(h);
             }
-            else PawnUtility.ChangePsylinkLevel(p, level - previous, false);
+            else
+            {
+                // In 1.7 PawnUtility creates a new Hediff_Level at 1 BEFORE
+                // applying the offset. Create it with offset zero, then use measured delta.
+                if (p.GetMainPsylinkSource() == null)
+                    PawnUtility.ChangePsylinkLevel(p, 0, false);
+                int current = p.GetPsylinkLevel();
+                if (p.GetMainPsylinkSource() != null && current >= 1 && current <= 10 && current != level)
+                    PawnUtility.ChangePsylinkLevel(p, level - current, false);
+            }
         }
         finally { ChangingPawn = null; }
         foreach (var a in p.abilities.AllAbilitiesForReading.ToList())
@@ -464,6 +568,13 @@ internal static class AP13Debug
             " | entropyStat=" + p.GetStatValue(StatDefOf.PsychicEntropyMax) +
             " | recoveryStat=" + p.GetStatValue(StatDefOf.PsychicEntropyRecoveryRate) +
             " | pending=" + Choices?.PendingLevels(p));
+        var links = p.health.hediffSet.hediffs.OfType<Hediff_Psylink>().ToList();
+        Log.Message("[PCL10/AP13/LEVEL] nativeOnly=" + PsylinkLevelChange.NativeOnly(p) + " | sources=" + links.Count +
+            " | nativeMaxSeverity=" + HediffDefOf.PsychicAmplifier.maxSeverity +
+            " | nativeStages=" + string.Join(",", HediffDefOf.PsychicAmplifier.stages.Select(s => s.minSeverity)));
+        foreach (var link in links)
+            Log.Message("[PCL10/AP13/LEVELSOURCE] " + link.def.defName + " | severity=" + link.Severity +
+                " | maxSeverity=" + link.def.maxSeverity + " | stage=" + link.CurStageIndex + " | package=" + link.def.modContentPack?.PackageId);
         foreach (var x in p.health.hediffSet.hediffs)
             Log.Message("[PCL10/AP13/HEDIFF] " + x.def.defName + " | severity=" + x.Severity + " | stage=" + x.CurStageIndex);
         foreach (var a in p.abilities.AllAbilitiesForReading)
@@ -489,6 +600,17 @@ internal static class AP13Debug
         Log.Message("[PCL10/AP13/DEFS] total=" + defs.Count + " | own=" + defs.Count(PCL10_AP12AI.Own) +
             " | genuine=" + defs.Count(Genuine) + " | ownByLevel=" +
             string.Join(",", defs.Where(PCL10_AP12AI.Own).GroupBy(d => d.level).Select(g => g.Key + ":" + g.Count())));
+        var expected = new[] { 9, 9, 10, 10, 9, 9, 9, 8, 7, 5 };
+        var own = defs.Where(PCL10_AP12AI.Own).ToList();
+        for (int l = 1; l <= 10; l++)
+        {
+            int n = own.Count(d => d.level == l && Genuine(d));
+            Log.Message("[PCL10/AP13/LEVELAUDIT] L" + l + " | expected=" + expected[l - 1] + " | genuineOwn=" + n + " | match=" + (n == expected[l - 1]));
+        }
+        Log.Message("[PCL10/AP13/LEVELAUDIT] intMaxValue=" + defs.Count(d => d.level == int.MaxValue) +
+            " | nonPsycastIntMaxValue=" + defs.Count(d => !d.IsPsycast && d.level == int.MaxValue) +
+            " | rawPsycastsOutside1to10=" + defs.Count(d => d.IsPsycast && (d.level < 1 || d.level > 10)) +
+            " | ownOutside1to10=" + own.Count(d => d.level < 1 || d.level > 10));
         foreach (var d in defs)
             Log.Message("[PCL10/AP13/DEF] " + d.defName + "\t" + Clean(d.label) + "\tlevel=" + d.level +
                 "\tIsPsycast=" + d.IsPsycast + "\tclass=" + d.abilityClass?.FullName +
