@@ -359,6 +359,7 @@ public sealed class Comp_AP3PsychicTrap : ThingComp
             DamageDef def = DefDatabase<DamageDef>.GetNamedSilentFail("Stab");
             if (def != null)
                 pawn.TakeDamage(new DamageInfo(def, Props.damage, instigator: owner));
+            AP14WorldFx.Impact(parent.Map, parent.Position, 2, .6f);
             FleckMaker.Static(parent.Position, parent.Map, FleckDefOf.PsycastAreaEffect, 1.2f);
             parent.Destroy(DestroyMode.Vanish);
             return;
