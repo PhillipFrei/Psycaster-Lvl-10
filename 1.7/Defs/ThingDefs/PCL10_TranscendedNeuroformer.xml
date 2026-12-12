@@ -22,11 +22,9 @@
       <DeteriorationRate>0</DeteriorationRate>
     </statBases>
     <graphicData>
-      <texPath>Things/Item/Special/PsylinkNeuroformer</texPath>
-      <graphicClass>Graphic_Single</graphicClass>
-      <!-- Same recognizable vanilla outline, but obviously cyan/archotech tinted. -->
-      <color>(0.38,0.93,1)</color>
-    </graphicData>
+      <texPath>PCL10/World/TranscendedNeuroformer</texPath>
+      <graphicClass>Graphic_Single</graphicClass><shaderType>Transparent</shaderType>
+      </graphicData>
     <comps>
       <!-- Gentle map glow; distinguishes the item without shipping/repainting vanilla art. -->
       <li Class="CompProperties_Glower">
