@@ -17,9 +17,10 @@ public static class PCL10_PsytrainerTrade
 
     public static AbilityDef? AbilityFor(ThingDef def)
     {
-        var ability = def.GetCompProperties<CompProperties_UseEffect_GainAbility>()?.ability;
-        return ability != null && ability.IsPsycast && ability.defName.StartsWith("PCL10_")
-            && ability.level >= 1 && ability.level <= 10 ? ability : null;
+        var ability = def?.GetCompProperties<CompProperties_UseEffect_GainAbility>()?.ability;
+        return ability != null && !string.IsNullOrEmpty(ability.defName) && ability.IsPsycast &&
+            PCL10_AP12AI.Own(ability) && def!.defName == "Psytrainer_" + ability.defName &&
+            ability.level >= 1 && ability.level <= 10 ? ability : null;
     }
 }
 
@@ -34,10 +35,12 @@ public static class Patch_PCL10_PsytrainerDefinitions
             var ability = PCL10_PsytrainerTrade.AbilityFor(def);
             if (ability != null)
             {
+                def.statBases ??= new List<StatModifier>();
                 def.statBases.RemoveAll(s => s.stat == StatDefOf.MarketValue);
                 def.statBases.Add(new StatModifier { stat = StatDefOf.MarketValue,
                     value = PCL10_PsytrainerTrade.MarketValues[ability.level - 1] });
                 // Keep the normal category and use effects, but remove the unweighted exotic pool.
+                def.tradeTags ??= new List<string>();
                 def.tradeTags.Remove("ExoticMisc");
                 if (!def.tradeTags.Contains(PCL10_PsytrainerTrade.TradeTag))
                     def.tradeTags.Add(PCL10_PsytrainerTrade.TradeTag);
@@ -55,11 +58,16 @@ public static class Patch_PCL10_PsytrainerCategoryStock
 
     public static void Postfix()
     {
+        if (ExcludedDefs == null)
+        {
+            Log.Warning("[PCL10/AP13.4/TRAINER] Category stock exclusion field unavailable; no foreign stock generator modified.");
+            return;
+        }
         var own = DefDatabase<ThingDef>.AllDefs.Where(d => PCL10_PsytrainerTrade.AbilityFor(d) != null).ToList();
         // Category stock does not call HandlesThingDef when generating. Use its actual exclusion list.
         // Preserve all existing exclusions and vanilla psytrainers, including on XML hot reload.
         foreach (var trader in DefDatabase<TraderKindDef>.AllDefs)
-        foreach (var generator in trader.stockGenerators.OfType<StockGenerator_Category>())
+        foreach (var generator in (trader.stockGenerators ?? new List<StockGenerator>()).OfType<StockGenerator_Category>())
         {
             var excluded = (List<ThingDef>?)ExcludedDefs.GetValue(generator) ?? new List<ThingDef>();
             foreach (var def in own)
