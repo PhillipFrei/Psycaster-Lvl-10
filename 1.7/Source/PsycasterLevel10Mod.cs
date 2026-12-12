@@ -19,6 +19,7 @@ public sealed class PsycasterLevel10Mod : Mod
     {
         Settings = GetSettings<PCL10_SplinterSettings>();
         new Harmony("phillipfrei.psycasterlvl10").PatchAll();
+        PCL10_AP137PawnEditor.Install();
         if (!ModsConfig.IsActive(PCL10_AP12AI.PowerfulPackage)) PCL10_AP11OptionalAI.Install();
         PCL10_AP12AI.Install();
     }

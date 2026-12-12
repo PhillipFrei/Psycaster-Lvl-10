@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <PCL10_PE_LevelFilter>Psycast level (1–10)</PCL10_PE_LevelFilter>
+  <PCL10_PE_LevelFilterDesc>Show only genuine psycasts in the selected level range. Ordinary and gene abilities remain available without this filter.</PCL10_PE_LevelFilterDesc>
+  <PCL10_PE_AvailableFilter>Psycasts up to current psylink level</PCL10_PE_AvailableFilter>
+  <PCL10_PE_AvailableFilterDesc>Show only genuine psycasts at or below the selected pawn's current psylink level.</PCL10_PE_AvailableFilterDesc>
+</LanguageData>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <PCL10_PE_LevelFilter>Psycast-Level (1–10)</PCL10_PE_LevelFilter>
+  <PCL10_PE_LevelFilterDesc>Nur echte Psycasts im gewählten Levelbereich anzeigen. Normale Fähigkeiten und Genfähigkeiten bleiben ohne diesen Filter verfügbar.</PCL10_PE_LevelFilterDesc>
+  <PCL10_PE_AvailableFilter>Psycasts bis aktuellem Psylink-Level</PCL10_PE_AvailableFilter>
+  <PCL10_PE_AvailableFilterDesc>Nur echte Psycasts anzeigen, deren Level der ausgewählte Pawn bereits erreicht hat.</PCL10_PE_AvailableFilterDesc>
+</LanguageData>
