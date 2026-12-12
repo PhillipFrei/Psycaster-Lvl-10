@@ -25,3 +25,6 @@ Alle neun freigegeben; Umsetzung, Grafikproduktion, Build, Spieltest und Abnahme
 - Flammenschuss: sichtbares Feuerprojektil besprechen.
 
 Nächster Review: Level 2 (9 Fähigkeiten laut verbindlicher AP13.9-Testmatrix). Stand inhaltliche Freigabe: 9/85. Spielabnahme: 0/85.
+
+## Verbindliche Farbgestaltung der neuen Effekte
+Nutzerfreigabe 12.12.2026: Psychische Laufspuren, Auren, Schimmer, Impulse und magische Partikel verwenden die bereits festgelegte Farbe des jeweiligen Psylink-Levels. Die exakten Farben aus der freigegebenen Gizmo-Farbpalette übernehmen, nicht neu bestimmen. Elementare Hauptmotive behalten ihre natürliche Material-/Elementfarbe; ergänzende psychische Akzente verwenden die Level-Farbe. Keine Änderung der freigegebenen Gizmos. Animationen und Partikel performant und dezent umsetzen. Technische Details ohne Änderung der vereinbarten Wirkung können ausgearbeitet werden; weitere wirkungsrelevante Entscheidungen im jeweiligen Level-Review festhalten.
