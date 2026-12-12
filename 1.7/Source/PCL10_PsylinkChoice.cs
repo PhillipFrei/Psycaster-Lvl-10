@@ -171,7 +171,7 @@ internal static class Patch_PawnUtilityPsylink
     private static bool Prefix(Pawn pawn, ref int levelOffset, ref PsylinkSnapshot __state)
     {
         __state = PsylinkLevelChange.Capture(pawn);
-        if (pawn == null || levelOffset <= 0 || TranscendGate.Permitted) return true;
+        if (pawn == null || levelOffset <= 0 || TranscendGate.Permitted || AP13Debug.ChangingPawn == pawn) return true;
         // A multi-level quest reward must not skip the threshold at level six.
         levelOffset = Math.Min(levelOffset, Math.Max(0, 6 - pawn.GetPsylinkLevel()));
         return levelOffset > 0;
@@ -221,7 +221,7 @@ internal static class Patch_DirectPsylinkChange
     {
         var pawn = __instance.pawn;
         __state = PsylinkLevelChange.Capture(pawn);
-        if (pawn == null || __0 <= 0 || TranscendGate.Permitted) return true;
+        if (pawn == null || __0 <= 0 || TranscendGate.Permitted || AP13Debug.ChangingPawn == pawn) return true;
         __0 = Math.Min(__0, Math.Max(0, 6 - pawn.GetPsylinkLevel()));
         return __0 > 0;
     }
@@ -333,7 +333,8 @@ internal static class AP13Debug
             new("Einzelnen eigenen Psycast wählen", () => Browser(p)),
             new("Psyfokus füllen, Neuralhitze und eigene/Vanilla-CDs zurücksetzen", () => Resources(p)),
             new("Diagnose: ausgewählter Kolonist (Player.log)", () => DiagnosePawn(p)),
-            new("Diagnose: alle geladenen AbilityDefs (Player.log)", () => DiagnoseDefs(p))
+            new("Diagnose: alle geladenen AbilityDefs (Player.log)", () => DiagnoseDefs(p)),
+            new("Diagnose: Gizmos, Neuroformer, Trainer und Gegenstände (Player.log)", () => DiagnoseResources(p))
         }));
     }
 
@@ -372,13 +373,18 @@ internal static class AP13Debug
     private static void SetLevel(Pawn p, int level)
     {
         if (!Idle(p) || level < 0 || level > 10 || ChangingPawn != null) return;
+        // Native GetPsylinkLevel sums Hediff_Psylink instances, but ChangePsylinkLevel
+        // only edits the main PsychicAmplifier. Refuse mixed or duplicate sources rather than guess.
+        var links = p.health.hediffSet.hediffs.OfType<Hediff_Psylink>().ToList();
+        if (links.Count > 1 || links.Any(x => x.def != HediffDefOf.PsychicAmplifier))
+        { Notice(p, "Leveländerung gesperrt: mehrere oder fremde Psylink-Quellen. Erst Diagnose auswerten."); return; }
         int previous = p.GetPsylinkLevel();
         if (previous == level) { Notice(p, "Psylink bereits " + level + "."); return; }
         var before = p.abilities.AllAbilitiesForReading.Select(a => a.def).ToHashSet();
         ChangingPawn = p;
         try
         {
-            TranscendGate.PermitCount++;
+            // Pawn-specific permit via ChangingPawn; no shared TranscendGate bypass.
             if (level == 0)
             {
                 var h = p.GetMainPsylinkSource();
@@ -386,7 +392,7 @@ internal static class AP13Debug
             }
             else PawnUtility.ChangePsylinkLevel(p, level - previous, false);
         }
-        finally { TranscendGate.PermitCount--; ChangingPawn = null; }
+        finally { ChangingPawn = null; }
         foreach (var a in p.abilities.AllAbilitiesForReading.ToList())
             if (!before.Contains(a.def) && Genuine(a.def)) p.abilities.RemoveAbility(a.def);
         int actual = p.GetPsylinkLevel();
@@ -463,6 +469,16 @@ internal static class AP13Debug
         foreach (var a in p.abilities.AllAbilitiesForReading)
             Log.Message("[PCL10/AP13/KNOWN] " + a.def.defName + " | level=" + a.def.level +
                 " | psycast=" + a.def.IsPsycast + " | managed=" + Managed(a.def) + " | cd=" + a.CooldownTicksRemaining);
+        foreach (var stat in new[] { StatDefOf.PsychicSensitivity, StatDefOf.PsychicEntropyMax, StatDefOf.PsychicEntropyRecoveryRate })
+        {
+            try
+            {
+                float value = p.GetStatValue(stat);
+                string explanation = stat.Worker.GetExplanationFull(StatRequest.For(p), stat.toStringNumberSense, value);
+                Log.Message("[PCL10/AP13/STAT] " + stat.defName + " | " + value + "\n" + explanation);
+            }
+            catch (Exception ex) { Log.Warning("[PCL10/AP13/STAT] " + stat.defName + " | " + ex.Message); }
+        }
         Notice(p, "Kolonisten-Diagnose in Player.log geschrieben.");
     }
 
@@ -479,7 +495,44 @@ internal static class AP13Debug
                 "\tpackage=" + d.modContentPack?.PackageId + "\tmanaged=" + Managed(d) +
                 "\tgenuine=" + Genuine(d) + "\taiCanUse=" + d.aiCanUse +
                 "\tcd=" + d.cooldownTicksRange + "\trange=" + d.verbProperties?.range +
-                "\twarmup=" + d.verbProperties?.warmupTime);
+                "\twarmup=" + d.verbProperties?.warmupTime + "\ticonPath=" + d.iconPath +
+                "\tuiIcon=" + IconStatus(d.uiIcon));
         Notice(p, $"{defs.Count} geladene AbilityDefs in Player.log dokumentiert.");
     }
+
+    // Runtime fields, not proof of correct rendering. Null/unresolved and fallback are separate statuses.
+    private static string IconStatus(UnityEngine.Texture2D tex)
+    {
+        if (tex == null) return "NULL";
+        if (tex == BaseContent.BadTex) return "BADTEX";
+        return Clean(tex.name) + "@" + tex.width + "x" + tex.height;
+    }
+
+    private static void DiagnoseResources(Pawn p)
+    {
+        if (!Eligible(p)) return;
+        var own = DefDatabase<AbilityDef>.AllDefsListForReading.Where(PCL10_AP12AI.Own)
+            .OrderBy(d => d.level).ThenBy(d => d.defName).ToList();
+        foreach (var d in own)
+            Log.Message("[PCL10/AP13/ICON] " + d.defName + " | path=" + d.iconPath + " | resolved=" + IconStatus(d.uiIcon));
+        var things = DefDatabase<ThingDef>.AllDefsListForReading.Where(d =>
+            d.defName == "PsychicAmplifier" || d.defName.StartsWith("PCL10_", StringComparison.Ordinal) ||
+            d.defName.StartsWith("Psytrainer_PCL10_", StringComparison.Ordinal)).OrderBy(d => d.defName).ToList();
+        foreach (var d in things)
+        {
+            var g = d.graphicData;
+            Log.Message("[PCL10/AP13/THING] " + d.defName + " | package=" + d.modContentPack?.PackageId +
+                " | texPath=" + g?.texPath + " | graphicClass=" + g?.graphicClass?.FullName +
+                " | shader=" + g?.shaderType?.defName + " | drawSize=" + g?.drawSize +
+                " | uiIconPath=" + d.uiIconPath + " | uiIcon=" + IconStatus(d.uiIcon));
+        }
+        foreach (var a in own)
+        {
+            string key = "Psytrainer_" + a.defName;
+            if (DefDatabase<ThingDef>.GetNamedSilentFail(key) == null)
+                Log.Warning("[PCL10/AP13/TRAINER] Missing generated def: " + key);
+        }
+        Notice(p, $"{own.Count} Gizmos und {things.Count} Gegenstands-Defs dokumentiert. NULL ist nicht automatisch ein fehlendes Asset.");
+    }
+
 }
