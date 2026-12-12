@@ -59,6 +59,7 @@ public sealed class GameComponent_PsycastChoices : GameComponent
     }
 
     internal int ClearFor(Pawn pawn) => pending?.RemoveAll(e => e.pawn == pawn) ?? 0;
+    internal int ClearLevelFor(Pawn pawn, int level) => pending?.RemoveAll(e => e.pawn == pawn && e.level == level) ?? 0;
     internal string PendingLevels(Pawn pawn) => string.Join(",", pending?.Where(e => e.pawn == pawn).Select(e => e.level) ?? Enumerable.Empty<int>());
 
     public PendingPsycastChoice FirstFor(Pawn pawn) =>
@@ -87,22 +88,19 @@ public sealed class GameComponent_PsycastChoices : GameComponent
         if (choice == null || choice.pawn == null || choice.pawn.abilities == null ||
             !choice.pawn.IsColonist || choice.level > choice.pawn.GetPsylinkLevel() || !pending.Contains(choice)) return;
         var pawn = choice.pawn;
-        var available = DefDatabase<AbilityDef>.AllDefsListForReading
-            .Where(def => def.level == choice.level &&
-                          AP13Debug.Genuine(def) &&
-                          !pawn.abilities.AllAbilitiesForReading.Any(known => known.def == def))
-            .OrderBy(def => def.label).ThenBy(def => def.defName).ToList();
+        var available = AP13PsycastCatalog.Available(pawn, AP13PsycastSource.All, choice.level, false);
 
         List<FloatMenuOption> options = new();
         foreach (var ability in available)
         {
             var selected = ability;
             options.Add(new FloatMenuOption(
-                selected.LabelCap + "  —  " + (selected.description ?? "").Split('\n')[0],
+                AP13PsycastCatalog.Display(selected) + "  —  " + (selected.description ?? "").Split('\n')[0],
                 delegate
                 {
-                    if (pawn.DestroyedOrNull() || pawn.GetPsylinkLevel() < choice.level || !pending.Contains(choice)) return;
-                    if (pawn.abilities.AllAbilitiesForReading.Any(known => known.def == selected)) return;
+                    if (pawn.DestroyedOrNull() || pawn.Dead || !pawn.IsColonist || pawn.abilities == null ||
+                        !pending.Contains(choice) || pawn.GetPsylinkLevel() < choice.level ||
+                        selected.level != choice.level || !AP13PsycastCatalog.CanLearn(pawn, selected, AP13PsycastSource.All)) return;
                     pawn.abilities.GainAbility(selected);
                     if (!pawn.abilities.AllAbilitiesForReading.Any(known => known.def == selected)) return;
                     pending.Remove(choice);
@@ -179,15 +177,14 @@ internal static class PsylinkLevelChange
         int newLevel = pawn.GetPsylinkLevel();
         if (!NativeOnly(pawn) || newLevel < 0 || newLevel > 10 || newLevel <= before.level) return;
 
-        // Vanilla (and other extensions) may have already awarded a random power.
-        // Remove ONLY new psycasts, never already learned powers or non-psycast abilities.
+        // The native random grant is already suppressed in our transaction.
+        // Keep the defensive cleanup restricted to native/own grants at newly earned levels;
+        // never infer that a simultaneous foreign grant belongs to this transaction.
         foreach (var gained in pawn.abilities.AllAbilitiesForReading.ToList())
         {
             if (gained?.def == null || before.alreadyKnown.Contains(gained.def)) continue;
-            if (gained.def.level <= 0 || gained.def.level > newLevel ||
-                gained.def.abilityClass == null || !typeof(Psycast).IsAssignableFrom(gained.def.abilityClass))
-                continue;
-            if (AP13Debug.Genuine(gained.def)) pawn.abilities.RemoveAbility(gained.def);
+            if (gained.def.level <= before.level || gained.def.level > newLevel) continue;
+            if (AP13PsycastCatalog.Managed(gained.def)) pawn.abilities.RemoveAbility(gained.def);
         }
 
         var component = Current.Game.GetComponent<GameComponent_PsycastChoices>();
@@ -369,29 +366,112 @@ internal static class Patch_AP13DebugGizmo
             icon = TexCommand.DesirePower,
             action = () => AP13Debug.Open(__instance)
         };
+        yield return new Command_Action {
+            defaultLabel = "DEV: Psycasts zurücksetzen",
+            defaultDesc = "Alle echten Psycasts dieses Kolonisten entfernen. Psylink, Genfähigkeiten und andere Fähigkeiten behalten. Bestätigung erforderlich.",
+            icon = TexCommand.DesirePower,
+            action = () => AP13Debug.ConfirmReset(__instance, true)
+        };
+    }
+}
+
+// One catalog for learning, browsing, reset and diagnostics. Never patch global
+// AbilityDef.level/IsPsycast or another mod's general ability list.
+internal enum AP13PsycastSource { All, Own, Vanilla, Foreign }
+
+internal static class AP13PsycastCatalog
+{
+    private static readonly HashSet<string> Excluded = new(StringComparer.OrdinalIgnoreCase)
+        { "SuperheroGenesBase.Mod", "SuperheroGenes.Villains", "SuperheroGenes.Heroes" };
+
+    internal static HashSet<AbilityDef> GeneAbilities() =>
+        DefDatabase<GeneDef>.AllDefsListForReading.Where(g => g?.abilities != null)
+            .SelectMany(g => g.abilities).Where(d => d != null).ToHashSet();
+
+    internal static string Rejection(AbilityDef d, HashSet<AbilityDef> genes)
+    {
+        if (d == null) return "null";
+        string package = d.modContentPack?.PackageId;
+        if (string.IsNullOrEmpty(package) || string.IsNullOrEmpty(d.defName)) return "missing-origin-or-id";
+        if (Excluded.Contains(package) || d.defName.StartsWith("SHG_", StringComparison.OrdinalIgnoreCase))
+            return "superhero-genes";
+        if (genes.Contains(d)) return "gene-granted";
+        if (!d.IsPsycast || d.abilityClass == null || !typeof(Psycast).IsAssignableFrom(d.abilityClass))
+            return "not-native-psycast";
+        if (d.level < 1 || d.level > 10) return "outside-level-1-10";
+        return null;
+    }
+
+    internal static bool Genuine(AbilityDef d) => Rejection(d, GeneAbilities()) == null;
+
+    internal static AP13PsycastSource Source(AbilityDef d) =>
+        d != null && !string.IsNullOrEmpty(d.defName) && PCL10_AP12AI.Own(d) ? AP13PsycastSource.Own :
+        string.Equals(d?.modContentPack?.PackageId, "ludeon.rimworld.royalty", StringComparison.OrdinalIgnoreCase)
+            ? AP13PsycastSource.Vanilla : AP13PsycastSource.Foreign;
+
+    internal static bool Matches(AbilityDef d, AP13PsycastSource source) =>
+        source == AP13PsycastSource.All || Source(d) == source;
+
+    internal static bool Managed(AbilityDef d) => Genuine(d) && Source(d) != AP13PsycastSource.Foreign;
+
+    internal static string SourceName(AP13PsycastSource source) => source switch
+    {
+        AP13PsycastSource.Own => "Eigene Psycasts",
+        AP13PsycastSource.Vanilla => "Vanilla / Royalty",
+        AP13PsycastSource.Foreign => "Andere Mods",
+        _ => "Alle echten Psycasts"
+    };
+
+    internal static string Display(AbilityDef d) =>
+        "L" + d.level.ToString("00") + " | " + d.LabelCap + " [" +
+        (Source(d) == AP13PsycastSource.Foreign ? d.modContentPack.PackageId : SourceName(Source(d))) + "]";
+
+    // Fresh snapshot per operation: one GeneDef scan, no stale static cache across games.
+    // Unknown abilities only. Numeric ordering, stable name/package/ID tie-breaks.
+    internal static List<AbilityDef> Available(Pawn pawn, AP13PsycastSource source, int level, bool byName)
+    {
+        if (pawn?.abilities == null || pawn.Dead || level < 0 || level > 10) return new List<AbilityDef>();
+        int max = pawn.GetPsylinkLevel();
+        if (max < 1 || max > 10 || level > max) return new List<AbilityDef>();
+        var genes = GeneAbilities();
+        var known = pawn.abilities.AllAbilitiesForReading.Where(a => a?.def != null).Select(a => a.def).ToHashSet();
+        var defs = DefDatabase<AbilityDef>.AllDefsListForReading.Where(d =>
+            Rejection(d, genes) == null && Matches(d, source) && d.level <= max &&
+            (level == 0 || d.level == level) && !known.Contains(d));
+        var ordered = byName
+            ? defs.OrderBy(d => d.label ?? d.defName, StringComparer.CurrentCultureIgnoreCase).ThenBy(d => d.level)
+            : defs.OrderBy(d => d.level).ThenBy(d => d.label ?? d.defName, StringComparer.CurrentCultureIgnoreCase);
+        return ordered.ThenBy(d => d.modContentPack.PackageId, StringComparer.OrdinalIgnoreCase)
+            .ThenBy(d => d.defName, StringComparer.Ordinal).ToList();
+    }
+
+    internal static bool CanLearn(Pawn pawn, AbilityDef d, AP13PsycastSource source)
+    {
+        if (pawn?.abilities == null || pawn.Dead || !Genuine(d) || !Matches(d, source)) return false;
+        int max = pawn.GetPsylinkLevel();
+        return max >= d.level && max <= 10 && !pawn.abilities.AllAbilitiesForReading.Any(a => a?.def == d);
+    }
+
+    internal static List<AbilityDef> ResetTargets(Pawn pawn, bool foreign)
+    {
+        var genes = GeneAbilities();
+        return pawn.abilities.AllAbilitiesForReading.Select(a => a?.def).Where(d =>
+            Rejection(d, genes) == null && (foreign || Source(d) != AP13PsycastSource.Foreign))
+            .Distinct().OrderBy(d => d.level).ThenBy(d => d.defName, StringComparer.Ordinal).ToList();
     }
 }
 
 internal static class AP13Debug
 {
     [ThreadStatic] internal static Pawn ChangingPawn;
-    private static readonly HashSet<string> Excluded = new(StringComparer.OrdinalIgnoreCase)
-        { "SuperheroGenesBase.Mod", "SuperheroGenes.Villains", "SuperheroGenes.Heroes" };
-
     internal static bool Eligible(Pawn p) =>
         Prefs.DevMode && Current.Game != null && p != null && !p.Dead && !p.Destroyed &&
         p.Spawned && p.IsColonist && p.Faction == Faction.OfPlayer && !p.IsSlave && !p.IsPrisoner &&
         p.abilities != null && Find.Selector.SingleSelectedThing == p;
 
-    internal static bool Genuine(AbilityDef d) =>
-        d != null && d.IsPsycast && d.level >= 1 && d.level <= 10 &&
-        d.abilityClass != null && typeof(Psycast).IsAssignableFrom(d.abilityClass) &&
-        !string.IsNullOrEmpty(d.modContentPack?.PackageId) && !Excluded.Contains(d.modContentPack.PackageId) &&
-        !d.defName.StartsWith("SHG_", StringComparison.OrdinalIgnoreCase) &&
-        !DefDatabase<GeneDef>.AllDefsListForReading.Any(g => g.abilities?.Contains(d) == true);
+    internal static bool Genuine(AbilityDef d) => AP13PsycastCatalog.Genuine(d);
 
-    private static bool Managed(AbilityDef d) => Genuine(d) && (PCL10_AP12AI.Own(d) ||
-        string.Equals(d.modContentPack.PackageId, "ludeon.rimworld.royalty", StringComparison.OrdinalIgnoreCase));
+    private static bool Managed(AbilityDef d) => AP13PsycastCatalog.Managed(d);
 
     private static bool Idle(Pawn p)
     {
@@ -418,12 +498,12 @@ internal static class AP13Debug
     {
         if (!Eligible(p)) return;
         Find.WindowStack.Add(new FloatMenu(new List<FloatMenuOption> {
-            new("Alle eigenen + Vanilla-Psycasts entfernen (Psylink behalten)", () => Reset(p, false)),
-            new("Auch echte Fremd-Psycasts entfernen (Psylink behalten)", () => ConfirmForeign(p)),
+            new("Alle eigenen + Vanilla-Psycasts entfernen (Psylink behalten)", () => ConfirmReset(p, false)),
+            new("Alle echten Psycasts einschließlich Fremdmods entfernen", () => ConfirmReset(p, true)),
             new("Psylink-Level 0–10 setzen", () => Levels(p, false)),
             new("Eigene Psycasts eines Levels freischalten", () => Levels(p, true)),
             new("Alle eigenen Psycasts bis zum aktuellen Level freischalten", () => Grant(p, 0)),
-            new("Einzelnen eigenen Psycast wählen", () => Browser(p)),
+            new("Psycast-Browser: eigene / Vanilla / andere Mods", () => Browser(p)),
             new("Psyfokus füllen, Neuralhitze und eigene/Vanilla-CDs zurücksetzen", () => Resources(p)),
             new("Diagnose: ausgewählter Kolonist (Player.log)", () => DiagnosePawn(p)),
             new("Diagnose: alle geladenen AbilityDefs (Player.log)", () => DiagnoseDefs(p)),
@@ -431,23 +511,32 @@ internal static class AP13Debug
         }));
     }
 
-    private static void ConfirmForeign(Pawn p)
+    internal static void ConfirmReset(Pawn p, bool foreign)
     {
-        if (!Eligible(p)) return;
+        if (!Idle(p)) return;
+        var targets = AP13PsycastCatalog.ResetTargets(p, foreign);
+        string counts = string.Join(", ", targets.GroupBy(AP13PsycastCatalog.Source)
+            .Select(g => AP13PsycastCatalog.SourceName(g.Key) + ": " + g.Count()));
         Find.WindowStack.Add(new FloatMenu(new List<FloatMenuOption> {
-            new("Bestätigen: auch echte Fremd-Psycasts entfernen, keine Genfähigkeiten", () => Reset(p, true)),
-            new("Abbrechen", () => { })
+            new($"Bestätigen: {targets.Count} Psycasts entfernen ({counts}); offene Auswahl verwerfen", () => Reset(p, foreign)),
+            new("Abbrechen (nichts verändern)", () => { })
         }));
     }
 
     private static void Reset(Pawn p, bool foreign)
     {
         if (!Idle(p)) return;
-        var remove = p.abilities.AllAbilitiesForReading.Where(a => foreign ? Genuine(a.def) : Managed(a.def))
-            .Select(a => a.def).Distinct().ToList();
-        foreach (var d in remove) p.abilities.RemoveAbility(d);
-        int queue = Choices?.ClearFor(p) ?? 0;
-        Notice(p, $"{remove.Count} Psycasts entfernt; {queue} offene Auswahl(en) verworfen; Psylink {p.GetPsylinkLevel()}.");
+        var remove = AP13PsycastCatalog.ResetTargets(p, foreign);
+        foreach (var d in remove)
+            if (AP13PsycastCatalog.Genuine(d)) p.abilities.RemoveAbility(d);
+        var remaining = p.abilities.AllAbilitiesForReading.Select(a => a?.def).ToHashSet();
+        int n = remove.Count(d => !remaining.Contains(d));
+        // A provider may expose non-removable abilities. Do not claim success or
+        // discard pending choices on partial removal.
+        int queue = n == remove.Count ? Choices?.ClearFor(p) ?? 0 : 0;
+        foreach (var d in remove.Where(remaining.Contains))
+            Log.Warning("[PCL10/AP13/RESET] Nicht entfernt: " + d.defName);
+        Notice(p, $"{n}/{remove.Count} Psycasts entfernt; {queue} offene Auswahl(en) verworfen; Psylink {p.GetPsylinkLevel()}.");
     }
 
     private static void Levels(Pawn p, bool grant)
@@ -499,7 +588,7 @@ internal static class AP13Debug
         }
         finally { ChangingPawn = null; }
         foreach (var a in p.abilities.AllAbilitiesForReading.ToList())
-            if (!before.Contains(a.def) && Genuine(a.def)) p.abilities.RemoveAbility(a.def);
+            if (!before.Contains(a.def) && Managed(a.def)) p.abilities.RemoveAbility(a.def);
         int actual = p.GetPsylinkLevel();
         if (actual == level)
         {
@@ -509,37 +598,72 @@ internal static class AP13Debug
         else Notice(p, $"Psylink-Ziel {level} nicht erreicht (Ist {actual}); Auswahlwarteschlange unverändert.");
     }
 
-    private static IEnumerable<AbilityDef> OwnPool(Pawn p) =>
-        DefDatabase<AbilityDef>.AllDefsListForReading.Where(d => Managed(d) && PCL10_AP12AI.Own(d) &&
-            d.level <= p.GetPsylinkLevel()).OrderBy(d => d.level).ThenBy(d => d.label).ThenBy(d => d.defName);
-
     private static void Grant(Pawn p, int level)
     {
-        if (!Idle(p) || level < 0 || level > p.GetPsylinkLevel()) return;
-        var known = p.abilities.AllAbilitiesForReading.Select(a => a.def).ToHashSet();
-        var pool = OwnPool(p).Where(d => (level == 0 || d.level == level) && !known.Contains(d)).ToList();
-        foreach (var d in pool) p.abilities.GainAbility(d);
-        int queue = Choices?.ClearFor(p) ?? 0;
-        Notice(p, $"{pool.Count} eigene Psycasts freigeschaltet; {queue} offene Auswahl(en) verworfen.");
+        if (!Idle(p)) return;
+        var pool = AP13PsycastCatalog.Available(p, AP13PsycastSource.Own, level, false);
+        int gained = 0, queue = 0;
+        foreach (var d in pool)
+        {
+            if (!AP13PsycastCatalog.CanLearn(p, d, AP13PsycastSource.Own)) continue;
+            p.abilities.GainAbility(d);
+            if (!p.abilities.AllAbilitiesForReading.Any(a => a?.def == d)) continue;
+            gained++;
+            queue += Choices?.ClearLevelFor(p, d.level) ?? 0;
+        }
+        Notice(p, $"{gained}/{pool.Count} eigene Psycasts freigeschaltet; {queue} Auswahlrecht(e) der betroffenen Level verworfen.");
     }
 
     private static void Browser(Pawn p)
     {
         if (!Eligible(p)) return;
-        var known = p.abilities.AllAbilitiesForReading.Select(a => a.def).ToHashSet();
         var options = new List<FloatMenuOption>();
-        foreach (var d in OwnPool(p))
+        foreach (AP13PsycastSource source in Enum.GetValues(typeof(AP13PsycastSource)))
         {
-            Action action = () => {
-                if (!Idle(p) || !OwnPool(p).Contains(d) ||
-                    p.abilities.AllAbilitiesForReading.Any(a => a.def == d)) return;
-                p.abilities.GainAbility(d);
-                Choices?.ClearFor(p);
-                Notice(p, "Freigeschaltet: " + d.LabelCap);
-            };
-            options.Add(new FloatMenuOption($"L{d.level} | {d.LabelCap} | {d.defName}", known.Contains(d) ? null : action));
+            var selected = source;
+            int n = AP13PsycastCatalog.Available(p, selected, 0, false).Count;
+            options.Add(new FloatMenuOption(AP13PsycastCatalog.SourceName(selected) + " (" + n + " unbekannt)",
+                () => BrowserSort(p, selected)));
         }
-        if (options.Count == 0) options.Add(new FloatMenuOption("Keine eigenen Psycasts auf diesem Level.", null));
+        Find.WindowStack.Add(new FloatMenu(options));
+    }
+
+    private static void BrowserSort(Pawn p, AP13PsycastSource source)
+    {
+        if (!Eligible(p)) return;
+        var all = AP13PsycastCatalog.Available(p, source, 0, false);
+        var options = new List<FloatMenuOption> {
+            new("Alle verfügbaren – nach Level 01–10", () => BrowserResults(p, source, 0, false)),
+            new("Alle verfügbaren – alphabetisch", () => BrowserResults(p, source, 0, true))
+        };
+        for (int l = 1; l <= 10; l++)
+        {
+            int level = l;
+            int n = all.Count(d => d.level == level);
+            Action open = () => BrowserResults(p, source, level, true);
+            options.Add(new FloatMenuOption($"Nur Level {level:00} ({n})", n == 0 ? null : open));
+        }
+        options.Add(new FloatMenuOption("Zurück: Herkunft", () => Browser(p)));
+        Find.WindowStack.Add(new FloatMenu(options));
+    }
+
+    private static void BrowserResults(Pawn p, AP13PsycastSource source, int level, bool byName)
+    {
+        if (!Eligible(p)) return;
+        var options = new List<FloatMenuOption>();
+        foreach (var d in AP13PsycastCatalog.Available(p, source, level, byName))
+        {
+            options.Add(new FloatMenuOption(AP13PsycastCatalog.Display(d) + " | " + d.defName, () =>
+            {
+                if (!Idle(p) || (level != 0 && d.level != level) || !AP13PsycastCatalog.CanLearn(p, d, source)) return;
+                p.abilities.GainAbility(d);
+                if (!p.abilities.AllAbilitiesForReading.Any(a => a?.def == d)) return;
+                Choices?.ClearLevelFor(p, d.level);
+                Notice(p, "Freigeschaltet: " + AP13PsycastCatalog.Display(d));
+            }));
+        }
+        if (options.Count == 0) options.Add(new FloatMenuOption("Keine unbekannten echten Psycasts in diesem Bereich.", null));
+        options.Add(new FloatMenuOption("Zurück: Level / Sortierung", () => BrowserSort(p, source)));
         Find.WindowStack.Add(new FloatMenu(options));
     }
 
@@ -612,14 +736,21 @@ internal static class AP13Debug
     {
         if (!Eligible(p)) return;
         var defs = DefDatabase<AbilityDef>.AllDefsListForReading.OrderBy(d => d.level).ThenBy(d => d.defName).ToList();
+        var geneDefs = AP13PsycastCatalog.GeneAbilities();
+        var genuine = defs.Where(d => AP13PsycastCatalog.Rejection(d, geneDefs) == null).ToHashSet();
+        foreach (var group in defs.GroupBy(d => AP13PsycastCatalog.Rejection(d, geneDefs) ?? "accepted"))
+            Log.Message("[PCL10/AP13/FILTER] " + group.Key + " | count=" + group.Count());
+        foreach (var group in genuine.GroupBy(d => d.modContentPack.PackageId))
+            Log.Message("[PCL10/AP13/SOURCE] " + group.Key + " | count=" + group.Count() +
+                " | levels=" + string.Join(",", group.GroupBy(d => d.level).OrderBy(g => g.Key).Select(g => g.Key + ":" + g.Count())));
         Log.Message("[PCL10/AP13/DEFS] total=" + defs.Count + " | own=" + defs.Count(PCL10_AP12AI.Own) +
-            " | genuine=" + defs.Count(Genuine) + " | ownByLevel=" +
+            " | genuine=" + genuine.Count + " | ownByLevel=" +
             string.Join(",", defs.Where(PCL10_AP12AI.Own).GroupBy(d => d.level).Select(g => g.Key + ":" + g.Count())));
         var expected = new[] { 9, 9, 10, 10, 9, 9, 9, 8, 7, 5 };
         var own = defs.Where(PCL10_AP12AI.Own).ToList();
         for (int l = 1; l <= 10; l++)
         {
-            int n = own.Count(d => d.level == l && Genuine(d));
+            int n = own.Count(d => d.level == l && genuine.Contains(d));
             Log.Message("[PCL10/AP13/LEVELAUDIT] L" + l + " | expected=" + expected[l - 1] + " | genuineOwn=" + n + " | match=" + (n == expected[l - 1]));
         }
         Log.Message("[PCL10/AP13/LEVELAUDIT] intMaxValue=" + defs.Count(d => d.level == int.MaxValue) +
@@ -629,8 +760,9 @@ internal static class AP13Debug
         foreach (var d in defs)
             Log.Message("[PCL10/AP13/DEF] " + d.defName + "\t" + Clean(d.label) + "\tlevel=" + d.level +
                 "\tIsPsycast=" + d.IsPsycast + "\tclass=" + d.abilityClass?.FullName +
-                "\tpackage=" + d.modContentPack?.PackageId + "\tmanaged=" + Managed(d) +
-                "\tgenuine=" + Genuine(d) + "\taiCanUse=" + d.aiCanUse +
+                "\tpackage=" + d.modContentPack?.PackageId + "\tmanaged=" + (genuine.Contains(d) && AP13PsycastCatalog.Source(d) != AP13PsycastSource.Foreign) +
+                "\tgenuine=" + genuine.Contains(d) + "\tfilter=" + (AP13PsycastCatalog.Rejection(d, geneDefs) ?? "accepted") +
+                "\taiCanUse=" + d.aiCanUse +
                 "\tcd=" + d.cooldownTicksRange + "\trange=" + d.verbProperties?.range +
                 "\twarmup=" + d.verbProperties?.warmupTime + "\ticonPath=" + d.iconPath +
                 "\tuiIcon=" + IconStatus(d.uiIcon));
