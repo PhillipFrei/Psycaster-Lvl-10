@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThinkTreeDef>
+    <defName>PCL10_IndependentPsycastAI</defName>
+    <insertTag>Humanlike_PostMentalState</insertTag>
+    <insertPriority>10</insertPriority>
+    <thinkRoot Class="PsycasterLevel10.JobGiver_PCL10Psycasts"/>
+  </ThinkTreeDef>
+</Defs>

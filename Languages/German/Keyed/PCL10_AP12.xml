@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <PCL10_AP12_Title>Eigenständige Psycast-KI (AP12)</PCL10_AP12_Title>
+  <PCL10_AP12_External>Externe KI erkannt: Eigenständige KI und Gegnergenerierung aus. Externe Psycast-KI deaktivieren, um AP12 zu nutzen.</PCL10_AP12_External>
+  <PCL10_AP12_Enabled>Eigenständige Psycast-KI aktivieren</PCL10_AP12_Enabled>
+  <PCL10_AP12_Allies>Verbündete NPC-Psycaster unterstützen</PCL10_AP12_Allies>
+  <PCL10_AP12_Own>Geprüfte eigene Psycasts unterstützen</PCL10_AP12_Own>
+  <PCL10_AP12_Vanilla>Geprüfte Vanilla-Psycasts unterstützen</PCL10_AP12_Vanilla>
+  <PCL10_AP12_EnemyChance>Anteil neu erzeugter geeigneter Gegner: {0} %</PCL10_AP12_EnemyChance>
+  <PCL10_AP12_HighChance>Anteil Level 7–10 unter neuen Psycastern: {0} %</PCL10_AP12_HighChance>
+  <PCL10_AP12_MaxLevel>Maximales neues gegnerisches Psylink-Level: {0}</PCL10_AP12_MaxLevel>
+  <PCL10_AP12_MaxHighCasts>Maximale Anzahl neuer Casts Level 7–10: {0}</PCL10_AP12_MaxHighCasts>
+  <PCL10_AP12_Resources>Psyfokus-Reserve: {0}</PCL10_AP12_Resources>
+  <PCL10_AP12_Resource0>Sparsam (25 %)</PCL10_AP12_Resource0>
+  <PCL10_AP12_Resource1>Ausgewogen (10 %)</PCL10_AP12_Resource1>
+  <PCL10_AP12_Resource2>Aggressiv (0 %)</PCL10_AP12_Resource2>
+  <PCL10_AP12_Weight>Gewicht für Level {0}: {1}</PCL10_AP12_Weight>
+  <PCL10_AP12_Casts>Einzelfreigaben (nur bereits geprüfte Regeln wirksam; unbekannte Casts bleiben gesperrt)</PCL10_AP12_Casts>
+</LanguageData>

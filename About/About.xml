@@ -26,5 +26,5 @@
     </li>
   </modDependencies>
   <loadAfter><li>OskarPotocki.VanillaFactionsExpanded.Core</li><li>metalocif.aipsycasts</li></loadAfter>
-  <description>Internal RimWorld 1.7 AP11 development build. Includes 85 psycasts with approved AP9 gizmos and level-priced, rarity-weighted tradeable psytrainers, psylink 1–10, free psycast choice, transcended neuroformers and an archotech splinter boss. Requires Royalty, Biotech, Harmony and Vanilla Expanded Framework. Optional AI Can Use Psycasts compatibility bridge. Gameplay verification pending. NOT a public Workshop release.</description>
+  <description>Internal RimWorld 1.7 AP12.1 development build. Includes 85 psycasts with approved AP9 gizmos and level-priced, rarity-weighted tradeable psytrainers, psylink 1–10, free psycast choice, transcended neuroformers and an archotech splinter boss. Requires Royalty, Biotech, Harmony and Vanilla Expanded Framework. Independent experimental psycast AI; optional legacy AP11 compatibility bridge. Gameplay verification pending. NOT a public Workshop release.</description>
 </ModMetaData>

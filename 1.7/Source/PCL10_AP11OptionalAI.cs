@@ -185,7 +185,7 @@ internal static class PCL10_AP11OptionalAI
 
     private static bool Own(AbilityDef d) => d?.defName?.StartsWith(OwnPrefix, StringComparison.Ordinal) == true;
     private static string Key(AbilityDef d) => d.defName.Substring(OwnPrefix.Length);
-    private static bool Approved(string k) => Enemy.Contains(k) || EnemyArea.ContainsKey(k) ||
+    internal static bool Approved(string k) => Enemy.Contains(k) || EnemyArea.ContainsKey(k) ||
         Healing.ContainsKey(k) || Protection.ContainsKey(k) || Other.Contains(k);
     private static bool Enabled(AbilityDef d) =>
         enabledField?.GetValue(null) is Dictionary<string, bool> enabled &&
@@ -212,10 +212,10 @@ internal static class PCL10_AP11OptionalAI
         return false;
     }
 
-    private static bool Allowed(Ability a, LocalTargetInfo target)
+    internal static bool Allowed(Ability a, LocalTargetInfo target, bool requireExternalSetting = true)
     {
         Pawn caster = a.pawn;
-        if (!caster.Spawned || caster.Map == null || !target.IsValid || !Enabled(a.def) ||
+        if (!caster.Spawned || caster.Map == null || !target.IsValid || (requireExternalSetting && !Enabled(a.def)) ||
             a.def.level > caster.GetPsylinkLevel()) return false;
         string k = Key(a.def);
         if (!Approved(k)) return false;

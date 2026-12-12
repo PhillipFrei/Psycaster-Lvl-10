@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <PCL10_AP12_Title>Independent psycast AI (AP12)</PCL10_AP12_Title>
+  <PCL10_AP12_External>External AI detected: independent AI and enemy generation disabled. Disable external psycast AI to use AP12.</PCL10_AP12_External>
+  <PCL10_AP12_Enabled>Enable independent psycast AI</PCL10_AP12_Enabled>
+  <PCL10_AP12_Allies>Support allied NPC psycasters</PCL10_AP12_Allies>
+  <PCL10_AP12_Own>Support reviewed own psycasts</PCL10_AP12_Own>
+  <PCL10_AP12_Vanilla>Support reviewed vanilla psycasts</PCL10_AP12_Vanilla>
+  <PCL10_AP12_EnemyChance>Share of newly generated eligible enemies: {0} %</PCL10_AP12_EnemyChance>
+  <PCL10_AP12_HighChance>Share of levels 7–10 among new psycasters: {0} %</PCL10_AP12_HighChance>
+  <PCL10_AP12_MaxLevel>Maximum new enemy psylink level: {0}</PCL10_AP12_MaxLevel>
+  <PCL10_AP12_MaxHighCasts>Maximum new level 7–10 casts: {0}</PCL10_AP12_MaxHighCasts>
+  <PCL10_AP12_Resources>Psyfocus reserve: {0}</PCL10_AP12_Resources>
+  <PCL10_AP12_Resource0>Careful (25%)</PCL10_AP12_Resource0>
+  <PCL10_AP12_Resource1>Balanced (10%)</PCL10_AP12_Resource1>
+  <PCL10_AP12_Resource2>Aggressive (0%)</PCL10_AP12_Resource2>
+  <PCL10_AP12_Weight>Weight for level {0}: {1}</PCL10_AP12_Weight>
+  <PCL10_AP12_Casts>Per-ability permissions (reviewed rules only; unknown casts remain blocked)</PCL10_AP12_Casts>
+</LanguageData>

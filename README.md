@@ -59,3 +59,7 @@ Siehe [AP8.8](docs/AP8.8-Temperatur-Phasing.md). Vanilla Expanded Framework ist 
 ## AP11 – Optionale KI-Kompatibilität
 
 [KI-Brücke, Positivliste, Stufen 7–10 und offene Tests](docs/AP11-KI-Kompatibilitaet.md). AI Can Use Psycasts ist optional. AP9-Gizmos und AP10-Psytrainer unverändert.
+
+## AP12.1 – Eigenständige Psycast-KI (experimentell)
+
+[AP12.1 Stand und offene Abnahme](docs/AP12-KI.md). Kein vollständiges AP12, keine Ingame-Abnahme.
