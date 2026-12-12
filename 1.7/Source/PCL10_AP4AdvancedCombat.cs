@@ -195,6 +195,7 @@ public sealed class Comp_AP4GravityAnchor : ThingComp
     private int done;
     public Pawn owner;
     public CompProperties_AP4GravityAnchor Props => (CompProperties_AP4GravityAnchor)props;
+    public float VisualProgress => (age % Math.Max(1, Props.intervalTicks)) / (float)Math.Max(1, Props.intervalTicks);
 
     public override void PostExposeData()
     {
@@ -234,6 +235,7 @@ public sealed class Comp_AP4GravityAnchor : ThingComp
             pawn.stances?.stunner?.StunFor(Props.stunTicks, owner);
             FleckMaker.Static(pawn.Position, map, FleckDefOf.PsycastAreaEffect, Props.reverse ? 2f : 1f);
         }
+        AP14WorldFx.Impact(map, parent.Position, 8, Props.radius, !Props.reverse);
         done++;
         if (done >= Props.waves) parent.Destroy(DestroyMode.Vanish);
     }
@@ -257,6 +259,7 @@ public sealed class Skyfaller_AP4Meteor : Skyfaller
                     if ((thing is Pawn or Building) && hit.Add(thing))
                         thing.TakeDamage(new DamageInfo(DamageDefOf.Bomb, dmg));
             }
+            if (cataclysm) AP14WorldFx.Impact(Map, Position, 10, radius);
             FleckMaker.Static(Position, Map, FleckDefOf.PsycastAreaEffect, 3f);
         }
         base.Impact();
