@@ -4,13 +4,14 @@
     <defName>PCL10_TimeshuntRift</defName><label>timeshunt rift</label>
     <description>A time-limited psychic object with persisted state.</description>
     <thingClass>ThingWithComps</thingClass><category>Item</category>
-    <drawerType>MapMeshOnly</drawerType><tickerType>Normal</tickerType>
+    <drawerType>RealtimeOnly</drawerType><tickerType>Normal</tickerType>
     <selectable>true</selectable><useHitPoints>false</useHitPoints>
     <stackLimit>1</stackLimit><altitudeLayer>MoteOverheadLow</altitudeLayer>
-    <graphicData><texPath>Things/Item/Special/PsylinkNeuroformer</texPath>
-      <graphicClass>Graphic_Single</graphicClass><color>(0.65,0.5,1)</color>
+    <graphicData><texPath>PCL10/World/TimeshuntRift</texPath>
+      <graphicClass>Graphic_Single</graphicClass><shaderType>Transparent</shaderType>
       <drawSize>(1.4,1.4)</drawSize></graphicData>
     <comps>
+      <li Class="PsycasterLevel10.CompProperties_AP14WorldVisual"><mode>rift</mode><level>9</level></li>
       <li Class="PsycasterLevel10.CompProperties_AP4Timeshunt"><lifespanTicks>15000</lifespanTicks></li>
     </comps>
   </ThingDef>
@@ -19,13 +20,14 @@
     <defName>PCL10_PortalThing</defName><label>psycast portal</label>
     <description>A time-limited psychic object with persisted state.</description>
     <thingClass>ThingWithComps</thingClass><category>Item</category>
-    <drawerType>MapMeshOnly</drawerType><tickerType>Normal</tickerType>
+    <drawerType>RealtimeOnly</drawerType><tickerType>Normal</tickerType>
     <selectable>true</selectable><useHitPoints>false</useHitPoints>
     <stackLimit>1</stackLimit><altitudeLayer>MoteOverheadLow</altitudeLayer>
-    <graphicData><texPath>Things/Item/Special/PsylinkNeuroformer</texPath>
-      <graphicClass>Graphic_Single</graphicClass><color>(0.35,0.85,1)</color>
+    <graphicData><texPath>PCL10/World/Portal</texPath>
+      <graphicClass>Graphic_Single</graphicClass><shaderType>Transparent</shaderType>
       <drawSize>(1.6,1.6)</drawSize></graphicData>
     <comps>
+      <li Class="PsycasterLevel10.CompProperties_AP14WorldVisual"><mode>portal</mode><level>7</level></li>
       <li Class="PsycasterLevel10.CompProperties_AP4Portal"><lifespanTicks>60000</lifespanTicks></li>
     </comps>
   </ThingDef>
@@ -34,13 +36,14 @@
     <defName>PCL10_GravityAnchor</defName><label>gravity pulse anchor</label>
     <description>A time-limited psychic object with persisted state.</description>
     <thingClass>ThingWithComps</thingClass><category>Item</category>
-    <drawerType>MapMeshOnly</drawerType><tickerType>Normal</tickerType>
+    <drawerType>RealtimeOnly</drawerType><tickerType>Normal</tickerType>
     <selectable>true</selectable><useHitPoints>false</useHitPoints>
     <stackLimit>1</stackLimit><altitudeLayer>MoteOverheadLow</altitudeLayer>
-    <graphicData><texPath>Things/Item/Special/PsylinkNeuroformer</texPath>
-      <graphicClass>Graphic_Single</graphicClass><color>(0.25,0.35,0.9)</color>
+    <graphicData><texPath>PCL10/World/GravityAnchor</texPath>
+      <graphicClass>Graphic_Single</graphicClass><shaderType>Transparent</shaderType>
       <drawSize>(1.6,1.6)</drawSize></graphicData>
     <comps>
+      <li Class="PsycasterLevel10.CompProperties_AP14WorldVisual"><mode>gravity</mode><level>8</level></li>
       <li Class="PsycasterLevel10.CompProperties_AP4GravityAnchor"><radius>10</radius><waves>3</waves><intervalTicks>60</intervalTicks><damage>30</damage><stunTicks>180</stunTicks></li>
     </comps>
   </ThingDef>
@@ -49,13 +52,14 @@
     <defName>PCL10_ReverseGravityAnchor</defName><label>reverse gravity anchor</label>
     <description>A time-limited psychic object with persisted state.</description>
     <thingClass>ThingWithComps</thingClass><category>Item</category>
-    <drawerType>MapMeshOnly</drawerType><tickerType>Normal</tickerType>
+    <drawerType>RealtimeOnly</drawerType><tickerType>Normal</tickerType>
     <selectable>true</selectable><useHitPoints>false</useHitPoints>
     <stackLimit>1</stackLimit><altitudeLayer>MoteOverheadLow</altitudeLayer>
-    <graphicData><texPath>Things/Item/Special/PsylinkNeuroformer</texPath>
-      <graphicClass>Graphic_Single</graphicClass><color>(0.9,0.75,0.95)</color>
+    <graphicData><texPath>PCL10/World/ReverseGravityAnchor</texPath>
+      <graphicClass>Graphic_Single</graphicClass><shaderType>Transparent</shaderType>
       <drawSize>(1.7,1.7)</drawSize></graphicData>
     <comps>
+      <li Class="PsycasterLevel10.CompProperties_AP14WorldVisual"><mode>reverse</mode><level>8</level></li>
       <li Class="PsycasterLevel10.CompProperties_AP4GravityAnchor"><radius>6</radius><waves>1</waves><intervalTicks>150</intervalTicks><damage>50</damage><stunTicks>180</stunTicks><reverse>true</reverse></li>
     </comps>
   </ThingDef>
@@ -92,7 +96,7 @@
   <ThingDef ParentName="SkyfallerBase">
     <defName>PCL10_CataclysmSkyfaller</defName><label>archotech cataclysm</label>
     <thingClass>PsycasterLevel10.Skyfaller_AP4Meteor</thingClass>
-    <graphicData><texPath>Things/Skyfaller/Meteorite</texPath>
+    <graphicData><texPath>PCL10/World/CataclysmSkyfaller</texPath>
       <graphicClass>Graphic_Single</graphicClass><shaderType>CutoutFlying</shaderType>
       <drawSize>(5,5)</drawSize></graphicData>
     <skyfaller><movementType>Decelerate</movementType>
