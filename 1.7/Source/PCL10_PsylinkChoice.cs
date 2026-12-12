@@ -780,28 +780,206 @@ internal static class AP13Debug
     private static void DiagnoseResources(Pawn p)
     {
         if (!Eligible(p)) return;
-        var own = DefDatabase<AbilityDef>.AllDefsListForReading.Where(PCL10_AP12AI.Own)
-            .OrderBy(d => d.level).ThenBy(d => d.defName).ToList();
-        foreach (var d in own)
-            Log.Message("[PCL10/AP13/ICON] " + d.defName + " | path=" + d.iconPath + " | resolved=" + IconStatus(d.uiIcon));
-        var things = DefDatabase<ThingDef>.AllDefsListForReading.Where(d =>
-            d.defName == "PsychicAmplifier" || d.defName.StartsWith("PCL10_", StringComparison.Ordinal) ||
-            d.defName.StartsWith("Psytrainer_PCL10_", StringComparison.Ordinal)).OrderBy(d => d.defName).ToList();
-        foreach (var d in things)
-        {
-            var g = d.graphicData;
-            Log.Message("[PCL10/AP13/THING] " + d.defName + " | package=" + d.modContentPack?.PackageId +
-                " | texPath=" + g?.texPath + " | graphicClass=" + g?.graphicClass?.FullName +
-                " | shader=" + g?.shaderType?.defName + " | drawSize=" + g?.drawSize +
-                " | uiIconPath=" + d.uiIconPath + " | uiIcon=" + IconStatus(d.uiIcon));
-        }
-        foreach (var a in own)
-        {
-            string key = "Psytrainer_" + a.defName;
-            if (DefDatabase<ThingDef>.GetNamedSilentFail(key) == null)
-                Log.Warning("[PCL10/AP13/TRAINER] Missing generated def: " + key);
-        }
-        Notice(p, $"{own.Count} Gizmos und {things.Count} Gegenstands-Defs dokumentiert. NULL ist nicht automatisch ein fehlendes Asset.");
+        AP133Resources.Diagnose();
+        Notice(p, "AP13.3: Ressourcenprüfung in Player.log geschrieben. Rendering und Sound weiterhin im Spiel prüfen.");
     }
 
+}
+
+
+// AP13.3: binding the existing intended vanilla silhouette to the actual loaded
+// ThingDef avoids relying on an unverified hardcoded Royalty texture path.
+// This runs after the first XML cross-reference resolution, before deferred
+// ThingDef graphic/UI initialization (verified against the 1.7.5028 DLL).
+[HarmonyPatch(typeof(DefGenerator), nameof(DefGenerator.GenerateImpliedDefs_PreResolve), new[] { typeof(bool) })]
+internal static class Patch_AP133ResourceBinding
+{
+    private static void Prefix(bool __0)
+    {
+        if (__0) return; // Do not change already cached graphics during XML hot reload.
+        AP133Resources.BindNeuroformerPaths();
+    }
+}
+
+internal static class AP133Resources
+{
+    internal const string OldNeuroformerPath = "Things/Item/Special/PsylinkNeuroformer";
+    internal const string OwnPackage = "phillipfrei.psycasterlvl10";
+    internal static readonly string[] SharedGraphicIds = {
+        "PCL10_ColdOrbThing", "PCL10_WarmOrbThing", "PCL10_FrostOrbThing", "PCL10_EmberOrbThing",
+        "PCL10_PsychicTrap", "PCL10_SkipscreenThing", "PCL10_TimeshuntRift", "PCL10_PortalThing",
+        "PCL10_GravityAnchor", "PCL10_ReverseGravityAnchor", "PCL10_EmbedTrap",
+        "PCL10_ArchotechSplinter", "PCL10_TranscendedNeuroformer"
+    };
+    internal static readonly string[] OtherOwnGraphicIds = {
+        "PCL10_FlameBoltProjectile", "PCL10_DartSkyfaller", "PCL10_ChemfuelPool",
+        "PCL10_AP4MeteorSkyfaller", "PCL10_CataclysmSkyfaller"
+    };
+    private static readonly string[] ExternalThingIds = {
+        "PsychicAmplifier", "MeleeWeapon_PlasmaSword", "Gun_ChargeRifle",
+        "MeleeWeapon_Gladius", "Gun_AssaultRifle", "Wall", "BlocksGranite", "Steel"
+    };
+
+    internal static void BindNeuroformerPaths()
+    {
+        var native = DefDatabase<ThingDef>.GetNamedSilentFail("PsychicAmplifier");
+        var source = native?.graphicData;
+        if (source == null || source.graphicClass != typeof(Graphic_Single) ||
+            string.IsNullOrEmpty(source.texPath))
+        {
+            Log.Warning("[PCL10/AP13.3/BIND] Vanilla PsychicAmplifier has no compatible single graphic; original paths kept.");
+            return;
+        }
+
+        int changed = 0, same = 0, skipped = 0;
+        foreach (string id in SharedGraphicIds)
+        {
+            var d = DefDatabase<ThingDef>.GetNamedSilentFail(id);
+            var g = d?.graphicData;
+            // Do not alter another mod's def or override an intentional texture/class patch.
+            if (g == null || !string.Equals(d.modContentPack?.PackageId, OwnPackage, StringComparison.OrdinalIgnoreCase) ||
+                ReferenceEquals(g, source) || g.graphicClass != typeof(Graphic_Single) ||
+                !string.Equals(g.texPath, OldNeuroformerPath, StringComparison.Ordinal))
+            {
+                skipped++;
+                Log.Message("[PCL10/AP13.3/BIND] skipped " + id + " | original=" + g?.texPath);
+                continue;
+            }
+
+            // Preserve each object's existing tint, dimensions, shader, glow, mechanics and ID.
+            if (g.texPath != source.texPath) { g.texPath = source.texPath; changed++; }
+            else same++;
+        }
+        // No texture lookup here: play-data loading can run off the main thread.
+        Log.Message("[PCL10/AP13.3/BIND] nativePath=" + source.texPath + " | changed=" + changed +
+            " | alreadySame=" + same + " | skipped=" + skipped + " | assetResolution=pending");
+    }
+
+    private static string TextureStatus(UnityEngine.Texture2D tex)
+    {
+        if (tex == null) return "NULL";
+        if (tex == BaseContent.BadTex) return "BADTEX";
+        return tex.name + "@" + tex.width + "x" + tex.height;
+    }
+
+    private static string DirectTexture(string path)
+    {
+        if (string.IsNullOrEmpty(path)) return "NO_EXPLICIT_PATH";
+        try
+        {
+            var tex = ContentFinder<UnityEngine.Texture2D>.Get(path, false);
+            return tex == null ? "NOT_FOUND_BY_CONTENTFINDER" : TextureStatus(tex);
+        }
+        catch (Exception ex) { return "LOOKUP_ERROR:" + ex.GetType().Name + ":" + ex.Message; }
+    }
+
+    private static void GraphicReport(string owner, GraphicData g)
+    {
+        if (g == null) { Log.Message("[PCL10/AP13.3/GRAPHIC] " + owner + " | NO_GRAPHIC_DATA"); return; }
+        // Multi/collection/linked graphics can use a directory or directional suffixes.
+        // A failed exact lookup in those cases is NOT evidence of a missing asset.
+        bool single = g.graphicClass == typeof(Graphic_Single);
+        string direct = single ? DirectTexture(g.texPath) : "CLASS_SPECIFIC_LOOKUP_NOT_TESTED";
+        string actual = "CLASS_SPECIFIC_RENDER_NOT_TESTED";
+        if (single)
+        {
+            try { actual = TextureStatus(g.Graphic?.MatSingle?.mainTexture as UnityEngine.Texture2D); }
+            catch (Exception ex) { actual = "GRAPHIC_ERROR:" + ex.GetType().Name + ":" + ex.Message; }
+        }
+        Log.Message("[PCL10/AP13.3/GRAPHIC] " + owner + " | path=" + g.texPath +
+            " | class=" + g.graphicClass?.FullName + " | shader=" + (g.shaderType?.defName ?? "(native default)") +
+            " | maskPath=" + g.maskPath + " | size=" + g.drawSize + " | color=" + g.color +
+            " | direct=" + direct + " | materialTexture=" + actual);
+    }
+
+    private static void SoundReport(string owner, string id)
+    {
+        var sound = DefDatabase<SoundDef>.GetNamedSilentFail(id);
+        Log.Message("[PCL10/AP13.3/SOUND] " + owner + " | " + id +
+            " | " + (sound == null ? "DEF_NOT_FOUND" : "defined=" + !sound.isUndefined +
+                " | subSounds=" + (sound.subSounds?.Count ?? 0)) + " | playback=NOT_TESTED");
+    }
+
+    private static void ThingReport(string id)
+    {
+        var d = DefDatabase<ThingDef>.GetNamedSilentFail(id);
+        if (d == null) { Log.Warning("[PCL10/AP13.3/THING] " + id + " | DEF_NOT_FOUND"); return; }
+        Log.Message("[PCL10/AP13.3/THING] " + id + " | package=" + d.modContentPack?.PackageId +
+            " | uiIconPath=" + d.uiIconPath + " | uiIcon=" + TextureStatus(d.uiIcon) +
+            " | uiIconColor=" + d.uiIconColor +
+            " | explicitUiTexture=" + DirectTexture(d.uiIconPath));
+        GraphicReport(id, d.graphicData);
+        if (d.skyfaller != null)
+        {
+            var sky = d.skyfaller;
+            Log.Message("[PCL10/AP13.3/SKYFALLER] " + id + " | shadow=" + sky.shadow +
+                " | shadowDirect=" + DirectTexture(sky.shadow) + " | motesPerCell=" + sky.motesPerCell);
+            foreach (var sound in new[] { sky.impactSound, sky.anticipationSound, sky.floatingSound })
+                if (sound != null) SoundReport(id, sound.defName);
+        }
+        if (d.mote?.landSound != null) SoundReport(id, d.mote.landSound.defName);
+    }
+
+    internal static void Diagnose()
+    {
+        if (!UnityData.IsInMainThread)
+        {
+            Log.Warning("[PCL10/AP13.3] Resource probe must run on the main thread.");
+            return;
+        }
+        var own = DefDatabase<AbilityDef>.AllDefsListForReading.Where(PCL10_AP12AI.Own)
+            .OrderBy(d => d.level).ThenBy(d => d.defName).ToList();
+        var flecks = new HashSet<string>(StringComparer.Ordinal) { "PsycastPsychicEffect", "PsycastAreaEffect" };
+        int correctTrainers = 0, validIcons = 0;
+        foreach (var a in own)
+        {
+            string icon = TextureStatus(a.uiIcon);
+            if (a.uiIcon != null && a.uiIcon != BaseContent.BadTex && a.uiIcon.width == 64 && a.uiIcon.height == 64)
+                validIcons++;
+            Log.Message("[PCL10/AP13.3/ICON] " + a.defName + " | path=" + a.iconPath +
+                " | uiIcon=" + icon + " | direct=" + DirectTexture(a.iconPath));
+            if (a.comps != null)
+                foreach (var effect in a.comps.OfType<CompProperties_AbilityFleckOnTarget>())
+                {
+                    if (effect.fleckDef != null) flecks.Add(effect.fleckDef.defName);
+                    if (effect.fleckDefs != null)
+                        foreach (var f in effect.fleckDefs) if (f != null) flecks.Add(f.defName);
+                }
+
+            string trainerId = "Psytrainer_" + a.defName;
+            var trainer = DefDatabase<ThingDef>.GetNamedSilentFail(trainerId);
+            bool linked = trainer != null && ReferenceEquals(
+                trainer.GetCompProperties<CompProperties_UseEffect_GainAbility>()?.ability, a);
+            if (linked) correctTrainers++;
+            Log.Message("[PCL10/AP13.3/TRAINER] " + trainerId + " | exists=" + (trainer != null) + " | abilityLink=" + linked);
+            ThingReport(trainerId);
+        }
+
+        foreach (string id in SharedGraphicIds.Concat(OtherOwnGraphicIds).Concat(ExternalThingIds))
+            ThingReport(id);
+        // Record extra dynamically generated own objects if another patch has introduced any.
+        var explicitIds = SharedGraphicIds.Concat(OtherOwnGraphicIds).ToHashSet();
+        foreach (var d in DefDatabase<ThingDef>.AllDefsListForReading.Where(d =>
+            d.defName.StartsWith("PCL10_", StringComparison.Ordinal) && !explicitIds.Contains(d.defName)))
+            ThingReport(d.defName);
+
+        foreach (string id in flecks.OrderBy(x => x, StringComparer.Ordinal))
+        {
+            var f = DefDatabase<FleckDef>.GetNamedSilentFail(id);
+            if (f == null) { Log.Warning("[PCL10/AP13.3/FLECK] " + id + " | DEF_NOT_FOUND"); continue; }
+            Log.Message("[PCL10/AP13.3/FLECK] " + id + " | class=" + f.fleckSystemClass?.FullName +
+                " | randomGraphics=" + (f.randomGraphics?.Count ?? 0));
+            if (f.graphicData != null) GraphicReport(id, f.graphicData);
+            if (f.randomGraphics != null)
+                for (int i = 0; i < f.randomGraphics.Count; i++) GraphicReport(id + "/" + i, f.randomGraphics[i]);
+            if (f.landSound != null) SoundReport(id, f.landSound.defName);
+        }
+        SoundReport("Neuroformer", "PsyAmpInstalled");
+        SoundReport("Meteor", "DropPod_Fall");
+        var terrain = DefDatabase<TerrainDef>.GetNamedSilentFail("WaterDeep");
+        Log.Message("[PCL10/AP13.3/TERRAIN] WaterDeep | exists=" + (terrain != null));
+        Log.Message("[PCL10/AP13.3/DEVICON] DesirePower | " + TextureStatus(TexCommand.DesirePower));
+        Log.Message("[PCL10/AP13.3/SUMMARY] ownAbilities=" + own.Count + " | valid64UiIcons=" + validIcons +
+            " | linkedTrainers=" + correctTrainers + " | expected=85 | visual/audioRuntimeTest=OPEN");
+    }
 }
