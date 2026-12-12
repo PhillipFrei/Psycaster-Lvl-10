@@ -341,7 +341,7 @@ public sealed class Comp_AP4Portal : ThingComp
             pawn.Notify_Teleported();
             if (other != null) other.blockTransferUntil = other.age + 120;
             blockTransferUntil = age + 120;
-            FleckMaker.Static(landing, parent.Map, FleckDefOf.PsycastAreaEffect, 1f);
+            FleckMaker.Static(landing, destinationMap, FleckDefOf.PsycastAreaEffect, 1f);
             break;
         }
     }

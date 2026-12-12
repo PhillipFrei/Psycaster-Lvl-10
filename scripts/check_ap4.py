@@ -103,3 +103,8 @@ assert "RemoveHediff(parent)" in causality_source
 assert "SummaryHealthPercent" not in causality_source
 print("AP4 static checks passed: 85 total spells, 24 AP4 spells, 10 world objects, "
       "localized names, key balance targets and all effect modes.")
+
+# AP13.6: transfer feedback must use the destination map, not the origin map.
+portal_source = Path("1.7/Source/PCL10_AP4TimeAndPawns.cs").read_text()
+assert "FleckMaker.Static(landing, destinationMap, FleckDefOf.PsycastAreaEffect, 1f);" in portal_source
+assert "FleckMaker.Static(landing, parent.Map, FleckDefOf.PsycastAreaEffect, 1f);" not in portal_source
