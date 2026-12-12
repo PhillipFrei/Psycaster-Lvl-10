@@ -229,6 +229,7 @@ public sealed class Comp_AP3SkipScreen : ThingComp
                 // Stationary screen only intercepts live hostile projectiles, not allied bullets.
                 if (projectile.Launcher == null || !projectile.Launcher.HostileTo(owner)) continue;
                 projectile.Destroy(DestroyMode.Vanish);
+                parent.TryGetComp<Comp_AP14WorldVisual>()?.NotifyHit();
                 FleckMaker.Static(cell, map, FleckDefOf.PsycastAreaEffect, .55f);
             }
         }
