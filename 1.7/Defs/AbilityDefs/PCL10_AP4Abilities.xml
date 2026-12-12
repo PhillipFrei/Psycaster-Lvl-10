@@ -48,7 +48,7 @@
     <disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
     <cooldownTicksRange>5000</cooldownTicksRange>
     <statBases><Ability_EntropyGain>25</Ability_EntropyGain><Ability_PsyfocusCost>0.16</Ability_PsyfocusCost></statBases>
-    <verbProperties><warmupTime>0.75</warmupTime><range>18</range><targetParams><canTargetSelf>false</canTargetSelf><canTargetPawns>false</canTargetPawns><canTargetLocations>true</canTargetLocations></targetParams></verbProperties>
+    <verbProperties><warmupTime>0.75</warmupTime><range>18</range><requireLineOfSight>false</requireLineOfSight><targetParams><canTargetSelf>false</canTargetSelf><canTargetPawns>false</canTargetPawns><canTargetLocations>true</canTargetLocations></targetParams></verbProperties>
     <comps>
       <li Class="PsycasterLevel10.CompProperties_AP4Effect">
         <mode>phase</mode>
@@ -195,7 +195,7 @@
 
   <AbilityDef ParentName="PsycastBase">
     <defName>PCL10_Graftskip</defName><label>graftskip</label>
-    <description>Transfers one healable injury from an allied target to a nearby hostile pawn.</description>
+    <description>Transfers the target's worst current injury to a selected hostile pawn within 10 tiles of the injured pawn, if a matching body part is present. Non-player casters choose a nearby enemy automatically.</description>
     <level>7</level><iconPath>PCL10/Abilities/PCL10_Graftskip</iconPath>
     <hostile>false</hostile>
     <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>

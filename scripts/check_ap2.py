@@ -97,3 +97,9 @@ for filename in [
 
 print(f"AP2 sanity checks OK: {len(abilities)} ability defs; {len(hediffs)} hediff defs; "
       f"{len(things)} custom things; {len(thoughts)} thoughts; {len(modes_seen)} effect modes")
+
+# AP13.6: thermal orbs require enclosed cells at selection and application.
+orb_source = Path("1.7/Source/PCL10_AP2Support.cs").read_text()
+assert "room != null && !room.UsesOutdoorTemperature" in orb_source
+assert orb_source.count('Props.mode != "orb" || IsValidOrbCell') == 2
+assert "def == null || !IsValidOrbCell(map, cell)" in orb_source

@@ -17,6 +17,12 @@ public sealed class CompAbilityEffect_AP4Effect : CompAbilityEffect
 {
     public new CompProperties_AP4Effect Props => (CompProperties_AP4Effect)props;
 
+    public override bool Valid(LocalTargetInfo target, bool throwMessages = false)
+    {
+        if (!base.Valid(target, throwMessages)) return false;
+        return Props.mode != "phase" || AP4TimeAndPawns.CanPhase(parent.pawn, target.Cell);
+    }
+
     public override bool CanApplyOn(LocalTargetInfo target, LocalTargetInfo dest)
     {
         if (!base.CanApplyOn(target, dest)) return false;

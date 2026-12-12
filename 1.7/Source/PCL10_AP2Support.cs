@@ -27,6 +27,26 @@ public sealed class CompAbilityEffect_AP2Support : CompAbilityEffect
 {
     public new CompProperties_AP2Support Props => (CompProperties_AP2Support)props;
 
+    private static bool IsValidOrbCell(Map map, IntVec3 cell)
+    {
+        if (map == null || !cell.IsValid || !cell.InBounds(map) || !cell.Walkable(map))
+            return false;
+        Room room = cell.GetRoom(map);
+        return room != null && !room.UsesOutdoorTemperature;
+    }
+
+    public override bool Valid(LocalTargetInfo target, bool throwMessages = false)
+    {
+        if (!base.Valid(target, throwMessages)) return false;
+        return Props.mode != "orb" || IsValidOrbCell(parent.pawn?.Map, target.Cell);
+    }
+
+    public override bool CanApplyOn(LocalTargetInfo target, LocalTargetInfo dest)
+    {
+        if (!base.CanApplyOn(target, dest)) return false;
+        return Props.mode != "orb" || IsValidOrbCell(parent.pawn?.Map, target.Cell);
+    }
+
     public override void Apply(LocalTargetInfo target, LocalTargetInfo dest)
     {
         base.Apply(target, dest);
@@ -123,9 +143,8 @@ public sealed class CompAbilityEffect_AP2Support : CompAbilityEffect
     private void SpawnOrb(Map map, IntVec3 cell)
     {
         ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(Props.spawnDef);
-        if (def == null || !cell.InBounds(map) || !cell.Walkable(map)) return;
+        if (def == null || !IsValidOrbCell(map, cell)) return;
         Room room = cell.GetRoom(map);
-        if (room == null || room.UsesOutdoorTemperature) return;
         foreach (Thing other in map.listerThings.ThingsOfDef(def).ToList())
         {
             if (other.Spawned && other.Position.GetRoom(map) == room)

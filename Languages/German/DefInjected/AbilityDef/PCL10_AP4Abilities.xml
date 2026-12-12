@@ -21,7 +21,7 @@
   <PCL10_Portal.label>Portal</PCL10_Portal.label>
   <PCL10_Portal.description>Beschwört ein Portal, das mit einem zweiten Portal auf derselben oder einer anderen bereits geladenen Karte verbunden wird. Pawns reisen hindurch. Dauer: ein Spieltag.</PCL10_Portal.description>
   <PCL10_Graftskip.label>Verletzungstransfer</PCL10_Graftskip.label>
-  <PCL10_Graftskip.description>Überträgt die schlimmste aktuelle Verletzung des Ziel-Pawns auf den nächstgelegenen Feind im Umkreis von zehn Feldern, sofern das entsprechende Körperteil vorhanden ist.</PCL10_Graftskip.description>
+  <PCL10_Graftskip.description>Überträgt die schlimmste aktuelle Verletzung des Ziel-Pawns auf einen ausgewählten Feind im Umkreis von zehn Feldern um den Verletzten, sofern das entsprechende Körperteil vorhanden ist. Nichtspieler wählen automatisch einen nahen Feind.</PCL10_Graftskip.description>
   <PCL10_SkillDrain.label>Kampffertigkeit entziehen</PCL10_SkillDrain.label>
   <PCL10_SkillDrain.description>Entzieht einem Gegner vier Stufen Schießen oder Nahkampf für zwei Spielstunden. Der Zauberer erhält 50 Prozentpunkte Psyfokus. Abklingzeit: ein Tag.</PCL10_SkillDrain.description>
   <PCL10_Entomb.label>Einschließen</PCL10_Entomb.label>

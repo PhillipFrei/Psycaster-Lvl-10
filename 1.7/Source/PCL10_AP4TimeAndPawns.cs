@@ -188,7 +188,7 @@ public static class AP4TimeAndPawns
             recipient?.Map != caster.Map || source.Dead || recipient.Dead ||
             !recipient.HostileTo(caster) || !source.health.hediffSet.hediffs.Contains(wound) ||
             source.Position.DistanceTo(recipient.Position) > 10f) return;
-        BodyPartRecord part = recipient.RaceProps.body.AllParts
+        BodyPartRecord part = recipient.health.hediffSet.GetNotMissingParts()
             .FirstOrDefault(p => p.def == wound.Part?.def);
         if (part == null) return;
         float severity = wound.Severity;

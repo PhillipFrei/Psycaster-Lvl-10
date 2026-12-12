@@ -118,3 +118,9 @@ assert "if (!where.IsValid) return;" in transport_source
 assert "c.AvailableForLink" in transport_source
 assert "linked == null || linked.Destroyed" in transport_source
 assert "AP4TimeAndPawns.FreeLandingNear(linked.Position, destinationMap)" in transport_source
+
+# AP13.6: Phase has no line-of-sight requirement but still needs a free landing.
+phase = next(a for a in ET.parse("1.7/Defs/AbilityDefs/PCL10_AP4Abilities.xml").getroot().findall("AbilityDef") if a.findtext("defName") == "PCL10_Phase")
+assert phase.findtext("./verbProperties/requireLineOfSight") == "false"
+assert 'Props.mode != "phase" || AP4TimeAndPawns.CanPhase' in Path("1.7/Source/PCL10_AP4Effects.cs").read_text()
+assert "recipient.health.hediffSet.GetNotMissingParts()" in Path("1.7/Source/PCL10_AP4TimeAndPawns.cs").read_text()

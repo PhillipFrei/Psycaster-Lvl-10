@@ -81,7 +81,7 @@
   <AbilityDef ParentName="PsycastBase">
     <defName>PCL10_Chemfuelskip</defName>
     <label>chemfuel skip</label>
-    <description>Places 15 physical units of flammable chemfuel near the selected tile for later ignition.</description>
+    <description>Creates up to 12 temporary flammable pools near the selected tile for later ignition. Burning pools damage pawns standing on them.</description>
     <level>2</level>
     <iconPath>PCL10/Abilities/PCL10_Chemfuelskip</iconPath>
     <hostile>true</hostile>
