@@ -7,7 +7,7 @@
     <description>A rogue fragment of an archotech drawn by repeated high-level psycasts. It protects itself with an adaptive psychic shield, disrupts the colony and temporarily dominates an experienced psycaster. Defeat it before it withdraws.</description>
     <thingClass>Building</thingClass>
     <category>Building</category>
-    <drawerType>MapMeshOnly</drawerType>
+    <drawerType>RealtimeOnly</drawerType>
     <tickerType>Normal</tickerType>
     <altitudeLayer>Building</altitudeLayer>
     <size>(1,1)</size>
@@ -17,10 +17,9 @@
     <destroyable>true</destroyable>
     <useHitPoints>true</useHitPoints>
     <graphicData>
-      <texPath>Things/Item/Special/PsylinkNeuroformer</texPath>
-      <graphicClass>Graphic_Single</graphicClass>
+      <texPath>PCL10/World/ArchotechSplinter</texPath>
+      <graphicClass>Graphic_Single</graphicClass><shaderType>Transparent</shaderType>
       <drawSize>(2.5,2.5)</drawSize>
-      <color>(0.6,0.9,0.5)</color>
     </graphicData>
     <statBases>
       <MaxHitPoints>2200</MaxHitPoints>
@@ -31,6 +30,7 @@
       <isEdifice>false</isEdifice>
     </building>
     <comps>
+      <li Class="PsycasterLevel10.CompProperties_AP14WorldVisual"><mode>boss</mode><level>0</level></li>
       <li Class="PsycasterLevel10.CompProperties_AP5SplinterBoss">
         <shieldCapacity>1000</shieldCapacity>
         <lifespanTicks>12000</lifespanTicks>
