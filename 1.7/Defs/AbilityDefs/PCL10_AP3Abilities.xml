@@ -484,7 +484,7 @@
   <AbilityDef ParentName="PsycastBase">
     <defName>PCL10_MassReflect</defName>
     <label>mass reflect</label>
-    <description>Redirects currently flying hostile projectiles within 9 cells toward their original launchers.</description>
+    <description>Creates a stationary field for six in-game hours that redirects suitable hostile projectiles within 9 cells toward their original launchers.</description>
     <level>6</level>
     <iconPath>PCL10/Abilities/PCL10_MassReflect</iconPath>
     <hostile>true</hostile>

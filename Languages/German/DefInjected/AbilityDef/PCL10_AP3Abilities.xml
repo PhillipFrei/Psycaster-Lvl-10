@@ -51,7 +51,7 @@
   <PCL10_Firestorm.label>Feuersturm</PCL10_Firestorm.label>
   <PCL10_Firestorm.description>Verursacht 100 Brandschaden an Gegnern in 8 Feldern Radius und entzündet zahlreiche Felder.</PCL10_Firestorm.description>
   <PCL10_MassReflect.label>Massenreflexion</PCL10_MassReflect.label>
-  <PCL10_MassReflect.description>Lenkt feindliche Projektile, die sich bereits im Umkreis von 9 Feldern befinden, zu ihren Abschusspositionen zurück.</PCL10_MassReflect.description>
+  <PCL10_MassReflect.description>Erzeugt für 6 Spielstunden ein ortsfestes Schutzfeld mit Radius 9. Geeignete feindliche Projektile im Feld werden zu ihren Angreifern zurückgelenkt.</PCL10_MassReflect.description>
   <PCL10_DespairPulse.label>Verzweiflungswelle</PCL10_DespairPulse.label>
   <PCL10_DespairPulse.description>Senkt die Stimmung feindlicher Pawns im Umkreis von 10 Feldern für 6 Stunden um 35 Punkte.</PCL10_DespairPulse.description>
   <PCL10_PsychicBarrier.label>Psychische Barriere</PCL10_PsychicBarrier.label>

@@ -68,12 +68,9 @@ public static class AP4WeaponsMeta
 
     public static void Fertility(Pawn caster, LocalTargetInfo target)
     {
-        if (target.Thing is not Pawn pawn || pawn.Dead) return;
-        HediffDef def = DefDatabase<HediffDef>.GetNamedSilentFail("PCL10_FertilityHD");
-        if (def == null) return;
-        foreach (Hediff old in pawn.health.hediffSet.hediffs.Where(h => h.def == def).ToList())
-            pawn.health.RemoveHediff(old);
-        pawn.health.AddHediff(def);
+        Map map = caster?.Map;
+        if (map == null || !target.Cell.IsValid || !target.Cell.InBounds(map)) return;
+        map.GetComponent<MapComponent_AP138Fields>()?.AddGrowth(target.Cell);
     }
 
     public static void SkillDrain(Pawn caster, LocalTargetInfo target)

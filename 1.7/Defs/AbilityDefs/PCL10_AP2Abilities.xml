@@ -258,7 +258,7 @@
   <AbilityDef ParentName="PsycastBase">
     <defName>PCL10_EntropicMend</defName>
     <label>entropic mend</label>
-    <description>Restores up to 150 hit points to a damaged item, apparel piece or armor without changing quality.</description>
+    <description>Restores 25% of maximum hit points to a damaged item, apparel piece or armor, up to full durability, without changing quality.</description>
     <level>3</level>
     <iconPath>PCL10/Abilities/PCL10_EntropicMend</iconPath>
     <hostile>false</hostile>
@@ -277,7 +277,7 @@
     <comps>
       <li Class="PsycasterLevel10.CompProperties_AP2Support">
           <mode>repair</mode>
-          <amount>150</amount>
+          <amount>0.25</amount>
       </li>
       <li Class="CompProperties_AbilityFleckOnTarget"><fleckDef>PsycastPsychicEffect</fleckDef></li>
     </comps>

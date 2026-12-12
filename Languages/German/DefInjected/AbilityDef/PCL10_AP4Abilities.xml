@@ -15,7 +15,7 @@
   <PCL10_Skiprifle.label>Skipgewehr</PCL10_Skiprifle.label>
   <PCL10_Skiprifle.description>Beschwört eine temporäre Fernkampfwaffe am Standort des Zauberers. Nach einem Spieltag löst sie sich auf.</PCL10_Skiprifle.description>
   <PCL10_FertilitySkip.label>Fruchtbarkeits-Skip</PCL10_FertilitySkip.label>
-  <PCL10_FertilitySkip.description>Verdoppelt für einen Spieltag den Fruchtbarkeitswert des Ziels. Der endgültige Name Fertility/Fatality Skip ist noch offen.</PCL10_FertilitySkip.description>
+  <PCL10_FertilitySkip.description>Verzehnfacht für 12 Spielstunden das normale Pflanzenwachstum in einer Fläche von 5 × 5 Feldern. Die Fruchtbarkeit von Pawns bleibt unverändert.</PCL10_FertilitySkip.description>
   <PCL10_Meteor.label>Meteor</PCL10_Meteor.label>
   <PCL10_Meteor.description>Lässt einen Meteor aus dem Himmel einschlagen. Organische Ziele und Gebäude in der Einschlagzone erleiden hohen Explosionsschaden.</PCL10_Meteor.description>
   <PCL10_Portal.label>Portal</PCL10_Portal.label>

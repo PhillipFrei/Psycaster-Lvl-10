@@ -138,7 +138,7 @@
 
   <AbilityDef ParentName="PsycastBase">
     <defName>PCL10_FertilitySkip</defName><label>fertility skip</label>
-    <description>Improves a target's fertility for one day. Exact Fertility/Fatality Skip naming remains provisional.</description>
+    <description>Accelerates normal plant growth tenfold in a 5 by 5 cell area for twelve in-game hours. Does not affect pawn fertility.</description>
     <level>6</level><iconPath>PCL10/Abilities/PCL10_FertilitySkip</iconPath>
     <hostile>false</hostile>
     <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
@@ -146,7 +146,7 @@
     <disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
     <cooldownTicksRange>30000</cooldownTicksRange>
     <statBases><Ability_EntropyGain>35</Ability_EntropyGain><Ability_PsyfocusCost>0.22</Ability_PsyfocusCost></statBases>
-    <verbProperties><warmupTime>0.75</warmupTime><range>25</range><targetParams><canTargetSelf>true</canTargetSelf><canTargetAnimals>true</canTargetAnimals><canTargetMechs>false</canTargetMechs></targetParams></verbProperties>
+    <verbProperties><warmupTime>0.75</warmupTime><range>25</range><targetParams><canTargetSelf>false</canTargetSelf><canTargetPawns>false</canTargetPawns><canTargetBuildings>false</canTargetBuildings><canTargetItems>false</canTargetItems><canTargetLocations>true</canTargetLocations></targetParams></verbProperties>
     <comps>
       <li Class="PsycasterLevel10.CompProperties_AP4Effect">
         <mode>fertility</mode>

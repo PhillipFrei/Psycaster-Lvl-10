@@ -19,7 +19,7 @@
   <PCL10_SpeedII.label>Geschwindigkeit II</PCL10_SpeedII.label>
   <PCL10_SpeedII.description>Erhöht 12 Spielstunden lang Bewegung um 50 % und Nahkampf-, Fernkampf- sowie Zieltempo um 25 %.</PCL10_SpeedII.description>
   <PCL10_EntropicMend.label>Entropische Reparatur</PCL10_EntropicMend.label>
-  <PCL10_EntropicMend.description>Repariert bis zu 150 Trefferpunkte an einem Gegenstand oder Rüstungsteil, ohne seine Qualität zu ändern.</PCL10_EntropicMend.description>
+  <PCL10_EntropicMend.description>Repariert 25 % der maximalen Trefferpunkte eines beschädigten Gegenstands oder Rüstungsteils, höchstens bis zur vollen Haltbarkeit. Die Qualität bleibt unverändert.</PCL10_EntropicMend.description>
   <PCL10_HealingBoostII.label>Heilungsboost II</PCL10_HealingBoostII.label>
   <PCL10_HealingBoostII.description>Verdreifacht Wundheilung und verdoppelt Immunitätsentwicklung 24 Spielstunden lang. Blutungen: −70 %.</PCL10_HealingBoostII.description>
   <PCL10_Awaken.label>Erwecken</PCL10_Awaken.label>

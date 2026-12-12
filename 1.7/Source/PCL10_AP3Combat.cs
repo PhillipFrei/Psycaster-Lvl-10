@@ -113,7 +113,7 @@ public sealed class CompAbilityEffect_AP3Combat : CompAbilityEffect
                 RaiseTraps(map, caster, cell);
                 break;
             case "massreflect":
-                ReflectProjectiles(map, caster, cell);
+                map.GetComponent<MapComponent_AP138Fields>()?.AddReflection(caster, cell, Props.radius);
                 break;
         }
 
@@ -262,28 +262,43 @@ public sealed class CompAbilityEffect_AP3Combat : CompAbilityEffect
         }
     }
 
-    private void ReflectProjectiles(Map map, Pawn caster, IntVec3 cell)
+    internal static void ReflectProjectiles(Map map, Pawn caster, IntVec3 cell, float radius)
     {
-        foreach (IntVec3 at in GenRadial.RadialCellsAround(cell, Props.radius, true))
+        // Snapshot only when at least one projectile is present. Avoid hundreds
+        // of short-lived LINQ lists per tick while the six-hour field is active.
+        List<Projectile> incoming = null;
+        foreach (IntVec3 at in GenRadial.RadialCellsAround(cell, radius, true))
         {
             if (!at.InBounds(map)) continue;
-            foreach (Projectile p in at.GetThingList(map).OfType<Projectile>().ToList())
+            foreach (Thing thing in at.GetThingList(map))
+                if (thing is Projectile p)
+                    (incoming ??= new List<Projectile>()).Add(p);
+        }
+        if (incoming == null) return;
+        foreach (Projectile p in incoming)
+        {
+            if (!p.Spawned || p.Map != map) continue;
+            Thing launcher = p.Launcher;
+            if (launcher == null || !launcher.Spawned ||
+                launcher.Map != map || !launcher.HostileTo(caster)) continue;
+            IntVec3 at = p.Position;
+            Projectile reflected = null;
+            try
             {
-                Thing launcher = p.Launcher;
-                if (launcher == null || launcher.Destroyed || !launcher.HostileTo(caster)) continue;
-                try
-                {
-                    Projectile reflected = GenSpawn.Spawn(ThingMaker.MakeThing(p.def), p.Position, map) as Projectile;
-                    if (reflected == null) continue;
-                    reflected.Launch(caster, p.DrawPos, launcher, launcher, ProjectileHitFlags.IntendedTarget);
-                    p.Destroy(DestroyMode.Vanish);
-                    FleckMaker.Static(at, map, FleckDefOf.PsycastAreaEffect, .65f);
-                }
-                catch (Exception exception)
-                {
-                    Log.Warning("[PCL10] Projectile reflect skipped: " + exception.Message);
-                }
+                if (ThingMaker.MakeThing(p.def) is not Projectile newProjectile) continue;
+                reflected = newProjectile;
+                GenSpawn.Spawn(reflected, at, map);
+                reflected.Launch(caster, p.DrawPos, launcher, launcher, ProjectileHitFlags.IntendedTarget);
+                p.Destroy(DestroyMode.Vanish);
             }
+            catch (Exception exception)
+            {
+                if (reflected != null && !reflected.Destroyed) reflected.Destroy(DestroyMode.Vanish);
+                Log.WarningOnce("[PCL10] Projectile reflect skipped: " + exception.Message,
+                    Gen.HashCombineInt(p.def.shortHash, 138));
+                continue;
+            }
+            FleckMaker.Static(at, map, FleckDefOf.PsycastAreaEffect, .65f);
         }
     }
 }

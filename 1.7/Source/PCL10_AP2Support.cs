@@ -100,7 +100,12 @@ public sealed class CompAbilityEffect_AP2Support : CompAbilityEffect
                 break;
             case "repair":
                 if (target.Thing != null && target.Thing.def.useHitPoints)
-                    target.Thing.HitPoints = Math.Min(target.Thing.MaxHitPoints, target.Thing.HitPoints + (int)Props.amount);
+                {
+                    // AP13.8: amount is a fraction of maximum durability.
+                    int restore = Math.Max(1, Mathf.RoundToInt(target.Thing.MaxHitPoints * Props.amount));
+                    int missing = Math.Max(0, target.Thing.MaxHitPoints - target.Thing.HitPoints);
+                    target.Thing.HitPoints += Math.Min(missing, restore);
+                }
                 break;
             case "power":
                 ChargeEnergy(target.Thing, Props.amount);

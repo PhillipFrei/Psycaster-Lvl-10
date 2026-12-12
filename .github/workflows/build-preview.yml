@@ -81,6 +81,8 @@ jobs:
         run: python3 scripts/check_ap5.py
       - name: Check optional AP13.7 Pawn Editor contracts
         run: python3 scripts/check_pawn_editor.py
+      - name: Check AP13.8 agreed effect contracts
+        run: python3 scripts/check_ap138.py
       - name: Build .NET 10 mod assembly
         run: dotnet build 1.7/Source/PsycasterLevel10.csproj -c Release
       - name: Package internal preview ZIP
