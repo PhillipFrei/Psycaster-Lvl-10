@@ -35,12 +35,13 @@ public sealed class Skyfaller_PCL10Dart : Skyfaller
     {
         if (Map != null && Position.InBounds(Map))
         {
+            HashSet<Thing> hit = new();
             foreach (IntVec3 cell in GenRadial.RadialCellsAround(Position, 3f, true))
             {
                 if (!cell.InBounds(Map)) continue;
                 foreach (Thing target in cell.GetThingList(Map).ToList())
                 {
-                    if (target is not (Pawn or Building)) continue;
+                    if (target is not (Pawn or Building) || !hit.Add(target)) continue;
                     // Legacy skyfallers without an owner retain their old player-side behavior.
                     if (target is Pawn pawn &&
                         !(caster != null ? pawn.HostileTo(caster) : pawn.HostileTo(Faction.OfPlayer))) continue;

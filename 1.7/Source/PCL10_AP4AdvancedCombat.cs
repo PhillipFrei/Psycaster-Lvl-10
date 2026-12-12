@@ -88,20 +88,27 @@ public static class AP4AdvancedCombat
         foreach (IntVec3 at in GenRadial.RadialCellsAround(cell, 5f, true))
         {
             if (!at.InBounds(map)) continue;
-            // Protect occupied cells and player home zones, plus the most important
-            // archotech/quest anchors. Generic quest buildings still need game tests.
-            if (map.areaManager.Home[at] ||
-                at.GetThingList(map).Any(t => t is Pawn ||
-                  t.def.defName.Contains("Monolith", StringComparison.OrdinalIgnoreCase) ||
-                  t.def.defName.Contains("Archotech", StringComparison.OrdinalIgnoreCase) ||
-                  t.def.defName.Contains("Terminal", StringComparison.OrdinalIgnoreCase)))
+            // A multi-cell building must not be destroyed via an unprotected part
+            // of its footprint when another occupied cell is protected.
+            if (AnnihilateProtectedCell(map, at)) continue;
+            var buildings = at.GetThingList(map).OfType<Building>().ToList();
+            if (buildings.Any(building => GenAdj.CellsOccupiedBy(
+                    building.Position, building.Rotation, building.def.size)
+                    .Any(occupied => AnnihilateProtectedCell(map, occupied))))
                 continue;
-            foreach (Thing building in at.GetThingList(map).Where(t => t is Building).ToList())
+            foreach (Building building in buildings)
                 building.Destroy(DestroyMode.Vanish);
             map.terrainGrid.SetTerrain(at, terrain);
         }
         FleckMaker.Static(cell, map, FleckDefOf.PsycastAreaEffect, 2.8f);
     }
+
+    private static bool AnnihilateProtectedCell(Map map, IntVec3 cell) =>
+        !cell.InBounds(map) || map.areaManager.Home[cell] ||
+        cell.GetThingList(map).Any(t => t is Pawn ||
+            t.def.defName.Contains("Monolith", StringComparison.OrdinalIgnoreCase) ||
+            t.def.defName.Contains("Archotech", StringComparison.OrdinalIgnoreCase) ||
+            t.def.defName.Contains("Terminal", StringComparison.OrdinalIgnoreCase));
 
     public static void Cataclysm(Pawn caster, IntVec3 cell)
     {
@@ -242,11 +249,12 @@ public sealed class Skyfaller_AP4Meteor : Skyfaller
             bool cataclysm = def.defName == "PCL10_CataclysmSkyfaller";
             float radius = cataclysm ? 13f : 7f;
             float dmg = cataclysm ? 95f : 110f;
+            HashSet<Thing> hit = new();
             foreach (IntVec3 at in GenRadial.RadialCellsAround(Position, radius, true))
             {
                 if (!at.InBounds(Map)) continue;
                 foreach (Thing thing in at.GetThingList(Map).ToList())
-                    if (thing is Pawn or Building)
+                    if ((thing is Pawn or Building) && hit.Add(thing))
                         thing.TakeDamage(new DamageInfo(DamageDefOf.Bomb, dmg));
             }
             FleckMaker.Static(Position, Map, FleckDefOf.PsycastAreaEffect, 3f);

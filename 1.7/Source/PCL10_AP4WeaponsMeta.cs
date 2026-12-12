@@ -161,8 +161,11 @@ public static class AP4WeaponsMeta
             Ability selected = spell;
             menu.Add(new FloatMenuOption(selected.def.LabelCap, () =>
             {
+                if (caster.Dead || !caster.Spawned) return;
                 foreach (Pawn victim in candidates)
-                    TriggerAbilityComps(selected, victim);
+                    if (victim.Spawned && !victim.Dead && victim.Map == caster.Map &&
+                        victim.HostileTo(caster))
+                        TriggerAbilityComps(selected, victim);
             }));
         }
         if (menu.Count > 0) Find.WindowStack.Add(new FloatMenu(menu));
@@ -173,7 +176,9 @@ public static class AP4WeaponsMeta
         return caster.abilities.AllAbilitiesForReading.Where(ability =>
             ability.def != null && ability.def.defName.StartsWith("PCL10_") &&
             ability.def.defName != excluding && ability.def.hostile &&
-            ability.def.abilityClass != null && typeof(Psycast).IsAssignableFrom(ability.def.abilityClass));
+            ability.def.abilityClass != null && typeof(Psycast).IsAssignableFrom(ability.def.abilityClass) &&
+            ability.def.comps != null && ability.def.comps.Any(comp =>
+                comp is CompProperties_AP3Combat or CompProperties_AP4Effect));
     }
 
     public static bool TriggerAbilityComps(Ability ability, Pawn victim)

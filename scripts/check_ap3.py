@@ -110,3 +110,6 @@ assert "pawn.HostileTo(caster)" in rework
 
 # AP13.6: current AP4 fuel field contract, not obsolete resource stacks.
 assert "bis zu zwölf" in ET.parse("Languages/German/DefInjected/AbilityDef/PCL10_AP3Abilities.xml").getroot().findtext("PCL10_Chemfuelskip.description")
+
+# AP13.6: one impact per target, independent of building footprint.
+assert "!hit.Add(target)" in Path("1.7/Source/PCL10_AP3Rework.cs").read_text()

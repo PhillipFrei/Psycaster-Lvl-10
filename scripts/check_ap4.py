@@ -124,3 +124,11 @@ phase = next(a for a in ET.parse("1.7/Defs/AbilityDefs/PCL10_AP4Abilities.xml").
 assert phase.findtext("./verbProperties/requireLineOfSight") == "false"
 assert 'Props.mode != "phase" || AP4TimeAndPawns.CanPhase' in Path("1.7/Source/PCL10_AP4Effects.cs").read_text()
 assert "recipient.health.hediffSet.GetNotMissingParts()" in Path("1.7/Source/PCL10_AP4TimeAndPawns.cs").read_text()
+
+# AP13.6: preserve protected footprints and avoid duplicate hits on multi-cell things.
+advanced = Path("1.7/Source/PCL10_AP4AdvancedCombat.cs").read_text()
+assert ".Any(occupied => AnnihilateProtectedCell(map, occupied))" in advanced
+assert "(thing is Pawn or Building) && hit.Add(thing)" in advanced
+meta = Path("1.7/Source/PCL10_AP4WeaponsMeta.cs").read_text()
+assert "comp is CompProperties_AP3Combat or CompProperties_AP4Effect" in meta
+assert "victim.Map == caster.Map" in meta
