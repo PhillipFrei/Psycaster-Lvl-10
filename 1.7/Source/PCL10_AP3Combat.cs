@@ -204,6 +204,8 @@ public sealed class CompAbilityEffect_AP3Combat : CompAbilityEffect
         ThingDef falling = DefDatabase<ThingDef>.GetNamedSilentFail("PCL10_DartSkyfaller");
         if (falling == null) return;
         Skyfaller skyfaller = SkyfallerMaker.SpawnSkyfaller(falling, cell, map);
+        if (skyfaller is Skyfaller_PCL10Dart dart)
+            dart.caster = caster;
         // Actual damage is applied on landing by the custom falling-object definition.
     }
 

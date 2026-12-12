@@ -10,13 +10,30 @@ namespace PsycasterLevel10;
 /// <summary>Teleportation, temporary pawn changes and high-level health manipulations.</summary>
 public static class AP4TimeAndPawns
 {
+    internal static bool IsFreeLanding(IntVec3 cell, Map map) =>
+        map != null && cell.IsValid && cell.InBounds(map) && cell.Standable(map) &&
+        !cell.GetThingList(map).OfType<Pawn>().Any();
+
+    internal static bool CanPhase(Pawn caster, IntVec3 destination) =>
+        caster?.Map != null && destination != caster.Position &&
+        caster.Position.DistanceTo(destination) <= 18f &&
+        IsFreeLanding(destination, caster.Map);
+
+    internal static IntVec3 FreeLandingNear(IntVec3 origin, Map map)
+    {
+        if (map == null || !origin.InBounds(map)) return IntVec3.Invalid;
+        IntVec3 preferred = CellFinder.StandableCellNear(origin, map, 3f);
+        if (IsFreeLanding(preferred, map) && preferred.DistanceTo(origin) <= 3f)
+            return preferred;
+        foreach (IntVec3 cell in GenRadial.RadialCellsAround(origin, 3f, true))
+            if (IsFreeLanding(cell, map)) return cell;
+        return IntVec3.Invalid;
+    }
+
     public static void Phase(Pawn caster, IntVec3 destination)
     {
-        if (caster?.Map == null || !destination.InBounds(caster.Map) ||
-            !destination.Standable(caster.Map) || caster.Position.DistanceTo(destination) > 18f)
-            return;
-        // Ignore the pathfinding route and bypass walls, but never embed a pawn in a wall.
-        if (destination.GetThingList(caster.Map).OfType<Pawn>().Any()) return;
+        // Use the same validation before casting and immediately before movement.
+        if (!CanPhase(caster, destination)) return;
         caster.Position = destination;
         caster.Notify_Teleported();
         FleckMaker.Static(destination, caster.Map, FleckDefOf.PsycastAreaEffect, 1.5f);
@@ -105,7 +122,14 @@ public static class AP4TimeAndPawns
         Comp_AP4Timeshunt holder = rift.TryGetComp<Comp_AP4Timeshunt>();
         if (holder == null) { rift.Destroy(DestroyMode.Vanish); return; }
         victim.DeSpawn(DestroyMode.Vanish);
-        holder.Store(victim);
+        if (!holder.Store(victim))
+        {
+            // Do not lose a pawn when the native container rejects it.
+            GenSpawn.Spawn(victim, original, map);
+            victim.Notify_Teleported();
+            rift.Destroy(DestroyMode.Vanish);
+            return;
+        }
         FleckMaker.Static(original, map, FleckDefOf.PsycastAreaEffect, 2f);
     }
 
@@ -123,7 +147,7 @@ public static class AP4TimeAndPawns
             .SelectMany(activeMap => activeMap.listerThings.ThingsOfDef(def))
             .Where(t => t != portal && t.Spawned)
             .Select(t => t.TryGetComp<Comp_AP4Portal>())
-            .FirstOrDefault(c => c != null && c.linked == null);
+            .FirstOrDefault(c => c != null && c.AvailableForLink);
         if (partner != null)
         {
             comp.linked = partner.parent;
@@ -271,7 +295,7 @@ public sealed class Comp_AP4Timeshunt : ThingComp, IThingHolder
     public Comp_AP4Timeshunt() => contents = new ThingOwner<Pawn>(this);
     public ThingOwner GetDirectlyHeldThings() => contents;
     public void GetChildHolders(List<IThingHolder> outChildren) => ThingOwnerUtility.AppendThingHoldersFromThings(outChildren, contents);
-    public void Store(Pawn pawn) => contents.TryAdd(pawn, true);
+    public bool Store(Pawn pawn) => contents.TryAdd(pawn, true);
 
     public override void PostExposeData()
     {
@@ -284,17 +308,21 @@ public sealed class Comp_AP4Timeshunt : ThingComp, IThingHolder
     public override void CompTick()
     {
         base.CompTick();
-        if (++age < Props.lifespanTicks) return;
-        if (parent.Spawned && contents.Count > 0)
+        if (!parent.Spawned) return;
+        if (age < Props.lifespanTicks && ++age < Props.lifespanTicks) return;
+        if (contents.Count > 0)
         {
             Pawn pawn = contents[0];
-            contents.Remove(pawn);
             if (pawn != null && !pawn.Destroyed)
             {
-                IntVec3 where = CellFinder.StandableCellNear(parent.Position, parent.Map, 3f);
+                IntVec3 where = AP4TimeAndPawns.FreeLandingNear(parent.Position, parent.Map);
+                // Keep the pawn safely serialized until a valid return cell is free.
+                if (!where.IsValid) return;
+                contents.Remove(pawn);
                 GenSpawn.Spawn(pawn, where, parent.Map);
                 pawn.Notify_Teleported();
             }
+            else contents.Remove(pawn);
         }
         parent.Destroy(DestroyMode.Vanish);
     }
@@ -311,6 +339,9 @@ public sealed class Comp_AP4Portal : ThingComp
     private int age;
     private int blockTransferUntil;
     public CompProperties_AP4Portal Props => (CompProperties_AP4Portal)props;
+    public bool AvailableForLink =>
+        parent.Spawned && age < Props.lifespanTicks &&
+        (linked == null || linked.Destroyed);
 
     public override void PostExposeData()
     {
@@ -329,9 +360,8 @@ public sealed class Comp_AP4Portal : ThingComp
         {
             var other = linked.TryGetComp<Comp_AP4Portal>();
             Map destinationMap = linked.Map;
-            IntVec3 landing = CellFinder.StandableCellNear(linked.Position, destinationMap, 3f);
-            if (!landing.InBounds(destinationMap) ||
-                destinationMap == pawn.Map && landing == pawn.Position) continue;
+            IntVec3 landing = AP4TimeAndPawns.FreeLandingNear(linked.Position, destinationMap);
+            if (!landing.IsValid) continue;
             if (destinationMap != pawn.Map)
             {
                 pawn.DeSpawn(DestroyMode.Vanish);

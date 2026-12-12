@@ -23,6 +23,14 @@ public sealed class Projectile_PCL10FlameBolt : Bullet
 /// <summary>On-landing debris damages pawns and buildings after a visible aerial descent.</summary>
 public sealed class Skyfaller_PCL10Dart : Skyfaller
 {
+    public Pawn caster;
+
+    public override void ExposeData()
+    {
+        base.ExposeData();
+        Scribe_References.Look(ref caster, "PCL10_dartCaster");
+    }
+
     protected override void Impact()
     {
         if (Map != null && Position.InBounds(Map))
@@ -33,7 +41,9 @@ public sealed class Skyfaller_PCL10Dart : Skyfaller
                 foreach (Thing target in cell.GetThingList(Map).ToList())
                 {
                     if (target is not (Pawn or Building)) continue;
-                    if (target is Pawn pawn && !pawn.HostileTo(Faction.OfPlayer)) continue;
+                    // Legacy skyfallers without an owner retain their old player-side behavior.
+                    if (target is Pawn pawn &&
+                        !(caster != null ? pawn.HostileTo(caster) : pawn.HostileTo(Faction.OfPlayer))) continue;
                     DamageDef damage = DefDatabase<DamageDef>.GetNamedSilentFail("Bomb");
                     if (damage != null) target.TakeDamage(new DamageInfo(damage, 55f, 0.3f));
                 }

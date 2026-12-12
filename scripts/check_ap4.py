@@ -108,3 +108,13 @@ print("AP4 static checks passed: 85 total spells, 24 AP4 spells, 10 world object
 portal_source = Path("1.7/Source/PCL10_AP4TimeAndPawns.cs").read_text()
 assert "FleckMaker.Static(landing, destinationMap, FleckDefOf.PsycastAreaEffect, 1f);" in portal_source
 assert "FleckMaker.Static(landing, parent.Map, FleckDefOf.PsycastAreaEffect, 1f);" not in portal_source
+
+# AP13.6: safe phase/portal/stasis destination and native storage outcome.
+transport_source = Path("1.7/Source/PCL10_AP4TimeAndPawns.cs").read_text()
+assert "if (!CanPhase(caster, destination)) return;" in transport_source
+assert '"phase" => AP4TimeAndPawns.CanPhase(caster, target.Cell)' in Path("1.7/Source/PCL10_AP4Effects.cs").read_text()
+assert "if (!holder.Store(victim))" in transport_source
+assert "if (!where.IsValid) return;" in transport_source
+assert "c.AvailableForLink" in transport_source
+assert "linked == null || linked.Destroyed" in transport_source
+assert "AP4TimeAndPawns.FreeLandingNear(linked.Position, destinationMap)" in transport_source

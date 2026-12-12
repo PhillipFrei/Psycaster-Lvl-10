@@ -80,6 +80,8 @@ public sealed class HediffComp_AP3Protection : HediffComp
                     || dinfo.Def.defName.IndexOf("psycast", StringComparison.OrdinalIgnoreCase) >= 0;
 
             case "jitter":
+                // Like other hostile-hit protection, do not spend focus on allied attacks.
+                if (dinfo.Instigator != null && !dinfo.Instigator.HostileTo(pawn)) return false;
                 if (pawn.psychicEntropy == null ||
                     pawn.psychicEntropy.CurrentPsyfocus < Props.dodgePsyfocus) return false;
                 if (!TryMoveAside(pawn)) return false;

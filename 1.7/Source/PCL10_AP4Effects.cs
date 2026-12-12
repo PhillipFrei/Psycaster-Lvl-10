@@ -25,6 +25,7 @@ public sealed class CompAbilityEffect_AP4Effect : CompAbilityEffect
         Pawn pawn = target.Thing as Pawn;
         return Props.mode switch
         {
+            "phase" => AP4TimeAndPawns.CanPhase(caster, target.Cell),
             "mindcontrol" => pawn != null && !pawn.Dead && pawn.Faction != caster.Faction,
             "reversetime" => pawn != null && !pawn.Dead,
             "resurrect" => target.Thing is Corpse,

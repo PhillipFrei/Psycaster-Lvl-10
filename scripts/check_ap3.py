@@ -99,3 +99,11 @@ for ability in ap3:
 assert levels[1] == 3 and levels[2] == 5 and levels[8] == 2, levels
 print(f"AP3 XML contract checks passed: {len(abilities)} total psycasts; "
       f"{len(ap3)} AP3 psycasts; {len(found_modes)} combat effect modes")
+
+# AP13.6: hostile-hit filter and caster-relative orbital debris, saved in flight.
+protection = Path("1.7/Source/PCL10_AP3Defense.cs").read_text().split('case "jitter":', 1)[1]
+assert "!dinfo.Instigator.HostileTo(pawn)" in protection
+assert "dart.caster = caster;" in Path("1.7/Source/PCL10_AP3Combat.cs").read_text()
+rework = Path("1.7/Source/PCL10_AP3Rework.cs").read_text()
+assert 'Scribe_References.Look(ref caster, "PCL10_dartCaster")' in rework
+assert "pawn.HostileTo(caster)" in rework
