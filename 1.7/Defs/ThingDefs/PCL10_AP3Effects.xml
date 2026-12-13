@@ -3,7 +3,7 @@
   <ThingDef>
     <defName>PCL10_PsychicTrap</defName>
     <label>temporary psychic trap</label>
-    <description>A psychic snare that lasts up to two days and injures the first hostile pawn to walk through it.</description>
+    <description>A psychic snare that lasts up to two days. A living pawn stepping on it triggers a 3x3 psychic detonation dealing 24 stab damage per living pawn, regardless of faction.</description>
     <thingClass>ThingWithComps</thingClass>
     <category>Item</category>
     <tickerType>Normal</tickerType>
