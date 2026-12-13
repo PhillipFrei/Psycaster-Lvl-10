@@ -3,7 +3,7 @@
   <HediffDef>
     <defName>PCL10_FateShieldHD</defName>
     <label>fate woven</label>
-    <description>The next violent enemy hit is completely prevented.</description>
+    <description>Prevents up to three qualifying violent enemy hits within 12 hours.</description>
     <hediffClass>HediffWithComps</hediffClass>
     <isBad>false</isBad>
     <comps>
