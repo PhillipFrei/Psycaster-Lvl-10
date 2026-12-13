@@ -20,12 +20,16 @@ public sealed class CompAbilityEffect_AP4Effect : CompAbilityEffect
     public override bool Valid(LocalTargetInfo target, bool throwMessages = false)
     {
         if (!base.Valid(target, throwMessages)) return false;
-        return Props.mode != "phase" || AP4TimeAndPawns.CanPhase(parent.pawn, target.Cell);
+        return ValidEffectTarget(target);
     }
 
     public override bool CanApplyOn(LocalTargetInfo target, LocalTargetInfo dest)
     {
         if (!base.CanApplyOn(target, dest)) return false;
+        return ValidEffectTarget(target);
+    }
+    private bool ValidEffectTarget(LocalTargetInfo target)
+    {
         Pawn caster = parent.pawn;
         if (caster?.Map == null) return false;
         Pawn pawn = target.Thing as Pawn;
@@ -37,19 +41,28 @@ public sealed class CompAbilityEffect_AP4Effect : CompAbilityEffect
             "resurrect" => target.Thing is Corpse,
             "unmake" => target.Thing != null && AP4WeaponsMeta.CanUnmake(target.Thing),
             "perfectskip" => target.Thing is Pawn or Building,
-            "skilldrain" => pawn != null && !pawn.Dead && pawn.skills != null,
-            "graftskip" => pawn != null && !pawn.Dead,
-            "timeshunt" => pawn != null && !pawn.Dead,
+            "skilldrain" => pawn != null && !pawn.Dead && pawn.skills != null &&
+                (EligibleSkill(pawn,SkillDefOf.Shooting) || EligibleSkill(pawn,SkillDefOf.Melee)) &&
+                !pawn.health.hediffSet.HasHediff(DefDatabase<HediffDef>.GetNamedSilentFail("PCL10_SkillDrainHD")),
+            "graftskip" => pawn != null && !pawn.Dead && pawn.health.hediffSet.hediffs.Exists(h=>h is Hediff_Injury),
+            "timeshunt" => pawn != null && !pawn.Dead && pawn!=caster,
+            "multicast" => AP4WeaponsMeta.HasMulticastTargets(caster,target.Cell),
             "organSkip" => pawn != null && !pawn.Dead,
             _ => true,
         };
+    }
+
+    private static bool EligibleSkill(Pawn pawn,SkillDef def)
+    {
+        SkillRecord skill=pawn.skills?.GetSkill(def);
+        return skill!=null && !skill.TotallyDisabled && skill.Level>=4;
     }
 
     public override void Apply(LocalTargetInfo target, LocalTargetInfo dest)
     {
         base.Apply(target, dest);
         Pawn caster = parent.pawn;
-        if (caster?.Map == null) return;
+        if (caster?.Map == null || !ValidEffectTarget(target)) return;
 
         switch (Props.mode)
         {

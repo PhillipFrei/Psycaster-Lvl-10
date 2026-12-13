@@ -103,7 +103,8 @@ public static class AP4WeaponsMeta
     private static void DrainChosenSkill(Pawn caster, Pawn victim, SkillDef skill)
     {
         if (caster?.psychicEntropy == null || victim?.skills == null ||
-            victim.Dead || !victim.Spawned) return;
+            caster.Dead || !caster.Spawned || victim.Dead || !victim.Spawned ||
+            victim.Map != caster.Map) return;
         SkillRecord chosen = victim.skills.GetSkill(skill);
         if (chosen == null || chosen.TotallyDisabled || chosen.Level < 4) return;
         HediffDef def = DefDatabase<HediffDef>.GetNamedSilentFail("PCL10_SkillDrainHD");
@@ -148,7 +149,8 @@ public static class AP4WeaponsMeta
     public static void Multicast(Pawn caster, IntVec3 target)
     {
         if (caster?.Map == null || !target.InBounds(caster.Map)) return;
-        var candidates = caster.Map.mapPawns.AllPawnsSpawned.Where(p => !p.Dead && p != caster
+        Map castMap = caster.Map;
+        var candidates = castMap.mapPawns.AllPawnsSpawned.Where(p => !p.Dead && p != caster
             && p.Position.DistanceTo(target) <= 6f).ToList();
         if (candidates.Count == 0) return;
         var choices = CompatiblePsycasts(caster, "PCL10_Multicast").ToList();
@@ -158,28 +160,40 @@ public static class AP4WeaponsMeta
             Ability selected = spell;
             menu.Add(new FloatMenuOption(selected.def.LabelCap, () =>
             {
-                if (caster.Dead || !caster.Spawned) return;
+                if (caster.Dead || !caster.Spawned || caster.Map != castMap ||
+                    caster.abilities == null || !caster.abilities.AllAbilitiesForReading.Contains(selected)) return;
                 foreach (Pawn victim in candidates)
-                    if (victim.Spawned && !victim.Dead && victim.Map == caster.Map)
+                    if (victim.Spawned && !victim.Dead && victim.Map == castMap &&
+                        victim.Position.DistanceTo(target) <= 6f)
                         TriggerAbilityComps(selected, victim);
             }));
         }
         if (menu.Count > 0) Find.WindowStack.Add(new FloatMenu(menu));
     }
 
+    // Only noninteractive, single-pawn effects: no area, map, spawn or meta recursion.
+    private static readonly HashSet<string> MulticastSingleTargets = new()
+    {
+        "PCL10_Ignite","PCL10_FlameShot","PCL10_Stun","PCL10_Frostbite",
+        "PCL10_ThermalShock","PCL10_Despair","PCL10_ArmorBreak","PCL10_Strip",
+        "PCL10_PsychicFeedback","PCL10_GammaRay","PCL10_ExecutionRange"
+    };
     private static IEnumerable<Ability> CompatiblePsycasts(Pawn caster, string excluding)
     {
         return caster.abilities.AllAbilitiesForReading.Where(ability =>
-            ability.def != null && ability.def.defName.StartsWith("PCL10_") &&
+            ability.def != null && MulticastSingleTargets.Contains(ability.def.defName) &&
             ability.def.defName != excluding && ability.def.hostile &&
-            ability.def.abilityClass != null && typeof(Psycast).IsAssignableFrom(ability.def.abilityClass) &&
-            ability.def.comps != null && ability.def.comps.Any(comp =>
-                comp is CompProperties_AP3Combat or CompProperties_AP4Effect));
+            ability.def.abilityClass != null && typeof(Psycast).IsAssignableFrom(ability.def.abilityClass));
     }
+    internal static bool HasMulticastTargets(Pawn caster,IntVec3 center)
+        => caster?.Map != null && center.InBounds(caster.Map) && caster.abilities != null &&
+            CompatiblePsycasts(caster,"PCL10_Multicast").Any() &&
+            caster.Map.mapPawns.AllPawnsSpawned.Any(p=>p!=caster && !p.Dead && p.Position.DistanceTo(center)<=6f);
 
     public static bool TriggerAbilityComps(Ability ability, Pawn victim)
     {
-        if (ability == null || victim?.Map == null) return false;
+        if (ability?.def == null || !MulticastSingleTargets.Contains(ability.def.defName) ||
+            victim?.Map == null || !victim.Spawned || victim.Dead) return false;
         // A complete, player-selected compatible spell is applied via its real comps;
         // not an arbitrary hidden damage substitute.
         var compField = AccessTools.Field(typeof(Ability), "comps");
@@ -190,7 +204,9 @@ public static class AP4WeaponsMeta
             if (comp is not (CompAbilityEffect_AP3Combat or CompAbilityEffect_AP4Effect)) continue;
             try
             {
-                comp.Apply(new LocalTargetInfo(victim), LocalTargetInfo.Invalid);
+                var target = new LocalTargetInfo(victim);
+                if (!comp.Valid(target) || !comp.CanApplyOn(target, LocalTargetInfo.Invalid)) continue;
+                comp.Apply(target, LocalTargetInfo.Invalid);
                 applied = true;
             }
             catch (Exception ex) { Log.Warning("[PCL10] Stored psycast failed: " + ex.Message); }

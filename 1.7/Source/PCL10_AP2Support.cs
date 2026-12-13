@@ -51,6 +51,17 @@ public sealed class CompAbilityEffect_AP2Support : CompAbilityEffect
     {
         if (Props.mode == "orb") return IsValidOrbCell(parent.pawn?.Map, target.Cell);
         if (Props.mode == "stone") return BlocksForChunk(target.Thing) != null;
+        if (Props.mode == "repair") return target.Thing is Thing item && item.def.useHitPoints &&
+            item.HitPoints<item.MaxHitPoints;
+        if (Props.mode == "power")
+        {
+            if(target.Thing is Pawn pawn)
+            {
+                NeedDef energy=DefDatabase<NeedDef>.GetNamedSilentFail("Energy");
+                return !pawn.Dead && energy!=null && pawn.needs?.TryGetNeed(energy)!=null;
+            }
+            return target.Thing?.TryGetComp<CompPowerBattery>()!=null;
+        }
         return true;
     }
 
@@ -58,7 +69,7 @@ public sealed class CompAbilityEffect_AP2Support : CompAbilityEffect
     {
         base.Apply(target, dest);
         Pawn caster = parent.pawn;
-        if (caster == null || !caster.Spawned) return;
+        if (caster == null || !caster.Spawned || !ValidSupportTarget(target)) return;
         Map map = caster.Map;
         Pawn targetPawn = target.Thing as Pawn;
 

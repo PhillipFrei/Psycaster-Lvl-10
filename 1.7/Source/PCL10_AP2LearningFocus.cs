@@ -38,13 +38,15 @@ public sealed class CompAbilityEffect_AP2Learn : CompAbilityEffect
             return;
         }
 
+        Map castMap=parent.pawn?.Map;
         var menu = new List<FloatMenuOption>();
         foreach (SkillRecord skill in available)
         {
             SkillRecord selected = skill;
             menu.Add(new FloatMenuOption(selected.def.LabelCap, () =>
             {
-                if (pawn.Dead || pawn.skills == null || selected.TotallyDisabled) return;
+                if (pawn.Dead || pawn.skills == null || selected.TotallyDisabled ||
+                    !pawn.Spawned || pawn.Map!=castMap || parent.pawn?.Map!=castMap || parent.pawn.Dead) return;
                 selected.Learn(earned);
                 Messages.Message("PCL10_LearnedExperience".Translate(pawn.LabelShortCap, selected.def.LabelCap,
                     Math.Round(earned, 0).ToString("F0")), pawn, MessageTypeDefOf.PositiveEvent);
