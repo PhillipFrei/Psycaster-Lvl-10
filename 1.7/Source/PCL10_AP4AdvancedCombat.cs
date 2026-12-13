@@ -189,6 +189,8 @@ public sealed class Comp_AP4GravityAnchor : ThingComp
 {
     private int age;
     private int done;
+    private bool reverseLaunched;
+    private List<Pawn> reverseFallback=new();
     public Pawn owner;
     public CompProperties_AP4GravityAnchor Props => (CompProperties_AP4GravityAnchor)props;
     public float VisualProgress => (age % Math.Max(1, Props.intervalTicks)) / (float)Math.Max(1, Props.intervalTicks);
@@ -199,15 +201,20 @@ public sealed class Comp_AP4GravityAnchor : ThingComp
         Scribe_Values.Look(ref age, "PCL10_gravityAge", 0);
         Scribe_Values.Look(ref done, "PCL10_gravityDone", 0);
         Scribe_References.Look(ref owner, "PCL10_gravityCaster");
+        Scribe_Values.Look(ref reverseLaunched,"PCL10_reverseLaunched",false);
+        Scribe_Collections.Look(ref reverseFallback,"PCL10_reverseFallback",LookMode.Reference);
+        reverseFallback??=new();
     }
 
     public override void CompTick()
     {
         base.CompTick();
         if (!parent.Spawned) return;
-        if (++age % Math.Max(1, Props.intervalTicks) != 0) return;
+        age++;
         Map map = parent.Map;
         if (map == null) return;
+        if(Props.reverse) {TickReverse(map);return;}
+        if (age % Math.Max(1, Props.intervalTicks) != 0) return;
         foreach (Pawn pawn in map.mapPawns.AllPawnsSpawned.ToList())
         {
             if (pawn.Dead || pawn == owner || pawn.Position.DistanceTo(parent.Position) > Props.radius) continue;
@@ -233,6 +240,89 @@ public sealed class Comp_AP4GravityAnchor : ThingComp
         AP14WorldFx.Impact(map, parent.Position, 8, Props.radius, !Props.reverse);
         done++;
         if (done >= Props.waves) parent.Destroy(DestroyMode.Vanish);
+    }
+
+    private void TickReverse(Map map)
+    {
+        if(!reverseLaunched)
+        {
+            reverseLaunched=true;
+            ThingDef flyerDef=DefDatabase<ThingDef>.GetNamedSilentFail("PCL10_ReverseGravityFlyer");
+            foreach(Pawn pawn in map.mapPawns.AllPawnsSpawned.ToList())
+            {
+                if(pawn.Dead || pawn==owner || pawn.Position.DistanceTo(parent.Position)>Props.radius) continue;
+                if(flyerDef==null || !TryLift(pawn,map,flyerDef)) reverseFallback.Add(pawn);
+            }
+        }
+        if(age<Math.Max(1,Props.intervalTicks)) return;
+        // Only pawns for which the native flyer could not be created use the
+        // old delayed hit. Successful flyers receive damage exclusively on landing.
+        foreach(Pawn pawn in reverseFallback)
+            if(pawn?.Spawned==true && !pawn.Dead && pawn.Map==map)
+                PawnFlyer_AP1414Reverse.ApplyLanding(pawn,owner,Props.damage,Props.stunTicks);
+        reverseFallback.Clear();
+        AP14WorldFx.Impact(map,parent.Position,8,Props.radius);
+        parent.Destroy(DestroyMode.Vanish);
+    }
+    private bool TryLift(Pawn pawn,Map map,ThingDef def)
+    {
+        IntVec3 origin=pawn.Position;
+        if(!origin.Standable(map)) return false;
+        PawnFlyer flyer=null;
+        try
+        {
+            flyer=PawnFlyer.MakeFlyer(def,pawn,origin,null,null,true,null,null,LocalTargetInfo.Invalid);
+            if(flyer==null) return false;
+            if(flyer is PawnFlyer_AP1414Reverse reverse)
+            {reverse.owner=owner;reverse.damage=Props.damage;reverse.stunTicks=Props.stunTicks;}
+            GenSpawn.Spawn(flyer,origin,map);
+            return true;
+        }
+        catch(Exception ex)
+        {
+            Log.Error("[PCL10/AP14.14] Reverse gravity native lift failed: "+ex);
+            if(!pawn.Spawned && !pawn.Destroyed)
+            {
+                if(flyer!=null && flyer.GetDirectlyHeldThings().Contains(pawn))
+                    flyer.GetDirectlyHeldThings().Remove(pawn);
+                GenSpawn.Spawn(pawn,origin,map);
+            }
+            if(flyer!=null && !flyer.Destroyed) flyer.Destroy(DestroyMode.Vanish);
+            return false;
+        }
+    }
+}
+
+// Native flyer owns and serializes the airborne pawn. One landing damage pass,
+// at the same damage and stun values previously applied by the ground anchor.
+public sealed class PawnFlyer_AP1414Reverse : PawnFlyer
+{
+    public Pawn owner;
+    public float damage=50f;
+    public int stunTicks=180;
+    private bool landed;
+    public override void ExposeData()
+    {
+        base.ExposeData();
+        Scribe_References.Look(ref owner,"PCL10_reverseOwner");
+        Scribe_Values.Look(ref damage,"PCL10_reverseDamage",50f);
+        Scribe_Values.Look(ref stunTicks,"PCL10_reverseStun",180);
+        Scribe_Values.Look(ref landed,"PCL10_reverseLanded",false);
+    }
+    protected override void RespawnPawn()
+    {
+        Pawn pawn=FlyingPawn;
+        base.RespawnPawn();
+        if(landed || pawn?.Spawned!=true || pawn.Dead) return;
+        landed=true;
+        ApplyLanding(pawn,owner,damage,stunTicks);
+    }
+    internal static void ApplyLanding(Pawn pawn,Pawn owner,float damage,int stunTicks)
+    {
+        pawn.TakeDamage(new DamageInfo(DamageDefOf.Crush,damage,10f,instigator:owner));
+        if(!pawn.Spawned || pawn.Dead) return;
+        pawn.stances?.stunner?.StunFor(stunTicks,owner);
+        FleckMaker.Static(pawn.Position,pawn.Map,FleckDefOf.PsycastAreaEffect,2f);
     }
 }
 

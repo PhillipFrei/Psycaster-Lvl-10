@@ -214,3 +214,19 @@ internal static class Patch_AP1413MapRemoval
         }
     }
 }
+
+
+// Original Fire Shield requirement includes protection from ignition itself,
+// not only the subsequent qualifying Burn damage.
+[HarmonyPatch(typeof(FireUtility),nameof(FireUtility.TryAttachFire))]
+internal static class Patch_AP1414FireShieldIgnition
+{
+    private static bool Prefix(Thing t)
+    {
+        if(t is not Pawn pawn || pawn.Dead) return true;
+        HediffDef shield=DefDatabase<HediffDef>.GetNamedSilentFail("PCL10_FireShieldHD");
+        if(shield==null || !pawn.health.hediffSet.HasHediff(shield)) return true;
+        if(pawn.Spawned) AP14WorldFx.ShieldHit(pawn,3);
+        return false;
+    }
+}

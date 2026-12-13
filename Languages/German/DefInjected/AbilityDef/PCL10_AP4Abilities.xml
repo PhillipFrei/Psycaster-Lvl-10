@@ -31,7 +31,7 @@
   <PCL10_GravityPulse.label>Gravitationsimpuls</PCL10_GravityPulse.label>
   <PCL10_GravityPulse.description>Zieht Pawns außer dem Zauberer in 10 Feldern Radius zum Ziel. Drei Impulse verursachen jeweils 30 Quetschschaden mit hoher Rüstungsdurchdringung und betäuben 180 Ticks.</PCL10_GravityPulse.description>
   <PCL10_ReverseGravity.label>Umgekehrte Gravitation</PCL10_ReverseGravity.label>
-  <PCL10_ReverseGravity.description>Pawns außer dem Zauberer in sechs Feldern Radius werden kurz von der Gravitation erfasst und erleiden nach der Verzögerung 50 Quetschschaden.</PCL10_ReverseGravity.description>
+  <PCL10_ReverseGravity.description>Hebt Pawns außer dem Zauberer im Radius von sechs Feldern kurz in die Luft und lässt sie fallen. Beim Aufprall erleiden sie 50 Quetschschaden und werden 180 Ticks betäubt.</PCL10_ReverseGravity.description>
   <PCL10_Multicast.label>Mehrfachzauber</PCL10_Multicast.label>
   <PCL10_Multicast.description>Wähle einen bekannten offensiven Einzelziel-Psycast. Er wirkt einmal auf jeden geeigneten Pawn außer dem Zauberer im Radius von sechs Feldern. Flächen- und Dialogzauber sind ausgeschlossen; die Fraktion ist unerheblich.</PCL10_Multicast.description>
   <PCL10_MindControl.label>Gedankenkontrolle</PCL10_MindControl.label>

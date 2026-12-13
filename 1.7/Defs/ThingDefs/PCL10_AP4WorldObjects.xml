@@ -106,4 +106,15 @@
       <motesPerCell>0</motesPerCell>
     </skyfaller>
   </ThingDef>
+  <!-- Native jump container, same cell landing, 150 tick nominal duration. -->
+  <ThingDef ParentName="PawnFlyerBase">
+    <defName>PCL10_ReverseGravityFlyer</defName>
+    <label>reverse gravity flight</label>
+    <thingClass>PsycasterLevel10.PawnFlyer_AP1414Reverse</thingClass>
+    <pawnFlyer>
+      <flightDurationMin>2.5</flightDurationMin>
+      <flightSpeed>12</flightSpeed>
+      <heightFactor>2</heightFactor>
+    </pawnFlyer>
+  </ThingDef>
 </Defs>

@@ -290,7 +290,7 @@
 
   <AbilityDef ParentName="PsycastBase">
     <defName>PCL10_ReverseGravity</defName><label>reverse gravity</label>
-    <description>Pawns other than the caster in a six-tile area are caught by reversed gravity and suffer impact damage.</description>
+    <description>Lifts pawns other than the caster in a six-cell radius and drops them after a short flight, dealing 50 crushing damage and stunning them for 180 ticks.</description>
     <level>8</level><iconPath>PCL10/Abilities/PCL10_ReverseGravity</iconPath>
     <hostile>true</hostile>
     <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
