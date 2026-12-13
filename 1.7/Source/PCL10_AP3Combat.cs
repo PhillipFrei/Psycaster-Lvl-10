@@ -346,7 +346,7 @@ public sealed class CompAbilityEffect_AP3Combat : CompAbilityEffect
     }
 }
 
-/// <summary>Temporary psychic trap checks pawns on its tile and inflicts genuine damage.</summary>
+/// <summary>Temporary psychic trap triggers on its tile and detonates in a 3x3 square.</summary>
 public sealed class CompProperties_AP3PsychicTrap : CompProperties
 {
     public int lifetimeTicks = 120000;
@@ -371,16 +371,38 @@ public sealed class Comp_AP3PsychicTrap : ThingComp
         base.CompTick();
         if (++age >= Props.lifetimeTicks) { parent.Destroy(DestroyMode.Vanish); return; }
         if (!parent.Spawned || owner == null) return;
-        foreach (Pawn pawn in parent.Position.GetThingList(parent.Map).OfType<Pawn>().ToList())
+        Map map = parent.Map;
+        IntVec3 center = parent.Position;
+        if (!center.GetThingList(map).OfType<Pawn>().Any(p => !p.Dead)) return;
+
+        // Snapshot the exact square before damage can modify the thing grid.
+        HashSet<Pawn> targets = new();
+        List<IntVec3> cells = new();
+        for (int dx = -1; dx <= 1; dx++)
+        for (int dz = -1; dz <= 1; dz++)
         {
-            if (pawn.Dead) continue;
-            DamageDef def = DefDatabase<DamageDef>.GetNamedSilentFail("Stab");
-            if (def != null)
-                pawn.TakeDamage(new DamageInfo(def, Props.damage, instigator: owner));
-            AP14WorldFx.Impact(parent.Map, parent.Position, 2, .6f);
-            FleckMaker.Static(parent.Position, parent.Map, FleckDefOf.PsycastAreaEffect, 1.2f);
-            parent.Destroy(DestroyMode.Vanish);
-            return;
+            IntVec3 cell = new(center.x + dx, center.y, center.z + dz);
+            if (!cell.InBounds(map)) continue;
+            cells.Add(cell);
+            foreach (Pawn pawn in cell.GetThingList(map).OfType<Pawn>())
+            {
+                if (pawn.Dead) continue;
+                targets.Add(pawn);
+            }
+        }
+
+        Pawn instigator = owner;
+        parent.Destroy(DestroyMode.Vanish); // One-shot, even if damage triggers other events.
+        AP14WorldFx.Impact(map, center, 2, .6f);
+        foreach (IntVec3 cell in cells)
+            FleckMaker.Static(cell, map, FleckDefOf.PsycastAreaEffect, 1.2f);
+
+        DamageDef def = DefDatabase<DamageDef>.GetNamedSilentFail("Stab");
+        if (def == null) return;
+        foreach (Pawn pawn in targets)
+        {
+            if (pawn.Dead || !pawn.Spawned || pawn.Map != map) continue;
+            pawn.TakeDamage(new DamageInfo(def, Props.damage, instigator: instigator));
         }
     }
 }
