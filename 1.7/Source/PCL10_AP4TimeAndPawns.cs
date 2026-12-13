@@ -39,11 +39,21 @@ public static class AP4TimeAndPawns
         FleckMaker.Static(destination, caster.Map, FleckDefOf.PsycastAreaEffect, 1.5f);
     }
 
+    internal static bool CanPerfectSkip(Pawn caster,Thing thing) =>
+        caster?.Map!=null && !caster.Dead && thing?.Spawned==true &&
+        thing.Map==caster.Map && thing!=caster &&
+        (thing is Pawn or Building || (thing.def.category==ThingCategory.Item && thing is not Corpse)) &&
+        (thing.questTags==null || thing.questTags.Count==0) &&
+        !GameComponent_AP1413Temporary.IsTemporary(thing) &&
+        thing.def.defName is not ("PCL10_TimeshuntRift" or "PCL10_PortalThing" or
+            "PCL10_GravityAnchor" or "PCL10_ReverseGravityAnchor" or "PCL10_ArchotechSplinter" or
+            "PCL10_ColdOrbThing" or "PCL10_WarmOrbThing" or "PCL10_FrostOrbThing" or "PCL10_EmberOrbThing" or
+            "PCL10_PsychicTrap" or "PCL10_SkipscreenThing" or "PCL10_ChemfuelPool" or "PCL10_EmbedTrap");
+
     public static void PerfectSkip(Pawn caster, LocalTargetInfo selected)
     {
         Thing thing = selected.Thing;
-        if (caster?.Map == null || thing == null || !thing.Spawned ||
-            thing.Map != caster.Map || thing is not (Pawn or Building)) return;
+        if (!CanPerfectSkip(caster,thing)) return;
 
         Map map = caster.Map;
         var paramsDest = new TargetingParameters
@@ -63,35 +73,50 @@ public static class AP4TimeAndPawns
                 Rot4 rot = new(i);
                 orientations.Add(new FloatMenuOption("Drehung: " + rot.ToString(), () =>
                     Find.Targeter.BeginTargeting(paramsDest, destination =>
-                        MoveThing(thing, map, destination.Cell, rot))));
+                        MoveThing(caster,thing, map, destination.Cell, rot))));
             }
             Find.WindowStack.Add(new FloatMenu(orientations));
         }
         else
             Find.Targeter.BeginTargeting(paramsDest, destination =>
-                MoveThing(thing, map, destination.Cell, thing.Rotation));
+                MoveThing(caster,thing, map, destination.Cell, thing.Rotation));
     }
 
-    private static void MoveThing(Thing thing, Map map, IntVec3 destination, Rot4 rot)
+    private static void MoveThing(Pawn caster,Thing thing, Map map, IntVec3 destination, Rot4 rot)
     {
-        if (thing == null || !thing.Spawned || thing.Map != map ||
+        if (!CanPerfectSkip(caster,thing) || caster.Map!=map || Find.CurrentMap!=map ||
             !destination.InBounds(map) || !destination.Standable(map)) return;
-        if (thing is Pawn && destination.GetThingList(map).OfType<Pawn>().Any()) return;
+        if (thing is Pawn pawn)
+        {
+            if(!IsFreeLanding(destination,map)) return;
+            pawn.Position=destination;
+            pawn.Notify_Teleported();
+            FleckMaker.Static(destination,map,FleckDefOf.PsycastAreaEffect,1.5f);
+            return;
+        }
+        if (destination.GetThingList(map).Any(t=>t!=thing)) return;
         if (thing is Building)
         {
             // Validate the ENTIRE rotated building footprint, not just its anchor cell.
             foreach (IntVec3 footprint in GenAdj.CellsOccupiedBy(destination, rot, thing.def.size))
             {
                 if (!footprint.InBounds(map) || !footprint.Standable(map) ||
-                    footprint.GetThingList(map).Any(t => t is Building || t is Pawn))
+                    footprint.GetThingList(map).Any(t => t != thing))
                     return;
             }
         }
 
-        // Explicit validation prevents replacing an occupied structure.
+        // No stack merging or wiping at the selected destination. Roll back a
+        // failed placement while the original instance is still intact.
+        IntVec3 old=thing.Position;Rot4 oldRot=thing.Rotation;
         thing.DeSpawn(DestroyMode.Vanish);
-        GenSpawn.Spawn(thing, destination, map, rot);
-        if (thing is Pawn pawn) pawn.Notify_Teleported();
+        try {GenSpawn.Spawn(thing,destination,map,rot);}
+        catch(Exception ex)
+        {
+            Log.Error("[PCL10/AP14.13] Perfect Skip placement failed: "+ex);
+            if(!thing.Spawned && !thing.Destroyed) GenSpawn.Spawn(thing,old,map,oldRot);
+            return;
+        }
         FleckMaker.Static(destination, map, FleckDefOf.PsycastAreaEffect, 1.5f);
     }
 

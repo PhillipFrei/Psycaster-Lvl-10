@@ -40,7 +40,7 @@ public sealed class CompAbilityEffect_AP4Effect : CompAbilityEffect
             "reversetime" => pawn != null && !pawn.Dead,
             "resurrect" => target.Thing is Corpse,
             "unmake" => target.Thing != null && AP4WeaponsMeta.CanUnmake(target.Thing),
-            "perfectskip" => target.Thing is Pawn or Building,
+            "perfectskip" => AP4TimeAndPawns.CanPerfectSkip(caster,target.Thing),
             "skilldrain" => pawn != null && !pawn.Dead && pawn.skills != null &&
                 (EligibleSkill(pawn,SkillDefOf.Shooting) || EligibleSkill(pawn,SkillDefOf.Melee)) &&
                 !pawn.health.hediffSet.HasHediff(DefDatabase<HediffDef>.GetNamedSilentFail("PCL10_SkillDrainHD")),

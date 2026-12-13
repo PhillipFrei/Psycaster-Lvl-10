@@ -1,8 +1,10 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Reflection;
 using HarmonyLib;
 using RimWorld;
+using RimWorld.Planet;
 using Verse;
 
 namespace PsycasterLevel10;
@@ -24,6 +26,13 @@ public sealed class GameComponent_AP1413Temporary : GameComponent
         int i=c.items.IndexOf(thing);
         if(i>=0) {c.expires[i]=Math.Min(c.expires[i],expiry);return;}
         c.items.Add(thing);c.expires.Add(expiry);c.illusionOwners.Add(illusionOwner);
+    }
+    public static void RegisterSplit(Thing original,Thing result)
+    {
+        if(result==null || result==original) return;
+        var c=CurrentTracker;
+        int i=c?.items.IndexOf(original)??-1;
+        if(i>=0) Register(result,c.expires[i],c.illusionOwners[i]);
     }
     public static bool IsTemporary(Thing thing)
     {
@@ -110,5 +119,98 @@ internal static class Patch_AP1413IllusionDeath
             finally {fading=false;}
         }
         return false;
+    }
+}
+
+
+// Native signatures checked against the supplied 1.7 Assembly-CSharp.dll.
+// These guards are per instance; normal vanilla definitions and gear are unchanged.
+[HarmonyPatch(typeof(Thing),nameof(Thing.Smeltable),MethodType.Getter)]
+internal static class Patch_AP1413Smeltable
+{
+    private static void Postfix(Thing __instance,ref bool __result)
+    {
+        if(__result && GameComponent_AP1413Temporary.IsTemporary(__instance)) __result=false;
+    }
+}
+[HarmonyPatch(typeof(Thing),nameof(Thing.SmeltProducts))]
+internal static class Patch_AP1413SmeltProducts
+{
+    private static bool Prefix(Thing __instance,ref IEnumerable<Thing> __result)
+    {
+        if(!GameComponent_AP1413Temporary.IsTemporary(__instance)) return true;
+        __result=Enumerable.Empty<Thing>();
+        return false;
+    }
+}
+[HarmonyPatch(typeof(Tradeable),nameof(Tradeable.TraderWillTrade),MethodType.Getter)]
+internal static class Patch_AP1413Trade
+{
+    private static void Postfix(Tradeable __instance,ref bool __result,List<Thing> ___thingsColony,List<Thing> ___thingsTrader)
+    {
+        if(!__result) return;
+        if((___thingsColony?.Any(GameComponent_AP1413Temporary.IsTemporary)??false) ||
+           (___thingsTrader?.Any(GameComponent_AP1413Temporary.IsTemporary)??false))
+            __result=false;
+    }
+}
+[HarmonyPatch]
+internal static class Patch_AP1413Stack
+{
+    private static IEnumerable<MethodBase> TargetMethods()
+    {
+        yield return AccessTools.DeclaredMethod(typeof(Thing),nameof(Thing.CanStackWith),new[]{typeof(Thing)});
+        yield return AccessTools.DeclaredMethod(typeof(ThingWithComps),nameof(Thing.CanStackWith),new[]{typeof(Thing)});
+    }
+    private static void Postfix(Thing __instance,Thing other,ref bool __result)
+    {
+        if(__result && (GameComponent_AP1413Temporary.IsTemporary(__instance) ||
+            GameComponent_AP1413Temporary.IsTemporary(other))) __result=false;
+    }
+}
+[HarmonyPatch]
+internal static class Patch_AP1413Split
+{
+    private static IEnumerable<MethodBase> TargetMethods()
+    {
+        yield return AccessTools.DeclaredMethod(typeof(Thing),nameof(Thing.SplitOff),new[]{typeof(int)});
+        yield return AccessTools.DeclaredMethod(typeof(ThingWithComps),nameof(Thing.SplitOff),new[]{typeof(int)});
+    }
+    private static void Postfix(Thing __instance,Thing __result)
+        => GameComponent_AP1413Temporary.RegisterSplit(__instance,__result);
+}
+[HarmonyPatch(typeof(TransferableUtility),nameof(TransferableUtility.TransferAsOne))]
+internal static class Patch_AP1413TransferGrouping
+{
+    private static void Postfix(Thing a,Thing b,ref bool __result)
+    {
+        if(__result && a!=b && (GameComponent_AP1413Temporary.IsTemporary(a) ||
+            GameComponent_AP1413Temporary.IsTemporary(b))) __result=false;
+    }
+}
+
+// Prevent ordinary automatic map removal while a pawn is still stored in a rift.
+// Explicit map abandonment and modded removal paths remain playtest cases.
+[HarmonyPatch]
+internal static class Patch_AP1413MapRemoval
+{
+    private static IEnumerable<MethodBase> TargetMethods()
+    {
+        foreach(Type type in new[]{typeof(MapParent),typeof(Settlement),typeof(Site),typeof(DestroyedSettlement),typeof(SpaceMapParent)})
+        {
+            MethodInfo method=AccessTools.DeclaredMethod(type,"ShouldRemoveMapNow",new[]{typeof(bool).MakeByRefType()});
+            if(method!=null) yield return method;
+        }
+    }
+    private static void Postfix(MapParent __instance,ref bool alsoRemoveWorldObject,ref bool __result)
+    {
+        if(!__result || __instance.Map==null) return;
+        ThingDef def=DefDatabase<ThingDef>.GetNamedSilentFail("PCL10_TimeshuntRift");
+        if(def==null) return;
+        if(__instance.Map.listerThings.ThingsOfDef(def).Any(t=>t.TryGetComp<Comp_AP4Timeshunt>()?.HasCaptive==true))
+        {
+            __result=false;
+            alsoRemoveWorldObject=false;
+        }
     }
 }
