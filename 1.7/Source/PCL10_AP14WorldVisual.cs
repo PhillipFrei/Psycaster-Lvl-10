@@ -24,6 +24,10 @@ public static class AP14WorldFx
     private static int visualFrame = -1, overlayDraws;
     private static bool rendererFailed;
     public static void Draw(string mask, Vector3 pos, float size, Color tint, float opacity, float angle=0f)
+        => DrawShape(mask,pos,size,tint,opacity,angle,1f);
+
+    // Non-square cosmetic beam segments use exactly the same renderer safeguards.
+    internal static void DrawShape(string mask, Vector3 pos, float size, Color tint, float opacity, float angle, float widthScale)
     {
         if (rendererFailed || size <= 0f || opacity <= 0f || Find.CurrentMap == null) return;
         try
@@ -48,7 +52,7 @@ public static class AP14WorldFx
             Material mat = MaterialPool.MatFrom(tex, ShaderDatabase.Transparent, tint);
             pos.y = AltitudeLayer.MoteOverheadLow.AltitudeFor() + .015f;
             Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(pos,
-                Quaternion.Euler(0f,angle,0f), new Vector3(size,1f,size)), mat, 0);
+                Quaternion.Euler(0f,angle,0f), new Vector3(size*widthScale,1f,size)), mat, 0);
             overlayDraws++;
         }
         catch (Exception ex)
@@ -68,6 +72,16 @@ public static class AP14WorldFx
     {
         if (map == null || !cell.InBounds(map)) return;
         map.GetComponent<MapComponent_AP14WorldFx>()?.AddBurst(cell,kind);
+    }
+    public static void ShieldHit(Pawn pawn,int level)
+    {
+        if (pawn?.Spawned != true || pawn.Map == null) return;
+        pawn.Map.GetComponent<MapComponent_AP14WorldFx>()?.AddBurst(pawn.Position,"shield",level);
+    }
+    public static void Beam(Map map, IntVec3 from, IntVec3 to, int level)
+    {
+        if (map == null || !from.InBounds(map) || !to.InBounds(map)) return;
+        map.GetComponent<MapComponent_AP14WorldFx>()?.AddBeam(from,to,level);
     }
     public static void Impact(Map map, IntVec3 cell, int level, float radius, bool inward=false)
     {
@@ -207,7 +221,7 @@ public sealed class MapComponent_AP14WorldFx : MapComponent
 {
     private sealed class Event
     {
-        public IntVec3 cell;
+        public IntVec3 cell, origin;
         public int level,start;
         public float radius;
         public bool inward;
@@ -220,10 +234,15 @@ public sealed class MapComponent_AP14WorldFx : MapComponent
         if(events.Count>=48) events.RemoveAt(0);
         events.Add(new Event{cell=cell,level=level,radius=radius,inward=inward,start=Find.TickManager.TicksGame});
     }
-    public void AddBurst(IntVec3 cell,string kind)
+    public void AddBurst(IntVec3 cell,string kind,int level=1)
     {
         if(events.Count>=48) events.RemoveAt(0);
-        events.Add(new Event{cell=cell,level=1,radius=1f,kind=kind,start=Find.TickManager.TicksGame});
+        events.Add(new Event{cell=cell,level=level,radius=1f,kind=kind,start=Find.TickManager.TicksGame});
+    }
+    public void AddBeam(IntVec3 from,IntVec3 to,int level)
+    {
+        if(events.Count>=48) events.RemoveAt(0);
+        events.Add(new Event{cell=to,origin=from,level=level,kind="beam",start=Find.TickManager.TicksGame});
     }
     public override void MapComponentTick()
     {
@@ -243,6 +262,11 @@ public sealed class MapComponent_AP14WorldFx : MapComponent
             float f=Mathf.Clamp01(age/48f);
             Color col=AP14WorldFx.Level(e.level);
             Vector3 p=e.cell.ToVector3Shifted();
+            if(e.kind=="beam")
+            {
+                if(age<24f) DrawBeam(e,p,1f-age/24f);
+                continue;
+            }
             if(e.kind!=null)
             {
                 DrawBurst(e,p,f);
@@ -253,9 +277,41 @@ public sealed class MapComponent_AP14WorldFx : MapComponent
             AP14WorldFx.Draw("Shockwave",p,Mathf.Max(.4f,e.radius*2f*scale),col,.65f*(1f-f));
         }
     }
+    // A continuous-looking line of overlapping stretched aura segments. Limit
+    // sampling to 64 and skip obscured cells; the shared per-frame cap still applies.
+    private void DrawBeam(Event e,Vector3 end,float fade)
+    {
+        Vector3 start=e.origin.ToVector3Shifted();
+        Vector3 delta=end-start;
+        float length=delta.magnitude;
+        Color col=AP14WorldFx.Level(e.level);
+        if(length<.1f)
+        {
+            AP14WorldFx.Draw("ImpactFlash",end,1.4f,col,.85f*fade);
+            return;
+        }
+        int segments=Mathf.Clamp(Mathf.CeilToInt(length),1,64);
+        float angle=Mathf.Atan2(delta.x,delta.z)*57.29578f;
+        for(int i=0;i<segments;i++)
+        {
+            Vector3 at=start+delta*((i+.5f)/segments);
+            IntVec3 cell=at.ToIntVec3();
+            if(!cell.InBounds(map) || cell.Fogged(map)) continue;
+            AP14WorldFx.DrawShape("Aura",at,length/segments+ .4f,col,.85f*fade,angle,.30f);
+        }
+        AP14WorldFx.Draw("ImpactFlash",end,1.4f,col,.9f*fade);
+    }
     private static void DrawBurst(Event e,Vector3 p,float f)
     {
-        Color psychic=AP14WorldFx.Level(1);
+        Color psychic=AP14WorldFx.Level(e.level);
+        if(e.kind=="shield")
+        {
+            // Short shared reaction for actual full or partial absorption.
+            float fade=Mathf.Clamp01(1f-f*2f);
+            AP14WorldFx.Draw("ShieldField",p,1.3f+.35f*f,psychic,.7f*fade);
+            AP14WorldFx.Draw("EnergyRing",p,1.1f+.8f*f,psychic,.85f*fade);
+            return;
+        }
         if(e.kind=="stone" || e.kind=="ignite")
         {
             bool fire=e.kind=="ignite";

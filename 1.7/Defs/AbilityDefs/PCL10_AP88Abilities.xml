@@ -88,6 +88,7 @@
         <replaceExisting>true</replaceExisting>
         <goodwillImpact>0</goodwillImpact>
       </li>
+      <li Class="CompProperties_AbilityFleckOnTarget"><fleckDef>PsycastPsychicEffect</fleckDef></li>
     </comps>
   </AbilityDef>
 </Defs>

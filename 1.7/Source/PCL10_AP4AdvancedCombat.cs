@@ -16,6 +16,9 @@ public static class AP4AdvancedCombat
     public static void GammaRay(Pawn caster, LocalTargetInfo target)
     {
         if (target.Thing is not Pawn pawn || pawn.Dead) return;
+        // Capture the endpoints before damage can kill or despawn the victim.
+        if (caster?.Spawned == true && pawn.Spawned && pawn.Map == caster.Map)
+            AP14WorldFx.Beam(caster.Map,caster.Position,pawn.Position,8);
         pawn.TakeDamage(new DamageInfo(DamageDefOf.Burn, 90f, armorPenetration: 10f, instigator: caster));
         if (pawn.Spawned)
             FleckMaker.Static(pawn.Position, pawn.Map, FleckDefOf.PsycastAreaEffect, 1.8f);

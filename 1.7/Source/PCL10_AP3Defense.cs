@@ -71,6 +71,12 @@ public sealed class HediffComp_AP3Protection : HediffComp
             case "kinetic":
                 // The hit's remainder is processed by the normal body/armor pipeline.
                 if (capacityLeft <= 0f) return false;
+                // The two approved shield definitions reuse one visual hit response.
+                // This executes only after the actual damage/capacity guards.
+                if (parent.def.defName == "PCL10_KineticShieldIHD")
+                    AP14WorldFx.ShieldHit(pawn,3);
+                else if (parent.def.defName == "PCL10_KineticShieldIIHD")
+                    AP14WorldFx.ShieldHit(pawn,8);
                 float residual = Math.Max(0f, dinfo.Amount - capacityLeft);
                 capacityLeft = Math.Max(0f, capacityLeft - dinfo.Amount);
                 if (capacityLeft <= 0f) BreakShield();
@@ -79,7 +85,10 @@ public sealed class HediffComp_AP3Protection : HediffComp
                 return false;
 
             case "fire":
-                return dinfo.Def == DamageDefOf.Burn;
+                if (dinfo.Def != DamageDefOf.Burn) return false;
+                if (parent.def.defName == "PCL10_FireShieldHD")
+                    AP14WorldFx.ShieldHit(pawn,3);
+                return true;
 
             case "psychic":
                 // Other mods' arbitrary non-damage comps are not intercepted here.

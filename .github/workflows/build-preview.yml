@@ -1,4 +1,4 @@
-name: AP14.8 – technical integration audit
+name: AP14.11 – seven targeted visual corrections
 on:
   push:
     branches: [ap14-spell-review]
@@ -93,6 +93,8 @@ jobs:
         run: python3 scripts/check_ap147.py
       - name: AP14.8 verify integrated source and resource contract
         run: python3 scripts/check_ap148.py
+      - name: AP14.11 verify seven visual corrections
+        run: python3 scripts/check_ap1411.py
       - name: Build .NET 10 mod assembly
         run: dotnet build 1.7/Source/PsycasterLevel10.csproj -c Release
       - name: Package internal preview ZIP
