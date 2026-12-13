@@ -38,13 +38,20 @@ public sealed class CompAbilityEffect_AP2Support : CompAbilityEffect
     public override bool Valid(LocalTargetInfo target, bool throwMessages = false)
     {
         if (!base.Valid(target, throwMessages)) return false;
-        return Props.mode != "orb" || IsValidOrbCell(parent.pawn?.Map, target.Cell);
+        return ValidSupportTarget(target);
     }
 
     public override bool CanApplyOn(LocalTargetInfo target, LocalTargetInfo dest)
     {
         if (!base.CanApplyOn(target, dest)) return false;
-        return Props.mode != "orb" || IsValidOrbCell(parent.pawn?.Map, target.Cell);
+        return ValidSupportTarget(target);
+    }
+
+    private bool ValidSupportTarget(LocalTargetInfo target)
+    {
+        if (Props.mode == "orb") return IsValidOrbCell(parent.pawn?.Map, target.Cell);
+        if (Props.mode == "stone") return BlocksForChunk(target.Thing) != null;
+        return true;
     }
 
     public override void Apply(LocalTargetInfo target, LocalTargetInfo dest)
@@ -58,7 +65,12 @@ public sealed class CompAbilityEffect_AP2Support : CompAbilityEffect
         switch (Props.mode)
         {
             case "buff":
-                if (targetPawn != null && !targetPawn.Dead) ApplyBuff(targetPawn, Props.effectHediff);
+                if (targetPawn != null && !targetPawn.Dead)
+                {
+                    if (Props.effectHediff == "PCL10_HaemostasisHD")
+                        StopExistingBleeding(targetPawn);
+                    ApplyBuff(targetPawn, Props.effectHediff);
+                }
                 break;
             case "bloom":
                 foreach (Pawn pawn in map.mapPawns.AllPawnsSpawned)
@@ -224,13 +236,27 @@ public sealed class CompAbilityEffect_AP2Support : CompAbilityEffect
         }
     }
 
-    private static void ConvertChunk(Thing chunk)
+    private static void StopExistingBleeding(Pawn pawn)
+    {
+        // Treat existing bleeding wounds using RimWorld's native tending state.
+        // This does not restore blood or directly reduce wound severity.
+        foreach (Hediff wound in pawn.health.hediffSet.hediffs.ToList())
+            if (wound.BleedRate > 0f && wound.TendableNow())
+                wound.Tended(1f, 1f, 0);
+    }
+
+    private static ThingDef BlocksForChunk(Thing chunk)
     {
         if (chunk == null || !chunk.Spawned || !chunk.def.defName.StartsWith("Chunk", StringComparison.Ordinal))
-            return;
+            return null;
         string blockName = "Blocks" + chunk.def.defName.Substring(5);
-        ThingDef blocks = DefDatabase<ThingDef>.GetNamedSilentFail(blockName);
-        if (blocks == null) return; // Cannot conjure blocks from unrecognized modded chunks.
+        return DefDatabase<ThingDef>.GetNamedSilentFail(blockName);
+    }
+
+    private static void ConvertChunk(Thing chunk)
+    {
+        ThingDef blocks = BlocksForChunk(chunk);
+        if (blocks == null) return;
         Thing product = ThingMaker.MakeThing(blocks);
         product.stackCount = Math.Min(20, blocks.stackLimit);
         if (GenPlace.TryPlaceThing(product, chunk.Position, chunk.Map, ThingPlaceMode.Near))
@@ -243,6 +269,8 @@ public sealed class CompProperties_ThermalOrb : CompProperties
 {
     public float targetTemperature;
     public int durationTicks = 180000;
+    public bool coolingOnly;
+    public bool heatingOnly;
     public CompProperties_ThermalOrb() => compClass = typeof(CompThermalOrb);
 }
 public sealed class CompThermalOrb : ThingComp
@@ -269,7 +297,8 @@ public sealed class CompThermalOrb : ThingComp
         Room room = parent.Position.GetRoom(parent.Map);
         if (room == null || room.UsesOutdoorTemperature) return;
         float delta = Props.targetTemperature - room.Temperature;
-        if (Math.Abs(delta) < 0.1f) return;
+        if (Math.Abs(delta) < 0.1f || (Props.coolingOnly && delta > 0f) ||
+            (Props.heatingOnly && delta < 0f)) return;
         // Closed-loop, bounded heat exchange. Room leaks and external heat still participate.
         GenTemperature.PushHeat(parent.Position, parent.Map, Mathf.Clamp(delta * 125f, -2500f, 2500f));
     }
