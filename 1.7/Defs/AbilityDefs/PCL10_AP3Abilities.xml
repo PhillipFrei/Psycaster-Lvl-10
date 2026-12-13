@@ -3,7 +3,7 @@
   <AbilityDef ParentName="PsycastBase">
     <defName>PCL10_FateWeaving</defName>
     <label>fate weaving</label>
-    <description>The next violent enemy strike misses the target entirely. Lasts until consumed or for 12 hours.</description>
+    <description>Prevents the next three qualifying violent enemy strikes. Lasts until all charges are consumed or for 12 hours.</description>
     <level>1</level>
     <iconPath>PCL10/Abilities/PCL10_FateWeaving</iconPath>
     <hostile>false</hostile>
@@ -23,7 +23,7 @@
   <AbilityDef ParentName="PsycastBase">
     <defName>PCL10_Ignite</defName>
     <label>ignite</label>
-    <description>Ignites the targeted tile with a visible burst of psychic fire.</description>
+    <description>Ignites a targeted pawn capable of catching fire, or starts fire on the selected tile.</description>
     <level>1</level>
     <iconPath>PCL10/Abilities/PCL10_Ignite</iconPath>
     <hostile>true</hostile>
@@ -32,7 +32,7 @@
     <disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
     <cooldownTicksRange>2500</cooldownTicksRange>
     <statBases><Ability_EntropyGain>10</Ability_EntropyGain><Ability_PsyfocusCost>0.05</Ability_PsyfocusCost></statBases>
-    <verbProperties><warmupTime>0.65</warmupTime><range>24</range><targetParams><canTargetSelf>false</canTargetSelf><canTargetPawns>false</canTargetPawns><canTargetLocations>true</canTargetLocations></targetParams></verbProperties>
+    <verbProperties><warmupTime>0.65</warmupTime><range>24</range><targetParams><canTargetSelf>false</canTargetSelf><canTargetPawns>true</canTargetPawns><canTargetAnimals>true</canTargetAnimals><canTargetMechs>true</canTargetMechs><canTargetLocations>true</canTargetLocations></targetParams></verbProperties>
     <comps>
       <li Class="PsycasterLevel10.CompProperties_AP3Combat"><mode>ignite</mode><fireSize>1.5</fireSize></li>
       <li Class="CompProperties_AbilityFleckOnTarget"><fleckDef>PsycastPsychicEffect</fleckDef></li>
@@ -42,7 +42,7 @@
   <AbilityDef ParentName="PsycastBase">
     <defName>PCL10_Despair</defName>
     <label>despair</label>
-    <description>Inflicts -20 mood on one enemy for six in-game hours.</description>
+    <description>Inflicts -20 mood on one enemy with a mood need for six in-game hours.</description>
     <level>1</level>
     <iconPath>PCL10/Abilities/PCL10_Despair</iconPath>
     <hostile>true</hostile>
