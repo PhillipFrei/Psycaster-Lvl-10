@@ -119,7 +119,7 @@
   <AbilityDef ParentName="PsycastBase">
     <defName>PCL10_Trapraise</defName>
     <label>trapraise</label>
-    <description>Summons three psychic traps in open nearby cells. Each deals 24 stab damage to the first living pawn stepping on it, regardless of faction. Lasts 2 days.</description>
+    <description>Summons three psychic traps in open nearby cells. Each detonates when a living pawn steps on it, dealing 24 stab damage to each living pawn in the surrounding 3x3 cells, regardless of faction. Lasts 2 days.</description>
     <level>2</level>
     <iconPath>PCL10/Abilities/PCL10_Trapraise</iconPath>
     <hostile>true</hostile>
