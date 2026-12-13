@@ -41,9 +41,9 @@
     <drawerType>MapMeshOnly</drawerType>
     <altitudeLayer>MoteOverheadLow</altitudeLayer>
     <selectable>true</selectable>
-    <useHitPoints>false</useHitPoints>
+    <useHitPoints>true</useHitPoints>
     <stackLimit>1</stackLimit>
-    <statBases><Flammability>1.8</Flammability></statBases>
+    <statBases><MaxHitPoints>100</MaxHitPoints><Flammability>1.8</Flammability></statBases>
     <graphicData>
       <texPath>Things/Filth/LiquidFuel</texPath>
       <graphicClass>Graphic_Cluster</graphicClass>

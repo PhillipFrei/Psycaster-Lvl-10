@@ -7,6 +7,7 @@ using System.Reflection.Emit;
 using HarmonyLib;
 using RimWorld;
 using Verse;
+using UnityEngine;
 
 namespace PsycasterLevel10;
 
@@ -23,6 +24,10 @@ internal static class PCL10_AP137PawnEditor
     private static HashSet<AbilityDef> genes = new();
     private static System.WeakReference<Pawn>? currentPawn;
     private static bool filterWarning;
+    private static Type? levelDialogType;
+    private static FieldInfo? trackerPawn;
+    private static readonly HashSet<string> missingIcons = new(StringComparer.Ordinal);
+    internal static bool LevelEditorOpen => levelDialogType != null && Find.WindowStack?.IsOpen(levelDialogType) == true;
 
     internal static void Install()
     {
@@ -60,12 +65,130 @@ internal static class PCL10_AP137PawnEditor
             if (draw == null || draw.ReturnType != typeof(void) || !typeof(Window).IsAssignableFrom(editor))
                 Log.Warning("[PCL10/AP13.7/PE] Level editor signature unavailable; original editor retained.");
             else
+            {
                 harmony.Patch(draw, transpiler: new HarmonyMethod(typeof(PCL10_AP137PawnEditor), nameof(ReplaceLevelSetter)));
+                levelDialogType = editor;
+            }
         }
         catch (Exception ex)
         {
             Log.Warning("[PCL10/AP13.7/PE] Level patch not installed: " + ex.Message);
         }
+
+        // DrawIcon is a private static method with this signature in the verified PE 1.2.1.
+        // Do not touch the global AbilityDef or other mods' rendering code.
+        try
+        {
+            var icon = menu == null ? null : AccessTools.DeclaredMethod(menu, "DrawIcon", new[] { typeof(AbilityDef), typeof(Rect) });
+            if (icon != null && icon.IsStatic && icon.ReturnType == typeof(void))
+                harmony.Patch(icon, prefix: new HarmonyMethod(typeof(PCL10_AP137PawnEditor), nameof(SafeAbilityIcon)));
+            else Log.Warning("[PCL10/AP14.18/PE] Ability icon signature unavailable.");
+        }
+        catch (Exception ex) { Log.Warning("[PCL10/AP14.18/PE] Icon guard unavailable: " + ex.Message); }
+
+        // Scope the AddHediff call replacement to Pawn Editor's own TryAdd closures.
+        // In the verified version the actual AddHediff is deferred to a confirmation action.
+        try
+        {
+            trackerPawn = AccessTools.Field(typeof(Pawn_HealthTracker), "pawn");
+            if (trackerPawn?.FieldType != typeof(Pawn)) throw new InvalidOperationException("health tracker pawn field");
+            var hediffMenu = AccessTools.TypeByName("PawnEditor.ListingMenu_Hediffs");
+            foreach (var type in new[] { hediffMenu, menu })
+                if (type != null)
+                    foreach (var method in NestedMethods(type).Where(m => m.Name.StartsWith("<TryAdd>b__", StringComparison.Ordinal)))
+                        harmony.Patch(method, transpiler: new HarmonyMethod(typeof(PCL10_AP137PawnEditor), nameof(ReplaceEditorAdd)));
+        }
+        catch (Exception ex) { Log.Warning("[PCL10/AP14.18/PE] Implant guard unavailable: " + ex.Message); }
+
+        // Health tab draws optional state icons, some of which legitimately have no texture.
+        // Replace only the exact two-argument GUI.DrawTexture call in its own closure methods.
+        try
+        {
+            var health = AccessTools.TypeByName("PawnEditor.TabWorker_Health");
+            if (health != null)
+                foreach (var method in NestedMethods(health).Where(m => m.Name.StartsWith("<", StringComparison.Ordinal)))
+                    harmony.Patch(method, transpiler: new HarmonyMethod(typeof(PCL10_AP137PawnEditor), nameof(ReplaceHealthTexture)));
+        }
+        catch (Exception ex) { Log.Warning("[PCL10/AP14.18/PE] Health icon guard unavailable: " + ex.Message); }
+    }
+
+    private static IEnumerable<MethodInfo> NestedMethods(Type type)
+    {
+        const BindingFlags flags = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.Static | BindingFlags.DeclaredOnly;
+        foreach (var method in type.GetMethods(flags))
+            if (!method.IsAbstract && !method.ContainsGenericParameters && method.GetMethodBody() != null) yield return method;
+        foreach (var child in type.GetNestedTypes(BindingFlags.Public | BindingFlags.NonPublic))
+            foreach (var method in NestedMethods(child)) yield return method;
+    }
+
+    private static bool SafeAbilityIcon(AbilityDef __0, Rect __1)
+    {
+        if (__0?.uiIcon != null && __0.uiIcon != BaseContent.BadTex) return true;
+        string key = (__0?.modContentPack?.PackageId ?? "?") + "/" + (__0?.defName ?? "<null>");
+        if (missingIcons.Add(key))
+            Log.Warning("[PCL10/AP14.18/PE] Missing ability icon " + key + " | path=" + __0?.iconPath);
+        var fallback = Widgets.PlaceholderIconTex;
+        if (fallback == null) fallback = BaseContent.BadTex;
+        if (fallback != null) Widgets.DrawTextureFitted(__1, fallback, .8f);
+        return false;
+    }
+
+    private static IEnumerable<CodeInstruction> ReplaceEditorAdd(IEnumerable<CodeInstruction> instructions)
+    {
+        var list = instructions.ToList();
+        var original = AccessTools.Method(typeof(Pawn_HealthTracker), nameof(Pawn_HealthTracker.AddHediff),
+            new[] { typeof(HediffDef), typeof(BodyPartRecord), typeof(DamageInfo?), typeof(DamageWorker.DamageResult) });
+        var wrapper = AccessTools.Method(typeof(PCL10_AP137PawnEditor), nameof(EditorAddHediff));
+        if (original == null || original.ReturnType != typeof(Hediff) || wrapper == null) return list;
+        int n = 0;
+        foreach (var ins in list)
+            if (ins.Calls(original)) { ins.opcode = OpCodes.Call; ins.operand = wrapper; n++; }
+        if (n > 0) Log.Message("[PCL10/AP14.18/PE] Native editor implant add bound.");
+        return list;
+    }
+
+    private static Hediff EditorAddHediff(Pawn_HealthTracker health, HediffDef def, BodyPartRecord part,
+        DamageInfo? dinfo, DamageWorker.DamageResult result)
+    {
+        if (def != HediffDefOf.PsychicAmplifier) return health.AddHediff(def, part, dinfo, result);
+        var pawn = trackerPawn?.GetValue(health) as Pawn;
+        if (pawn == null || pawn.Dead) return null;
+        var brain = health.hediffSet.GetBrain();
+        if (brain == null) { Log.Warning("[PCL10/AP14.18/PE] Cannot add psylink: no brain."); return null; }
+        var existing = health.hediffSet.hediffs.OfType<Hediff_Psylink>().ToList();
+        if (existing.Count != 0)
+        {
+            Log.Warning("[PCL10/AP14.18/PE] Existing psylink source; duplicate implant refused for " + pawn.thingIDNumber);
+            return existing.FirstOrDefault(h => h.def == def);
+        }
+        if (AP13Debug.ChangingPawn != null) return null;
+        int previous = pawn.GetPsylinkLevel();
+        Hediff added;
+        AP13Debug.ChangingPawn = pawn;
+        try { added = health.AddHediff(def, brain, dinfo, result); }
+        finally { AP13Debug.ChangingPawn = null; }
+        int actual = pawn.GetPsylinkLevel();
+        if (added != null && actual > previous)
+            Current.Game?.GetComponent<GameComponent_PsycastChoices>()?.QueueEditorRewards(pawn, previous, actual);
+        return added;
+    }
+
+    private static IEnumerable<CodeInstruction> ReplaceHealthTexture(IEnumerable<CodeInstruction> instructions)
+    {
+        var list = instructions.ToList();
+        var original = AccessTools.Method(typeof(GUI), nameof(GUI.DrawTexture), new[] { typeof(Rect), typeof(Texture) });
+        var wrapper = AccessTools.Method(typeof(PCL10_AP137PawnEditor), nameof(DrawHealthTexture));
+        if (original == null || wrapper == null || original.ReturnType != typeof(void)) return list;
+        int n = 0;
+        foreach (var ins in list)
+            if (ins.Calls(original)) { ins.opcode = OpCodes.Call; ins.operand = wrapper; n++; }
+        if (n > 0) Log.Message("[PCL10/AP14.18/PE] Health state icon null guard bound.");
+        return list;
+    }
+
+    private static void DrawHealthTexture(Rect rect, Texture texture)
+    {
+        if (texture != null) GUI.DrawTexture(rect, texture);
     }
 
     private static int PsycastLevel(AbilityDef def) =>
@@ -153,12 +276,21 @@ internal static class PCL10_AP137PawnEditor
             return;
         }
         var pawn = link.pawn;
-        if (requested == link.level) return; // editor draws every frame
         if (requested < 0 || requested > 10 || pawn == null || pawn.Dead ||
             !PsylinkLevelChange.NativeOnly(pawn) || pawn.GetMainPsylinkSource() != link ||
             pawn.GetPsylinkLevel() != link.level || AP13Debug.ChangingPawn != null)
             return;
 
+        // Repair the legacy malformed native implant only when its own editor is used.
+        var brain = pawn.health.hediffSet.GetBrain();
+        if (brain == null) return;
+        if (link.Part != brain)
+        {
+            link.Part = brain;
+            pawn.health.hediffSet.DirtyCache();
+            Log.Message("[PCL10/AP14.18/PE] Native psylink body part repaired for " + pawn.thingIDNumber);
+        }
+        if (requested == link.level) return; // editor draws every frame
         int previous = link.level;
         AP13Debug.ChangingPawn = pawn;
         try
@@ -173,9 +305,8 @@ internal static class PCL10_AP137PawnEditor
         int actual = pawn.GetPsylinkLevel();
         if (actual == requested)
         {
-            int removedChoices = Current.Game?.GetComponent<GameComponent_PsycastChoices>()?.ClearFor(pawn) ?? 0;
-            Log.Message("[PCL10/AP13.7/PE] Editor psylink " + previous + " -> " + actual +
-                "; pending choices cleared=" + removedChoices);
+            Current.Game?.GetComponent<GameComponent_PsycastChoices>()?.QueueEditorRewards(pawn, previous, actual);
+            Log.Message("[PCL10/AP14.18/PE] Editor psylink " + previous + " -> " + actual + "; reward queue updated.");
             if (actual == 0) dialog.Close();
         }
         else Log.Warning("[PCL10/AP13.7/PE] Editor psylink requested=" + requested + " actual=" + actual);

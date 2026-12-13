@@ -33,9 +33,128 @@ public sealed class PendingPsycastChoice : IExposable
 /// Choices survive save/load and are never silently consumed on menu cancellation.
 /// Every earned level queues one choice, even if a single event advances multiple levels.
 /// </summary>
+public sealed class AP1418LevelReward : IExposable
+{
+    public Pawn pawn;
+    public int rewarded;
+    public int queued;
+
+    public void ExposeData()
+    {
+        Scribe_References.Look(ref pawn, "pawn");
+        Scribe_Values.Look(ref rewarded, "rewarded", 0);
+        Scribe_Values.Look(ref queued, "queued", 0);
+    }
+}
+
 public sealed class GameComponent_PsycastChoices : GameComponent
 {
     private List<PendingPsycastChoice> pending = new();
+    private List<AP1418LevelReward> levelRewards = new();
+    private const int RewardMask = 2046; // bits 1 through 10
+    private bool flushingEditorRewards;
+
+    private static int Through(int level) => (1 << (Math.Clamp(level, 0, 10) + 1)) - 2;
+    private AP1418LevelReward RewardFor(Pawn pawn) => levelRewards?.FirstOrDefault(e => e?.pawn == pawn);
+    private bool Rewarded(Pawn pawn, int level) => ((RewardFor(pawn)?.rewarded ?? 0) & (1 << level)) != 0;
+    private bool Queued(Pawn pawn, int level) => ((RewardFor(pawn)?.queued ?? 0) & (1 << level)) != 0;
+
+    // Legacy saves contain abilities and pending rights, but no record of spent rights.
+    // Infer only already-known genuine levels, never auto-grant merely on load.
+    private AP1418LevelReward GetRewardState(Pawn pawn, int previous)
+    {
+        var entry = RewardFor(pawn);
+        if (entry != null) return entry;
+        entry = new AP1418LevelReward { pawn = pawn };
+        var genes = AP13PsycastCatalog.GeneAbilities();
+        if (pawn.abilities != null)
+            foreach (var a in pawn.abilities.AllAbilitiesForReading)
+                if (a?.def != null && a.def.level <= previous &&
+                    AP13PsycastCatalog.Rejection(a.def, genes) == null &&
+                    !pending.Any(c => c.pawn == pawn && c.level == a.def.level))
+                    entry.rewarded |= 1 << a.def.level;
+        levelRewards.Add(entry);
+        return entry;
+    }
+
+    internal void MarkRewarded(Pawn pawn, int level)
+    {
+        if (level < 1 || level > 10) return;
+        var entry = GetRewardState(pawn, level - 1);
+        entry.rewarded |= 1 << level;
+        entry.queued &= ~(1 << level);
+        ClearLevelFor(pawn, level);
+    }
+
+    internal void QueueEditorRewards(Pawn pawn, int previous, int actual)
+    {
+        if (pawn == null || pawn.Dead || pawn.abilities == null || !PsylinkLevelChange.NativeOnly(pawn) ||
+            actual < 0 || actual > 10 || pawn.GetPsylinkLevel() != actual) return;
+        var entry = GetRewardState(pawn, previous);
+        // Keep spent rights forever. A slider dragged down before closing does not
+        // award levels above its final position. A later ascent may fill missing legacy levels.
+        entry.queued &= Through(actual);
+        if (actual > previous)
+            entry.queued |= Through(actual) & ~entry.rewarded;
+        Log.Message("[PCL10/AP14.18/REWARD] editor " + pawn.thingIDNumber + " " + previous + " -> " + actual +
+            " | rewarded=" + entry.rewarded + " queued=" + entry.queued);
+    }
+
+    public override void GameComponentUpdate()
+    {
+        base.GameComponentUpdate();
+        if (flushingEditorRewards || Scribe.mode != LoadSaveMode.Inactive ||
+            PCL10_AP137PawnEditor.LevelEditorOpen || AP13Debug.ChangingPawn != null ||
+            levelRewards == null || !levelRewards.Any(e => e != null && e.queued != 0)) return;
+        flushingEditorRewards = true;
+        try
+        {
+            foreach (var entry in levelRewards.ToList())
+            {
+                if (entry == null || entry.queued == 0) continue;
+                var pawn = entry.pawn;
+                if (pawn == null || pawn.Destroyed || pawn.Dead) { entry.queued = 0; continue; }
+                if (pawn.abilities == null || !PsylinkLevelChange.NativeOnly(pawn)) continue;
+                int actual = pawn.GetPsylinkLevel();
+                if (actual < 0 || actual > 10) continue;
+                entry.queued &= Through(actual) & ~entry.rewarded;
+                if (entry.queued == 0) continue;
+                var pool = AP13PsycastCatalog.Available(pawn, AP13PsycastSource.All, 0, false);
+                for (int level = 1; level <= actual; level++)
+                {
+                    int bit = 1 << level;
+                    if ((entry.queued & bit) == 0) continue;
+                    entry.queued &= ~bit; // one attempt; never repeat an exception every GUI frame
+                    try
+                    {
+                        var candidates = pool.Where(d => d.level == level &&
+                            AP13PsycastCatalog.CanLearn(pawn, d, AP13PsycastSource.All)).ToList();
+                        if (candidates.Count == 0)
+                        {
+                            Log.Warning("[PCL10/AP14.18/REWARD] No available psycast for " + pawn.thingIDNumber + " L" + level);
+                            Enqueue(pawn, level); // preserve an unspent right for a colonist
+                            continue;
+                        }
+                        var selected = candidates[Rand.Range(0, candidates.Count)];
+                        pawn.abilities.GainAbility(selected);
+                        if (!pawn.abilities.AllAbilitiesForReading.Any(a => a?.def == selected))
+                        {
+                            Enqueue(pawn, level);
+                            continue;
+                        }
+                        MarkRewarded(pawn, level);
+                        Log.Message("[PCL10/AP14.18/REWARD] granted " + pawn.thingIDNumber + " L" + level + " " + selected.defName);
+                    }
+                    catch (Exception ex)
+                    {
+                        Enqueue(pawn, level);
+                        Log.Warning("[PCL10/AP14.18/REWARD] grant failed for " + pawn.thingIDNumber + " L" + level + ": " + ex.Message);
+                    }
+                }
+            }
+        }
+        finally { flushingEditorRewards = false; }
+    }
 
     public GameComponent_PsycastChoices(Game game) { }
 
@@ -43,9 +162,13 @@ public sealed class GameComponent_PsycastChoices : GameComponent
     {
         base.ExposeData();
         Scribe_Collections.Look(ref pending, "PCL10_pendingPsycastChoices", LookMode.Deep);
+        Scribe_Collections.Look(ref levelRewards, "PCL10_AP1418_levelRewards", LookMode.Deep);
         if (Scribe.mode == LoadSaveMode.PostLoadInit)
         {
             pending ??= new List<PendingPsycastChoice>();
+            levelRewards ??= new List<AP1418LevelReward>();
+            levelRewards.RemoveAll(e => e == null || e.pawn == null);
+            foreach (var entry in levelRewards) { entry.rewarded &= RewardMask; entry.queued &= RewardMask & ~entry.rewarded; }
             pending.RemoveAll(entry => entry == null || entry.pawn == null || entry.level < 1 || entry.level > 10);
         }
     }
@@ -54,16 +177,21 @@ public sealed class GameComponent_PsycastChoices : GameComponent
     {
         if (pawn == null || !pawn.IsColonist || level < 1 || level > 10) return;
         pending ??= new List<PendingPsycastChoice>();
-        if (pending.Any(entry => entry.pawn == pawn && entry.level == level)) return;
+        if (Rewarded(pawn, level) || pending.Any(entry => entry.pawn == pawn && entry.level == level)) return;
         pending.Add(new PendingPsycastChoice(pawn, level));
     }
 
-    internal int ClearFor(Pawn pawn) => pending?.RemoveAll(e => e.pawn == pawn) ?? 0;
+    internal int ClearFor(Pawn pawn)
+    {
+        var entry = RewardFor(pawn);
+        if (entry != null) entry.queued = 0;
+        return pending?.RemoveAll(e => e.pawn == pawn) ?? 0;
+    }
     internal int ClearLevelFor(Pawn pawn, int level) => pending?.RemoveAll(e => e.pawn == pawn && e.level == level) ?? 0;
     internal string PendingLevels(Pawn pawn) => string.Join(",", pending?.Where(e => e.pawn == pawn).Select(e => e.level) ?? Enumerable.Empty<int>());
 
     public PendingPsycastChoice FirstFor(Pawn pawn) =>
-        pending?.Where(entry => entry.pawn == pawn && entry.level <= pawn.GetPsylinkLevel())
+        pending?.Where(entry => entry.pawn == pawn && entry.level <= pawn.GetPsylinkLevel() && !Rewarded(pawn, entry.level) && !Queued(pawn, entry.level))
             .OrderBy(entry => entry.level).FirstOrDefault();
 
     public override void GameComponentTick()
@@ -71,10 +199,10 @@ public sealed class GameComponent_PsycastChoices : GameComponent
         if (pending == null || pending.Count == 0) return;
         if (Find.TickManager.TicksGame % 180 != 0) return;
         // Don't interrupt world generation, loading screens, or another open float menu.
-        if (Find.CurrentMap == null || Find.WindowStack.IsOpen(typeof(FloatMenu))) return;
+        if (Find.CurrentMap == null || PCL10_AP137PawnEditor.LevelEditorOpen || Find.WindowStack.IsOpen(typeof(FloatMenu))) return;
         foreach (var choice in pending)
         {
-            if (choice.promptedThisSession || choice.pawn == null || choice.pawn.Map != Find.CurrentMap || !choice.pawn.IsColonist ||
+            if (choice.promptedThisSession || choice.pawn == null || Rewarded(choice.pawn, choice.level) || Queued(choice.pawn, choice.level) || choice.pawn.Map != Find.CurrentMap || !choice.pawn.IsColonist ||
                 choice.pawn.abilities == null || choice.level > choice.pawn.GetPsylinkLevel())
                 continue;
             choice.promptedThisSession = true;
@@ -86,7 +214,7 @@ public sealed class GameComponent_PsycastChoices : GameComponent
     public void OpenSelection(PendingPsycastChoice choice)
     {
         if (choice == null || choice.pawn == null || choice.pawn.abilities == null ||
-            !choice.pawn.IsColonist || choice.level > choice.pawn.GetPsylinkLevel() || !pending.Contains(choice)) return;
+            !choice.pawn.IsColonist || choice.level > choice.pawn.GetPsylinkLevel() || !pending.Contains(choice) || Rewarded(choice.pawn, choice.level) || Queued(choice.pawn, choice.level)) return;
         var pawn = choice.pawn;
         var available = AP13PsycastCatalog.Available(pawn, AP13PsycastSource.All, choice.level, false);
 
@@ -99,11 +227,11 @@ public sealed class GameComponent_PsycastChoices : GameComponent
                 delegate
                 {
                     if (pawn.DestroyedOrNull() || pawn.Dead || !pawn.IsColonist || pawn.abilities == null ||
-                        !pending.Contains(choice) || pawn.GetPsylinkLevel() < choice.level ||
+                        !pending.Contains(choice) || Rewarded(pawn, choice.level) || Queued(pawn, choice.level) || pawn.GetPsylinkLevel() < choice.level ||
                         selected.level != choice.level || !AP13PsycastCatalog.CanLearn(pawn, selected, AP13PsycastSource.All)) return;
                     pawn.abilities.GainAbility(selected);
                     if (!pawn.abilities.AllAbilitiesForReading.Any(known => known.def == selected)) return;
-                    pending.Remove(choice);
+                    MarkRewarded(pawn, choice.level);
                     Messages.Message("PCL10_PsycastLearned".Translate(selected.LabelCap), pawn, MessageTypeDefOf.PositiveEvent);
                 }));
         }
@@ -593,8 +721,8 @@ internal static class AP13Debug
         int actual = p.GetPsylinkLevel();
         if (actual == level)
         {
-            int queue = Choices?.ClearFor(p) ?? 0;
-            Notice(p, $"Psylink {previous} → {actual}; {queue} offene Auswahl(en) verworfen.");
+            Choices?.QueueEditorRewards(p, previous, actual);
+            Notice(p, $"Psylink {previous} → {actual}; Aufstiegsbelohnungen vorgemerkt.");
         }
         else Notice(p, $"Psylink-Ziel {level} nicht erreicht (Ist {actual}); Auswahlwarteschlange unverändert.");
     }
@@ -611,6 +739,7 @@ internal static class AP13Debug
             if (!p.abilities.AllAbilitiesForReading.Any(a => a?.def == d)) continue;
             gained++;
             queue += Choices?.ClearLevelFor(p, d.level) ?? 0;
+            Choices?.MarkRewarded(p, d.level);
         }
         Notice(p, $"{gained}/{pool.Count} eigene Psycasts freigeschaltet; {queue} Auswahlrecht(e) der betroffenen Level verworfen.");
     }
