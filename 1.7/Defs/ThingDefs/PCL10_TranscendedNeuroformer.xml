@@ -18,7 +18,7 @@
     <statBases>
       <MaxHitPoints>100</MaxHitPoints>
       <Mass>1</Mass>
-      <MarketValue>10800</MarketValue>
+      <MarketValue>13000</MarketValue>
       <DeteriorationRate>0</DeteriorationRate>
     </statBases>
     <graphicData>
@@ -26,10 +26,10 @@
       <graphicClass>Graphic_Single</graphicClass><shaderType>Transparent</shaderType>
       </graphicData>
     <comps>
-      <!-- Gentle map glow; distinguishes the item without shipping/repainting vanilla art. -->
+      <!-- Archotech-green map glow matching the approved silver-green texture. -->
       <li Class="CompProperties_Glower">
         <glowRadius>2.3</glowRadius>
-        <glowColor>(65,200,245,0)</glowColor>
+        <glowColor>(65,245,105,0)</glowColor>
       </li>
       <li Class="CompProperties_Usable">
         <compClass>CompUsableImplant</compClass>
