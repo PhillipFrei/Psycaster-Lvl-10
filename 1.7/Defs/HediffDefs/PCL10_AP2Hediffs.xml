@@ -3,7 +3,7 @@
   <HediffDef>
     <defName>PCL10_HaemostasisHD</defName>
     <label>complete haemostasis</label>
-    <description>All bleeding from existing wounds is stopped until this effect ends.</description>
+    <description>Suppresses all bleeding, including new injuries, until this effect ends. Existing tended wounds retain their native tending state.</description>
     <hediffClass>HediffWithComps</hediffClass>
     <isBad>false</isBad>
     <comps>
