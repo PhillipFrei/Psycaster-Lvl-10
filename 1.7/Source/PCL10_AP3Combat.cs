@@ -40,13 +40,22 @@ public sealed class CompAbilityEffect_AP3Combat : CompAbilityEffect
     public override bool Valid(LocalTargetInfo target, bool throwMessages = false)
     {
         if (!base.Valid(target, throwMessages)) return false;
-        return Props.mode != "executeMelee" || CanExecute(parent.pawn, target.Thing as Pawn);
+        return ValidCombatTarget(target);
     }
 
     public override bool CanApplyOn(LocalTargetInfo target, LocalTargetInfo dest)
     {
         if (!base.CanApplyOn(target, dest)) return false;
-        return Props.mode != "executeMelee" || CanExecute(parent.pawn, target.Thing as Pawn);
+        return ValidCombatTarget(target);
+    }
+
+    private bool ValidCombatTarget(LocalTargetInfo target)
+    {
+        if (Props.mode == "executeMelee") return CanExecute(parent.pawn, target.Thing as Pawn);
+        if (Props.mode == "despair") return target.Thing is Pawn pawn && !pawn.Dead && pawn.needs?.mood != null;
+        if (Props.mode == "ignite" && target.Thing is Pawn burnTarget)
+            return !burnTarget.Dead && burnTarget.CanEverAttachFire();
+        return true;
     }
 
     public override void Apply(LocalTargetInfo target, LocalTargetInfo dest)
@@ -65,7 +74,12 @@ public sealed class CompAbilityEffect_AP3Combat : CompAbilityEffect
         switch (Props.mode)
         {
             case "ignite":
-                FireUtility.TryStartFireIn(cell, map, Math.Max(.5f, Props.fireSize), caster);
+                if (direct != null)
+                {
+                    if (!direct.Dead && direct.CanEverAttachFire())
+                        direct.TryAttachFire(Math.Max(.5f, Props.fireSize), caster);
+                }
+                else FireUtility.TryStartFireIn(cell, map, Math.Max(.5f, Props.fireSize), caster);
                 break;
             case "firebolt":
                 LaunchFireBolt(caster, target);
@@ -99,7 +113,7 @@ public sealed class CompAbilityEffect_AP3Combat : CompAbilityEffect
                     DamageApparel(direct, (int)Props.damage);
                 break;
             case "despair":
-                if (direct != null && EnemyOrAllowed(caster, direct))
+                if (direct != null && !direct.Dead && direct.needs?.mood != null && EnemyOrAllowed(caster, direct))
                     ApplyThought(direct, Props.thought);
                 break;
             case "despairArea":
