@@ -32,7 +32,7 @@ public sealed class CompAbilityEffect_AP4Effect : CompAbilityEffect
         return Props.mode switch
         {
             "phase" => AP4TimeAndPawns.CanPhase(caster, target.Cell),
-            "mindcontrol" => pawn != null && !pawn.Dead && pawn.Faction != caster.Faction,
+            "mindcontrol" => pawn != null && !pawn.Dead && caster.Faction != null,
             "reversetime" => pawn != null && !pawn.Dead,
             "resurrect" => target.Thing is Corpse,
             "unmake" => target.Thing != null && AP4WeaponsMeta.CanUnmake(target.Thing),

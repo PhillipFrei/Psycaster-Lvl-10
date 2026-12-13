@@ -148,7 +148,7 @@ public static class AP4WeaponsMeta
     public static void Multicast(Pawn caster, IntVec3 target)
     {
         if (caster?.Map == null || !target.InBounds(caster.Map)) return;
-        var candidates = caster.Map.mapPawns.AllPawnsSpawned.Where(p => !p.Dead && p.HostileTo(caster)
+        var candidates = caster.Map.mapPawns.AllPawnsSpawned.Where(p => !p.Dead && p != caster
             && p.Position.DistanceTo(target) <= 6f).ToList();
         if (candidates.Count == 0) return;
         var choices = CompatiblePsycasts(caster, "PCL10_Multicast").ToList();
@@ -160,8 +160,7 @@ public static class AP4WeaponsMeta
             {
                 if (caster.Dead || !caster.Spawned) return;
                 foreach (Pawn victim in candidates)
-                    if (victim.Spawned && !victim.Dead && victim.Map == caster.Map &&
-                        victim.HostileTo(caster))
+                    if (victim.Spawned && !victim.Dead && victim.Map == caster.Map)
                         TriggerAbilityComps(selected, victim);
             }));
         }

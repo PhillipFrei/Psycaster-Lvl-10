@@ -28,13 +28,13 @@ public sealed class CompAbilityEffect_AP3Combat : CompAbilityEffect
 {
     public new CompProperties_AP3Combat Props => (CompProperties_AP3Combat)props;
 
-    // AP13.8: hostile non-mechanoid pawns only, within one adjacent tile
+    // AP14.5: non-mechanoid pawns of any faction, within one adjacent tile
     // (including diagonals). Use the same rule for UI and direct comp calls.
     private static bool CanExecute(Pawn caster, Pawn victim) =>
         caster != null && caster.Spawned && !caster.Dead &&
         victim != null && victim != caster && victim.Spawned && !victim.Dead &&
         victim.Map == caster.Map && !victim.RaceProps.IsMechanoid &&
-        victim.HostileTo(caster) && caster.Position.DistanceTo(victim.Position) <= 1.5f &&
+        caster.Position.DistanceTo(victim.Position) <= 1.5f &&
         !PsychicBarrierBlocks(victim, caster);
 
     public override bool Valid(LocalTargetInfo target, bool throwMessages = false)
@@ -164,11 +164,11 @@ public sealed class CompAbilityEffect_AP3Combat : CompAbilityEffect
             DefDatabase<HediffDef>.GetNamedSilentFail("PCL10_PsychicBarrierHD"));
 
     private bool EnemyOrAllowed(Pawn caster, Pawn pawn) =>
-        (Props.affectAllies || pawn.HostileTo(caster)) && !PsychicBarrierBlocks(pawn, caster);
+        !pawn.Dead && !PsychicBarrierBlocks(pawn, caster);
 
     private IEnumerable<Pawn> Targets(Map map, IntVec3 cell, float radius, Pawn caster) =>
         map.mapPawns.AllPawnsSpawned.Where(p => !p.Dead && p.Position.DistanceTo(cell) <= radius
-            && (Props.affectAllies || p.HostileTo(caster)) && !PsychicBarrierBlocks(p, caster)).ToList();
+            && !PsychicBarrierBlocks(p, caster)).ToList();
 
     private static void Damage(Thing thing, Pawn caster, string damageName, float amount, string fallback = "Crush")
     {
@@ -252,7 +252,7 @@ public sealed class CompAbilityEffect_AP3Combat : CompAbilityEffect
     {
         foreach (Pawn pawn in Targets(map, cell, radius, caster))
             Damage(pawn, caster, kind, damage);
-        // Firestorm creates a visible field of actual flames; no damage to allies unless intended.
+        // Firestorm creates a visible field of actual flames, irrespective of faction.
         if (ignite)
             foreach (IntVec3 at in GenRadial.RadialCellsAround(cell, radius, true))
                 if (at.InBounds(map) && Rand.Chance(.4f))
@@ -369,7 +369,7 @@ public sealed class Comp_AP3PsychicTrap : ThingComp
         if (!parent.Spawned || owner == null) return;
         foreach (Pawn pawn in parent.Position.GetThingList(parent.Map).OfType<Pawn>().ToList())
         {
-            if (pawn.Dead || !pawn.HostileTo(owner)) continue;
+            if (pawn.Dead) continue;
             DamageDef def = DefDatabase<DamageDef>.GetNamedSilentFail("Stab");
             if (def != null)
                 pawn.TakeDamage(new DamageInfo(def, Props.damage, instigator: owner));

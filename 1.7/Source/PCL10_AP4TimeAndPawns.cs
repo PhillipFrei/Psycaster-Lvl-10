@@ -186,7 +186,7 @@ public static class AP4TimeAndPawns
     {
         if (caster?.Map == null || source?.Map != caster.Map ||
             recipient?.Map != caster.Map || source.Dead || recipient.Dead ||
-            !recipient.HostileTo(caster) || !source.health.hediffSet.hediffs.Contains(wound) ||
+            source == recipient || !source.health.hediffSet.hediffs.Contains(wound) ||
             source.Position.DistanceTo(recipient.Position) > 10f) return;
         BodyPartRecord part = recipient.health.hediffSet.GetNotMissingParts()
             .FirstOrDefault(p => p.def == wound.Part?.def);
@@ -202,8 +202,7 @@ public static class AP4TimeAndPawns
     public static void MindControl(Pawn caster, LocalTargetInfo target)
     {
         Pawn victim = target.Thing as Pawn;
-        if (caster?.Faction == null || victim == null || victim.Dead ||
-            victim.Faction == caster.Faction) return;
+        if (caster?.Faction == null || victim == null || victim.Dead) return;
         HediffDef def = DefDatabase<HediffDef>.GetNamedSilentFail("PCL10_MindControlHD");
         if (def == null || victim.health.hediffSet.HasHediff(def)) return;
         Hediff hediff = victim.health.AddHediff(def);
@@ -212,7 +211,7 @@ public static class AP4TimeAndPawns
         control.original = victim.Faction;
         control.controlling = caster.Faction;
         control.active = true;
-        victim.SetFaction(caster.Faction);
+        if (victim.Faction != caster.Faction) victim.SetFaction(caster.Faction);
     }
 
     public static void ReverseTime(Pawn caster, LocalTargetInfo target)
@@ -259,7 +258,7 @@ public sealed class HediffComp_AP4Control : HediffComp
     {
         base.CompPostPostRemoved();
         Pawn pawn = parent.pawn;
-        if (active && pawn != null && !pawn.Dead && pawn.Faction == controlling)
+        if (active && pawn != null && !pawn.Dead && pawn.Faction == controlling && pawn.Faction != original)
             pawn.SetFaction(original);
         active = false;
     }

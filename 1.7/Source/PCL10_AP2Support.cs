@@ -76,7 +76,6 @@ public sealed class CompAbilityEffect_AP2Support : CompAbilityEffect
                 foreach (Pawn pawn in map.mapPawns.AllPawnsSpawned)
                 {
                     if (pawn == null || pawn.Dead || pawn.RaceProps.IsMechanoid) continue;
-                    if (Props.targetAlliesOnly && pawn.Faction != caster.Faction) continue;
                     if (pawn.Position.DistanceTo(target.Cell) <= Props.radius)
                         ApplyBuff(pawn, Props.effectHediff);
                 }

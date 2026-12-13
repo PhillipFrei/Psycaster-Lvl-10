@@ -15,7 +15,7 @@ public static class AP4AdvancedCombat
 
     public static void GammaRay(Pawn caster, LocalTargetInfo target)
     {
-        if (target.Thing is not Pawn pawn || pawn.Dead || !pawn.HostileTo(caster)) return;
+        if (target.Thing is not Pawn pawn || pawn.Dead) return;
         pawn.TakeDamage(new DamageInfo(DamageDefOf.Burn, 90f, armorPenetration: 10f, instigator: caster));
         if (pawn.Spawned)
             FleckMaker.Static(pawn.Position, pawn.Map, FleckDefOf.PsycastAreaEffect, 1.8f);
@@ -53,8 +53,7 @@ public static class AP4AdvancedCombat
     public static void Entomb(Pawn caster, LocalTargetInfo target)
     {
         Pawn victim = target.Thing as Pawn;
-        if (caster?.Map == null || victim?.Map != caster.Map || victim.Dead ||
-            !victim.HostileTo(caster)) return;
+        if (caster?.Map == null || victim?.Map != caster.Map || victim.Dead) return;
         Map map = caster.Map;
         var component = map.GetComponent<MapComponent_AP4Entomb>();
         ThingDef wallDef = DefDatabase<ThingDef>.GetNamedSilentFail("Wall");
@@ -130,8 +129,7 @@ public static class AP4AdvancedCombat
         if (def == null) return;
         foreach (Pawn pawn in caster.Map.mapPawns.AllPawnsSpawned)
         {
-            if (pawn.Dead || pawn.Faction != caster.Faction ||
-                pawn.Position.DistanceTo(cell) > 8f) continue;
+            if (pawn.Dead || pawn.Position.DistanceTo(cell) > 8f) continue;
             foreach (Hediff old in pawn.health.hediffSet.hediffs.Where(h => h.def == def).ToList())
                 pawn.health.RemoveHediff(old);
             pawn.health.AddHediff(def);
@@ -214,8 +212,7 @@ public sealed class Comp_AP4GravityAnchor : ThingComp
         if (map == null) return;
         foreach (Pawn pawn in map.mapPawns.AllPawnsSpawned.ToList())
         {
-            if (pawn.Dead || pawn == owner || pawn.Position.DistanceTo(parent.Position) > Props.radius ||
-                owner != null && !pawn.HostileTo(owner)) continue;
+            if (pawn.Dead || pawn == owner || pawn.Position.DistanceTo(parent.Position) > Props.radius) continue;
 
             if (!Props.reverse)
             {

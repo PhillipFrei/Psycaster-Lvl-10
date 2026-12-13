@@ -185,8 +185,7 @@ public sealed class CompAbilityEffect_AP3ShieldCast : CompAbilityEffect
         }
 
         foreach (Pawn pawn in caster.Map.mapPawns.AllPawnsSpawned)
-            if (!pawn.Dead && pawn.Faction == caster.Faction
-                && pawn.Position.DistanceTo(target.Cell) <= Props.radius)
+            if (!pawn.Dead && pawn.Position.DistanceTo(target.Cell) <= Props.radius)
                 Grant(pawn, def);
         FleckMaker.Static(target.Cell, caster.Map, FleckDefOf.PsycastAreaEffect, 1.7f);
     }
