@@ -38,7 +38,8 @@ assert execute.findtext("./comps/li/damage") is None
 combat = Path("1.7/Source/PCL10_AP3Combat.cs").read_text()
 assert "victim.HostileTo(caster)" in combat and "!victim.RaceProps.IsMechanoid" in combat
 assert "caster.Position.DistanceTo(victim.Position) <= 1.5f" in combat
-assert combat.count('Props.mode != "executeMelee" || CanExecute(parent.pawn, target.Thing as Pawn)') == 2
+assert combat.count('return ValidCombatTarget(target);') == 2
+assert 'if (Props.mode == "executeMelee") return CanExecute(parent.pawn, target.Thing as Pawn);' in combat
 assert 'case "executeMelee":\n                if (CanExecute(caster, direct))\n                    direct.Kill(null);' in combat
 print("AP13.8: four agreed effect contracts checked; runtime tests pending")
 
