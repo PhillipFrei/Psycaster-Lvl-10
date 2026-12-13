@@ -20,6 +20,7 @@ public sealed class HediffComp_AP3Protection : HediffComp
 {
     private bool initialized;
     private float capacityLeft;
+    private int fateChargesLeft = 3;
     public HediffCompProperties_AP3Protection Props => (HediffCompProperties_AP3Protection)props;
 
     public override void CompExposeData()
@@ -27,6 +28,7 @@ public sealed class HediffComp_AP3Protection : HediffComp
         base.CompExposeData();
         Scribe_Values.Look(ref initialized, "PCL10_shieldInitialized", false);
         Scribe_Values.Look(ref capacityLeft, "PCL10_shieldCapacityLeft", 0f);
+        if (Props.kind == "fate") Scribe_Values.Look(ref fateChargesLeft, "PCL10_fateChargesLeft", 3);
     }
 
     private void EnsureInitialized()
@@ -41,6 +43,7 @@ public sealed class HediffComp_AP3Protection : HediffComp
         get
         {
             EnsureInitialized();
+            if (Props.kind == "fate") return "PCL10_FateChargesLeft".Translate(fateChargesLeft);
             return Props.kind == "kinetic" ? "Verbleibender Schutz: " + capacityLeft.ToString("F0") : "";
         }
     }
@@ -56,9 +59,11 @@ public sealed class HediffComp_AP3Protection : HediffComp
         {
             case "fate":
                 if (dinfo.Instigator != null && !dinfo.Instigator.HostileTo(pawn)) return false;
-                // One guaranteed avoidance of an otherwise valid outside violent hit.
+                // Three guaranteed avoidances of qualifying outside violent hits.
                 if (dinfo.HitPart != null && dinfo.HitPart.depth != BodyPartDepth.Outside) return false;
-                BreakShield();
+                if (fateChargesLeft <= 0) return false;
+                fateChargesLeft--;
+                if (fateChargesLeft == 0) BreakShield();
                 return true;
 
             case "kinetic":
