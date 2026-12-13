@@ -101,7 +101,9 @@ print(f"AP2 sanity checks OK: {len(abilities)} ability defs; {len(hediffs)} hedi
 # AP13.6: thermal orbs require enclosed cells at selection and application.
 orb_source = Path("1.7/Source/PCL10_AP2Support.cs").read_text()
 assert "room != null && !room.UsesOutdoorTemperature" in orb_source
-assert orb_source.count('Props.mode != "orb" || IsValidOrbCell') == 2
+assert orb_source.count('return ValidSupportTarget(target);') == 2
+assert 'if (Props.mode == "orb") return IsValidOrbCell' in orb_source
+assert 'if (Props.mode == "stone") return BlocksForChunk' in orb_source
 assert "def == null || !IsValidOrbCell(map, cell)" in orb_source
 
 # AP13.7: Harmony result type verified against the supplied 1.7.5028 Assembly-CSharp metadata.
