@@ -21,7 +21,7 @@
     <comps>
       <li Class="PsycasterLevel10.CompProperties_AP14WorldVisual"><mode>cold</mode><level>1</level></li>
       <li Class="PsycasterLevel10.CompProperties_ThermalOrb">
-        <targetTemperature>16</targetTemperature>
+        <targetTemperature>16</targetTemperature><coolingOnly>true</coolingOnly>
         <durationTicks>180000</durationTicks>
       </li>
       <li Class="CompProperties_Glower">
@@ -52,7 +52,7 @@
     <comps>
       <li Class="PsycasterLevel10.CompProperties_AP14WorldVisual"><mode>warm</mode><level>1</level></li>
       <li Class="PsycasterLevel10.CompProperties_ThermalOrb">
-        <targetTemperature>24</targetTemperature>
+        <targetTemperature>24</targetTemperature><heatingOnly>true</heatingOnly>
         <durationTicks>180000</durationTicks>
       </li>
       <li Class="CompProperties_Glower">
