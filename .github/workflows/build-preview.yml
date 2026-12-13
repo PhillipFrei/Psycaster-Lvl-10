@@ -1,4 +1,4 @@
-name: AP14.13–14.14 – lifecycle safety and effect contracts
+name: AP14.13–14.14 – integrated safety and remaining effects
 on:
   push:
     branches: [ap14-spell-review]

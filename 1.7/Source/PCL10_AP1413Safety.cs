@@ -37,9 +37,20 @@ public sealed class GameComponent_AP1413Temporary : GameComponent
     public static bool IsTemporary(Thing thing)
     {
         if(thing==null || Current.Game==null) return false;
+        if(thing is Pawn pawn && IsIllusion(pawn)) return true;
         if(CurrentTracker?.items.Contains(thing)==true) return true;
         return Find.Maps.Any(m=>m.GetComponent<MapComponent_AP4Conjures>()?.Contains(thing)==true ||
             m.GetComponent<MapComponent_AP4Entomb>()?.Contains(thing)==true);
+    }
+    internal static bool IsConjuredWeapon(Thing thing,bool blade)
+    {
+        if(thing==null) return false;
+        var c=CurrentTracker;
+        int i=c?.items.IndexOf(thing)??-1;
+        if(i<0 || c.illusionOwners[i]!=null) return false;
+        string name=thing.def.defName;
+        return blade ? name is "MeleeWeapon_PlasmaSword" or "MeleeWeapon_Gladius"
+                     : name is "Gun_ChargeRifle" or "Gun_AssaultRifle";
     }
     public static bool IsIllusion(Pawn pawn) =>
         pawn?.health?.hediffSet?.hediffs.Any(h=>h.def.defName=="PCL10_IllusionHD")==true;
@@ -228,5 +239,14 @@ internal static class Patch_AP1414FireShieldIgnition
         if(shield==null || !pawn.health.hediffSet.HasHediff(shield)) return true;
         if(pawn.Spawned) AP14WorldFx.ShieldHit(pawn,3);
         return false;
+    }
+}
+
+[HarmonyPatch(typeof(WorkGiver_DoBill),"IsUsableIngredient")]
+internal static class Patch_AP1413Ingredient
+{
+    private static void Postfix(Thing t,ref bool __result)
+    {
+        if(__result && GameComponent_AP1413Temporary.IsTemporary(t)) __result=false;
     }
 }

@@ -59,7 +59,7 @@
 
   <AbilityDef ParentName="PsycastBase">
     <defName>PCL10_Skipblade</defName><label>skipblade</label>
-    <description>Conjures a temporary psionic melee weapon for 24 hours, then dissipates.</description>
+    <description>Conjures a temporary melee weapon for 24 hours. Primary hit baseline: 100 at normal psychic sensitivity, scaled by the wielder's psychic sensitivity and melee damage factor.</description>
     <level>5</level><iconPath>PCL10/Abilities/PCL10_Skipblade</iconPath>
     <hostile>false</hostile>
     <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
@@ -118,7 +118,7 @@
 
   <AbilityDef ParentName="PsycastBase">
     <defName>PCL10_Skiprifle</defName><label>skiprifle</label>
-    <description>Conjures a temporary psionic ranged weapon for one day, then dissipates.</description>
+    <description>Conjures a temporary ranged weapon for one day. Native projectile damage scales with the wielder's psychic sensitivity.</description>
     <level>6</level><iconPath>PCL10/Abilities/PCL10_Skiprifle</iconPath>
     <hostile>false</hostile>
     <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>

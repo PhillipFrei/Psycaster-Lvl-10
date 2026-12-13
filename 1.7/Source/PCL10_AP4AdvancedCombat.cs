@@ -272,7 +272,11 @@ public sealed class Comp_AP4GravityAnchor : ThingComp
         try
         {
             flyer=PawnFlyer.MakeFlyer(def,pawn,origin,null,null,true,null,null,LocalTargetInfo.Invalid);
-            if(flyer==null) return false;
+            if(flyer==null)
+            {
+                if(!pawn.Spawned && !pawn.Destroyed) GenSpawn.Spawn(pawn,origin,map);
+                return false;
+            }
             if(flyer is PawnFlyer_AP1414Reverse reverse)
             {reverse.owner=owner;reverse.damage=Props.damage;reverse.stunTicks=Props.stunTicks;}
             GenSpawn.Spawn(flyer,origin,map);
