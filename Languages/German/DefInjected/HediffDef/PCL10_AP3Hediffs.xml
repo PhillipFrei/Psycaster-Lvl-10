@@ -11,7 +11,7 @@
   <PCL10_ComfortShieldHD.label>Temperaturschild</PCL10_ComfortShieldHD.label>
   <PCL10_ComfortShieldHD.description>Erweitert den angenehmen Temperaturbereich um ±50 °C.</PCL10_ComfortShieldHD.description>
   <PCL10_MassBurdenHD.label>Massenbelastung</PCL10_MassBurdenHD.label>
-  <PCL10_MassBurdenHD.description>Die Bewegungsgeschwindigkeit ist um 50 % reduziert.</PCL10_MassBurdenHD.description>
+  <PCL10_MassBurdenHD.description>Bewegungs- sowie Nah- und Fernkampftempo sind halbiert.</PCL10_MassBurdenHD.description>
   <PCL10_DistortionHD.label>Raumverzerrung</PCL10_DistortionHD.label>
   <PCL10_DistortionHD.description>Schussgenauigkeit halbiert, Zieltempo verringert.</PCL10_DistortionHD.description>
   <PCL10_ArmorBreakHD.label>Rüstungsbruch</PCL10_ArmorBreakHD.label>
@@ -21,7 +21,7 @@
   <PCL10_PsychicBarrierHD.label>Psychische Barriere</PCL10_PsychicBarrierHD.label>
   <PCL10_PsychicBarrierHD.description>Schirmt psychisch markierte Schadensarten und die feindlichen Psycasts dieser Mod ab.</PCL10_PsychicBarrierHD.description>
   <PCL10_PotentialUnleashedHD.label>Entfesseltes Potenzial</PCL10_PotentialUnleashedHD.label>
-  <PCL10_PotentialUnleashedHD.description>Erhöht körperliche Kampffähigkeiten deutlich. Nach dem Ablauf tritt Erschöpfung ein.</PCL10_PotentialUnleashedHD.description>
+  <PCL10_PotentialUnleashedHD.description>Verdoppelt Nahkampfschaden; erhöht Angriffs- und Lauftempo sowie Tragkraft um 50 % und halbiert Schmerzen. Nach Ablauf tritt Erschöpfung ein.</PCL10_PotentialUnleashedHD.description>
   <PCL10_ExhaustionHD.label>Psychische Erschöpfung</PCL10_ExhaustionHD.label>
   <PCL10_ExhaustionHD.description>Bewegung um 20 % und Arbeitstempo um 15 % verringert.</PCL10_ExhaustionHD.description>
 </LanguageData>

@@ -25,7 +25,7 @@
   <PCL10_ThermalShock.label>Thermischer Schock</PCL10_ThermalShock.label>
   <PCL10_ThermalShock.description>Verursacht 35 direkten Brandschaden an einem Ziel.</PCL10_ThermalShock.description>
   <PCL10_MassBurden.label>Massenbelastung</PCL10_MassBurden.label>
-  <PCL10_MassBurden.description>Verringert die Bewegungsgeschwindigkeit von Pawns im Umkreis von 5 Feldern für 2 Stunden um 50 %.</PCL10_MassBurden.description>
+  <PCL10_MassBurden.description>Halbiert Bewegungs- sowie Nah- und Fernkampftempo von Pawns im Umkreis von 5 Feldern für 2 Stunden.</PCL10_MassBurden.description>
   <PCL10_StunPulse.label>Betäubungsimpuls</PCL10_StunPulse.label>
   <PCL10_StunPulse.description>Betäubt Pawns im Radius von 4 Feldern für 180 Ticks.</PCL10_StunPulse.description>
   <PCL10_ComfortShield.label>Temperaturschild</PCL10_ComfortShield.label>
@@ -41,7 +41,7 @@
   <PCL10_Strip.label>Entkleiden</PCL10_Strip.label>
   <PCL10_Strip.description>Zwingt einen Pawn, seine getragene Kleidung und Rüstung am Boden abzulegen.</PCL10_Strip.description>
   <PCL10_PotentialUnleashed.label>Entfesseltes Potenzial</PCL10_PotentialUnleashed.label>
-  <PCL10_PotentialUnleashed.description>6 Stunden: +40 % Nahkampfschaden, +25 % Angriffstempo, +50 % Tragkraft und halbe Schmerzempfindlichkeit. Danach folgt Erschöpfung.</PCL10_PotentialUnleashed.description>
+  <PCL10_PotentialUnleashed.description>6 Stunden: doppelter Nahkampfschaden, +50 % Nah-/Fernkampftempo, Lauftempo und Tragkraft sowie halbe Schmerzempfindlichkeit. Danach folgen 6 Stunden Erschöpfung.</PCL10_PotentialUnleashed.description>
   <PCL10_Execute.label>Hinrichtung</PCL10_Execute.label>
   <PCL10_Execute.description>Tötet einen Pawn in Nahkampfreichweite sofort, ohne Schaden zu verursachen, unabhängig von seiner Fraktion. Wirkt nicht gegen Mechanoiden.</PCL10_Execute.description>
   <PCL10_PsychicFeedback.label>Psychische Rückkopplung</PCL10_PsychicFeedback.label>

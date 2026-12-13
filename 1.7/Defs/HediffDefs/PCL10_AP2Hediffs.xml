@@ -143,4 +143,12 @@
       </li>
     </stages>
   </HediffDef>
+  <HediffDef>
+    <defName>PCL10_HealingBoostPsychicHD</defName>
+    <label>psychic healing boost</label>
+    <description>Threefold natural injury healing and immunity gain for twelve hours. Replaces other Healing Boost tiers.</description>
+    <hediffClass>HediffWithComps</hediffClass><isBad>false</isBad>
+    <comps><li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>30000</disappearsAfterTicks></li></comps>
+    <stages><li><statFactors><InjuryHealingFactor>3</InjuryHealingFactor><ImmunityGainSpeed>3</ImmunityGainSpeed></statFactors></li></stages>
+  </HediffDef>
 </Defs>

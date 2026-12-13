@@ -93,7 +93,7 @@
   <HediffDef>
     <defName>PCL10_MassBurdenHD</defName>
     <label>mass burden</label>
-    <description>Psychic mass makes movement 50% slower for two hours.</description>
+    <description>Psychic mass halves movement and melee/ranged attack tempo for two hours.</description>
     <hediffClass>HediffWithComps</hediffClass>
     <isBad>true</isBad>
     <comps>
@@ -102,7 +102,7 @@
       
     </comps>
     <stages><li>
-      <statFactors><MoveSpeed>0.5</MoveSpeed></statFactors>
+      <statFactors><MoveSpeed>0.5</MoveSpeed><MeleeCooldownFactor>2</MeleeCooldownFactor><RangedCooldownFactor>2</RangedCooldownFactor><AimingDelayFactor>2</AimingDelayFactor></statFactors>
       
       
     </li></stages>
@@ -183,7 +183,7 @@
   <HediffDef>
     <defName>PCL10_PotentialUnleashedHD</defName>
     <label>potential unleashed</label>
-    <description>+40% melee damage, +25% attacking speed, +50% carrying strength and half normal pain for six hours.</description>
+    <description>Double melee damage, +50% movement and melee/ranged attack tempo, +50% carrying strength and half normal pain for six hours.</description>
     <hediffClass>HediffWithComps</hediffClass>
     <isBad>false</isBad>
     <comps>
@@ -192,7 +192,7 @@
       <li Class="PsycasterLevel10.HediffCompProperties_AP3Exhaustion"><exhaustHediff>PCL10_ExhaustionHD</exhaustHediff></li>
     </comps>
     <stages><li>
-      <statFactors><MeleeDamageFactor>1.4</MeleeDamageFactor><MeleeCooldownFactor>0.8</MeleeCooldownFactor><RangedCooldownFactor>0.8</RangedCooldownFactor><CarryingCapacity>1.5</CarryingCapacity></statFactors>
+      <statFactors><MeleeDamageFactor>2</MeleeDamageFactor><MeleeCooldownFactor>0.6666667</MeleeCooldownFactor><RangedCooldownFactor>0.6666667</RangedCooldownFactor><AimingDelayFactor>0.6666667</AimingDelayFactor><MoveSpeed>1.5</MoveSpeed><CarryingCapacity>1.5</CarryingCapacity></statFactors>
       
       <painFactor>0.5</painFactor>
     </li></stages>

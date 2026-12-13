@@ -235,7 +235,7 @@
   <AbilityDef ParentName="PsycastBase">
     <defName>PCL10_MassBurden</defName>
     <label>mass burden</label>
-    <description>Slows pawns within 5 cells by 50% for two hours.</description>
+    <description>Halves movement and melee/ranged attack tempo of pawns within 5 cells for two hours.</description>
     <level>3</level>
     <iconPath>PCL10/Abilities/PCL10_MassBurden</iconPath>
     <hostile>true</hostile>
@@ -389,7 +389,7 @@
   <AbilityDef ParentName="PsycastBase">
     <defName>PCL10_PotentialUnleashed</defName>
     <label>potential unleashed</label>
-    <description>For 6 hours: +40% melee damage, +25% attack tempo, +50% carrying strength and half normal pain; leaves exhaustion afterward (exhaustion pending).</description>
+    <description>For 6 hours: double melee damage, +50% melee/ranged attack and movement speed, +50% carrying strength and half normal pain; six hours of exhaustion follow.</description>
     <level>5</level>
     <iconPath>PCL10/Abilities/PCL10_PotentialUnleashed</iconPath>
     <hostile>false</hostile>

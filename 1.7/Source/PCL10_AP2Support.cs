@@ -116,9 +116,14 @@ public sealed class CompAbilityEffect_AP2Support : CompAbilityEffect
                 if (targetPawn != null && !targetPawn.Dead) Awaken(targetPawn);
                 break;
             case "worstHeal":
-                if (targetPawn != null && !targetPawn.Dead &&
-                    HealthUtility.TryGetWorstHealthCondition(targetPawn, out _, out _))
-                    HealthUtility.FixWorstHealthCondition(targetPawn);
+                if (targetPawn != null && !targetPawn.Dead && !targetPawn.RaceProps.IsMechanoid)
+                {
+                    if (HealthUtility.TryGetWorstHealthCondition(targetPawn, out _, out _))
+                        HealthUtility.FixWorstHealthCondition(targetPawn);
+                    // Original approved healing supplement. Same mutually exclusive
+                    // HealingBoost family, not a second multiplicative healing tier.
+                    ApplyBuff(targetPawn,"PCL10_HealingBoostPsychicHD");
+                }
                 break;
             case "purgeBad":
                 if (targetPawn != null && !targetPawn.Dead) PurgeNegativeHealth(targetPawn);

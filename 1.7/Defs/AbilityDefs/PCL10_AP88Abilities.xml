@@ -3,7 +3,7 @@
   <AbilityDef ParentName="PsycastBase">
     <defName>PCL10_FrostOrb</defName>
     <label>frost orb</label>
-    <description>Summons a visible orb that cools its enclosed room to -20 °C for 3 days.</description>
+    <description>Summons a visible orb that only cools its enclosed room toward -20 °C for 3 days; it never heats.</description>
     <level>4</level>
     <iconPath>PCL10/Abilities/PCL10_FrostOrb</iconPath>
     <hostile>true</hostile>
@@ -31,7 +31,7 @@
   <AbilityDef ParentName="PsycastBase">
     <defName>PCL10_EmberOrb</defName>
     <label>ember orb</label>
-    <description>Summons a visible orb that warms its enclosed room to 100 °C for 3 days.</description>
+    <description>Summons a visible orb that only warms its enclosed room toward 100 °C for 3 days; it never cools.</description>
     <level>4</level>
     <iconPath>PCL10/Abilities/PCL10_EmberOrb</iconPath>
     <hostile>true</hostile>

@@ -455,7 +455,7 @@
   <AbilityDef ParentName="PsycastBase">
     <defName>PCL10_PsychicHealing</defName>
     <label>psychic healing</label>
-    <description>Instantly cures the single worst healable injury, illness or lost part. Costs 40% psyfocus and generates 50 neural heat.</description>
+    <description>Instantly cures the single worst healable injury, illness or lost part if present, and triples natural injury healing and immunity gain for twelve hours. Replaces other Healing Boost tiers. Costs 40% psyfocus and generates 50 neural heat.</description>
     <level>6</level>
     <iconPath>PCL10/Abilities/PCL10_PsychicHealing</iconPath>
     <hostile>false</hostile>

@@ -99,7 +99,7 @@
 
   <AbilityDef ParentName="PsycastBase">
     <defName>PCL10_PerfectSkip</defName><label>perfect skip</label>
-    <description>Move a selected pawn or building to a new valid location; placement can be rotated for buildings.</description>
+    <description>Move a selected pawn, ordinary item or eligible building to a free location; building placement can be rotated. Temporary conjures and quest-tagged objects are excluded.</description>
     <level>10</level><iconPath>PCL10/Abilities/PCL10_PerfectSkip</iconPath>
     <hostile>false</hostile>
     <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
@@ -309,7 +309,7 @@
 
   <AbilityDef ParentName="PsycastBase">
     <defName>PCL10_Multicast</defName><label>multicast</label>
-    <description>Choose one already known compatible offensive psycast to apply to pawns other than the caster within six cells, regardless of faction.</description>
+    <description>Choose a known compatible offensive single-pawn psycast to apply once to each eligible pawn other than the caster within six cells, regardless of faction. Area and interactive casts are excluded.</description>
     <level>8</level><iconPath>PCL10/Abilities/PCL10_Multicast</iconPath>
     <hostile>false</hostile>
     <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>

@@ -11,7 +11,7 @@
   <PCL10_Extend.label>Reichweite erweitern</PCL10_Extend.label>
   <PCL10_Extend.description>Verdoppelt die zulässige Reichweite des nächsten geeigneten Psycasts, sofern die Sichtlinie frei ist. Wirkung höchstens sechs Stunden.</PCL10_Extend.description>
   <PCL10_PerfectSkip.label>Perfekter Skip</PCL10_PerfectSkip.label>
-  <PCL10_PerfectSkip.description>Versetzt einen ausgewählten Pawn oder ein Gebäude an einen freien Zielort. Bei Gebäuden wählst du die Drehung vor der Platzierung. 38 % Psyfokus, ein Tag Abklingzeit.</PCL10_PerfectSkip.description>
+  <PCL10_PerfectSkip.description>Versetzt einen ausgewählten Pawn, normalen Gegenstand oder ein geeignetes Gebäude an einen freien Zielort. Gebäude können gedreht werden. Temporäre Beschwörungen und Questobjekte sind ausgeschlossen. 38 % Psyfokus, ein Tag Abklingzeit.</PCL10_PerfectSkip.description>
   <PCL10_Skiprifle.label>Skipgewehr</PCL10_Skiprifle.label>
   <PCL10_Skiprifle.description>Beschwört eine temporäre Fernkampfwaffe am Standort des Zauberers. Nach einem Spieltag löst sie sich auf.</PCL10_Skiprifle.description>
   <PCL10_FertilitySkip.label>Fruchtbarkeits-Skip</PCL10_FertilitySkip.label>
@@ -33,7 +33,7 @@
   <PCL10_ReverseGravity.label>Umgekehrte Gravitation</PCL10_ReverseGravity.label>
   <PCL10_ReverseGravity.description>Pawns außer dem Zauberer in sechs Feldern Radius werden kurz von der Gravitation erfasst und erleiden nach der Verzögerung 50 Quetschschaden.</PCL10_ReverseGravity.description>
   <PCL10_Multicast.label>Mehrfachzauber</PCL10_Multicast.label>
-  <PCL10_Multicast.description>Wähle einen bereits bekannten offensiven Psycast. Er wird auf Pawns außer dem Zauberer im Radius von sechs Feldern angewendet, unabhängig von deren Fraktion.</PCL10_Multicast.description>
+  <PCL10_Multicast.description>Wähle einen bekannten offensiven Einzelziel-Psycast. Er wirkt einmal auf jeden geeigneten Pawn außer dem Zauberer im Radius von sechs Feldern. Flächen- und Dialogzauber sind ausgeschlossen; die Fraktion ist unerheblich.</PCL10_Multicast.description>
   <PCL10_MindControl.label>Gedankenkontrolle</PCL10_MindControl.label>
   <PCL10_MindControl.description>Übernimmt einen Pawn für zwölf Stunden. Falls nötig wechselt er zur Fraktion des Zauberers. Danach erhält er seine ursprüngliche Fraktion zurück. Kosten: 60 % Psyfokus, 80 Neuralhitze; Abklingzeit: 16 Tage.</PCL10_MindControl.description>
   <PCL10_ReverseTime.label>Zeit zurückdrehen</PCL10_ReverseTime.label>
