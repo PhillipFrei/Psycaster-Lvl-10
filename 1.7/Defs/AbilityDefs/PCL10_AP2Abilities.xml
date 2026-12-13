@@ -59,7 +59,7 @@
   <AbilityDef ParentName="PsycastBase">
     <defName>PCL10_Haemostasis</defName>
     <label>haemostasis</label>
-    <description>Stops all bleeding from existing wounds completely for 12 hours. Does not restore lost blood or heal wounds.</description>
+    <description>Stops existing wound bleeding by tending, then prevents all bleeding for 12 hours, including from new wounds. Does not restore lost blood or instantly heal wounds.</description>
     <level>1</level>
     <iconPath>PCL10/Abilities/PCL10_Haemostasis</iconPath>
     <hostile>false</hostile>
