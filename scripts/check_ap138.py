@@ -36,7 +36,7 @@ assert execute.findtext("./verbProperties/range") == "1.5"
 assert execute.findtext("./verbProperties/targetParams/canTargetMechs") == "false"
 assert execute.findtext("./comps/li/damage") is None
 combat = Path("1.7/Source/PCL10_AP3Combat.cs").read_text()
-assert "victim.HostileTo(caster)" in combat and "!victim.RaceProps.IsMechanoid" in combat
+assert "victim.HostileTo(caster)" not in combat and "!victim.RaceProps.IsMechanoid" in combat
 assert "caster.Position.DistanceTo(victim.Position) <= 1.5f" in combat
 assert combat.count('return ValidCombatTarget(target);') == 2
 assert 'if (Props.mode == "executeMelee") return CanExecute(parent.pawn, target.Thing as Pawn);' in combat

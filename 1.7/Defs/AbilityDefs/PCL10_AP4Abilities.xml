@@ -2,7 +2,7 @@
 <Defs>
   <AbilityDef ParentName="PsycastBase">
     <defName>PCL10_Timeshunt</defName><label>timeshunt</label>
-    <description>Temporarily removes one hostile pawn from the battlefield for six hours, then restores it at its original map location.</description>
+    <description>Temporarily removes one pawn from the battlefield for six hours, then restores it at its original map location.</description>
     <level>9</level><iconPath>PCL10/Abilities/PCL10_Timeshunt</iconPath>
     <hostile>false</hostile>
     <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
@@ -195,7 +195,7 @@
 
   <AbilityDef ParentName="PsycastBase">
     <defName>PCL10_Graftskip</defName><label>graftskip</label>
-    <description>Transfers the target's worst current injury to a selected hostile pawn within 10 tiles of the injured pawn, if a matching body part is present. Non-player casters choose a nearby enemy automatically.</description>
+    <description>Transfers the target's worst current injury to a different selected pawn of any faction within 10 tiles of the injured pawn, if a matching body part is present. Non-player casters choose a nearby enemy automatically.</description>
     <level>7</level><iconPath>PCL10/Abilities/PCL10_Graftskip</iconPath>
     <hostile>false</hostile>
     <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
@@ -214,7 +214,7 @@
 
   <AbilityDef ParentName="PsycastBase">
     <defName>PCL10_SkillDrain</defName><label>skill drain</label>
-    <description>Lowers the enemy's Shooting or Melee skill by four for two hours and restores 50 percentage points of caster psyfocus.</description>
+    <description>Lowers the target pawn's Shooting or Melee skill by four for two hours and restores 50 percentage points of caster psyfocus.</description>
     <level>7</level><iconPath>PCL10/Abilities/PCL10_SkillDrain</iconPath>
     <hostile>true</hostile>
     <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
@@ -233,7 +233,7 @@
 
   <AbilityDef ParentName="PsycastBase">
     <defName>PCL10_Entomb</defName><label>entomb</label>
-    <description>Temporarily surrounds one hostile pawn with psychic stone walls, which fade after six hours.</description>
+    <description>Temporarily surrounds one pawn with psychic stone walls, which fade after six hours.</description>
     <level>7</level><iconPath>PCL10/Abilities/PCL10_Entomb</iconPath>
     <hostile>true</hostile>
     <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
@@ -252,7 +252,7 @@
 
   <AbilityDef ParentName="PsycastBase">
     <defName>PCL10_GammaRay</defName><label>gamma ray</label>
-    <description>Deals 90 direct Burn damage to the targeted enemy in a single powerful gamma ray.</description>
+    <description>Deals 90 direct Burn damage to the targeted pawn in a single powerful gamma ray.</description>
     <level>8</level><iconPath>PCL10/Abilities/PCL10_GammaRay</iconPath>
     <hostile>true</hostile>
     <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
@@ -271,7 +271,7 @@
 
   <AbilityDef ParentName="PsycastBase">
     <defName>PCL10_GravityPulse</defName><label>gravity pulse</label>
-    <description>Draws enemies up to ten tiles towards the target through three gravitational pulses dealing 30 damage each, high armor penetration, and 180 ticks stun.</description>
+    <description>Draws pawns other than the caster toward the target through three gravitational pulses within 10 cells, dealing 30 damage each, high armor penetration, and 180 ticks stun.</description>
     <level>8</level><iconPath>PCL10/Abilities/PCL10_GravityPulse</iconPath>
     <hostile>true</hostile>
     <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
@@ -290,7 +290,7 @@
 
   <AbilityDef ParentName="PsycastBase">
     <defName>PCL10_ReverseGravity</defName><label>reverse gravity</label>
-    <description>Lifts enemies in a six-tile area and slams them down with falling impact damage.</description>
+    <description>Pawns other than the caster in a six-tile area are caught by reversed gravity and suffer impact damage.</description>
     <level>8</level><iconPath>PCL10/Abilities/PCL10_ReverseGravity</iconPath>
     <hostile>true</hostile>
     <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
@@ -309,7 +309,7 @@
 
   <AbilityDef ParentName="PsycastBase">
     <defName>PCL10_Multicast</defName><label>multicast</label>
-    <description>Choose one already known compatible offensive psycast to apply simultaneously to hostile pawns in a small area.</description>
+    <description>Choose one already known compatible offensive psycast to apply to pawns other than the caster within six cells, regardless of faction.</description>
     <level>8</level><iconPath>PCL10/Abilities/PCL10_Multicast</iconPath>
     <hostile>false</hostile>
     <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
@@ -328,7 +328,7 @@
 
   <AbilityDef ParentName="PsycastBase">
     <defName>PCL10_MindControl</defName><label>mind control</label>
-    <description>Temporarily takes direct control of an enemy pawn for twelve hours. Restores its previous faction on expiry.</description>
+    <description>Temporarily takes direct control of a pawn for twelve hours, transferring it to the caster's faction if needed. Restores its previous faction on expiry.</description>
     <level>9</level><iconPath>PCL10/Abilities/PCL10_MindControl</iconPath>
     <hostile>true</hostile>
     <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
@@ -366,7 +366,7 @@
 
   <AbilityDef ParentName="PsycastBase">
     <defName>PCL10_Annihilate</defName><label>annihilate</label>
-    <description>Shatters hostile structures and transforms terrain in a limited area into impassable deep water.</description>
+    <description>Shatters structures and transforms terrain in a limited area into impassable deep water. Home areas, occupied cells and protected special objects remain protected.</description>
     <level>9</level><iconPath>PCL10/Abilities/PCL10_Annihilate</iconPath>
     <hostile>true</hostile>
     <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
@@ -442,7 +442,7 @@
 
   <AbilityDef ParentName="PsycastBase">
     <defName>PCL10_TranscendentCausality</defName><label>transcendent causality</label>
-    <description>Grants allied pawns in an eight-cell area one-use protection against the next qualifying hostile strike, lasting one day.</description>
+    <description>Grants pawns of any faction in an eight-cell area one-use protection against the next qualifying hostile strike, lasting one day.</description>
     <level>10</level><iconPath>PCL10/Abilities/PCL10_TranscendentCausality</iconPath>
     <hostile>false</hostile>
     <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>

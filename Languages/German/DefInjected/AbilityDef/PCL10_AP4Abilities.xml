@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <PCL10_Timeshunt.label>Zeitversatz</PCL10_Timeshunt.label>
-  <PCL10_Timeshunt.description>Entfernt einen feindlichen Pawn für sechs Spielstunden vom Schlachtfeld und bringt ihn anschließend an eine sichere Stelle der ursprünglichen Karte zurück.</PCL10_Timeshunt.description>
+  <PCL10_Timeshunt.description>Entfernt einen Pawn für sechs Spielstunden vom Schlachtfeld und bringt ihn anschließend an eine sichere Stelle der ursprünglichen Karte zurück.</PCL10_Timeshunt.description>
   <PCL10_Illusion.label>Illusion</PCL10_Illusion.label>
   <PCL10_Illusion.description>Beschwört sechs Spielstunden lang einen steuerbaren Schein-Pawn. Er verschwindet nach Ablauf, ohne eine Leiche zu hinterlassen.</PCL10_Illusion.description>
   <PCL10_Phase.label>Phasensprung</PCL10_Phase.label>
@@ -21,25 +21,25 @@
   <PCL10_Portal.label>Portal</PCL10_Portal.label>
   <PCL10_Portal.description>Beschwört ein Portal, das mit einem zweiten Portal auf derselben oder einer anderen bereits geladenen Karte verbunden wird. Pawns reisen hindurch. Dauer: ein Spieltag.</PCL10_Portal.description>
   <PCL10_Graftskip.label>Verletzungstransfer</PCL10_Graftskip.label>
-  <PCL10_Graftskip.description>Überträgt die schlimmste aktuelle Verletzung des Ziel-Pawns auf einen ausgewählten Feind im Umkreis von zehn Feldern um den Verletzten, sofern das entsprechende Körperteil vorhanden ist. Nichtspieler wählen automatisch einen nahen Feind.</PCL10_Graftskip.description>
+  <PCL10_Graftskip.description>Überträgt die schlimmste aktuelle Verletzung des Ziel-Pawns auf einen anderen ausgewählten Pawn beliebiger Fraktion im Umkreis von zehn Feldern um den Verletzten, sofern das entsprechende Körperteil vorhanden ist. Nichtspieler wählen automatisch einen nahen Feind.</PCL10_Graftskip.description>
   <PCL10_SkillDrain.label>Kampffertigkeit entziehen</PCL10_SkillDrain.label>
-  <PCL10_SkillDrain.description>Entzieht einem Gegner vier Stufen Schießen oder Nahkampf für zwei Spielstunden. Der Zauberer erhält 50 Prozentpunkte Psyfokus. Abklingzeit: ein Tag.</PCL10_SkillDrain.description>
+  <PCL10_SkillDrain.description>Entzieht einem Ziel-Pawn vier Stufen Schießen oder Nahkampf für zwei Spielstunden. Der Zauberer erhält 50 Prozentpunkte Psyfokus. Abklingzeit: ein Tag.</PCL10_SkillDrain.description>
   <PCL10_Entomb.label>Einschließen</PCL10_Entomb.label>
-  <PCL10_Entomb.description>Errichtet für sechs Spielstunden psychische Steinwände um einen feindlichen Pawn. Nur freie Nachbarfelder werden bebaut.</PCL10_Entomb.description>
+  <PCL10_Entomb.description>Errichtet für sechs Spielstunden psychische Steinwände um einen Pawn. Nur freie Nachbarfelder werden bebaut.</PCL10_Entomb.description>
   <PCL10_GammaRay.label>Gammastrahl</PCL10_GammaRay.label>
-  <PCL10_GammaRay.description>Verursacht 90 direkte Brandschadenspunkte mit sehr hoher Rüstungsdurchdringung an einem feindlichen Pawn.</PCL10_GammaRay.description>
+  <PCL10_GammaRay.description>Verursacht 90 direkte Brandschadenspunkte mit sehr hoher Rüstungsdurchdringung an einem Pawn.</PCL10_GammaRay.description>
   <PCL10_GravityPulse.label>Gravitationsimpuls</PCL10_GravityPulse.label>
-  <PCL10_GravityPulse.description>Zieht feindliche Pawns in 10 Feldern Radius zum Ziel. Drei Impulse verursachen jeweils 30 Quetschschaden mit hoher Rüstungsdurchdringung und betäuben 180 Ticks.</PCL10_GravityPulse.description>
+  <PCL10_GravityPulse.description>Zieht Pawns außer dem Zauberer in 10 Feldern Radius zum Ziel. Drei Impulse verursachen jeweils 30 Quetschschaden mit hoher Rüstungsdurchdringung und betäuben 180 Ticks.</PCL10_GravityPulse.description>
   <PCL10_ReverseGravity.label>Umgekehrte Gravitation</PCL10_ReverseGravity.label>
-  <PCL10_ReverseGravity.description>Feindliche Pawns in sechs Feldern Radius werden kurz von der Gravitation erfasst und erleiden nach der Verzögerung 50 Quetschschaden.</PCL10_ReverseGravity.description>
+  <PCL10_ReverseGravity.description>Pawns außer dem Zauberer in sechs Feldern Radius werden kurz von der Gravitation erfasst und erleiden nach der Verzögerung 50 Quetschschaden.</PCL10_ReverseGravity.description>
   <PCL10_Multicast.label>Mehrfachzauber</PCL10_Multicast.label>
-  <PCL10_Multicast.description>Wähle einen bereits bekannten offensiven Psycast. Er wird auf feindliche Pawns im Radius von sechs Feldern angewendet.</PCL10_Multicast.description>
+  <PCL10_Multicast.description>Wähle einen bereits bekannten offensiven Psycast. Er wird auf Pawns außer dem Zauberer im Radius von sechs Feldern angewendet, unabhängig von deren Fraktion.</PCL10_Multicast.description>
   <PCL10_MindControl.label>Gedankenkontrolle</PCL10_MindControl.label>
-  <PCL10_MindControl.description>Übernimmt einen feindlichen Pawn für zwölf Stunden. Danach erhält er seine ursprüngliche Fraktion zurück. Kosten: 60 % Psyfokus, 80 Neuralhitze; Abklingzeit: 16 Tage.</PCL10_MindControl.description>
+  <PCL10_MindControl.description>Übernimmt einen Pawn für zwölf Stunden. Falls nötig wechselt er zur Fraktion des Zauberers. Danach erhält er seine ursprüngliche Fraktion zurück. Kosten: 60 % Psyfokus, 80 Neuralhitze; Abklingzeit: 16 Tage.</PCL10_MindControl.description>
   <PCL10_ReverseTime.label>Zeit zurückdrehen</PCL10_ReverseTime.label>
   <PCL10_ReverseTime.description>Entfernt sämtliche Gesundheitszustände, Verletzungen und Implantate einschließlich positiver Veränderungen, Psylink und Mechlink. Fehlende natürliche Körperteile werden wiederhergestellt. Abklingzeit: sieben Tage.</PCL10_ReverseTime.description>
   <PCL10_Annihilate.label>Vernichtung</PCL10_Annihilate.label>
-  <PCL10_Annihilate.description>Zerstört Gebäude und verwandelt geeigneten Boden in fünf Feldern Radius in unpassierbares Tiefwasser. Pawns und die Heimatzone werden ausgespart.</PCL10_Annihilate.description>
+  <PCL10_Annihilate.description>Zerstört Strukturen und verwandelt Gelände in einem begrenzten Bereich in unpassierbares tiefes Wasser. Heimatgebiete, von Pawns belegte Felder und geschützte Sonderobjekte bleiben geschützt.</PCL10_Annihilate.description>
   <PCL10_Resurrect.label>Wiederbeleben</PCL10_Resurrect.label>
   <PCL10_Resurrect.description>Belebt einen verstorbenen Pawn aus seiner Leiche wieder, soweit die Wiederbelebung möglich ist. Sehr hohe Kosten und lange Abklingzeit.</PCL10_Resurrect.description>
   <PCL10_Unmake.label>Auflösen</PCL10_Unmake.label>
@@ -47,5 +47,5 @@
   <PCL10_ArchotechCataclysm.label>Archotech-Kataklysmus</PCL10_ArchotechCataclysm.label>
   <PCL10_ArchotechCataclysm.description>Beschwört einen besonders starken Meteoriteneinschlag, einen Gravitationsimpuls und einen großflächigen Feuersturm. Abklingzeit: sieben Tage.</PCL10_ArchotechCataclysm.description>
   <PCL10_TranscendentCausality.label>Transzendente Kausalität</PCL10_TranscendentCausality.label>
-  <PCL10_TranscendentCausality.description>Verleiht verbündeten Pawns in acht Feldern Radius einen einmaligen Schutz vor dem nächsten feindlichen Treffer. Dauer: ein Tag.</PCL10_TranscendentCausality.description>
+  <PCL10_TranscendentCausality.description>Verleiht Pawns aller Fraktionen in acht Feldern Radius einen einmaligen Schutz vor dem nächsten feindlichen Treffer. Dauer: ein Tag.</PCL10_TranscendentCausality.description>
 </LanguageData>

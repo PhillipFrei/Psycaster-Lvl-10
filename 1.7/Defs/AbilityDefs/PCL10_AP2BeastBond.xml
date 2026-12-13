@@ -3,7 +3,7 @@
   <AbilityDef ParentName="PsycastBase">
     <defName>PCL10_BeastBond</defName>
     <label>beast bond</label>
-    <description>Temporarily controls a non-colonist animal for 24 in-game hours, after which its original faction is restored.</description>
+    <description>Temporarily bonds with a living animal of any faction for 24 in-game hours, transferring it to the caster's faction if needed and restoring its original faction on expiry.</description>
     <level>6</level>
     <iconPath>PCL10/Abilities/PCL10_BeastBond</iconPath>
     <hostile>false</hostile>

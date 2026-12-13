@@ -42,7 +42,7 @@
   <AbilityDef ParentName="PsycastBase">
     <defName>PCL10_Despair</defName>
     <label>despair</label>
-    <description>Inflicts -20 mood on one enemy with a mood need for six in-game hours.</description>
+    <description>Inflicts -20 mood on one pawn with a mood need for six in-game hours.</description>
     <level>1</level>
     <iconPath>PCL10/Abilities/PCL10_Despair</iconPath>
     <hostile>true</hostile>
@@ -62,7 +62,7 @@
   <AbilityDef ParentName="PsycastBase">
     <defName>PCL10_FlameShot</defName>
     <label>flame shot</label>
-    <description>Blasts an enemy for 18 burn damage and sets its tile on fire.</description>
+    <description>Blasts a target for 18 burn damage and sets its tile on fire.</description>
     <level>2</level>
     <iconPath>PCL10/Abilities/PCL10_FlameShot</iconPath>
     <hostile>true</hostile>
@@ -100,7 +100,7 @@
   <AbilityDef ParentName="PsycastBase">
     <defName>PCL10_Distortion</defName>
     <label>distortion</label>
-    <description>Confuses enemies within 8 cells: halves their shooting accuracy and lengthens aim time for 12 hours.</description>
+    <description>Confuses pawns within 8 cells: halves their shooting accuracy and lengthens aim time for 12 hours.</description>
     <level>2</level>
     <iconPath>PCL10/Abilities/PCL10_Distortion</iconPath>
     <hostile>true</hostile>
@@ -119,7 +119,7 @@
   <AbilityDef ParentName="PsycastBase">
     <defName>PCL10_Trapraise</defName>
     <label>trapraise</label>
-    <description>Summons three hidden psychic traps in open nearby cells. Each deals 24 stab damage to the first hostile stepping on it. Lasts 2 days.</description>
+    <description>Summons three psychic traps in open nearby cells. Each deals 24 stab damage to the first living pawn stepping on it, regardless of faction. Lasts 2 days.</description>
     <level>2</level>
     <iconPath>PCL10/Abilities/PCL10_Trapraise</iconPath>
     <hostile>true</hostile>
@@ -138,7 +138,7 @@
   <AbilityDef ParentName="PsycastBase">
     <defName>PCL10_Stun</defName>
     <label>stun</label>
-    <description>Stuns an enemy for 180 ticks (three seconds).</description>
+    <description>Stuns a pawn for 180 ticks (three seconds).</description>
     <level>2</level>
     <iconPath>PCL10/Abilities/PCL10_Stun</iconPath>
     <hostile>true</hostile>
@@ -197,7 +197,7 @@
   <AbilityDef ParentName="PsycastBase">
     <defName>PCL10_Frostbite</defName>
     <label>frostbite</label>
-    <description>Strikes an enemy with 30 frostbite damage, falling back to cutting damage when frostbite is unavailable.</description>
+    <description>Strikes a pawn with 30 frostbite damage, falling back to cutting damage when frostbite is unavailable.</description>
     <level>3</level>
     <iconPath>PCL10/Abilities/PCL10_Frostbite</iconPath>
     <hostile>true</hostile>
@@ -235,7 +235,7 @@
   <AbilityDef ParentName="PsycastBase">
     <defName>PCL10_MassBurden</defName>
     <label>mass burden</label>
-    <description>Slows enemies within 5 cells by 50% for two hours.</description>
+    <description>Slows pawns within 5 cells by 50% for two hours.</description>
     <level>3</level>
     <iconPath>PCL10/Abilities/PCL10_MassBurden</iconPath>
     <hostile>true</hostile>
@@ -254,7 +254,7 @@
   <AbilityDef ParentName="PsycastBase">
     <defName>PCL10_StunPulse</defName>
     <label>stun pulse</label>
-    <description>Stuns enemies in a 4-cell radius for 180 ticks.</description>
+    <description>Stuns pawns in a 4-cell radius for 180 ticks.</description>
     <level>3</level>
     <iconPath>PCL10/Abilities/PCL10_StunPulse</iconPath>
     <hostile>true</hostile>
@@ -294,7 +294,7 @@
   <AbilityDef ParentName="PsycastBase">
     <defName>PCL10_Dart</defName>
     <label>orbital dart</label>
-    <description>Calls down psychic orbital debris, inflicting 55 blast damage to enemies within 3 cells.</description>
+    <description>Calls down psychic orbital debris, inflicting 55 blast damage to pawns and buildings within 3 cells, regardless of faction.</description>
     <level>4</level>
     <iconPath>PCL10/Abilities/PCL10_Dart</iconPath>
     <hostile>true</hostile>
@@ -351,7 +351,7 @@
   <AbilityDef ParentName="PsycastBase">
     <defName>PCL10_MassStun</defName>
     <label>mass stun</label>
-    <description>Stuns enemies within 8 cells for 360 ticks (six seconds).</description>
+    <description>Stuns pawns within 8 cells for 360 ticks (six seconds).</description>
     <level>4</level>
     <iconPath>PCL10/Abilities/PCL10_MassStun</iconPath>
     <hostile>true</hostile>
@@ -370,7 +370,7 @@
   <AbilityDef ParentName="PsycastBase">
     <defName>PCL10_Strip</defName>
     <label>strip</label>
-    <description>Psychically forces an enemy to drop its worn clothing and armor at its feet.</description>
+    <description>Psychically forces a pawn to drop its worn clothing and armor at its feet.</description>
     <level>4</level>
     <iconPath>PCL10/Abilities/PCL10_Strip</iconPath>
     <hostile>true</hostile>
@@ -408,7 +408,7 @@
   <AbilityDef ParentName="PsycastBase">
     <defName>PCL10_Execute</defName>
     <label>execute</label>
-    <description>Instantly kills a hostile non-mechanoid pawn in melee range without inflicting damage. Ineffective against mechanoids.</description>
+    <description>Instantly kills a non-mechanoid pawn in melee range without inflicting damage, regardless of faction. Ineffective against mechanoids.</description>
     <level>5</level>
     <iconPath>PCL10/Abilities/PCL10_Execute</iconPath>
     <hostile>true</hostile>
@@ -465,7 +465,7 @@
   <AbilityDef ParentName="PsycastBase">
     <defName>PCL10_Firestorm</defName>
     <label>firestorm</label>
-    <description>Scorches enemies in an 8-cell area for 100 burn damage and starts widespread fires.</description>
+    <description>Scorches pawns in an 8-cell area for 100 burn damage and starts widespread fires.</description>
     <level>6</level>
     <iconPath>PCL10/Abilities/PCL10_Firestorm</iconPath>
     <hostile>true</hostile>
@@ -503,7 +503,7 @@
   <AbilityDef ParentName="PsycastBase">
     <defName>PCL10_DespairPulse</defName>
     <label>despair pulse</label>
-    <description>Inflicts -35 mood on enemies in a 10-cell area for six hours.</description>
+    <description>Inflicts -35 mood on pawns with a mood need in a 10-cell area for six hours.</description>
     <level>7</level>
     <iconPath>PCL10/Abilities/PCL10_DespairPulse</iconPath>
     <hostile>true</hostile>
@@ -560,7 +560,7 @@
   <AbilityDef ParentName="PsycastBase">
     <defName>PCL10_ExecutionRange</defName>
     <label>ranged execution</label>
-    <description>Deals 160 crushing damage to one enemy at very long range. Armor still applies.</description>
+    <description>Deals 160 crushing damage to one pawn at very long range. Armor still applies.</description>
     <level>10</level>
     <iconPath>PCL10/Abilities/PCL10_ExecutionRange</iconPath>
     <hostile>true</hostile>
@@ -579,7 +579,7 @@
   <AbilityDef ParentName="PsycastBase">
     <defName>PCL10_ArchofireBeam</defName>
     <label>archofire beam</label>
-    <description>Burns through enemies and structures along a straight beam, dealing up to 100 burn damage per target and igniting the path.</description>
+    <description>Burns through pawns and structures along a straight beam, dealing up to 100 burn damage per target and igniting the path.</description>
     <level>9</level>
     <iconPath>PCL10/Abilities/PCL10_ArchofireBeam</iconPath>
     <hostile>true</hostile>

@@ -106,7 +106,7 @@ assert "!dinfo.Instigator.HostileTo(pawn)" in protection
 assert "dart.caster = caster;" in Path("1.7/Source/PCL10_AP3Combat.cs").read_text()
 rework = Path("1.7/Source/PCL10_AP3Rework.cs").read_text()
 assert 'Scribe_References.Look(ref caster, "PCL10_dartCaster")' in rework
-assert "pawn.HostileTo(caster)" in rework
+assert "pawn.HostileTo(caster)" not in rework.split("class Skyfaller_PCL10Dart", 1)[1].split("class CompProperties_AP4ChemfuelPool", 1)[0]
 
 # AP13.6: current AP4 fuel field contract, not obsolete resource stacks.
 assert "bis zu zwölf" in ET.parse("Languages/German/DefInjected/AbilityDef/PCL10_AP3Abilities.xml").getroot().findtext("PCL10_Chemfuelskip.description")

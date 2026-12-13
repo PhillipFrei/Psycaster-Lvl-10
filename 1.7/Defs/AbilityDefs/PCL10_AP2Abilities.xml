@@ -483,7 +483,7 @@
   <AbilityDef ParentName="PsycastBase">
     <defName>PCL10_HealingBloomAscended</defName>
     <label>transcendent healing bloom</label>
-    <description>Allies in a 10-cell area gain 5x healing, 3x immunity and periodic injury healing for one day.</description>
+    <description>Pawns of any faction in a 10-cell area gain 5x healing, 3x immunity and periodic injury healing for one day.</description>
     <level>7</level>
     <iconPath>PCL10/Abilities/PCL10_HealingBloomAscended</iconPath>
     <hostile>false</hostile>
