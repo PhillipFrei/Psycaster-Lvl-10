@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <PCL10_FateWeaving.label>Schicksalsweben</PCL10_FateWeaving.label>
-  <PCL10_FateWeaving.description>Der nächste feindliche Gewalttreffer gegen einen Pawn wird vollständig verhindert. Dauer: höchstens 12 Spielstunden.</PCL10_FateWeaving.description>
+  <PCL10_FateWeaving.description>Verhindert die nächsten drei geeigneten feindlichen Gewalttreffer gegen einen Pawn vollständig. Dauer: höchstens 12 Spielstunden.</PCL10_FateWeaving.description>
   <PCL10_Ignite.label>Entzünden</PCL10_Ignite.label>
-  <PCL10_Ignite.description>Entzündet das ausgewählte Feld mit einem sichtbaren psychischen Feuerstoß.</PCL10_Ignite.description>
+  <PCL10_Ignite.description>Entzündet einen brennbaren Pawn direkt oder entfacht Feuer auf dem ausgewählten Feld.</PCL10_Ignite.description>
   <PCL10_Despair.label>Verzweiflung</PCL10_Despair.label>
-  <PCL10_Despair.description>Senkt die Stimmung eines feindlichen Pawns für 6 Spielstunden um 20 Punkte.</PCL10_Despair.description>
+  <PCL10_Despair.description>Senkt die Stimmung eines feindlichen Pawns mit Stimmungsbedürfnis für 6 Spielstunden um 20 Punkte.</PCL10_Despair.description>
   <PCL10_FlameShot.label>Flammenschuss</PCL10_FlameShot.label>
   <PCL10_FlameShot.description>Verursacht 18 Brandschaden und entzündet das Zielfeld.</PCL10_FlameShot.description>
   <PCL10_Chemfuelskip.label>Treibstoff beschwören</PCL10_Chemfuelskip.label>
