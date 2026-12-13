@@ -12,6 +12,13 @@ namespace PsycasterLevel10;
 /// <summary>Actual travelling burn projectile, not an instant invisible impact.</summary>
 public sealed class Projectile_PCL10FlameBolt : Bullet
 {
+    private readonly AP14FlightTrail visualTrail = new();
+    protected override void DrawAt(Vector3 drawLoc, bool flip = false)
+    {
+        visualTrail.Draw(this,DrawPos,2,.55f);
+        base.DrawAt(drawLoc,flip);
+    }
+
     protected override void Impact(Thing hitThing, bool blockedByShield = false)
     {
         if (Map != null && Position.IsValid && Position.InBounds(Map))
@@ -23,6 +30,13 @@ public sealed class Projectile_PCL10FlameBolt : Bullet
 /// <summary>On-landing debris damages pawns and buildings after a visible aerial descent.</summary>
 public sealed class Skyfaller_PCL10Dart : Skyfaller
 {
+    private readonly AP14FlightTrail visualTrail = new();
+    protected override void DrawAt(Vector3 drawLoc, bool flip = false)
+    {
+        visualTrail.Draw(this,DrawPos,4,1.7f);
+        base.DrawAt(drawLoc,flip);
+    }
+
     public Pawn caster;
 
     public override void ExposeData()

@@ -4,7 +4,7 @@
     <defName>PCL10_ColdOrbThing</defName>
     <label>cold psycast orb</label>
     <description>A visible psychic temperature source that lasts three days and stabilizes the room temperature.</description>
-    <thingClass>ThingWithComps</thingClass>
+    <thingClass>PsycasterLevel10.Thing_AP14FloatingOrb</thingClass>
     <category>Item</category>
     <drawerType>RealtimeOnly</drawerType>
     <altitudeLayer>MoteOverheadLow</altitudeLayer>
@@ -35,7 +35,7 @@
     <defName>PCL10_WarmOrbThing</defName>
     <label>warm psycast orb</label>
     <description>A visible psychic temperature source that lasts three days and stabilizes the room temperature.</description>
-    <thingClass>ThingWithComps</thingClass>
+    <thingClass>PsycasterLevel10.Thing_AP14FloatingOrb</thingClass>
     <category>Item</category>
     <drawerType>RealtimeOnly</drawerType>
     <altitudeLayer>MoteOverheadLow</altitudeLayer>

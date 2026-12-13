@@ -68,7 +68,10 @@ public sealed class CompAbilityEffect_AP2Support : CompAbilityEffect
                 if (targetPawn != null && !targetPawn.Dead)
                 {
                     if (Props.effectHediff == "PCL10_HaemostasisHD")
+                    {
                         StopExistingBleeding(targetPawn);
+                        AP14WorldFx.Burst(map,targetPawn.Position,"haemostasis");
+                    }
                     ApplyBuff(targetPawn, Props.effectHediff);
                 }
                 break;
@@ -259,7 +262,10 @@ public sealed class CompAbilityEffect_AP2Support : CompAbilityEffect
         Thing product = ThingMaker.MakeThing(blocks);
         product.stackCount = Math.Min(20, blocks.stackLimit);
         if (GenPlace.TryPlaceThing(product, chunk.Position, chunk.Map, ThingPlaceMode.Near))
+        {
+            AP14WorldFx.Burst(chunk.Map,chunk.Position,"stone");
             chunk.Destroy(DestroyMode.Vanish);
+        }
     }
 }
 

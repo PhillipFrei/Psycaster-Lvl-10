@@ -80,6 +80,7 @@ public sealed class CompAbilityEffect_AP3Combat : CompAbilityEffect
                         direct.TryAttachFire(Math.Max(.5f, Props.fireSize), caster);
                 }
                 else FireUtility.TryStartFireIn(cell, map, Math.Max(.5f, Props.fireSize), caster);
+                AP14WorldFx.Burst(map,cell,"ignite");
                 break;
             case "firebolt":
                 LaunchFireBolt(caster, target);
@@ -114,7 +115,10 @@ public sealed class CompAbilityEffect_AP3Combat : CompAbilityEffect
                 break;
             case "despair":
                 if (direct != null && !direct.Dead && direct.needs?.mood != null && EnemyOrAllowed(caster, direct))
+                {
                     ApplyThought(direct, Props.thought);
+                    AP14WorldFx.Burst(map,cell,"despair");
+                }
                 break;
             case "despairArea":
                 foreach (Pawn pawn in Targets(map, cell, Props.radius, caster))

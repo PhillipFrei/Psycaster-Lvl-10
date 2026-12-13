@@ -38,10 +38,57 @@ public static class AP14WorldFx
         Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(pos,
             Quaternion.Euler(0f,angle,0f), new Vector3(size,1f,size)), mat, 0);
     }
+    public static Vector3 OrbOffset(Thing thing)
+    {
+        float t = (Find.TickManager.TicksGame % 36000) / 60f;
+        return new Vector3(0f,0f,.10f * Mathf.Sin(t*2.2f + thing.thingIDNumber*.173f));
+    }
+    public static void Burst(Map map, IntVec3 cell, string kind)
+    {
+        if (map == null || !cell.InBounds(map)) return;
+        map.GetComponent<MapComponent_AP14WorldFx>()?.AddBurst(cell,kind);
+    }
     public static void Impact(Map map, IntVec3 cell, int level, float radius, bool inward=false)
     {
         if (map == null || !cell.InBounds(map)) return;
         map.GetComponent<MapComponent_AP14WorldFx>()?.Add(cell,level,radius,inward);
+    }
+}
+
+// Move only the drawn sprite, not the thing, its temperature source or its cell.
+public sealed class Thing_AP14FloatingOrb : ThingWithComps
+{
+    protected override void DrawAt(Vector3 drawLoc, bool flip = false)
+    {
+        base.DrawAt(drawLoc + AP14WorldFx.OrbOffset(this), flip);
+    }
+}
+
+// One small history per visible airborne object. No simulation RNG or persisted state.
+public sealed class AP14FlightTrail
+{
+    private readonly Vector3[] samples = new Vector3[5];
+    private int count, lastTick = -1;
+    public void Draw(Thing thing, Vector3 pos, int level, float size)
+    {
+        if (!thing.Spawned || thing.Map != Find.CurrentMap || thing.Position.Fogged(thing.Map)) return;
+        int now = Find.TickManager.TicksGame;
+        if (lastTick < 0 || now < lastTick || now-lastTick > 12) count=0;
+        if (count==0 || (now-lastTick>=2 && (pos-samples[0]).sqrMagnitude>.0004f))
+        {
+            for(int i=Math.Min(count,4);i>0;i--) samples[i]=samples[i-1];
+            samples[0]=pos;
+            count=Math.Min(count+1,5);
+            lastTick=now;
+        }
+        for(int i=1;i<count;i++)
+        {
+            Vector3 delta=samples[i-1]-samples[i];
+            if(delta.sqrMagnitude>16f) continue;
+            float angle=Mathf.Atan2(delta.x,delta.z)*57.29578f;
+            AP14WorldFx.Draw("Trail",samples[i],size*(1f-i*.12f),
+                AP14WorldFx.Level(level),.55f*(1f-i/5f),angle);
+        }
     }
 }
 
@@ -59,7 +106,7 @@ public sealed class Comp_AP14WorldVisual : ThingComp
     public override void PostDraw()
     {
         base.PostDraw();
-        if (!parent.Spawned || parent.Map != Find.CurrentMap) return;
+        if (!parent.Spawned || parent.Map != Find.CurrentMap || parent.Position.Fogged(parent.Map)) return;
         int now = Find.TickManager.TicksGame;
         float t = (now % 36000) / 60f;
         float phase = t*2f + parent.thingIDNumber*.173f;
@@ -70,6 +117,7 @@ public sealed class Comp_AP14WorldVisual : ThingComp
         switch (Props.mode)
         {
             case "cold": case "warm": case "frost": case "ember":
+                p += AP14WorldFx.OrbOffset(parent);
                 AP14WorldFx.Draw("Aura",p,size*1.35f,col,.14f+.10f*pulse);
                 AP14WorldFx.Draw("EnergyRing",p,size*1.22f,col,.36f,t*22f);
                 bool cold = Props.mode=="cold" || Props.mode=="frost";
@@ -141,6 +189,7 @@ public sealed class MapComponent_AP14WorldFx : MapComponent
         public int level,start;
         public float radius;
         public bool inward;
+        public string kind;
     }
     private readonly List<Event> events = new();
     public MapComponent_AP14WorldFx(Map map) : base(map) {}
@@ -148,6 +197,11 @@ public sealed class MapComponent_AP14WorldFx : MapComponent
     {
         if(events.Count>=48) events.RemoveAt(0);
         events.Add(new Event{cell=cell,level=level,radius=radius,inward=inward,start=Find.TickManager.TicksGame});
+    }
+    public void AddBurst(IntVec3 cell,string kind)
+    {
+        if(events.Count>=48) events.RemoveAt(0);
+        events.Add(new Event{cell=cell,level=1,radius=1f,kind=kind,start=Find.TickManager.TicksGame});
     }
     public override void MapComponentTick()
     {
@@ -162,13 +216,39 @@ public sealed class MapComponent_AP14WorldFx : MapComponent
         int now=Find.TickManager.TicksGame;
         foreach(var e in events)
         {
+            if (e.cell.Fogged(map)) continue;
             float age=now-e.start;
             float f=Mathf.Clamp01(age/48f);
             Color col=AP14WorldFx.Level(e.level);
             Vector3 p=e.cell.ToVector3Shifted();
+            if(e.kind!=null)
+            {
+                DrawBurst(e,p,f);
+                continue;
+            }
             if(age<14f) AP14WorldFx.Draw("ImpactFlash",p,Mathf.Min(e.radius*2f,4f+age*.25f),col,.8f*(1f-age/14f));
             float scale=e.inward?1f-f:f;
             AP14WorldFx.Draw("Shockwave",p,Mathf.Max(.4f,e.radius*2f*scale),col,.65f*(1f-f));
         }
+    }
+    private static void DrawBurst(Event e,Vector3 p,float f)
+    {
+        Color psychic=AP14WorldFx.Level(1);
+        if(e.kind=="stone" || e.kind=="ignite")
+        {
+            bool fire=e.kind=="ignite";
+            Color element=fire?new Color(1f,.57f,.18f):new Color(.72f,.68f,.60f);
+            for(int i=0;i<6;i++)
+            {
+                float a=i*1.0472f+e.cell.x*.17f+e.cell.z*.11f;
+                Vector3 q=p+new Vector3(Mathf.Cos(a),0f,Mathf.Sin(a))*(.15f+f*.75f);
+                AP14WorldFx.Draw(fire?"FlameMask":"Shard",q,.32f*(1f-.5f*f),element,.75f*(1f-f),a*57.2958f);
+            }
+        }
+        if(e.kind=="haemostasis")
+            AP14WorldFx.Draw("ImpactFlash",p,1.1f+.4f*f,new Color(1f,.76f,.76f),.65f*(1f-f));
+        AP14WorldFx.Draw("EnergyRing",p,.65f+1.1f*f,psychic,.5f*(1f-f));
+        if(e.kind=="fate" || e.kind=="despair")
+            AP14WorldFx.Draw("ImpactFlash",p,1.15f,psychic,.55f*(1f-f));
     }
 }

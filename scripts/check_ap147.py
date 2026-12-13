@@ -1,0 +1,25 @@
+from pathlib import Path
+import xml.etree.ElementTree as ET
+root=Path("1.7/Source")
+def src(n): return (root/("PCL10_"+n+".cs")).read_text()
+w=src("AP14WorldVisual")
+p=src("AP147PawnVisual")
+assert "new Color32(81,197,221,255)" in w
+assert "OrbOffset(this)" in w and "OrbOffset(parent)" in w
+assert "new Vector3[5]" in w and "new Vector3[4]" in p
+assert "events.Count>=48" in w and "now-lastScan>=30" in p
+assert "p.pather?.Moving==true" in p and "now-state.lastMove>=24" in p
+for name in ("PCL10_SpeedIHD","PCL10_HealingBoostIHD","PCL10_FateShieldHD","PCL10_DespairThought"):
+    assert name in p
+assert "state.fate.FateChargesLeft" in p and "memories.Memories" in p
+assert "Rand." not in w+p
+assert "Fogged(" in w and "Fogged(" in p
+for name in ("AP2Orbs","AP88Orbs"):
+    defs=ET.parse("1.7/Defs/ThingDefs/PCL10_"+name+".xml").getroot()
+    assert len(defs)==2
+    assert all(n.findtext("thingClass")=="PsycasterLevel10.Thing_AP14FloatingOrb" for n in defs)
+for file,kind in [("AP2Support","stone"),("AP2Support","haemostasis"),("AP3Defense","fate"),("AP3Combat","ignite"),("AP3Combat","despair")]:
+    assert '"'+kind+'");' in src(file) and "AP14WorldFx.Burst(" in src(file)
+assert src("AP3Rework").count("visualTrail.Draw(")==2
+assert "visualTrail.Draw(this,DrawPos,cataclysm?10:7" in src("AP4AdvancedCombat")
+print("AP14.7 visual contracts OK; rendering and save/load still require game test")

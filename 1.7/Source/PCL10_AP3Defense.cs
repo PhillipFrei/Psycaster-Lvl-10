@@ -21,6 +21,7 @@ public sealed class HediffComp_AP3Protection : HediffComp
     private bool initialized;
     private float capacityLeft;
     private int fateChargesLeft = 3;
+    public int FateChargesLeft => Props.kind=="fate" ? Math.Max(0,fateChargesLeft) : 0;
     public HediffCompProperties_AP3Protection Props => (HediffCompProperties_AP3Protection)props;
 
     public override void CompExposeData()
@@ -63,6 +64,7 @@ public sealed class HediffComp_AP3Protection : HediffComp
                 if (dinfo.HitPart != null && dinfo.HitPart.depth != BodyPartDepth.Outside) return false;
                 if (fateChargesLeft <= 0) return false;
                 fateChargesLeft--;
+                if (pawn.Spawned) AP14WorldFx.Burst(pawn.Map,pawn.Position,"fate");
                 if (fateChargesLeft == 0) BreakShield();
                 return true;
 

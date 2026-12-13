@@ -241,6 +241,14 @@ public sealed class Comp_AP4GravityAnchor : ThingComp
 /// <summary>Visible meteoric fall, damaging structures and pawns when it lands.</summary>
 public sealed class Skyfaller_AP4Meteor : Skyfaller
 {
+    private readonly AP14FlightTrail visualTrail = new();
+    protected override void DrawAt(Vector3 drawLoc, bool flip = false)
+    {
+        bool cataclysm = def.defName == "PCL10_CataclysmSkyfaller";
+        visualTrail.Draw(this,DrawPos,cataclysm?10:7,cataclysm?3.2f:1.6f);
+        base.DrawAt(drawLoc,flip);
+    }
+
     protected override void Impact()
     {
         if (Map != null && Position.InBounds(Map))
