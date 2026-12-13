@@ -37,10 +37,12 @@ public static class AP4WeaponsMeta
             DefDatabase<ThingDef>.GetNamedSilentFail("Steel") : null);
         if (summoned == null) return;
         if (!GenPlace.TryPlaceThing(summoned, caster.Position, map, ThingPlaceMode.Near))
+        {
+            summoned.Destroy(DestroyMode.Vanish);
             return;
+        }
 
-        var tracker = map.GetComponent<MapComponent_AP4Conjures>();
-        tracker.Add(summoned, Find.TickManager.TicksGame + 60000);
+        GameComponent_AP1413Temporary.Register(summoned, Find.TickManager.TicksGame + 60000);
         Messages.Message("PCL10_ConjuredWeapon".Translate(weapon.LabelCap), caster,
             MessageTypeDefOf.PositiveEvent);
     }
@@ -216,7 +218,8 @@ public static class AP4WeaponsMeta
 
     public static bool CanUnmake(Thing thing)
     {
-        if (thing == null || !thing.Spawned || thing is Pawn || thing is Corpse) return false;
+        if (thing == null || !thing.Spawned || thing is Pawn || thing is Corpse ||
+            GameComponent_AP1413Temporary.IsTemporary(thing)) return false;
         if (thing.def.CostList?.Count > 0 || thing.def.costStuffCount > 0) return true;
         return DefDatabase<RecipeDef>.AllDefsListForReading.Any(r =>
             r.ProducedThingDef == thing.def && r.ingredients?.Count > 0);
@@ -297,16 +300,13 @@ public sealed class MapComponent_AP4Conjures : MapComponent
             expires ??= new List<int>();
         }
     }
+    internal bool Contains(Thing thing) => items.Contains(thing);
     public override void MapComponentTick()
     {
-        if (Find.TickManager.TicksGame % 60 != 0) return;
-        for (int i = Math.Min(items.Count, expires.Count) - 1; i >= 0; i--)
-        {
-            if (Find.TickManager.TicksGame < expires[i]) continue;
-            if (items[i] != null && !items[i].Destroyed) items[i].Destroy(DestroyMode.Vanish);
-            items.RemoveAt(i);
-            expires.RemoveAt(i);
-        }
+        if (items.Count==0 || Current.Game?.GetComponent<GameComponent_AP1413Temporary>()==null) return;
+        for(int i=0;i<Math.Min(items.Count,expires.Count);i++)
+            GameComponent_AP1413Temporary.Register(items[i],expires[i]);
+        items.Clear(); expires.Clear();
     }
 }
 

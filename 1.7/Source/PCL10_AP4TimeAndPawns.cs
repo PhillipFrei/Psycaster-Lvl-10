@@ -99,13 +99,15 @@ public static class AP4TimeAndPawns
     {
         Map map = caster?.Map;
         if (map == null || !target.Cell.InBounds(map) || !target.Cell.Standable(map)) return;
+        HediffDef illusion = DefDatabase<HediffDef>.GetNamedSilentFail("PCL10_IllusionHD");
+        if (illusion == null) return;
         PawnKindDef kind = caster.kindDef;
         Pawn decoy = PawnGenerator.GeneratePawn(kind, caster.Faction);
         if (decoy == null) return;
         decoy.Name = new NameSingle("Illusion");
+        decoy.health.AddHediff(illusion);
+        GameComponent_AP1413Temporary.RegisterIllusionGear(decoy);
         GenSpawn.Spawn(decoy, target.Cell, map);
-        HediffDef illusion = DefDatabase<HediffDef>.GetNamedSilentFail("PCL10_IllusionHD");
-        if (illusion != null) decoy.health.AddHediff(illusion);
         FleckMaker.Static(decoy.Position, map, FleckDefOf.PsycastAreaEffect, 2f);
     }
 
@@ -184,7 +186,7 @@ public static class AP4TimeAndPawns
 
     private static void TransferWound(Pawn caster, Pawn source, Pawn recipient, Hediff_Injury wound)
     {
-        if (caster?.Map == null || source?.Map != caster.Map ||
+        if (caster?.Map == null || caster.Dead || !caster.Spawned || source?.Map != caster.Map ||
             recipient?.Map != caster.Map || source.Dead || recipient.Dead ||
             source == recipient || !source.health.hediffSet.hediffs.Contains(wound) ||
             source.Position.DistanceTo(recipient.Position) > 10f) return;
@@ -309,21 +311,32 @@ public sealed class Comp_AP4Timeshunt : ThingComp, IThingHolder
         base.CompTick();
         if (!parent.Spawned) return;
         if (age < Props.lifespanTicks && ++age < Props.lifespanTicks) return;
-        if (contents.Count > 0)
+        if (TryRelease(false)) parent.Destroy(DestroyMode.Vanish);
+    }
+
+    internal bool HasCaptive => contents.Count>0;
+    internal bool TryRelease(bool emergency)
+    {
+        if(contents.Count==0) return true;
+        Map map=parent.Map;
+        if(map==null) return false;
+        Pawn pawn=contents[0];
+        if(pawn==null || pawn.Destroyed) {contents.Remove(pawn);return contents.Count==0;}
+        IntVec3 where=AP4TimeAndPawns.FreeLandingNear(parent.Position,map);
+        if(!where.IsValid && emergency)
+            foreach(IntVec3 cell in map.AllCells)
+                if(AP4TimeAndPawns.IsFreeLanding(cell,map)) {where=cell;break;}
+        if(!where.IsValid) return false;
+        contents.Remove(pawn);
+        try { GenSpawn.Spawn(pawn,where,map); }
+        catch(Exception ex)
         {
-            Pawn pawn = contents[0];
-            if (pawn != null && !pawn.Destroyed)
-            {
-                IntVec3 where = AP4TimeAndPawns.FreeLandingNear(parent.Position, parent.Map);
-                // Keep the pawn safely serialized until a valid return cell is free.
-                if (!where.IsValid) return;
-                contents.Remove(pawn);
-                GenSpawn.Spawn(pawn, where, parent.Map);
-                pawn.Notify_Teleported();
-            }
-            else contents.Remove(pawn);
+            if(!pawn.Spawned && !pawn.Destroyed) contents.TryAdd(pawn,true);
+            Log.Error("[PCL10/AP14.13] Timeshunt return failed: "+ex);
+            return pawn.Spawned && contents.Count==0;
         }
-        parent.Destroy(DestroyMode.Vanish);
+        pawn.Notify_Teleported();
+        return contents.Count==0;
     }
 }
 /// <summary>Same-map portal pair, maintained as real saveable world objects.</summary>

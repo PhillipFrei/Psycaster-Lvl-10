@@ -58,7 +58,6 @@ public static class AP4AdvancedCombat
         Pawn victim = target.Thing as Pawn;
         if (caster?.Map == null || victim?.Map != caster.Map || victim.Dead) return;
         Map map = caster.Map;
-        var component = map.GetComponent<MapComponent_AP4Entomb>();
         ThingDef wallDef = DefDatabase<ThingDef>.GetNamedSilentFail("Wall");
         ThingDef stone = DefDatabase<ThingDef>.GetNamedSilentFail("BlocksGranite");
         if (wallDef == null || stone == null) return;
@@ -74,7 +73,7 @@ public static class AP4AdvancedCombat
             try
             {
                 Thing wall = GenSpawn.Spawn(ThingMaker.MakeThing(wallDef, stone), tile, map);
-                component.Register(wall, Find.TickManager.TicksGame + 15000);
+                GameComponent_AP1413Temporary.Register(wall, Find.TickManager.TicksGame + 15000);
             }
             catch (Exception ex) { Log.Warning("[PCL10] Entomb wall skipped: " + ex.Message); }
         }
@@ -165,17 +164,13 @@ public sealed class MapComponent_AP4Entomb : MapComponent
         }
     }
 
+    internal bool Contains(Thing thing) => temporaryWalls.Contains(thing);
     public override void MapComponentTick()
     {
-        if (Find.TickManager.TicksGame % 60 != 0) return;
-        for (int i = Math.Min(temporaryWalls.Count, expireAt.Count) - 1; i >= 0; i--)
-        {
-            if (Find.TickManager.TicksGame < expireAt[i]) continue;
-            Thing wall = temporaryWalls[i];
-            if (wall?.Spawned == true) wall.Destroy(DestroyMode.Vanish);
-            temporaryWalls.RemoveAt(i);
-            expireAt.RemoveAt(i);
-        }
+        if(temporaryWalls.Count==0 || Current.Game?.GetComponent<GameComponent_AP1413Temporary>()==null) return;
+        for(int i=0;i<Math.Min(temporaryWalls.Count,expireAt.Count);i++)
+            GameComponent_AP1413Temporary.Register(temporaryWalls[i],expireAt[i]);
+        temporaryWalls.Clear(); expireAt.Clear();
     }
 }
 
