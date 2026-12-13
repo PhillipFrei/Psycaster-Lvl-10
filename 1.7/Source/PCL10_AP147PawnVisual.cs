@@ -101,8 +101,12 @@ public sealed class MapComponent_AP147PawnVisual : MapComponent
             float pulse=.5f+.5f*Mathf.Sin(now*.045f+p.thingIDNumber*.173f);
             if(state.speed)
                 for(int i=0;i<state.count;i++)
+                {
+                    IntVec3 cell=state.trail[i].ToIntVec3();
+                    if(!cell.InBounds(map) || cell.Fogged(map)) continue;
                     AP14WorldFx.Draw("Trail",state.trail[i],.5f-i*.07f,col,
                         .45f*(1f-i/4f)*Mathf.Clamp01(1f-(now-state.lastMove)/24f));
+                }
             if(state.heal)
                 AP14WorldFx.Draw("Aura",at,1.35f,col,.16f+.15f*pulse);
             if(state.despair)

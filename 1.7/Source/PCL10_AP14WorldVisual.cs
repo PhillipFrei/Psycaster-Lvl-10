@@ -20,23 +20,44 @@ public static class AP14WorldFx
     };
     public static Color Level(int level) => Palette[Mathf.Clamp(level,0,10)];
     private static readonly Dictionary<string, Texture2D> Textures = new();
+    private const int MaxOverlayDrawsPerFrame = 384;
+    private static int visualFrame = -1, overlayDraws;
+    private static bool rendererFailed;
     public static void Draw(string mask, Vector3 pos, float size, Color tint, float opacity, float angle=0f)
     {
-        if (size <= 0f || opacity <= 0f) return;
-        string path = "PCL10/World/Effects/" + mask;
-        if (!Textures.TryGetValue(path, out Texture2D tex))
+        if (rendererFailed || size <= 0f || opacity <= 0f || Find.CurrentMap == null) return;
+        try
         {
-            tex = ContentFinder<Texture2D>.Get(path, false);
-            Textures[path] = tex;
+            int frame = Time.frameCount;
+            if (frame != visualFrame) { visualFrame = frame; overlayDraws = 0; }
+            if (overlayDraws >= MaxOverlayDrawsPerFrame) return;
+            // Keep fields that partly overlap the viewport, including large shields.
+            if (!Find.CameraDriver.CurrentViewRect.ExpandedBy(Mathf.CeilToInt(size*.75f)+2).Contains(pos.ToIntVec3()))
+                return;
+            tint.a = Mathf.Round(Mathf.Clamp01(opacity)*15f)/15f;
+            if (tint.a <= 0f) return;
+            string path = "PCL10/World/Effects/" + mask;
+            if (!Textures.TryGetValue(path, out Texture2D tex))
+            {
+                tex = ContentFinder<Texture2D>.Get(path, false);
+                Textures[path] = tex;
+                if (tex == null || tex == BaseContent.BadTex)
+                    Log.Warning("[PCL10/AP14.8] Missing optional effect texture: " + path);
+            }
+            if (tex == null || tex == BaseContent.BadTex) return;
+            Material mat = MaterialPool.MatFrom(tex, ShaderDatabase.Transparent, tint);
+            pos.y = AltitudeLayer.MoteOverheadLow.AltitudeFor() + .015f;
+            Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(pos,
+                Quaternion.Euler(0f,angle,0f), new Vector3(size,1f,size)), mat, 0);
+            overlayDraws++;
         }
-        // A source-only CI build may have no external PNGs. Never render BadTex.
-        if (tex == null || tex == BaseContent.BadTex) return;
-        tint.a = Mathf.Round(Mathf.Clamp01(opacity)*15f)/15f;
-        if (tint.a <= 0f) return;
-        Material mat = MaterialPool.MatFrom(tex, ShaderDatabase.Transparent, tint);
-        pos.y = AltitudeLayer.MoteOverheadLow.AltitudeFor() + .015f;
-        Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(pos,
-            Quaternion.Euler(0f,angle,0f), new Vector3(size,1f,size)), mat, 0);
+        catch (Exception ex)
+        {
+            // A renderer incompatibility must not break gameplay or flood Player.log.
+            // Main ThingDef graphics remain in the native rendering path.
+            rendererFailed = true;
+            Log.Error("[PCL10/AP14.8] Optional animated overlays disabled for this session: " + ex);
+        }
     }
     public static Vector3 OrbOffset(Thing thing)
     {
@@ -84,7 +105,8 @@ public sealed class AP14FlightTrail
         for(int i=1;i<count;i++)
         {
             Vector3 delta=samples[i-1]-samples[i];
-            if(delta.sqrMagnitude>16f) continue;
+            IntVec3 sampleCell=samples[i].ToIntVec3();
+            if(delta.sqrMagnitude>16f || !sampleCell.InBounds(thing.Map) || sampleCell.Fogged(thing.Map)) continue;
             float angle=Mathf.Atan2(delta.x,delta.z)*57.29578f;
             AP14WorldFx.Draw("Trail",samples[i],size*(1f-i*.12f),
                 AP14WorldFx.Level(level),.55f*(1f-i/5f),angle);
@@ -117,7 +139,7 @@ public sealed class Comp_AP14WorldVisual : ThingComp
         switch (Props.mode)
         {
             case "cold": case "warm": case "frost": case "ember":
-                p += AP14WorldFx.OrbOffset(parent);
+                if (parent is Thing_AP14FloatingOrb) p += AP14WorldFx.OrbOffset(parent);
                 AP14WorldFx.Draw("Aura",p,size*1.35f,col,.14f+.10f*pulse);
                 AP14WorldFx.Draw("EnergyRing",p,size*1.22f,col,.36f,t*22f);
                 bool cold = Props.mode=="cold" || Props.mode=="frost";
