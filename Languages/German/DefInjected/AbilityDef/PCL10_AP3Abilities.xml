@@ -13,7 +13,7 @@
   <PCL10_Distortion.label>Raumverzerrung</PCL10_Distortion.label>
   <PCL10_Distortion.description>Halbiert 12 Spielstunden lang die Schussgenauigkeit von Pawns im Umkreis von 8 Feldern und verlängert ihre Zielzeit.</PCL10_Distortion.description>
   <PCL10_Trapraise.label>Fallen beschwören</PCL10_Trapraise.label>
-  <PCL10_Trapraise.description>Erzeugt drei psychische Fallen. Jede verletzt den ersten lebenden Pawn, der sie betritt, mit 24 Stichschaden, unabhängig von dessen Fraktion. Haltbarkeit: 2 Tage.</PCL10_Trapraise.description>
+  <PCL10_Trapraise.description>Erzeugt drei psychische Fallen. Sobald ein lebender Pawn eine Falle betritt, detoniert sie und verursacht auf 3 × 3 Feldern bei jedem lebenden Pawn 24 Stichschaden, unabhängig von seiner Fraktion. Haltbarkeit: 2 Tage.</PCL10_Trapraise.description>
   <PCL10_Stun.label>Betäubung</PCL10_Stun.label>
   <PCL10_Stun.description>Betäubt einen Pawn für 180 Ticks (3 Sekunden).</PCL10_Stun.description>
   <PCL10_FireShield.label>Feuerschild</PCL10_FireShield.label>
