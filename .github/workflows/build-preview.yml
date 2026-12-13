@@ -1,4 +1,4 @@
-name: AP14.11 – seven targeted visual corrections
+name: AP14.13–14.14 – lifecycle safety and effect contracts
 on:
   push:
     branches: [ap14-spell-review]

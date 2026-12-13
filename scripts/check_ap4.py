@@ -114,7 +114,7 @@ transport_source = Path("1.7/Source/PCL10_AP4TimeAndPawns.cs").read_text()
 assert "if (!CanPhase(caster, destination)) return;" in transport_source
 assert '"phase" => AP4TimeAndPawns.CanPhase(caster, target.Cell)' in Path("1.7/Source/PCL10_AP4Effects.cs").read_text()
 assert "if (!holder.Store(victim))" in transport_source
-assert "if (!where.IsValid) return;" in transport_source
+assert "if(!where.IsValid) return false;" in transport_source and "TryRelease(false)" in transport_source
 assert "c.AvailableForLink" in transport_source
 assert "linked == null || linked.Destroyed" in transport_source
 assert "AP4TimeAndPawns.FreeLandingNear(linked.Position, destinationMap)" in transport_source
@@ -122,7 +122,7 @@ assert "AP4TimeAndPawns.FreeLandingNear(linked.Position, destinationMap)" in tra
 # AP13.6: Phase has no line-of-sight requirement but still needs a free landing.
 phase = next(a for a in ET.parse("1.7/Defs/AbilityDefs/PCL10_AP4Abilities.xml").getroot().findall("AbilityDef") if a.findtext("defName") == "PCL10_Phase")
 assert phase.findtext("./verbProperties/requireLineOfSight") == "false"
-assert 'Props.mode != "phase" || AP4TimeAndPawns.CanPhase' in Path("1.7/Source/PCL10_AP4Effects.cs").read_text()
+assert Path("1.7/Source/PCL10_AP4Effects.cs").read_text().count("return ValidEffectTarget(target);")==2
 assert "recipient.health.hediffSet.GetNotMissingParts()" in Path("1.7/Source/PCL10_AP4TimeAndPawns.cs").read_text()
 
 # AP13.6: preserve protected footprints and avoid duplicate hits on multi-cell things.
@@ -130,8 +130,8 @@ advanced = Path("1.7/Source/PCL10_AP4AdvancedCombat.cs").read_text()
 assert ".Any(occupied => AnnihilateProtectedCell(map, occupied))" in advanced
 assert "(thing is Pawn or Building) && hit.Add(thing)" in advanced
 meta = Path("1.7/Source/PCL10_AP4WeaponsMeta.cs").read_text()
-assert "comp is CompProperties_AP3Combat or CompProperties_AP4Effect" in meta
-assert "victim.Map == caster.Map" in meta
+assert "MulticastSingleTargets.Contains(ability.def.defName)" in meta
+assert "victim.Map == castMap" in meta and "victim.Position.DistanceTo(target) <= 6f" in meta
 
 # AP13.7: Extend cannot affect or be consumed by native non-psycast abilities.
 meta = Path("1.7/Source/PCL10_AP4MetamagicPatches.cs").read_text()
