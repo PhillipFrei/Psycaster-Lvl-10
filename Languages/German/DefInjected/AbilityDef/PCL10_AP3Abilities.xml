@@ -31,7 +31,7 @@
   <PCL10_ComfortShield.label>Temperaturschild</PCL10_ComfortShield.label>
   <PCL10_ComfortShield.description>Erweitert den verträglichen Temperaturbereich für 24 Stunden um jeweils 50 °C nach oben und unten.</PCL10_ComfortShield.description>
   <PCL10_Dart.label>Weltraumschrott-Einschlag</PCL10_Dart.label>
-  <PCL10_Dart.description>Verursacht 55 Explosionsschaden an Pawns und Gebäuden im Umkreis von 3 Feldern, unabhängig von der Fraktion.</PCL10_Dart.description>
+  <PCL10_Dart.description>Verursacht 55 Explosionsschaden an Pawns und Gebäuden im Umkreis von 3 Feldern. Hinterlässt bei ausreichendem Platz 5–6 zerlegbare Raumschifftrümmer. Mit 4 % Wahrscheinlichkeit fällt zusätzlich ein Mechanoidenschrottbrocken, mit 1 % ein hochwertiges Bauteil.</PCL10_Dart.description>
   <PCL10_ArmorBreak.label>Rüstungsbruch</PCL10_ArmorBreak.label>
   <PCL10_ArmorBreak.description>Halbiert die wirksamen Rüstungswerte eines Ziel-Pawns für 6 Stunden und beschädigt jedes getragene Rüstungsteil um 20 Trefferpunkte.</PCL10_ArmorBreak.description>
   <PCL10_Skipscreen.label>Skip-Schirm</PCL10_Skipscreen.label>

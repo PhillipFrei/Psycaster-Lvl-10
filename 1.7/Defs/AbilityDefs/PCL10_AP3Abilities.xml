@@ -294,7 +294,7 @@
   <AbilityDef ParentName="PsycastBase">
     <defName>PCL10_Dart</defName>
     <label>orbital dart</label>
-    <description>Calls down psychic orbital debris, inflicting 55 blast damage to pawns and buildings within 3 cells, regardless of faction.</description>
+    <description>Calls down orbital debris, inflicting 55 blast damage to pawns and buildings within 3 cells. Leaves 5–6 deconstructible ship chunks where space permits, with a 4% chance of one extra mechanoid slag chunk or a 1% chance of one advanced component.</description>
     <level>4</level>
     <iconPath>PCL10/Abilities/PCL10_Dart</iconPath>
     <hostile>true</hostile>

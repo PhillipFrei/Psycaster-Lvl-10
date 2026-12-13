@@ -257,9 +257,31 @@ public sealed class Skyfaller_AP4Meteor : Skyfaller
                         thing.TakeDamage(new DamageInfo(DamageDefOf.Bomb, dmg));
             }
             if (cataclysm) AP14WorldFx.Impact(Map, Position, 10, radius);
+            else PopulateNativeMeteorite();
             FleckMaker.Static(Position, Map, FleckDefOf.PsycastAreaEffect, 3f);
         }
+        // Only our custom damage pass runs: neither custom skyfaller defines a
+        // native explosion. Base.Impact performs the normal delivery of contents.
         base.Impact();
+    }
+
+    private void PopulateNativeMeteorite()
+    {
+        // Generate only at impact, including previously saved in-flight meteors.
+        // Existing payloads must not be generated a second time.
+        if (innerContainer.Count > 0) return;
+        ThingSetMakerDef maker = DefDatabase<ThingSetMakerDef>.GetNamedSilentFail("Meteorite");
+        if (maker?.root == null)
+        {
+            Log.Warning("[PCL10] Meteor: native Meteorite generator unavailable.");
+            return;
+        }
+        foreach (Thing rock in maker.root.Generate())
+            if (!innerContainer.TryAdd(rock))
+            {
+                rock.Destroy(DestroyMode.Vanish);
+                Log.Warning("[PCL10] Meteor: native payload could not be inserted.");
+            }
     }
 }
 

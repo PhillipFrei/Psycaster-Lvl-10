@@ -53,7 +53,33 @@ public sealed class Skyfaller_PCL10Dart : Skyfaller
         }
         base.Impact();
         if (landingMap != null && landingCell.InBounds(landingMap))
+        {
             LeaveShipChunks(landingMap, landingCell);
+            LeaveBonusDebris(landingMap, landingCell);
+        }
+    }
+
+    // One mutually exclusive roll per landing; no implants, corpses or body parts.
+    // All entries are verified Core ThingDefs, no DLC or Workshop dependency.
+    private static void LeaveBonusDebris(Map map, IntVec3 origin)
+    {
+        float roll = Rand.Value;
+        string bonusName = roll < .01f ? "ComponentSpacer" :
+            roll < .05f ? "ChunkMechanoidSlag" : null;
+        if (bonusName == null) return;
+        ThingDef bonusDef = DefDatabase<ThingDef>.GetNamedSilentFail(bonusName);
+        if (bonusDef == null)
+        {
+            Log.Warning("[PCL10] Orbital debris: bonus definition unavailable: " + bonusName);
+            return;
+        }
+        Thing bonus = ThingMaker.MakeThing(bonusDef);
+        bonus.stackCount = 1;
+        if (!GenPlace.TryPlaceThing(bonus, origin, map, ThingPlaceMode.Near))
+        {
+            bonus.Destroy(DestroyMode.Vanish);
+            Log.Warning("[PCL10] Orbital debris: no safe location for bonus debris.");
+        }
     }
 
     // Native 2x2 wrecks, placed after impact so the spell cannot damage its own loot.

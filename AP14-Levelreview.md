@@ -39,3 +39,6 @@ Quellen: bereitgestellte RimWorld 1.7 Core Defs.zip, ThingSetMakerDefs/ThingSetM
 
 ## AP14.4–14.9 – Freigabe 13.12.2026
 AP14.4 jetzt beginnen (Level-1-Wirkungen). AP14.5 Fraktionsregeln, AP14.6 Meteor/Schrott, AP14.7 Visuals, AP14.8 technische Prüfung, AP14.9 Testbuild/Übergabe. Beute je Weltraumschrott-Einschlag: 95 % nur 5–6 native Schrottteile, 4 % zusätzlich ein Exoschreiterteil, 1 % zusätzlich ein Archotech-Körperteil. Gegenseitig ausschließende Auswahl, keine zwei Bonusdrops. Exakte Defs vor AP14.6 verifizieren. Kein neuer KI-Eingriff.
+
+## AP14.6 – aktualisierte Beutefreigabe 13.12.2026
+Die bisherige 95/4/1-Verteilung bleibt, aber der Nutzer schließt herunterfallende Körperteile ausdrücklich aus. Statt Exoschreiter-/Archotech-Körperteilen: 95 % nur 5–6 native ShipChunk-Wracks, 4 % zusätzlich ein ChunkMechanoidSlag, 1 % zusätzlich ein ComponentSpacer (technisches Bauteil, kein Implantat). Keine zufällige offene Loot-Tabelle; exakte Core-Defs erlauben ausschließlich diese Gegenstände. Bei Platzmangel keine bestehenden Objekte zerstören, weniger Wracks zulässig. Normaler Meteor: nativer ThingSetMaker_Meteorite, normale Skyfaller-Inhaltsplatzierung, bestehender eigener Einschlagschaden; keine zweite Explosion und keine Meteoritenbeute beim Kataklysmus. Laufzeitprüfung offen.

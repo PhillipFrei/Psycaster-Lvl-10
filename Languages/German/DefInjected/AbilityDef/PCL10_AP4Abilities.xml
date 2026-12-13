@@ -17,7 +17,7 @@
   <PCL10_FertilitySkip.label>Fruchtbarkeits-Skip</PCL10_FertilitySkip.label>
   <PCL10_FertilitySkip.description>Verzehnfacht für 12 Spielstunden das normale Pflanzenwachstum in einer Fläche von 5 × 5 Feldern. Die Fruchtbarkeit von Pawns bleibt unverändert.</PCL10_FertilitySkip.description>
   <PCL10_Meteor.label>Meteor</PCL10_Meteor.label>
-  <PCL10_Meteor.description>Lässt einen Meteor aus dem Himmel einschlagen. Organische Ziele und Gebäude in der Einschlagzone erleiden hohen Explosionsschaden.</PCL10_Meteor.description>
+  <PCL10_Meteor.description>Ruft einen herabfallenden Meteor, der im Umkreis von 7 Feldern 110 Explosionsschaden verursacht und einen natürlich erzeugten, abbaubaren Meteoriten des Grundspiels hinterlässt.</PCL10_Meteor.description>
   <PCL10_Portal.label>Portal</PCL10_Portal.label>
   <PCL10_Portal.description>Beschwört ein Portal, das mit einem zweiten Portal auf derselben oder einer anderen bereits geladenen Karte verbunden wird. Pawns reisen hindurch. Dauer: ein Spieltag.</PCL10_Portal.description>
   <PCL10_Graftskip.label>Verletzungstransfer</PCL10_Graftskip.label>
