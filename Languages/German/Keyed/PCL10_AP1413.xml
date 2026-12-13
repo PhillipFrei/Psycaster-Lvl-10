@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <PCL10_SelectionInvalid>Keine gültige Auswahl; kein Psycast ausgeführt.</PCL10_SelectionInvalid>
+  <PCL10_ChooseRecipient>Empfänger wählen</PCL10_ChooseRecipient>
+  <PCL10_ChooseDestination>Zielort wählen</PCL10_ChooseDestination>
+  <PCL10_ChooseRotation>Drehung: {0}</PCL10_ChooseRotation>
+</LanguageData>

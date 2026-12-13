@@ -56,6 +56,12 @@ public static class AP4TimeAndPawns
         if (!CanPerfectSkip(caster,thing)) return;
 
         Map map = caster.Map;
+        var prepared=AP1413Selections.ActiveFor(caster,"PCL10_PerfectSkip");
+        if(prepared!=null)
+        {
+            MoveThing(caster,thing,map,prepared.secondary.Cell,new Rot4(prepared.rotation));
+            return;
+        }
         var paramsDest = new TargetingParameters
         {
             canTargetLocations = true,
@@ -82,30 +88,29 @@ public static class AP4TimeAndPawns
                 MoveThing(caster,thing, map, destination.Cell, thing.Rotation));
     }
 
+    internal static bool CanMoveTo(Pawn caster,Thing thing,Map map,IntVec3 destination,Rot4 rot)
+    {
+        if(!CanPerfectSkip(caster,thing) || caster.Map!=map ||
+            destination==thing.Position || !destination.InBounds(map) || !destination.Standable(map)) return false;
+        if(thing is Pawn) return IsFreeLanding(destination,map);
+        if(destination.GetThingList(map).Any(t=>t!=thing)) return false;
+        if(thing is Building)
+            foreach(IntVec3 footprint in GenAdj.CellsOccupiedBy(destination,rot,thing.def.size))
+                if(!footprint.InBounds(map) || !footprint.Standable(map) ||
+                    footprint.GetThingList(map).Any(t=>t!=thing)) return false;
+        return true;
+    }
+
     private static void MoveThing(Pawn caster,Thing thing, Map map, IntVec3 destination, Rot4 rot)
     {
-        if (!CanPerfectSkip(caster,thing) || caster.Map!=map || Find.CurrentMap!=map ||
-            !destination.InBounds(map) || !destination.Standable(map)) return;
-        if (thing is Pawn pawn)
+        if(!CanMoveTo(caster,thing,map,destination,rot)) return;
+        if(thing is Pawn pawn)
         {
-            if(!IsFreeLanding(destination,map)) return;
             pawn.Position=destination;
             pawn.Notify_Teleported();
             FleckMaker.Static(destination,map,FleckDefOf.PsycastAreaEffect,1.5f);
             return;
         }
-        if (destination.GetThingList(map).Any(t=>t!=thing)) return;
-        if (thing is Building)
-        {
-            // Validate the ENTIRE rotated building footprint, not just its anchor cell.
-            foreach (IntVec3 footprint in GenAdj.CellsOccupiedBy(destination, rot, thing.def.size))
-            {
-                if (!footprint.InBounds(map) || !footprint.Standable(map) ||
-                    footprint.GetThingList(map).Any(t => t != thing))
-                    return;
-            }
-        }
-
         // No stack merging or wiping at the selected destination. Roll back a
         // failed placement while the original instance is still intact.
         IntVec3 old=thing.Position;Rot4 oldRot=thing.Rotation;
@@ -189,6 +194,12 @@ public static class AP4TimeAndPawns
         Hediff_Injury wound = injured.health.hediffSet.hediffs
             .OfType<Hediff_Injury>().OrderByDescending(h => h.Severity).FirstOrDefault();
         if (wound == null) return;
+        var prepared=AP1413Selections.ActiveFor(caster,"PCL10_Graftskip");
+        if(prepared!=null)
+        {
+            TransferWound(caster,injured,prepared.secondary.Thing as Pawn,wound);
+            return;
+        }
 
         if (caster.Faction != Faction.OfPlayer)
         {
@@ -207,6 +218,16 @@ public static class AP4TimeAndPawns
         };
         Find.Targeter.BeginTargeting(paramsTarget, destination =>
             TransferWound(caster, injured, destination.Thing as Pawn, wound));
+    }
+
+    internal static bool CanTransfer(Pawn caster,Pawn source,Pawn recipient)
+    {
+        if(caster?.Map==null || caster.Dead || source?.Map!=caster.Map ||
+            recipient?.Map!=caster.Map || source.Dead || recipient.Dead || source==recipient ||
+            recipient.RaceProps.IsMechanoid || source.Position.DistanceTo(recipient.Position)>10f) return false;
+        Hediff_Injury wound=source.health.hediffSet.hediffs.OfType<Hediff_Injury>()
+            .OrderByDescending(h=>h.Severity).FirstOrDefault();
+        return wound?.Part!=null && recipient.health.hediffSet.GetNotMissingParts().Any(p=>p.def==wound.Part.def);
     }
 
     private static void TransferWound(Pawn caster, Pawn source, Pawn recipient, Hediff_Injury wound)

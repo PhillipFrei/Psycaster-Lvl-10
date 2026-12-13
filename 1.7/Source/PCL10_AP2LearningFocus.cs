@@ -32,6 +32,18 @@ public sealed class CompAbilityEffect_AP2Learn : CompAbilityEffect
         if (available.Count == 0) return;
         float sensitivity = Math.Max(0f, pawn.GetStatValue(StatDefOf.PsychicSensitivity));
         float earned = Props.baseExperience * sensitivity;
+        var prepared=AP1413Selections.ActiveFor(parent.pawn,"PCL10_Learn");
+        if(prepared!=null)
+        {
+            SkillRecord selected=pawn.skills.GetSkill(prepared.skill);
+            if(selected!=null && !selected.TotallyDisabled)
+            {
+                selected.Learn(earned);
+                Messages.Message("PCL10_LearnedExperience".Translate(pawn.LabelShortCap,selected.def.LabelCap,
+                    Math.Round(earned,0).ToString("F0")),pawn,MessageTypeDefOf.PositiveEvent);
+            }
+            return;
+        }
         if (parent.pawn?.Faction != Faction.OfPlayer)
         {
             available.RandomElement().Learn(earned);

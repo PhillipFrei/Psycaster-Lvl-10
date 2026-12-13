@@ -87,6 +87,12 @@ public static class AP4WeaponsMeta
                 validSkills.Add(skill);
         }
         if (validSkills.Count == 0) return;
+        var prepared=AP1413Selections.ActiveFor(caster,"PCL10_SkillDrain");
+        if(prepared!=null)
+        {
+            if(validSkills.Contains(prepared.skill)) DrainChosenSkill(caster,victim,prepared.skill);
+            return;
+        }
         if (caster.Faction != Faction.OfPlayer || validSkills.Count == 1)
         {
             DrainChosenSkill(caster, victim, validSkills[0]);
@@ -156,6 +162,16 @@ public static class AP4WeaponsMeta
             && p.Position.DistanceTo(target) <= 6f).ToList();
         if (candidates.Count == 0) return;
         var choices = CompatiblePsycasts(caster, "PCL10_Multicast").ToList();
+        var prepared=AP1413Selections.ActiveFor(caster,"PCL10_Multicast");
+        if(prepared!=null)
+        {
+            Ability selected=choices.FirstOrDefault(a=>a.def==prepared.spell);
+            if(selected!=null)
+                foreach(Pawn victim in candidates)
+                    if(victim.Spawned && !victim.Dead && victim.Map==castMap &&
+                        victim.Position.DistanceTo(target)<=6f) TriggerAbilityComps(selected,victim);
+            return;
+        }
         List<FloatMenuOption> menu = new();
         foreach (Ability spell in choices)
         {
@@ -187,6 +203,8 @@ public static class AP4WeaponsMeta
             ability.def.defName != excluding && ability.def.hostile &&
             ability.def.abilityClass != null && typeof(Psycast).IsAssignableFrom(ability.def.abilityClass));
     }
+    internal static IEnumerable<Ability> MulticastChoices(Pawn caster)
+        => caster?.abilities==null ? Enumerable.Empty<Ability>() : CompatiblePsycasts(caster,"PCL10_Multicast");
     internal static bool HasMulticastTargets(Pawn caster,IntVec3 center)
         => caster?.Map != null && center.InBounds(caster.Map) && caster.abilities != null &&
             CompatiblePsycasts(caster,"PCL10_Multicast").Any() &&
@@ -196,6 +214,11 @@ public static class AP4WeaponsMeta
     {
         if (ability?.def == null || !MulticastSingleTargets.Contains(ability.def.defName) ||
             victim?.Map == null || !victim.Spawned || victim.Dead) return false;
+        Pawn caster=ability.pawn;
+        if(caster?.Map!=victim.Map || caster.Dead || !caster.Spawned) return false;
+        HediffDef barrier=DefDatabase<HediffDef>.GetNamedSilentFail("PCL10_PsychicBarrierHD");
+        if(barrier!=null && victim.HostileTo(caster) && victim.health.hediffSet.HasHediff(barrier)) return false;
+        if(!ability.CanApplyOn(new LocalTargetInfo(victim))) return false;
         // A complete, player-selected compatible spell is applied via its real comps;
         // not an arbitrary hidden damage substitute.
         var compField = AccessTools.Field(typeof(Ability), "comps");
