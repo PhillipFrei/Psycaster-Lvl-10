@@ -5,7 +5,7 @@
   <PCL10_WarmOrb.label>Wärmekugel</PCL10_WarmOrb.label>
   <PCL10_WarmOrb.description>Beschwört eine sichtbare Kugel, die einen geschlossenen Raum drei Spieltage lang auf 24 °C wärmt. Ohne Strom.</PCL10_WarmOrb.description>
   <PCL10_Haemostasis.label>Hämostase</PCL10_Haemostasis.label>
-  <PCL10_Haemostasis.description>Stoppt 12 Spielstunden lang alle Blutungen aus bestehenden Wunden vollständig. Verlorenes Blut und Wunden bleiben bestehen.</PCL10_Haemostasis.description>
+  <PCL10_Haemostasis.description>Stillt bestehende Wundblutungen durch Wundversorgung und verhindert zusätzlich 12 Spielstunden lang alle Blutungen, auch bei neuen Wunden. Kein Blutersatz und keine sofortige Wundheilung.</PCL10_Haemostasis.description>
   <PCL10_HealingBoostI.label>Heilungsboost I</PCL10_HealingBoostI.label>
   <PCL10_HealingBoostI.description>Beschleunigt die Wundheilung 12 Spielstunden lang um 50 % und halbiert Blutungen.</PCL10_HealingBoostI.description>
   <PCL10_Brickgate.label>Steinblöcke</PCL10_Brickgate.label>
