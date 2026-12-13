@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <PCL10_FateShieldHD.label>Schicksalsschutz</PCL10_FateShieldHD.label>
-  <PCL10_FateShieldHD.description>Der nächste feindliche Gewalttreffer wird vollständig verhindert.</PCL10_FateShieldHD.description>
+  <PCL10_FateShieldHD.description>Bis zu drei geeignete feindliche Gewalttreffer werden vollständig verhindert.</PCL10_FateShieldHD.description>
   <PCL10_FireShieldHD.label>Feuerschild</PCL10_FireShieldHD.label>
   <PCL10_FireShieldHD.description>Brandschäden werden abgewehrt. Die Hitzetoleranz ist stark erhöht.</PCL10_FireShieldHD.description>
   <PCL10_KineticShieldIHD.label>Kinetischer Schild I</PCL10_KineticShieldIHD.label>
