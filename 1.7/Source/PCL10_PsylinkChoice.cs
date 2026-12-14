@@ -495,6 +495,13 @@ internal static class Patch_AP13DebugGizmo
             icon = TexCommand.DesirePower,
             action = () => AP13Debug.Open(__instance)
         };
+        // AP14.21.1: cooldown-only reset; no removal or resource refill.
+        yield return new Command_Action {
+            defaultLabel = "DEV: Abklingzeiten auf 0",
+            defaultDesc = "Setzt nur die Abklingzeiten der eigenen Psycaster-Level-10-Zauber dieses Kolonisten zurück. Psyfokus, Neuralhitze und andere Fähigkeiten bleiben unverändert.",
+            icon = TexCommand.DesirePower,
+            action = () => AP13Debug.ResetOwnCooldowns(__instance)
+        };
         yield return new Command_Action {
             defaultLabel = "DEV: Psycasts zurücksetzen",
             defaultDesc = "Alle echten Psycasts dieses Kolonisten entfernen. Psylink, Genfähigkeiten und andere Fähigkeiten behalten. Bestätigung erforderlich.",
@@ -795,6 +802,20 @@ internal static class AP13Debug
         if (options.Count == 0) options.Add(new FloatMenuOption("Keine unbekannten echten Psycasts in diesem Bereich.", null));
         options.Add(new FloatMenuOption("Zurück: Level / Sortierung", () => BrowserSort(p, source)));
         Find.WindowStack.Add(new FloatMenu(options));
+    }
+
+    internal static void ResetOwnCooldowns(Pawn p)
+    {
+        if (!Idle(p)) return;
+        var genes = AP13PsycastCatalog.GeneAbilities();
+        var own = p.abilities.AllAbilitiesForReading.Where(a =>
+            a?.def != null && AP13PsycastCatalog.Rejection(a.def, genes) == null &&
+            AP13PsycastCatalog.Source(a.def) == AP13PsycastSource.Own).ToList();
+        var cooling = own.Where(a => a.CooldownTicksRemaining > 0).ToList();
+        foreach (var a in cooling)
+            a.ResetCooldown();
+        int remaining = own.Count(a => a.CooldownTicksRemaining > 0);
+        Notice(p, $"Eigene Psycast-CDs: {cooling.Count - cooling.Count(a => a.CooldownTicksRemaining > 0)} zurückgesetzt, {remaining} noch aktiv; {own.Count} eigene Psycasts geprüft.");
     }
 
     private static void Resources(Pawn p)
