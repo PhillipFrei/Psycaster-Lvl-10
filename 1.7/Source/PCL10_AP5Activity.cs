@@ -5,6 +5,8 @@ using System.Reflection;
 using HarmonyLib;
 using RimWorld;
 using Verse;
+using UnityEngine;
+using RimWorld.Planet;
 
 namespace PsycasterLevel10;
 
@@ -265,15 +267,6 @@ internal static class Patch_AP5ArchotechStatusGizmo
         MapComponent_AP5ArchotechActivity activity =
             __instance.Map.GetComponent<MapComponent_AP5ArchotechActivity>();
         if (activity == null) yield break;
-        yield return new Command_Action
-        {
-            defaultLabel = "PCL10_ArchotechStatus".Translate(activity.Activity.ToString("F0")),
-            defaultDesc = "PCL10_ArchotechStatusDesc".Translate(),
-            action = () => Messages.Message(
-                "PCL10_ArchotechActivityInfo".Translate(activity.Activity.ToString("F0")),
-                __instance, MessageTypeDefOf.NeutralEvent)
-        };
-
         if (!DebugSettings.ShowDevGizmos) yield break;
         yield return new Command_Action
         {
@@ -285,6 +278,33 @@ internal static class Patch_AP5ArchotechStatusGizmo
             defaultLabel = "DEV: Archotech-Aktivität zurücksetzen",
             action = activity.DebugReset
         };
+    }
+}
+
+// Native RW1.7 right-hand controls layout: reserve one row in the same
+// ref curBaseY used by the date/weather display. No pawn selection required.
+[HarmonyPatch(typeof(GlobalControlsUtility), nameof(GlobalControlsUtility.DoDate),
+    new[] { typeof(float), typeof(float), typeof(float) }, new[] { ArgumentType.Normal, ArgumentType.Normal, ArgumentType.Ref })]
+internal static class Patch_AP1419ArchotechReadout
+{
+    private static void Postfix(float leftX, float width, ref float curBaseY)
+    {
+        if (Current.Game == null || !WorldRendererUtility.DrawingMap || Find.CurrentMap == null ||
+            PsycasterLevel10Mod.Settings?.enableArchotechSplinter == false) return;
+        var activity = Find.CurrentMap.GetComponent<MapComponent_AP5ArchotechActivity>();
+        if (activity == null) return;
+        const float rowHeight = 22f;
+        curBaseY -= rowHeight;
+        var oldFont = Text.Font;
+        var oldAnchor = Text.Anchor;
+        try
+        {
+            Text.Font = GameFont.Small;
+            Text.Anchor = TextAnchor.MiddleRight;
+            Widgets.Label(new Rect(leftX, curBaseY, width, rowHeight),
+                "PCL10_ArchotechStatus".Translate(activity.Activity.ToString("F0")));
+        }
+        finally { Text.Font = oldFont; Text.Anchor = oldAnchor; }
     }
 }
 

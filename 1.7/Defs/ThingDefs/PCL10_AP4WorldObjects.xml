@@ -100,11 +100,23 @@
       <graphicClass>Graphic_Single</graphicClass><shaderType>CutoutFlying</shaderType>
       <drawSize>(5,5)</drawSize></graphicData>
     <skyfaller><movementType>Decelerate</movementType>
-      <shadow>Things/Skyfaller/SkyfallerShadowDropPod</shadow><shadowSize>(5,5)</shadowSize>
-      <anticipationSound>DropPod_Fall</anticipationSound><anticipationSoundTicks>120</anticipationSoundTicks>
+      <!-- Impact timer only: the skyfaller's visible rock/shadow is suppressed in code. -->
       <ticksToImpactRange>120~160</ticksToImpactRange>
       <motesPerCell>0</motesPerCell>
     </skyfaller>
+  </ThingDef>
+  <!-- Native orbital beam animation without PowerBeam damage or extra explosions. -->
+  <ThingDef ParentName="OrbitalStrikeBase">
+    <defName>PCL10_CataclysmBeamVisual</defName>
+    <label>archotech cataclysm beam</label>
+    <thingClass>OrbitalStrike</thingClass>
+    <comps>
+      <li Class="CompProperties_OrbitalBeam">
+        <width>6</width>
+        <color>(249,225,164,242)</color>
+        <sound>OrbitalBeam</sound>
+      </li>
+    </comps>
   </ThingDef>
   <!-- Native jump container, same cell landing, 150 tick nominal duration. -->
   <ThingDef ParentName="PawnFlyerBase">

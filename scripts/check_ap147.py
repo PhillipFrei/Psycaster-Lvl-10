@@ -21,5 +21,6 @@ for name in ("AP2Orbs","AP88Orbs"):
 for file,kind in [("AP2Support","stone"),("AP2Support","haemostasis"),("AP3Defense","fate"),("AP3Combat","ignite"),("AP3Combat","despair")]:
     assert '"'+kind+'");' in src(file) and "AP14WorldFx.Burst(" in src(file)
 assert src("AP3Rework").count("visualTrail.Draw(")==2
-assert "visualTrail.Draw(this,DrawPos,cataclysm?10:7" in src("AP4AdvancedCombat")
+assert "visualTrail.Draw(this,DrawPos,7,1.6f)" in src("AP4AdvancedCombat")
+assert "SpawnCataclysmBeam(Map, Position)" in src("AP4AdvancedCombat")
 print("AP14.7 visual contracts OK; rendering and save/load still require game test")

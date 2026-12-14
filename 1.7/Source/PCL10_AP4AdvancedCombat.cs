@@ -337,8 +337,46 @@ public sealed class Skyfaller_AP4Meteor : Skyfaller
     protected override void DrawAt(Vector3 drawLoc, bool flip = false)
     {
         bool cataclysm = def.defName == "PCL10_CataclysmSkyfaller";
-        visualTrail.Draw(this,DrawPos,cataclysm?10:7,cataclysm?3.2f:1.6f);
+        if (cataclysm)
+        {
+            // Keep the original saveable impact timer, but draw a stationary
+            // warning at the target rather than any descending rock or trail.
+            if (Map != null && Map == Find.CurrentMap && Position.InBounds(Map) && !Position.Fogged(Map))
+                AP14WorldFx.Draw("EnergyRing", Position.ToVector3Shifted(), 3f,
+                    AP14WorldFx.Level(10), .55f);
+            return;
+        }
+        visualTrail.Draw(this,DrawPos,7,1.6f);
         base.DrawAt(drawLoc,flip);
+    }
+
+    protected override void DrawDropSpotShadow()
+    {
+        if (def.defName != "PCL10_CataclysmSkyfaller") base.DrawDropSpotShadow();
+    }
+
+    // OrbitalStrike is the native visual/lifetime base, NOT PowerBeam (which
+    // deals its own repeated flame damage). The new def has only a beam comp.
+    private static void SpawnCataclysmBeam(Map map, IntVec3 cell)
+    {
+        OrbitalStrike beam = null;
+        Rand.PushState();
+        try
+        {
+            var beamDef = DefDatabase<ThingDef>.GetNamedSilentFail("PCL10_CataclysmBeamVisual");
+            if (beamDef == null) return;
+            beam = ThingMaker.MakeThing(beamDef) as OrbitalStrike;
+            if (beam == null) return;
+            beam.duration = 180;
+            GenSpawn.Spawn(beam, cell, map);
+            beam.StartStrike();
+        }
+        catch (Exception ex)
+        {
+            if (beam != null && !beam.Destroyed) beam.Destroy(DestroyMode.Vanish);
+            Log.Warning("[PCL10/AP14.19] Cataclysm beam visual unavailable: " + ex.Message);
+        }
+        finally { Rand.PopState(); }
     }
 
     protected override void Impact()
@@ -356,7 +394,11 @@ public sealed class Skyfaller_AP4Meteor : Skyfaller
                     if ((thing is Pawn or Building) && hit.Add(thing))
                         thing.TakeDamage(new DamageInfo(DamageDefOf.Bomb, dmg));
             }
-            if (cataclysm) AP14WorldFx.Impact(Map, Position, 10, radius);
+            if (cataclysm)
+            {
+                SpawnCataclysmBeam(Map, Position);
+                AP14WorldFx.Impact(Map, Position, 10, radius);
+            }
             else PopulateNativeMeteorite();
             FleckMaker.Static(Position, Map, FleckDefOf.PsycastAreaEffect, 3f);
         }

@@ -29,6 +29,7 @@ public sealed class Comp_AP5SplinterBoss : ThingComp
     private bool resolved;
     private bool dominationStarted;
     private int nextControlAttempt;
+    private bool hp305Migrated;
 
     public CompProperties_AP5SplinterBoss Props =>
         (CompProperties_AP5SplinterBoss)props;
@@ -39,6 +40,16 @@ public sealed class Comp_AP5SplinterBoss : ThingComp
     public override void PostSpawnSetup(bool respawningAfterLoad)
     {
         base.PostSpawnSetup(respawningAfterLoad);
+        if (!hp305Migrated)
+        {
+            // B304 saves stored absolute HP against a 2200 HP maximum.
+            // Retain the remaining health fraction, once, for existing stock bosses.
+            if (respawningAfterLoad && parent.MaxHitPoints == 10000 &&
+                parent.HitPoints > 0 && parent.HitPoints <= 2200)
+                parent.HitPoints = Math.Max(1, (int)Math.Round(parent.HitPoints * (10000d / 2200d)));
+            hp305Migrated = true;
+        }
+        EnsureHostileOwnership();
         if (!initialized)
         {
             shield = Props.shieldCapacity;
@@ -57,6 +68,7 @@ public sealed class Comp_AP5SplinterBoss : ThingComp
         Scribe_Values.Look(ref resolved, "PCL10_splinterResolved", false);
         Scribe_Values.Look(ref dominationStarted, "PCL10_splinterDominationStarted", false);
         Scribe_Values.Look(ref nextControlAttempt, "PCL10_splinterNextControl", 0);
+        Scribe_Values.Look(ref hp305Migrated, "PCL10_AP1419_hpMigrated", false);
         if (Scribe.mode == LoadSaveMode.PostLoadInit)
             shield = Math.Max(0f, Math.Min(shield, Props.shieldCapacity));
     }
@@ -120,6 +132,7 @@ public sealed class Comp_AP5SplinterBoss : ThingComp
 
         if (age % 60 == 0)
         {
+            EnsureHostileOwnership();
             if (dominated?.Spawned == true) TryDominate();
             InterceptHostileProjectiles();
         }
@@ -131,6 +144,17 @@ public sealed class Comp_AP5SplinterBoss : ThingComp
 
         if (age % Math.Max(60, Props.attackEveryTicks) == 0)
             PerformBossAttack();
+    }
+
+    private void EnsureHostileOwnership()
+    {
+        if (!parent.Spawned || resolved) return;
+        var mech = Faction.OfMechanoids;
+        if (mech != null && parent.Faction != mech) parent.SetFaction(mech);
+        // Remove a stale deconstruction order from a pre-B305 save.
+        var manager = parent.Map.designationManager;
+        var order = manager.DesignationOn(parent, DesignationDefOf.Deconstruct);
+        if (order != null) manager.RemoveDesignation(order);
     }
 
     private void InterceptHostileProjectiles()
@@ -346,6 +370,49 @@ public sealed class Comp_AP5SplinterBoss : ThingComp
                 .Translate(dominated?.LabelShortCap ?? "—"),
             MessageTypeDefOf.NeutralEvent);
     }
+}
+
+// Scope protection to this one boss def, leaving all ordinary buildings alone.
+internal static class AP1419SplinterGuard
+{
+    internal static bool IsBoss(Thing thing) => thing?.def?.defName == "PCL10_ArchotechSplinter";
+}
+[HarmonyPatch(typeof(Building), nameof(Building.ClaimableBy))]
+internal static class Patch_AP1419SplinterClaim
+{
+    [HarmonyPriority(Priority.Last)]
+    private static void Postfix(Building __instance, ref AcceptanceReport __result)
+    {
+        if (AP1419SplinterGuard.IsBoss(__instance)) __result = false;
+    }
+}
+[HarmonyPatch(typeof(Building), nameof(Building.DeconstructibleBy))]
+internal static class Patch_AP1419SplinterDeconstruct
+{
+    [HarmonyPriority(Priority.Last)]
+    private static void Postfix(Building __instance, ref AcceptanceReport __result)
+    {
+        if (AP1419SplinterGuard.IsBoss(__instance)) __result = false;
+    }
+}
+[HarmonyPatch(typeof(Building), nameof(Building.SetFaction), new[] { typeof(Faction), typeof(Pawn) })]
+internal static class Patch_AP1419SplinterFaction
+{
+    private static bool Prefix(Building __instance, Faction newFaction) =>
+        !AP1419SplinterGuard.IsBoss(__instance) || newFaction?.IsPlayer != true;
+}
+[HarmonyPatch(typeof(Thing), nameof(Thing.SetFactionDirect), new[] { typeof(Faction) })]
+internal static class Patch_AP1419SplinterDirectFaction
+{
+    private static bool Prefix(Thing __instance, Faction newFaction) =>
+        !AP1419SplinterGuard.IsBoss(__instance) || newFaction?.IsPlayer != true;
+}
+[HarmonyPatch(typeof(Building), nameof(Building.Destroy), new[] { typeof(DestroyMode) })]
+internal static class Patch_AP1419SplinterDestroy
+{
+    private static bool Prefix(Building __instance, DestroyMode mode) =>
+        !AP1419SplinterGuard.IsBoss(__instance) ||
+        (mode != DestroyMode.Deconstruct && mode != DestroyMode.Refund);
 }
 
 /// <summary>Links a controlled pawn to the boss that is spending its shield to protect it.</summary>

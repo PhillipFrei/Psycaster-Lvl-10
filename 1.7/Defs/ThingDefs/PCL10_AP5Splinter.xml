@@ -22,12 +22,14 @@
       <drawSize>(2.5,2.5)</drawSize>
     </graphicData>
     <statBases>
-      <MaxHitPoints>2200</MaxHitPoints>
+      <MaxHitPoints>10000</MaxHitPoints>
       <Flammability>0</Flammability>
       <MarketValue>30000</MarketValue>
     </statBases>
     <building>
       <isEdifice>false</isEdifice>
+      <claimable>false</claimable>
+      <deconstructible>false</deconstructible>
     </building>
     <comps>
       <li Class="PsycasterLevel10.CompProperties_AP14WorldVisual"><mode>boss</mode><level>0</level></li>

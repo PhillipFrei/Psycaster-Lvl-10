@@ -23,7 +23,10 @@ assert len(abilities) == 85, f"Expected 85 active psycasts, got {len(abilities)}
 boss = things["PCL10_ArchotechSplinter"]
 assert boss.findtext("thingClass") == "Building"
 assert boss.findtext("tickerType") == "Normal"
-assert boss.findtext("statBases/MaxHitPoints") == "2200"
+assert boss.findtext("statBases/MaxHitPoints") == "10000"
+assert boss.findtext("building/claimable") == "false"
+assert boss.findtext("building/deconstructible") == "false"
+assert boss.findtext("destroyable") == "true"
 boss_props = boss.find("./comps/li[@Class='PsycasterLevel10.CompProperties_AP5SplinterBoss']")
 assert boss_props is not None
 for field, value in {
@@ -104,3 +107,15 @@ for language in ("English", "German"):
 
 print("AP5 checks passed: 85 active psycasts, boss core / shield / encounter "
       "cadence / control / reward / 2 languages linked.")
+
+# AP14.19: a single native HUD row, not a per-pawn status command.
+assert "nameof(GlobalControlsUtility.DoDate)" in activity_code
+assert "ref float curBaseY" in activity_code and "curBaseY -= rowHeight" in activity_code
+assert 'defaultLabel = "PCL10_ArchotechStatus"' not in activity_code
+assert "action = activity.DebugCall" in activity_code and "action = activity.DebugReset" in activity_code
+for item in ("nameof(Building.ClaimableBy)", "nameof(Building.DeconstructibleBy)",
+             "nameof(Building.SetFaction)", "nameof(Thing.SetFactionDirect)",
+             "nameof(Building.Destroy)", "DestroyMode.Deconstruct", "DestroyMode.Refund",
+             "PCL10_AP1419_hpMigrated", "EnsureHostileOwnership"):
+    assert item in boss_code, item
+print("AP14.19: HUD, 10000 HP, boss claim/deconstruction guards; runtime pending")

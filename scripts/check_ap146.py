@@ -32,3 +32,17 @@ for file, names in [
         assert node.find("./skyfaller/explosionDamage") is None
         assert node.find("./skyfaller/explosionRadius") is None
 print("AP14.6: native meteor payload and whitelist debris contracts OK; runtime tests pending")
+
+# AP14.19: use a native cosmetic orbital beam, with the original impact and delay.
+world = ET.parse("1.7/Defs/ThingDefs/PCL10_AP4WorldObjects.xml").getroot()
+beam = next(d for d in world.findall("ThingDef") if d.findtext("defName") == "PCL10_CataclysmBeamVisual")
+assert beam.attrib["ParentName"] == "OrbitalStrikeBase"
+assert beam.findtext("thingClass") == "OrbitalStrike"
+assert [n.attrib.get("Class") for n in beam.findall("comps/li")] == ["CompProperties_OrbitalBeam"]
+assert "beam.StartStrike();" in m and "beam.duration = 180;" in m
+assert "float radius = cataclysm ? 13f : 7f;" in m
+assert "float dmg = cataclysm ? 95f : 110f;" in m
+assert m.count("thing.TakeDamage(") == 1
+assert "SpawnCataclysmBeam(Map, Position);" in m
+assert "base.DrawDropSpotShadow()" in m
+print("AP14.19: visual-only orbital impact, unchanged meteor and damage contracts")
