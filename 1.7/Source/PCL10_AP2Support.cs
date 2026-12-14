@@ -71,6 +71,9 @@ public sealed class CompAbilityEffect_AP2Support : CompAbilityEffect
         Pawn caster = parent.pawn;
         if (caster == null || !caster.Spawned || !ValidSupportTarget(target)) return;
         Map map = caster.Map;
+        // Direct casts always use the caster, including calls from external AI.
+        if (Props.mode == "rain" || Props.mode == "bloom" || Props.effectHediff == "PCL10_EntropicFocusHD")
+            target = new LocalTargetInfo(caster);
         Pawn targetPawn = target.Thing as Pawn;
 
         switch (Props.mode)
