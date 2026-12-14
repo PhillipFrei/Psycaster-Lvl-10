@@ -129,12 +129,12 @@
   <HediffDef>
     <defName>PCL10_HealingBloomAscendedHD</defName>
     <label>transcendent healing bloom</label>
-    <description>Healing ×5, immunity gain ×3, plus active regeneration of wounds.</description>
+    <description>Within a moving healing bloom: healing ×5, immunity gain ×3 and 2 HP of injury healing every 600 ticks.</description>
     <hediffClass>HediffWithComps</hediffClass>
     <isBad>false</isBad>
     <comps>
-      <li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>60000</disappearsAfterTicks></li>
-      <li Class="PsycasterLevel10.HediffCompProperties_AP2Regeneration"><healPerInterval>0.5</healPerInterval><intervalTicks>600</intervalTicks><permanentRepairAt>999999</permanentRepairAt></li>
+      <li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>120</disappearsAfterTicks><showRemainingTime>false</showRemainingTime></li>
+      <li Class="PsycasterLevel10.HediffCompProperties_AP2Regeneration"><healPerInterval>2</healPerInterval><intervalTicks>600</intervalTicks><permanentRepairAt>999999</permanentRepairAt></li>
     </comps>
     <stages>
       <li>
@@ -142,6 +142,17 @@
         
       </li>
     </stages>
+  </HediffDef>
+
+  <HediffDef>
+    <defName>PCL10_AscendedBloomSourceHD</defName>
+    <label>healing bloom aura</label>
+    <description>A moving healing aura centered on this psycaster, with a radius of ten cells and a duration of one day.</description>
+    <hediffClass>HediffWithComps</hediffClass>
+    <isBad>false</isBad>
+    <comps>
+      <li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>60000</disappearsAfterTicks></li>
+    </comps>
   </HediffDef>
   <HediffDef>
     <defName>PCL10_HealingBoostPsychicHD</defName>
