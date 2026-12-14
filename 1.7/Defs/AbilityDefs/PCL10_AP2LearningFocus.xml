@@ -32,6 +32,7 @@
     <description>Restores psyfocus from empty to full in four in-game hours if uninterrupted. Pauses when neural heat is rejected. Ends at full focus or after six in-game hours.</description>
     <level>8</level>
     <iconPath>PCL10/Abilities/PCL10_EntropicFocus</iconPath>
+    <targetRequired>false</targetRequired>
     <hostile>false</hostile>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
     <disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
@@ -39,7 +40,7 @@
     <statBases><Ability_EntropyGain>0</Ability_EntropyGain><Ability_PsyfocusCost>0</Ability_PsyfocusCost></statBases>
     <verbProperties>
       <range>0</range><warmupTime>0.5</warmupTime>
-      <targetParams><canTargetSelf>true</canTargetSelf></targetParams>
+      <targetParams><canTargetSelf>true</canTargetSelf><canTargetLocations>false</canTargetLocations><canTargetAnimals>false</canTargetAnimals><canTargetMechs>false</canTargetMechs></targetParams>
     </verbProperties>
     <comps>
       <li Class="PsycasterLevel10.CompProperties_AP2Support"><mode>buff</mode><effectHediff>PCL10_EntropicFocusHD</effectHediff></li>
