@@ -177,6 +177,7 @@
     <description>Calls down rain across the current map. Weather rules may later override it.</description>
     <level>2</level>
     <iconPath>PCL10/Abilities/PCL10_InduceRain</iconPath>
+    <targetRequired>false</targetRequired>
     <hostile>false</hostile>
     <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
@@ -187,8 +188,8 @@
       <Ability_PsyfocusCost>0.12</Ability_PsyfocusCost>
     </statBases>
     <verbProperties>
-      <warmupTime>0.5</warmupTime><range>25</range>
-      <targetParams><canTargetSelf>false</canTargetSelf><canTargetPawns>false</canTargetPawns><canTargetLocations>true</canTargetLocations></targetParams>
+      <warmupTime>0.5</warmupTime><range>0</range>
+      <targetParams><canTargetSelf>true</canTargetSelf><canTargetLocations>false</canTargetLocations><canTargetAnimals>false</canTargetAnimals><canTargetMechs>false</canTargetMechs></targetParams>
     </verbProperties>
     <comps>
       <li Class="PsycasterLevel10.CompProperties_AP2Support">
@@ -486,6 +487,7 @@
     <description>Pawns of any faction in a 10-cell area gain 5x healing, 3x immunity and periodic injury healing for one day.</description>
     <level>7</level>
     <iconPath>PCL10/Abilities/PCL10_HealingBloomAscended</iconPath>
+    <targetRequired>false</targetRequired>
     <hostile>false</hostile>
     <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
@@ -496,8 +498,8 @@
       <Ability_PsyfocusCost>0.4</Ability_PsyfocusCost>
     </statBases>
     <verbProperties>
-      <warmupTime>0.5</warmupTime><range>24</range>
-      <targetParams><canTargetSelf>false</canTargetSelf><canTargetPawns>false</canTargetPawns><canTargetLocations>true</canTargetLocations></targetParams>
+      <warmupTime>0.5</warmupTime><range>0</range>
+      <targetParams><canTargetSelf>true</canTargetSelf><canTargetLocations>false</canTargetLocations><canTargetAnimals>false</canTargetAnimals><canTargetMechs>false</canTargetMechs></targetParams>
     </verbProperties>
     <comps>
       <li Class="PsycasterLevel10.CompProperties_AP2Support">
