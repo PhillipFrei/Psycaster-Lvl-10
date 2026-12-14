@@ -484,7 +484,7 @@
   <AbilityDef ParentName="PsycastBase">
     <defName>PCL10_HealingBloomAscended</defName>
     <label>transcendent healing bloom</label>
-    <description>Pawns of any faction in a 10-cell area gain 5x healing, 3x immunity and periodic injury healing for one day.</description>
+    <description>A green healing aura follows the caster for one day. Organic pawns of any faction within ten cells gain 5x natural healing, 3x immunity gain, up to 5 HP immediate injury healing on cast and 2 HP every 600 ticks. Overlapping auras do not stack.</description>
     <level>7</level>
     <iconPath>PCL10/Abilities/PCL10_HealingBloomAscended</iconPath>
     <targetRequired>false</targetRequired>
@@ -507,7 +507,6 @@
           <effectHediff>PCL10_HealingBloomAscendedHD</effectHediff>
           <radius>10</radius>
       </li>
-      <li Class="CompProperties_AbilityFleckOnTarget"><fleckDef>PsycastPsychicEffect</fleckDef></li>
     </comps>
   </AbilityDef>
 
