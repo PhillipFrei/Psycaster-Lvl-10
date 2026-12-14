@@ -8,4 +8,8 @@
   <PCL10_WorkFocusIHD.description>Die Arbeitsgeschwindigkeit ist um 50 % erhöht.</PCL10_WorkFocusIHD.description>
   <PCL10_WorkFocusIIHD.label>Arbeitseifer II</PCL10_WorkFocusIIHD.label>
   <PCL10_WorkFocusIIHD.description>Die Arbeitsgeschwindigkeit ist verdoppelt.</PCL10_WorkFocusIIHD.description>
+  <PCL10_HealingBloomAscendedHD.label>Transzendente Heilungsblüte</PCL10_HealingBloomAscendedHD.label>
+  <PCL10_HealingBloomAscendedHD.description>Im Wirkungsbereich einer Heilungsblüte: fünffache natürliche Heilung, dreifache Immunitätsentwicklung und 2 HP Wundheilung je 600 Ticks.</PCL10_HealingBloomAscendedHD.description>
+  <PCL10_AscendedBloomSourceHD.label>Heilungsblüte – aktive Aura</PCL10_AscendedBloomSourceHD.label>
+  <PCL10_AscendedBloomSourceHD.description>Die grüne Heilungsaura folgt diesem Psycaster im Radius von zehn Feldern. Die Aura wirkt einen Spieltag.</PCL10_AscendedBloomSourceHD.description>
 </LanguageData>
