@@ -6,8 +6,29 @@ def src(n): return (root/("PCL10_"+n+".cs")).read_text()
 a={n.findtext("defName"):n for p in Path("1.7/Defs/AbilityDefs").glob("*.xml")
     for n in ET.parse(p).getroot().findall("AbilityDef")}
 assert len(a)==85
-assert all(len(n.findall("./comps/li[@Class='CompProperties_AbilityFleckOnTarget'][fleckDef='PsycastPsychicEffect']"))==1
-           for n in a.values())
+# AP14.21.3 replaces the generic purple target fleck on precisely one spell.
+bloom = a["PCL10_HealingBloomAscended"]
+assert all(len(n.findall("./comps/li[@Class='CompProperties_AbilityFleckOnTarget'][fleckDef='PsycastPsychicEffect']"))
+           == (0 if name == "PCL10_HealingBloomAscended" else 1) for name,n in a.items())
+assert bloom.findtext("targetRequired") == "false"
+assert bloom.findtext("./verbProperties/range") == "0"
+assert bloom.findtext("./comps/li[@Class='PsycasterLevel10.CompProperties_AP2Support']/radius") == "10"
+hediffs = {n.findtext("defName"):n for n in ET.parse("1.7/Defs/HediffDefs/PCL10_AP2Hediffs.xml").getroot().findall("HediffDef")}
+source = hediffs["PCL10_AscendedBloomSourceHD"]
+recipient = hediffs["PCL10_HealingBloomAscendedHD"]
+assert source.findtext("./comps/li[@Class='HediffCompProperties_Disappears']/disappearsAfterTicks") == "60000"
+assert recipient.findtext("./comps/li[@Class='HediffCompProperties_Disappears']/disappearsAfterTicks") == "120"
+assert recipient.findtext("./comps/li[@Class='PsycasterLevel10.HediffCompProperties_AP2Regeneration']/healPerInterval") == "2"
+assert recipient.findtext("./comps/li[@Class='PsycasterLevel10.HediffCompProperties_AP2Regeneration']/intervalTicks") == "600"
+assert recipient.findtext("./stages/li/statFactors/InjuryHealingFactor") == "5"
+assert recipient.findtext("./stages/li/statFactors/ImmunityGainSpeed") == "3"
+support = src("AP2Support")
+for contract in ('MapComponent_AP1421HealingBloom', 'HashSet<Pawn> covered', 'p.Position.DistanceTo(source.Position) <= Radius',
+                 'if (newlyCovered && castBy != null', 'HealInjuries(p, 5f)', 'timer.ticksToDisappear = LeaseTicks',
+                 'if (buff != null) p.health.RemoveHediff(buff)', 'new Color(.30f, 1f, .43f)',
+                 'AP14WorldFx.Draw("EnergyRing", p.DrawPos, Radius * 2f', 'AP14WorldFx.Draw("Aura", p.DrawPos',
+                 'p.Position.Fogged(map)', 'map != Find.CurrentMap'):
+    assert contract in support, contract
 for name,level in (("FireShield",3),("KineticShieldI",3),("KineticShieldII",8),
                    ("FertilitySkip",6),("MassReflect",6),("GammaRay",8),("Phasing",10)):
     assert int(a["PCL10_"+name].findtext("level"))==level
@@ -37,4 +58,4 @@ assert "if(e.kind==\"beam\")" in w and "Mathf.CeilToInt(length),1,64" in w
 assert "cell.Fogged(map)" in w and "DrawShape(\"Aura\"" in w
 assert "MaxOverlayDrawsPerFrame = 384" in w and "rendererFailed = true" in w
 assert w.count("events.Count>=48")==3 and "Rand." not in w+draw
-print("AP14.11: 85 explicit target flecks; seven visual gaps covered; runtime verification pending")
+print("AP14.11: 84 explicit target flecks; moving green healing bloom contract; seven visual gaps covered; runtime verification pending")
