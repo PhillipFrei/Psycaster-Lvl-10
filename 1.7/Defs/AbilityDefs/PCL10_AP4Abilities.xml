@@ -81,13 +81,14 @@
     <defName>PCL10_Extend</defName><label>extend</label>
     <description>Empowers the next compatible psycast to reach up to twice its normal range.</description>
     <level>6</level><iconPath>PCL10/Abilities/PCL10_Extend</iconPath>
+    <targetRequired>false</targetRequired>
     <hostile>false</hostile>
     <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
     <disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
     <cooldownTicksRange>15000</cooldownTicksRange>
     <statBases><Ability_EntropyGain>35</Ability_EntropyGain><Ability_PsyfocusCost>0.2</Ability_PsyfocusCost></statBases>
-    <verbProperties><warmupTime>0.75</warmupTime><range>0</range><targetParams><canTargetSelf>true</canTargetSelf><canTargetPawns>true</canTargetPawns><canTargetAnimals>false</canTargetAnimals></targetParams></verbProperties>
+    <verbProperties><warmupTime>0.75</warmupTime><range>0</range><targetParams><canTargetSelf>true</canTargetSelf><canTargetLocations>false</canTargetLocations><canTargetAnimals>false</canTargetAnimals><canTargetMechs>false</canTargetMechs></targetParams></verbProperties>
     <comps>
       <li Class="PsycasterLevel10.CompProperties_AP4Effect">
         <mode>extend</mode>
