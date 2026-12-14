@@ -259,6 +259,7 @@ internal static class PCL10_AP11OptionalAI
         }
         if (k == "HealingBloomAscended" || k == "TranscendentCausality")
         {
+            if (k == "HealingBloomAscended" && p != caster) return false;
             float r = k == "HealingBloomAscended" ? 10f : 8f;
             string hd = k == "HealingBloomAscended" ? "PCL10_HealingBloomAscendedHD" : "PCL10_CausalityHD";
             return target.Cell.InBounds(map) && map.mapPawns.AllPawnsSpawned.Count(q => Friend(q, caster) &&
@@ -318,8 +319,8 @@ internal static class PCL10_AP11OptionalAI
             if (Enemy.Contains(k)) targets.Add(enemy);
             else if (EnemyArea.ContainsKey(k) || k == "FrostOrb" || k == "EmberOrb")
                 targets.Add(enemy.Position);
-            else if (k == "Phasing") targets.Add(caster);
-            else if (k == "HealingBloomAscended" || k == "TranscendentCausality")
+            else if (k == "Phasing" || k == "HealingBloomAscended") targets.Add(caster);
+            else if (k == "TranscendentCausality")
             {
                 targets.Add(caster.Position);
                 foreach (Pawn ally in allies) targets.Add(ally.Position);
