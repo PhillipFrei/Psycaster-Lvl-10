@@ -90,6 +90,11 @@ public sealed class CompAbilityEffect_AP2Support : CompAbilityEffect
                 }
                 break;
             case "bloom":
+                if (Props.effectHediff == MapComponent_AP1421HealingBloom.RecipientDefName)
+                {
+                    map.GetComponent<MapComponent_AP1421HealingBloom>()?.Activate(caster);
+                    return; // the moving green aura replaces the generic purple wave
+                }
                 foreach (Pawn pawn in map.mapPawns.AllPawnsSpawned)
                 {
                     if (pawn == null || pawn.Dead || pawn.RaceProps.IsMechanoid) continue;
@@ -360,6 +365,14 @@ public sealed class HediffComp_AP2Regeneration : HediffComp
         base.CompPostTick(ref severityAdjustment);
         age++;
         if (parent?.pawn == null || parent.pawn.Dead) return;
+        // The Ascended Bloom only heals while a living source is actually in range.
+        if (parent.def.defName == MapComponent_AP1421HealingBloom.RecipientDefName)
+        {
+            if (age % Math.Max(1, Props.intervalTicks) == 0 &&
+                parent.pawn.Map?.GetComponent<MapComponent_AP1421HealingBloom>()?.IsCovered(parent.pawn) == true)
+                MapComponent_AP1421HealingBloom.HealInjuries(parent.pawn, Props.healPerInterval);
+            return; // no permanent-condition repair from a long-lived overlapping aura
+        }
         if (age % Math.Max(1, Props.intervalTicks) == 0)
         {
             Hediff_Injury injury = parent.pawn.health.hediffSet.hediffs
@@ -371,6 +384,132 @@ public sealed class HediffComp_AP2Regeneration : HediffComp
             repaired = true;
             if (HealthUtility.TryGetWorstHealthCondition(parent.pawn, out _, out _))
                 HealthUtility.FixWorstHealthCondition(parent.pawn);
+        }
+    }
+}
+
+
+// AP14.21.3: source lifetime is persisted natively by its Hediff. The map cache
+// is rebuilt after loading; recipients are short leases, never permanent sources.
+public sealed class MapComponent_AP1421HealingBloom : MapComponent
+{
+    internal const string SourceDefName = "PCL10_AscendedBloomSourceHD";
+    internal const string RecipientDefName = "PCL10_HealingBloomAscendedHD";
+    private const float Radius = 10f;
+    private const int Duration = 60000, LeaseTicks = 120, ScanInterval = 60;
+    private readonly List<Pawn> sources = new();
+    private readonly HashSet<Pawn> covered = new();
+    private int lastScan = -1000;
+    public MapComponent_AP1421HealingBloom(Map map) : base(map) {}
+
+    private bool AliveHere(Pawn p) => p != null && !p.Dead && p.Spawned && p.Map == map;
+    private bool Eligible(Pawn p) => AliveHere(p) && !p.RaceProps.IsMechanoid && p.health != null;
+    private static Hediff FindHediff(Pawn p, string name) =>
+        p?.health?.hediffSet?.hediffs.FirstOrDefault(h => h.def.defName == name);
+
+    public bool IsCovered(Pawn p)
+    {
+        if (!Eligible(p)) return false;
+        foreach (Pawn source in sources)
+            if (AliveHere(source) && FindHediff(source, SourceDefName) != null &&
+                p.Position.DistanceTo(source.Position) <= Radius)
+                return true;
+        return false;
+    }
+
+    public void Activate(Pawn caster)
+    {
+        if (!AliveHere(caster) || caster.health == null) return;
+        HediffDef sourceDef = DefDatabase<HediffDef>.GetNamedSilentFail(SourceDefName);
+        if (sourceDef == null) return;
+        Hediff source = FindHediff(caster, SourceDefName);
+        if (source == null)
+        {
+            caster.health.AddHediff(sourceDef);
+            source = FindHediff(caster, SourceDefName);
+        }
+        var timer = source?.TryGetComp<HediffComp_Disappears>();
+        if (timer != null) timer.ticksToDisappear = Duration;
+        Sync(caster);
+    }
+
+    internal static void HealInjuries(Pawn p, float budget)
+    {
+        if (p?.health == null || p.Dead || budget <= 0f) return;
+        foreach (Hediff_Injury injury in p.health.hediffSet.hediffs.OfType<Hediff_Injury>()
+                     .Where(h => h.Severity > 0f).OrderByDescending(h => h.Severity).ToList())
+        {
+            if (budget <= 0f || p.Dead) break;
+            float amount = Math.Min(budget, injury.Severity);
+            injury.Heal(amount);
+            budget -= amount;
+        }
+    }
+
+    private void Sync(Pawn castBy = null)
+    {
+        lastScan = Find.TickManager.TicksGame;
+        HediffDef recipientDef = DefDatabase<HediffDef>.GetNamedSilentFail(RecipientDefName);
+        if (recipientDef == null) return;
+        var pawns = map.mapPawns.AllPawnsSpawned.ToList();
+        sources.Clear();
+        covered.Clear();
+        foreach (Pawn p in pawns)
+            if (AliveHere(p) && FindHediff(p, SourceDefName) != null) sources.Add(p);
+        foreach (Pawn p in pawns)
+        {
+            if (!AliveHere(p) || p.health == null) continue;
+            Hediff buff = FindHediff(p, RecipientDefName);
+            if (!IsCovered(p))
+            {
+                if (buff != null) p.health.RemoveHediff(buff);
+                continue;
+            }
+            covered.Add(p);
+            bool newlyCovered = buff == null;
+            if (newlyCovered)
+            {
+                // Preserve the original mutually exclusive HealingBloom family.
+                foreach (Hediff old in p.health.hediffSet.hediffs
+                    .Where(h => h.def.defName.StartsWith("PCL10_HealingBloom", StringComparison.Ordinal)).ToList())
+                    p.health.RemoveHediff(old);
+                p.health.AddHediff(recipientDef);
+                buff = FindHediff(p, RecipientDefName);
+            }
+            var timer = buff?.TryGetComp<HediffComp_Disappears>();
+            if (timer != null) timer.ticksToDisappear = LeaseTicks;
+            // Initial 5 HP only at casting, not each re-entry or overlapping cast.
+            if (newlyCovered && castBy != null && AliveHere(castBy) &&
+                p.Position.DistanceTo(castBy.Position) <= Radius)
+                HealInjuries(p, 5f);
+        }
+    }
+
+    public override void MapComponentTick()
+    {
+        base.MapComponentTick();
+        int now = Find.TickManager.TicksGame;
+        if (now < lastScan || now - lastScan >= ScanInterval) Sync();
+    }
+
+    public override void MapComponentUpdate()
+    {
+        base.MapComponentUpdate();
+        if (map != Find.CurrentMap) return;
+        int now = Find.TickManager.TicksGame;
+        Color green = new Color(.30f, 1f, .43f);
+        foreach (Pawn p in sources)
+        {
+            if (!AliveHere(p) || p.Position.Fogged(map) || FindHediff(p, SourceDefName) == null) continue;
+            float pulse = .5f + .5f * Mathf.Sin(now * .045f);
+            AP14WorldFx.Draw("EnergyRing", p.DrawPos, Radius * 2f, green, .25f + .12f * pulse);
+        }
+        foreach (Pawn p in covered)
+        {
+            if (!Eligible(p) || p.Position.Fogged(map) || !IsCovered(p)) continue;
+            float pulse = .5f + .5f * Mathf.Sin(now * .06f + p.thingIDNumber * .173f);
+            AP14WorldFx.Draw("Aura", p.DrawPos, 1.65f, green, .30f + .25f * pulse);
+            AP14WorldFx.Draw("EnergyRing", p.DrawPos, 1.25f, green, .22f + .18f * pulse, now * .35f);
         }
     }
 }
