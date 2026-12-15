@@ -59,15 +59,16 @@
 
   <AbilityDef ParentName="PsycastBase">
     <defName>PCL10_Skipblade</defName><label>skipblade</label>
-    <description>Conjures a temporary melee weapon for 24 hours. Primary hit baseline: 100 at normal psychic sensitivity, scaled by the wielder's psychic sensitivity and melee damage factor.</description>
+    <description>Conjures a temporary melee weapon directly into the inventory of a selected equipment-capable pawn within 20 cells, without replacing their equipped weapon. Primary hit baseline: 50 at 100% psychic sensitivity and normal melee damage factor, scaled by the wielder's psychic sensitivity and melee damage factor. Disappears after 24 hours.</description>
     <level>5</level><iconPath>PCL10/Abilities/PCL10_Skipblade</iconPath>
+    <targetRequired>true</targetRequired>
     <hostile>false</hostile>
     <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
     <disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
     <cooldownTicksRange>60000</cooldownTicksRange>
     <statBases><Ability_EntropyGain>30</Ability_EntropyGain><Ability_PsyfocusCost>0.2</Ability_PsyfocusCost></statBases>
-    <verbProperties><warmupTime>0.75</warmupTime><range>0</range><targetParams><canTargetSelf>true</canTargetSelf><canTargetPawns>true</canTargetPawns><canTargetAnimals>false</canTargetAnimals></targetParams></verbProperties>
+    <verbProperties><warmupTime>0.75</warmupTime><range>20</range><targetParams><canTargetSelf>true</canTargetSelf><canTargetPawns>true</canTargetPawns><canTargetAnimals>false</canTargetAnimals><canTargetMechs>false</canTargetMechs><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations></targetParams></verbProperties>
     <comps>
       <li Class="PsycasterLevel10.CompProperties_AP4Effect">
         <mode>summonblade</mode>
