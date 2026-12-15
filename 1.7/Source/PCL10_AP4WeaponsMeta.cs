@@ -64,10 +64,10 @@ public static class AP4WeaponsMeta
             }
             if (!added)
             {
-                Messages.Message("PCL10: Skipblade inventory transfer failed.", recipient, MessageTypeDefOf.RejectInput);
+                Messages.Message("PCL10_SkipbladeInventoryFailed".Translate(recipient.LabelShortCap), recipient, MessageTypeDefOf.RejectInput);
                 return;
             }
-            Messages.Message("PCL10_ConjuredWeapon".Translate(weapon.LabelCap), recipient,
+            Messages.Message("PCL10_SkipbladeInventorySuccess".Translate(recipient.LabelShortCap), recipient,
                 MessageTypeDefOf.PositiveEvent);
             return;
         }
