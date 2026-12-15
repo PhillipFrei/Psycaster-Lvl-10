@@ -59,6 +59,7 @@ public sealed class HediffComp_AP3Protection : HediffComp
         switch (Props.kind)
         {
             case "fate":
+                if (AP1421FeedbackDamage.IsSameFactionFeedback(pawn, dinfo)) return false;
                 if (dinfo.Instigator != null && !dinfo.Instigator.HostileTo(pawn)) return false;
                 // Three guaranteed avoidances of qualifying outside violent hits.
                 if (dinfo.HitPart != null && dinfo.HitPart.depth != BodyPartDepth.Outside) return false;
@@ -97,6 +98,7 @@ public sealed class HediffComp_AP3Protection : HediffComp
 
             case "jitter":
                 // Like other hostile-hit protection, do not spend focus on allied attacks.
+                if (AP1421FeedbackDamage.IsSameFactionFeedback(pawn, dinfo)) return false;
                 if (dinfo.Instigator != null && !dinfo.Instigator.HostileTo(pawn)) return false;
                 if (pawn.psychicEntropy == null ||
                     pawn.psychicEntropy.CurrentPsyfocus < Props.dodgePsyfocus) return false;
