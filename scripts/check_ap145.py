@@ -49,7 +49,17 @@ a=src("AP4AdvancedCombat")
 assert "!pawn.HostileTo(caster)" not in a
 assert "!victim.HostileTo(caster)" not in a
 assert "!pawn.HostileTo(owner)" not in a
-assert "pawn.Faction != caster.Faction" not in a
+# AP14.21.6: direct organ injuries bypass DamageInfo. Preserve the explicit
+# hostile psychic barrier, including a same-faction relation lookup guard.
+# Allow the comparison only in that exact protective condition.
+gamma_barrier = '''if (barrier != null && pawn != caster &&
+            (pawn.Faction == null || caster.Faction == null || pawn.Faction != caster.Faction) &&
+            pawn.health.hediffSet.HasHediff(barrier) && pawn.HostileTo(caster)) return false;'''
+gamma_target = section(a, "internal static bool CanGammaRay", "public static void GammaRay")
+assert gamma_target.count(gamma_barrier) == 1
+assert "pawn.Faction != caster.Faction" not in a.replace(gamma_barrier, "")
+assert "PCL10_PsychicBarrierHD" in gamma_target
+assert "GetNotMissingParts().Any(part => IsGammaOrgan(pawn, part))" in gamma_target
 assert "pawn == owner" in a
 assert "!info.Instigator.HostileTo(pawn)" in a
 assert "map.areaManager.Home[cell]" in a
