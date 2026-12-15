@@ -24,10 +24,20 @@ public static class AP4WeaponsMeta
         if (extended != null) extended.startedTick = Find.TickManager.TicksGame;
     }
 
-    public static void Summon(Pawn caster, bool blade)
+    // AP14.22.1: selected pawn receives the blade in inventory, never equipment.
+    // Native verb targeting owns the 20-cell range and Extend compatibility.
+    internal static bool CanSummonBlade(Pawn caster, Pawn recipient) =>
+        caster != null && caster.Spawned && !caster.Dead &&
+        recipient != null && recipient.Spawned && !recipient.Dead &&
+        recipient.Map == caster.Map && !recipient.RaceProps.Animal &&
+        !recipient.RaceProps.IsMechanoid && recipient.equipment != null &&
+        recipient.inventory?.innerContainer != null;
+
+    public static void Summon(Pawn caster, bool blade, Pawn recipient = null)
     {
         Map map = caster?.Map;
         if (map == null) return;
+        if (blade && !CanSummonBlade(caster, recipient)) return;
         ThingDef weapon = DefDatabase<ThingDef>.GetNamedSilentFail(
             blade ? "MeleeWeapon_PlasmaSword" : "Gun_ChargeRifle");
         if (weapon == null)
@@ -36,6 +46,33 @@ public static class AP4WeaponsMeta
         Thing summoned = ThingMaker.MakeThing(weapon, weapon.MadeFromStuff ?
             DefDatabase<ThingDef>.GetNamedSilentFail("Steel") : null);
         if (summoned == null) return;
+
+        if (blade)
+        {
+            // Register before transfer, so instance-based guards already apply.
+            GameComponent_AP1413Temporary.Register(summoned, Find.TickManager.TicksGame + 60000);
+            bool added = false;
+            try
+            {
+                if (GameComponent_AP1413Temporary.IsConjuredWeapon(summoned, true))
+                    added = recipient.inventory.innerContainer.TryAdd(summoned, false);
+            }
+            finally
+            {
+                // No ground fallback, no untracked item, no automatic equip.
+                if (!added && !summoned.Destroyed) summoned.Destroy(DestroyMode.Vanish);
+            }
+            if (!added)
+            {
+                Messages.Message("PCL10: Skipblade inventory transfer failed.", recipient, MessageTypeDefOf.RejectInput);
+                return;
+            }
+            Messages.Message("PCL10_ConjuredWeapon".Translate(weapon.LabelCap), recipient,
+                MessageTypeDefOf.PositiveEvent);
+            return;
+        }
+
+        // Skiprifle retains the B344 ground summon until AP14.22.2.
         if (!GenPlace.TryPlaceThing(summoned, caster.Position, map, ThingPlaceMode.Near))
         {
             summoned.Destroy(DestroyMode.Vanish);
