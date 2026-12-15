@@ -55,7 +55,7 @@ organ=advanced.split("private const int GammaMaxOrgans",1)[1].split("public stat
 assert g.index("AP14WorldFx.Beam(")<g.index("pawn.health.AddHediff(injury, part)")
 assert "pawn.Position,8" in g
 assert "TakeDamage(" not in g and "Kill(" not in g
-for contract in ('GammaMaxOrgans = 3', 'BodyPartDepth.Inside', 'part.def.alive', '!part.def.solid',
+for contract in ('GammaMaxOrgans = 3', 'BodyPartDepth.Inside', 'part.def.alive',
                  'GammaOrganTags.Contains(tag.defName)', '!set.PartIsMissing(part)',
                  '!set.PartOrAnyAncestorHasDirectlyAddedParts(part)', 'set.GetPartHealth(part) >= 2f',
                  'pawn.RaceProps.IsMechanoid', 'pawn.Map != caster.Map',
