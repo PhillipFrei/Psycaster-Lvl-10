@@ -84,3 +84,39 @@ assert "cell.Fogged(map)" in w and "DrawShape(\"Aura\"" in w
 assert "MaxOverlayDrawsPerFrame = 384" in w and "rendererFailed = true" in w
 assert w.count("events.Count>=48")==3 and "Rand." not in w+draw
 print("AP14.11: 84 explicit target flecks; moving green healing bloom contract; seven visual gaps covered; runtime verification pending")
+
+
+# AP14.21.8 integration: preserve the entire roster and approved direct-cast
+# scope, without silently resolving the two conjured weapon recipient decisions.
+from collections import Counter
+assert Counter(int(n.findtext("level")) for n in a.values()) == {
+    1:9, 2:9, 3:10, 4:10, 5:9, 6:9, 7:9, 8:8, 9:7, 10:5}
+direct = {"PCL10_InduceRain", "PCL10_HealingBloomAscended", "PCL10_EntropicFocus",
+          "PCL10_Extend", "PCL10_Phasing"}
+assert {name for name,n in a.items() if n.findtext("targetRequired") == "false"} == direct
+for name in direct:
+    node=a[name]
+    assert node.findtext("./verbProperties/range") == "0", name
+    assert node.findtext("./verbProperties/targetParams/canTargetSelf") == "true", name
+for name in ("PCL10_Skipblade","PCL10_Skiprifle"):
+    assert a[name].findtext("./verbProperties/range") == "0",name
+    assert a[name].find("targetRequired") is None,name
+assert 'case "rain":' in support and "map.weatherManager.TransitionTo(rain)" in support
+assert 'target = new LocalTargetInfo(caster);' in support
+ai = src("AP11OptionalAI")
+assert 'if (k == "HealingBloomAscended" && p != caster) return false;' in ai
+assert 'else if (k == "Phasing" || k == "HealingBloomAscended") targets.Add(caster);' in ai
+choice = src("PsylinkChoice")
+reset = choice.split("internal static void ResetOwnCooldowns(Pawn p)",1)[1].split("private static void Resources(Pawn p)",1)[0]
+for contract in ("if (!Idle(p)) return;", "p.abilities.AllAbilitiesForReading",
+                 "AP13PsycastCatalog.Rejection(a.def, genes) == null",
+                 "AP13PsycastCatalog.Source(a.def) == AP13PsycastSource.Own",
+                 "a.CooldownTicksRemaining > 0", "a.ResetCooldown();"):
+    assert contract in reset,contract
+for forbidden in ("RemoveAllEntropy", "OffsetPsyfocus", "RemoveAbility", "GainAbility"):
+    assert forbidden not in reset,forbidden
+assert 'defaultLabel = "DEV: Abklingzeiten auf 0"' in choice
+assert "action = () => AP13Debug.ResetOwnCooldowns(__instance)" in choice
+assert "PCL10_AscendedBloomSourceHD" in support and "SourceDefName" in support
+assert 'PCL10_CausalityHD' in src("AP147PawnVisual")
+print("AP14.21.8: integrated 85 spell roster, five direct casts, weapon recipient deferral, cooldown-only reset and support AI contracts OK")
