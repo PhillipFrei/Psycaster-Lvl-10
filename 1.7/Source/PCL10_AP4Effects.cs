@@ -47,6 +47,7 @@ public sealed class CompAbilityEffect_AP4Effect : CompAbilityEffect
             "graftskip" => pawn != null && !pawn.Dead && pawn.health.hediffSet.hediffs.Exists(h=>h is Hediff_Injury),
             "timeshunt" => pawn != null && !pawn.Dead && pawn!=caster,
             "gammaray" => AP4AdvancedCombat.CanGammaRay(caster, pawn),
+            "summonblade" => AP4WeaponsMeta.CanSummonBlade(caster, pawn),
             "multicast" => AP4WeaponsMeta.HasMulticastTargets(caster,target.Cell),
             "organSkip" => pawn != null && !pawn.Dead,
             _ => true,
@@ -77,7 +78,7 @@ public sealed class CompAbilityEffect_AP4Effect : CompAbilityEffect
             case "reversetime": AP4TimeAndPawns.ReverseTime(caster, target); break;
             case "resurrect": AP4TimeAndPawns.Resurrect(caster, target); break;
 
-            case "summonblade": AP4WeaponsMeta.Summon(caster, true); break;
+            case "summonblade": AP4WeaponsMeta.Summon(caster, true, target.Thing as Pawn); break;
             case "summonrifle": AP4WeaponsMeta.Summon(caster, false); break;
             case "echo": AP4WeaponsMeta.GrantBuff(caster, "PCL10_EchoHD"); break;
             case "extend": AP4WeaponsMeta.GrantBuff(caster, "PCL10_ExtendHD"); break;
