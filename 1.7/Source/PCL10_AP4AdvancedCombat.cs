@@ -26,7 +26,7 @@ public static class AP4AdvancedCombat
     {
         var set = pawn.health.hediffSet;
         return part != null && part.def != null && part.depth == BodyPartDepth.Inside &&
-            part.def.alive && !part.def.solid &&
+            part.def.alive &&
             part.def.tags != null && part.def.tags.Any(tag => tag != null && GammaOrganTags.Contains(tag.defName)) &&
             !set.PartIsMissing(part) && !set.PartOrAnyAncestorHasDirectlyAddedParts(part) &&
             set.GetPartHealth(part) >= 2f;
