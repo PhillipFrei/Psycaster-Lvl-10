@@ -560,7 +560,7 @@
   <AbilityDef ParentName="PsycastBase">
     <defName>PCL10_ExecutionRange</defName>
     <label>ranged execution</label>
-    <description>Deals 160 crushing damage to one pawn at very long range. Armor still applies.</description>
+    <description>Instantly kills one pawn, including animals and mechanoids, within 45 cells without inflicting armor-checked damage, regardless of faction. Psychic barriers can block hostile casts.</description>
     <level>10</level>
     <iconPath>PCL10/Abilities/PCL10_ExecutionRange</iconPath>
     <hostile>true</hostile>
@@ -571,7 +571,7 @@
     <statBases><Ability_EntropyGain>90</Ability_EntropyGain><Ability_PsyfocusCost>0.75</Ability_PsyfocusCost></statBases>
     <verbProperties><warmupTime>0.65</warmupTime><range>45</range><targetParams><canTargetSelf>false</canTargetSelf><canTargetPawns>true</canTargetPawns><canTargetAnimals>true</canTargetAnimals><canTargetMechs>true</canTargetMechs><canTargetBuildings>false</canTargetBuildings></targetParams></verbProperties>
     <comps>
-      <li Class="PsycasterLevel10.CompProperties_AP3Combat"><mode>execute</mode><damage>160</damage></li>
+      <li Class="PsycasterLevel10.CompProperties_AP3Combat"><mode>execute</mode></li>
       <li Class="CompProperties_AbilityFleckOnTarget"><fleckDef>PsycastPsychicEffect</fleckDef></li>
     </comps>
   </AbilityDef>
