@@ -7,6 +7,40 @@ using Verse;
 
 namespace PsycasterLevel10;
 
+// AP14.21.7: narrowly scoped workaround for a same-faction damage relation
+// error seen in the B305 runtime log. Keep native armor and damage handling.
+// Do not alter faction relations or global damage patches. The original source
+// remains attached for all other faction combinations and all other psycasts.
+internal static class AP1421FeedbackDamage
+{
+    [ThreadStatic] private static Pawn sameFactionVictim;
+
+    internal static bool SameFaction(Pawn caster, Pawn victim) =>
+        caster != null && victim != null && caster.Faction != null &&
+        caster.Faction == victim.Faction;
+
+    // Our hostile-only shields must not treat this specific unattributed hit
+    // as hostile. Unrelated unattributed damage retains its existing semantics.
+    internal static bool IsSameFactionFeedback(Pawn victim, DamageInfo info) =>
+        sameFactionVictim != null && sameFactionVictim == victim &&
+        info.Instigator == null && info.Def == DamageDefOf.Crush;
+
+    internal static void ApplySameFaction(Pawn victim, float amount)
+    {
+        if (victim == null || victim.Dead || !(amount > 0f)) return;
+        Pawn previous = sameFactionVictim;
+        sameFactionVictim = victim;
+        try
+        {
+            victim.TakeDamage(new DamageInfo(DamageDefOf.Crush, amount, 0.3f, instigator: null));
+        }
+        finally
+        {
+            sameFactionVictim = previous;
+        }
+    }
+}
+
 /// <summary>AP3 active combat effects. All damage and status changes use normal RimWorld systems.</summary>
 public sealed class CompProperties_AP3Combat : CompProperties_AbilityEffect
 {
@@ -46,6 +80,12 @@ public sealed class CompAbilityEffect_AP3Combat : CompAbilityEffect
         caster.Position.DistanceTo(victim.Position) <= 45f &&
         !PsychicBarrierBlocks(victim, caster);
 
+    private static bool CanFeedback(Pawn caster, Pawn victim) =>
+        caster != null && caster.Spawned && !caster.Dead &&
+        victim != null && victim != caster && victim.Spawned && !victim.Dead &&
+        victim.Map == caster.Map && victim.health != null &&
+        !PsychicBarrierBlocks(victim, caster);
+
     public override bool Valid(LocalTargetInfo target, bool throwMessages = false)
     {
         if (!base.Valid(target, throwMessages)) return false;
@@ -62,6 +102,7 @@ public sealed class CompAbilityEffect_AP3Combat : CompAbilityEffect
     {
         if (Props.mode == "executeMelee") return CanExecute(parent.pawn, target.Thing as Pawn);
         if (Props.mode == "execute") return CanExecuteRanged(parent.pawn, target.Thing as Pawn);
+        if (Props.mode == "feedback") return CanFeedback(parent.pawn, target.Thing as Pawn);
         if (Props.mode == "despair") return target.Thing is Pawn pawn && !pawn.Dead && pawn.needs?.mood != null;
         if (Props.mode == "ignite" && target.Thing is Pawn burnTarget)
             return !burnTarget.Dead && burnTarget.CanEverAttachFire();
@@ -147,10 +188,14 @@ public sealed class CompAbilityEffect_AP3Combat : CompAbilityEffect
                 }
                 break;
             case "feedback":
-                if (direct != null && EnemyOrAllowed(caster, direct))
+                if (CanFeedback(caster, direct))
                 {
                     float sensitivity = Mathf.Clamp(direct.GetStatValue(StatDefOf.PsychicSensitivity), 0f, 4f);
-                    Damage(direct, caster, "Crush", Props.damage * sensitivity);
+                    float amount = Props.damage * sensitivity;
+                    if (AP1421FeedbackDamage.SameFaction(caster, direct))
+                        AP1421FeedbackDamage.ApplySameFaction(direct, amount);
+                    else
+                        Damage(direct, caster, "Crush", amount);
                 }
                 break;
             case "strip":
@@ -178,7 +223,9 @@ public sealed class CompAbilityEffect_AP3Combat : CompAbilityEffect
     }
 
     private static bool PsychicBarrierBlocks(Pawn pawn, Pawn caster) =>
-        pawn != null && pawn.HostileTo(caster) && pawn.health.hediffSet.HasHediff(
+        pawn != null && caster != null && pawn != caster &&
+        !AP1421FeedbackDamage.SameFaction(caster, pawn) &&
+        pawn.HostileTo(caster) && pawn.health.hediffSet.HasHediff(
             DefDatabase<HediffDef>.GetNamedSilentFail("PCL10_PsychicBarrierHD"));
 
     private bool EnemyOrAllowed(Pawn caster, Pawn pawn) =>
