@@ -59,10 +59,18 @@ for key, value in (("level","10"), ("cooldownTicksRange","60000"),
     assert ranged.findtext(key) == value, key
 guard = combat.split("private static bool CanExecuteRanged",1)[1].split("public override bool Valid",1)[0]
 for contract in ("caster.Spawned", "!caster.Dead", "victim != caster", "victim.Spawned", "!victim.Dead",
-                 "victim.Map == caster.Map", "caster.Position.DistanceTo(victim.Position) <= 45f",
+                 "victim.Map == caster.Map",
                  "!PsychicBarrierBlocks(victim, caster)"):
     assert contract in guard, contract
 assert "IsMechanoid" not in guard
+# AP14.21.8: preserve native cast range, Extend and the Multicast area route.
+assert "DistanceTo(" not in guard
+meta = Path("1.7/Source/PCL10_AP4MetamagicPatches.cs").read_text()
+assert "distance <= range || distance > range * 2f" in meta
+multicast = Path("1.7/Source/PCL10_AP4WeaponsMeta.cs").read_text()
+assert '"PCL10_ExecutionRange"' in multicast
+assert "victim.Position.DistanceTo(target)<=6f" in multicast
+assert "comp.CanApplyOn(target, LocalTargetInfo.Invalid)" in multicast
 assert 'if (Props.mode == "execute") return CanExecuteRanged(parent.pawn, target.Thing as Pawn);' in combat
 effect = combat.split('case "execute":',1)[1].split('case "feedback":',1)[0]
 assert "if (CanExecuteRanged(caster, direct))" in effect
