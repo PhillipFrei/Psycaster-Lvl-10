@@ -487,6 +487,7 @@ public sealed class HediffComp_AP4Causality : HediffComp
         // Same qualification as individual Fate Weaving; no lethality prediction.
         if (pawn == null || pawn.Dead || info.Def == null || info.Amount <= 0f ||
             !info.Def.ExternalViolenceFor(pawn)) return false;
+        if (AP1421FeedbackDamage.IsSameFactionFeedback(pawn, info)) return false;
         if (info.Instigator != null && !info.Instigator.HostileTo(pawn)) return false;
         if (info.HitPart != null && info.HitPart.depth != BodyPartDepth.Outside) return false;
         pawn.health.RemoveHediff(parent);
