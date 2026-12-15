@@ -113,3 +113,48 @@ assert "bis zu zwölf" in ET.parse("Languages/German/DefInjected/AbilityDef/PCL1
 
 # AP13.6: one impact per target, independent of building footprint.
 assert "!hit.Add(target)" in Path("1.7/Source/PCL10_AP3Rework.cs").read_text()
+
+
+# AP14.21.7: only Psychic Feedback's same-faction damage omits the instigator.
+# Preserve formula, regular armor/shields, target types and cross-faction attribution.
+feedback = abilities["PCL10_PsychicFeedback"]
+for key,value in (("level","5"),("cooldownTicksRange","10000"),
+                  ("./statBases/Ability_PsyfocusCost","0.19"),("./statBases/Ability_EntropyGain","34"),
+                  ("./verbProperties/range","25"),("./verbProperties/warmupTime","0.65"),
+                  ("./verbProperties/targetParams/canTargetSelf","false"),
+                  ("./verbProperties/targetParams/canTargetPawns","true"),
+                  ("./verbProperties/targetParams/canTargetAnimals","true"),
+                  ("./verbProperties/targetParams/canTargetMechs","true"),
+                  ("./verbProperties/targetParams/canTargetBuildings","false"),
+                  ("./comps/li/mode","feedback"),("./comps/li/damage","27")):
+    assert feedback.findtext(key) == value, key
+c = combat_source
+scope = c.split("internal static class AP1421FeedbackDamage",1)[1].split("public sealed class CompProperties_AP3Combat",1)[0]
+for contract in ("[ThreadStatic] private static Pawn sameFactionVictim",
+                 "caster.Faction != null", "caster.Faction == victim.Faction",
+                 "sameFactionVictim == victim", "info.Instigator == null",
+                 "info.Def == DamageDefOf.Crush", "Pawn previous = sameFactionVictim",
+                 "sameFactionVictim = victim", "finally", "sameFactionVictim = previous",
+                 "victim.TakeDamage(new DamageInfo(DamageDefOf.Crush, amount, 0.3f, instigator: null))"):
+    assert contract in scope, contract
+effect = c.split('case "feedback":',1)[1].split('case "strip":',1)[0]
+assert 'if (CanFeedback(caster, direct))' in effect
+assert 'Mathf.Clamp(direct.GetStatValue(StatDefOf.PsychicSensitivity), 0f, 4f)' in effect
+assert 'Props.damage * sensitivity' in effect
+assert 'if (AP1421FeedbackDamage.SameFaction(caster, direct))' in effect
+assert 'AP1421FeedbackDamage.ApplySameFaction(direct, amount)' in effect
+assert 'else\n                        Damage(direct, caster, "Crush", amount);' in effect
+assert c.count("AP1421FeedbackDamage.ApplySameFaction(")==1
+assert 'if (Props.mode == "feedback") return CanFeedback(parent.pawn, target.Thing as Pawn);' in c
+assert 'thing.TakeDamage(new DamageInfo(def, amount, 0.3f, instigator: caster));' in c
+assert "!AP1421FeedbackDamage.SameFaction(caster, pawn)" in c
+defense = Path("1.7/Source/PCL10_AP3Defense.cs").read_text()
+for kind,end in (("fate","kinetic"),("jitter",None)):
+    part = defense.split('case "'+kind+'":',1)[1]
+    if end: part = part.split('case "'+end+'":',1)[0]
+    assert 'if (AP1421FeedbackDamage.IsSameFactionFeedback(pawn, dinfo)) return false;' in part
+kinetic = defense.split('case "kinetic":',1)[1].split('case "fire":',1)[0]
+assert "AP1421FeedbackDamage" not in kinetic
+advanced = Path("1.7/Source/PCL10_AP4AdvancedCombat.cs").read_text()
+assert 'if (AP1421FeedbackDamage.IsSameFactionFeedback(pawn, info)) return false;' in advanced.split("public sealed class HediffComp_AP4Causality",1)[1]
+print("AP14.21.7: scoped same-faction feedback workaround; native armor and existing hostile-only shield contracts preserved; runtime tests pending")
