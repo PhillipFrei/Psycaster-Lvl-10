@@ -424,7 +424,7 @@
 
   <AbilityDef ParentName="PsycastBase">
     <defName>PCL10_ArchotechCataclysm</defName><label>archotech cataclysm</label>
-    <description>Unleashes a meteor, gravitational shock and firestorm over a wide area. Very long cooldown.</description>
+    <description>Unleashes a golden orbital strike dealing 190 Bomb damage once to pawns and buildings within 13 cells, accompanied by gravitational shock and widespread fires. Cooldown: seven days.</description>
     <level>10</level><iconPath>PCL10/Abilities/PCL10_ArchotechCataclysm</iconPath>
     <hostile>true</hostile>
     <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
@@ -435,7 +435,7 @@
     <verbProperties><warmupTime>0.75</warmupTime><range>40</range><targetParams><canTargetSelf>false</canTargetSelf><canTargetPawns>false</canTargetPawns><canTargetLocations>true</canTargetLocations></targetParams></verbProperties>
     <comps>
       <li Class="PsycasterLevel10.CompProperties_AP4Effect">
-        <mode>cataclysm</mode><damage>95</damage>
+        <mode>cataclysm</mode><damage>190</damage>
       </li>
       <li Class="CompProperties_AbilityFleckOnTarget"><fleckDef>PsycastPsychicEffect</fleckDef></li>
     </comps>
