@@ -433,7 +433,7 @@ public sealed class Skyfaller_AP4Meteor : Skyfaller
         {
             bool cataclysm = def.defName == "PCL10_CataclysmSkyfaller";
             float radius = cataclysm ? 13f : 7f;
-            float dmg = cataclysm ? 95f : 110f;
+            float dmg = cataclysm ? 190f : 110f;
             HashSet<Thing> hit = new();
             foreach (IntVec3 at in GenRadial.RadialCellsAround(Position, radius, true))
             {
