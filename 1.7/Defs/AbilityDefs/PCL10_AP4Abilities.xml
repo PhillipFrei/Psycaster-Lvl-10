@@ -253,7 +253,7 @@
 
   <AbilityDef ParentName="PsycastBase">
     <defName>PCL10_GammaRay</defName><label>gamma ray</label>
-    <description>Deals 90 direct Burn damage to the targeted pawn in a single powerful gamma ray.</description>
+    <description>Inflicts direct internal burns on up to three existing natural organs, up to 30 HP per organ and at most half its remaining health. Bypasses ordinary armor and damage-based shields. Does not target mechanoids or pawns without eligible natural organs. Psychic barriers can block hostile casts.</description>
     <level>8</level><iconPath>PCL10/Abilities/PCL10_GammaRay</iconPath>
     <hostile>true</hostile>
     <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
