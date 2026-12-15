@@ -48,9 +48,34 @@ for v in ("map!=Find.CurrentMap","now>=f.expiresAt","for(int x=-2;x<=2;x++)",
           "f.owner.Destroyed","f.radius*2f","ShieldField","EnergyRing"):
     assert v in draw,v
 assert "Scribe_" not in draw and "ReflectProjectiles(" not in draw
-g=src("AP4AdvancedCombat").split("public static void GammaRay",1)[1].split("public static void Meteor",1)[0]
-assert g.index("AP14WorldFx.Beam(")<g.index("pawn.TakeDamage(")
-assert "pawn.Position,8" in g and "DamageDefOf.Burn, 90f, armorPenetration: 10f" in g
+# AP14.21.6: direct organ injuries retain the approved beam and resource costs.
+advanced = src("AP4AdvancedCombat")
+g=advanced.split("public static void GammaRay",1)[1].split("public static void Meteor",1)[0]
+organ=advanced.split("private const int GammaMaxOrgans",1)[1].split("public static void Meteor",1)[0]
+assert g.index("AP14WorldFx.Beam(")<g.index("pawn.health.AddHediff(injury, part)")
+assert "pawn.Position,8" in g
+assert "TakeDamage(" not in g and "Kill(" not in g
+for contract in ('GammaMaxOrgans = 3', 'BodyPartDepth.Inside', 'part.def.alive', '!part.def.solid',
+                 'GammaOrganTags.Contains(tag.defName)', '!set.PartIsMissing(part)',
+                 '!set.PartOrAnyAncestorHasDirectlyAddedParts(part)', 'set.GetPartHealth(part) >= 2f',
+                 'pawn.RaceProps.IsMechanoid', 'pawn.Map != caster.Map',
+                 'PCL10_PsychicBarrierHD', 'pawn.health.hediffSet.HasHediff(barrier)',
+                 'GetNotMissingParts()', '.Take(GammaMaxOrgans).ToList()',
+                 'Mathf.Min(30f, damageBudget / GammaMaxOrgans)',
+                 'Mathf.Min(perOrgan, pawn.health.hediffSet.GetPartHealth(part) * .5f)',
+                 'HediffMaker.MakeHediff(burn, pawn, part) is not Hediff_Injury injury',
+                 'injury.Severity = severity', 'pawn.health.AddHediff(injury, part)'):
+    assert contract in advanced, contract
+assert 'case "gammaray": AP4AdvancedCombat.GammaRay(caster, target, Props.damage); break;' in src("AP4Effects")
+assert '"gammaray" => AP4AdvancedCombat.CanGammaRay(caster, pawn)' in src("AP4Effects")
+gamma=a["PCL10_GammaRay"]
+for key,value in (("level","8"),("cooldownTicksRange","12000"),
+                  ("./statBases/Ability_EntropyGain","70"),("./statBases/Ability_PsyfocusCost","0.55"),
+                  ("./verbProperties/range","30"),("./verbProperties/warmupTime","0.75"),
+                  ("./verbProperties/targetParams/canTargetSelf","true"),
+                  ("./verbProperties/targetParams/canTargetAnimals","true"),
+                  ("./verbProperties/targetParams/canTargetMechs","false"),("./comps/li/damage","90")):
+    assert gamma.findtext(key)==value, key
 w=src("AP14WorldVisual")
 assert "AddBurst(pawn.Position,\"shield\",level)" in w
 assert "if(e.kind==\"shield\")" in w and "AP14WorldFx.Level(e.level)" in w
