@@ -4,4 +4,6 @@
   <PCL10_ChooseRecipient>Empfänger wählen</PCL10_ChooseRecipient>
   <PCL10_ChooseDestination>Zielort wählen</PCL10_ChooseDestination>
   <PCL10_ChooseRotation>Drehung: {0}</PCL10_ChooseRotation>
+  <PCL10_SkipbladeInventorySuccess>Skipklinge im Inventar von {0} beschworen.</PCL10_SkipbladeInventorySuccess>
+  <PCL10_SkipbladeInventoryFailed>Skipklinge konnte nicht ins Inventar von {0} gelegt werden.</PCL10_SkipbladeInventoryFailed>
 </LanguageData>
