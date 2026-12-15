@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <PCL10_ConjuredBlade.label>Skipklinge</PCL10_ConjuredBlade.label>
+  <PCL10_ConjuredBlade.description>Eine temporäre Klinge aus Psi-Energie. Schaden und Rüstungsdurchdringung steigen mit der Psisensitivität des Trägers.</PCL10_ConjuredBlade.description>
+  <PCL10_ConjuredBlade.tools.0.label>Schneide</PCL10_ConjuredBlade.tools.0.label>
+  <PCL10_ConjuredRifle.label>Skipgewehr</PCL10_ConjuredRifle.label>
+  <PCL10_ConjuredRifle.description>Ein temporäres Psi-Gewehr, das drei schnelle Projektile pro Salve abfeuert. Schaden und Rüstungsdurchdringung steigen mit der Psisensitivität des Trägers.</PCL10_ConjuredRifle.description>
+  <PCL10_ConjuredRifle.tools.0.label>Schneide</PCL10_ConjuredRifle.tools.0.label>
+  <PCL10_ConjuredRifleShot.label>Skipprojektil</PCL10_ConjuredRifleShot.label>
+</LanguageData>

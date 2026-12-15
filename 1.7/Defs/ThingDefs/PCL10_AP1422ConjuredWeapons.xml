@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- Independent temporary weapon definitions, with no recipe, quality or trade generation. -->
+  <ThingDef ParentName="BaseWeapon" Abstract="True" Name="PCL10_ConjuredWeaponBase">
+    <techLevel>Spacer</techLevel>
+    <smeltable>false</smeltable>
+    <burnableByRecipe>false</burnableByRecipe>
+    <tradeability>None</tradeability>
+    <relicChance>0</relicChance>
+    <destroyOnDrop>false</destroyOnDrop>
+    <equippedAngleOffset>-65</equippedAngleOffset>
+    <statBases>
+      <Mass>0.01</Mass>
+      <MarketValue>0</MarketValue>
+    </statBases>
+  </ThingDef>
+  <ThingDef ParentName="PCL10_ConjuredWeaponBase">
+    <defName>PCL10_ConjuredBlade</defName>
+    <label>skipblade</label>
+    <description>A transient blade sustained by psychic energy. Its damage and penetration increase with the wielder's psychic sensitivity.</description>
+    <graphicData>
+      <graphicClass>Graphic_Single</graphicClass>
+      <texPath>PCL10/Weapons/SkipBlade</texPath>
+    </graphicData>
+    <thingCategories><li>WeaponsMelee</li></thingCategories>
+    <weaponClasses><li>Melee</li><li>MeleePiercer</li></weaponClasses>
+    <tools>
+      <li>
+        <label>edge</label>
+        <capacities><li>Cut</li></capacities>
+        <power>50</power>
+        <armorPenetration>5</armorPenetration>
+        <cooldownTime>1</cooldownTime>
+      </li>
+    </tools>
+  </ThingDef>
+  <ThingDef ParentName="PCL10_ConjuredWeaponBase">
+    <defName>PCL10_ConjuredRifle</defName>
+    <label>skiprifle</label>
+    <description>A transient psychic rifle firing three fast projectiles in each burst. Their damage and penetration increase with the wielder's psychic sensitivity.</description>
+    <graphicData>
+      <graphicClass>Graphic_Single</graphicClass>
+      <texPath>PCL10/Weapons/SkipRifle</texPath>
+    </graphicData>
+    <thingCategories><li>WeaponsRanged</li></thingCategories>
+    <weaponClasses><li>Ranged</li></weaponClasses>
+    <statBases>
+      <AccuracyTouch>1</AccuracyTouch>
+      <AccuracyShort>1</AccuracyShort>
+      <AccuracyMedium>1</AccuracyMedium>
+      <AccuracyLong>1</AccuracyLong>
+      <RangedWeapon_Cooldown>0.3</RangedWeapon_Cooldown>
+    </statBases>
+    <tools>
+      <li>
+        <label>edge</label>
+        <capacities><li>Cut</li></capacities>
+        <power>10</power>
+        <armorPenetration>5</armorPenetration>
+        <cooldownTime>1.5</cooldownTime>
+      </li>
+    </tools>
+    <verbs>
+      <li>
+        <verbClass>Verb_Shoot</verbClass>
+        <hasStandardCommand>true</hasStandardCommand>
+        <defaultProjectile>PCL10_ConjuredRifleShot</defaultProjectile>
+        <warmupTime>2</warmupTime>
+        <range>34</range>
+        <ticksBetweenBurstShots>4</ticksBetweenBurstShots>
+        <burstShotCount>3</burstShotCount>
+        <soundCastTail>GunTail_Medium</soundCastTail>
+        <muzzleFlashScale>9</muzzleFlashScale>
+      </li>
+    </verbs>
+  </ThingDef>
+  <ThingDef ParentName="BaseBullet">
+    <defName>PCL10_ConjuredRifleShot</defName>
+    <label>skip projectile</label>
+    <graphicData>
+      <graphicClass>Graphic_Single</graphicClass>
+      <texPath>Things/Projectile/Charge_Small</texPath>
+    </graphicData>
+    <projectile>
+      <damageDef>Bullet</damageDef>
+      <damageAmountBase>10</damageAmountBase>
+      <armorPenetrationBase>2.35</armorPenetrationBase>
+      <stoppingPower>0.5</stoppingPower>
+      <speed>110</speed>
+    </projectile>
+  </ThingDef>
+</Defs>

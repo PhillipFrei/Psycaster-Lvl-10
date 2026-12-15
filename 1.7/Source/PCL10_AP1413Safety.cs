@@ -49,8 +49,8 @@ public sealed class GameComponent_AP1413Temporary : GameComponent
         int i=c?.items.IndexOf(thing)??-1;
         if(i<0 || c.illusionOwners[i]!=null) return false;
         string name=thing.def.defName;
-        return blade ? name is "MeleeWeapon_PlasmaSword" or "MeleeWeapon_Gladius"
-                     : name is "Gun_ChargeRifle" or "Gun_AssaultRifle";
+        return blade ? name is "PCL10_ConjuredBlade" or "MeleeWeapon_PlasmaSword" or "MeleeWeapon_Gladius"
+                     : name is "PCL10_ConjuredRifle" or "Gun_ChargeRifle" or "Gun_AssaultRifle";
     }
     public static bool IsIllusion(Pawn pawn) =>
         pawn?.health?.hediffSet?.hediffs.Any(h=>h.def.defName=="PCL10_IllusionHD")==true;

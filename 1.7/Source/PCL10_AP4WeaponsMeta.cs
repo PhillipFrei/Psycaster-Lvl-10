@@ -24,64 +24,43 @@ public static class AP4WeaponsMeta
         if (extended != null) extended.startedTick = Find.TickManager.TicksGame;
     }
 
-    // AP14.22.1: selected pawn receives the blade in inventory, never equipment.
-    // Native verb targeting owns the 20-cell range and Extend compatibility.
-    internal static bool CanSummonBlade(Pawn caster, Pawn recipient) =>
+    // Both temporary weapons go to the recipient's inventory; never auto-equip.
+    // The native cast verb owns the 20-cell range and Extend compatibility.
+    internal static bool CanSummonWeapon(Pawn caster, Pawn recipient) =>
         caster != null && caster.Spawned && !caster.Dead &&
         recipient != null && recipient.Spawned && !recipient.Dead &&
         recipient.Map == caster.Map && !recipient.RaceProps.Animal &&
         !recipient.RaceProps.IsMechanoid && recipient.equipment != null &&
         recipient.inventory?.innerContainer != null;
 
-    public static void Summon(Pawn caster, bool blade, Pawn recipient = null)
+    public static void Summon(Pawn caster, bool blade, Pawn recipient)
     {
-        Map map = caster?.Map;
-        if (map == null) return;
-        if (blade && !CanSummonBlade(caster, recipient)) return;
+        if (!CanSummonWeapon(caster, recipient)) return;
         ThingDef weapon = DefDatabase<ThingDef>.GetNamedSilentFail(
-            blade ? "MeleeWeapon_PlasmaSword" : "Gun_ChargeRifle");
-        if (weapon == null)
-            weapon = DefDatabase<ThingDef>.GetNamedSilentFail(blade ? "MeleeWeapon_Gladius" : "Gun_AssaultRifle");
+            blade ? "PCL10_ConjuredBlade" : "PCL10_ConjuredRifle");
         if (weapon == null) return;
-        Thing summoned = ThingMaker.MakeThing(weapon, weapon.MadeFromStuff ?
-            DefDatabase<ThingDef>.GetNamedSilentFail("Steel") : null);
+        Thing summoned = ThingMaker.MakeThing(weapon);
         if (summoned == null) return;
 
-        if (blade)
-        {
-            // Register before transfer, so instance-based guards already apply.
-            GameComponent_AP1413Temporary.Register(summoned, Find.TickManager.TicksGame + 60000);
-            bool added = false;
-            try
-            {
-                if (GameComponent_AP1413Temporary.IsConjuredWeapon(summoned, true))
-                    added = recipient.inventory.innerContainer.TryAdd(summoned, false);
-            }
-            finally
-            {
-                // No ground fallback, no untracked item, no automatic equip.
-                if (!added && !summoned.Destroyed) summoned.Destroy(DestroyMode.Vanish);
-            }
-            if (!added)
-            {
-                Messages.Message("PCL10_SkipbladeInventoryFailed".Translate(recipient.LabelShortCap), recipient, MessageTypeDefOf.RejectInput);
-                return;
-            }
-            Messages.Message("PCL10_SkipbladeInventorySuccess".Translate(recipient.LabelShortCap), recipient,
-                MessageTypeDefOf.PositiveEvent);
-            return;
-        }
-
-        // Skiprifle retains the B344 ground summon until AP14.22.2.
-        if (!GenPlace.TryPlaceThing(summoned, caster.Position, map, ThingPlaceMode.Near))
-        {
-            summoned.Destroy(DestroyMode.Vanish);
-            return;
-        }
-
         GameComponent_AP1413Temporary.Register(summoned, Find.TickManager.TicksGame + 60000);
-        Messages.Message("PCL10_ConjuredWeapon".Translate(weapon.LabelCap), caster,
-            MessageTypeDefOf.PositiveEvent);
+        bool added = false;
+        try
+        {
+            if (GameComponent_AP1413Temporary.IsConjuredWeapon(summoned, blade))
+                added = recipient.inventory.innerContainer.TryAdd(summoned, false);
+        }
+        finally
+        {
+            if (!added && !summoned.Destroyed) summoned.Destroy(DestroyMode.Vanish);
+        }
+        if (!added)
+        {
+            Messages.Message((blade ? "PCL10_SkipbladeInventoryFailed" : "PCL10_SkiprifleInventoryFailed").Translate(recipient.LabelShortCap),
+                recipient, MessageTypeDefOf.RejectInput);
+            return;
+        }
+        Messages.Message((blade ? "PCL10_SkipbladeInventorySuccess" : "PCL10_SkiprifleInventorySuccess").Translate(recipient.LabelShortCap),
+            recipient, MessageTypeDefOf.PositiveEvent);
     }
 
     public static void OrganSkip(Pawn caster, LocalTargetInfo target)

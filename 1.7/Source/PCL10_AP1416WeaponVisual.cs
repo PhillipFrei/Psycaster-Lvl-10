@@ -6,8 +6,8 @@ using Verse;
 
 namespace PsycasterLevel10;
 
-// Visual-only per-instance substitution. The original weapon def, equipped
-// angle, draw size, verbs, projectile, materials, stats and lifetime are retained.
+// Visual-only substitution for tracked legacy weapons loaded from older saves.
+// New dedicated definitions reference the approved images directly.
 // No new saved fields: use the existing AP14.13 conjuration tracker.
 internal static class AP1416WeaponVisual
 {

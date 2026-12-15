@@ -6,4 +6,6 @@
   <PCL10_ChooseRotation>Drehung: {0}</PCL10_ChooseRotation>
   <PCL10_SkipbladeInventorySuccess>Skipklinge im Inventar von {0} beschworen.</PCL10_SkipbladeInventorySuccess>
   <PCL10_SkipbladeInventoryFailed>Skipklinge konnte nicht ins Inventar von {0} gelegt werden.</PCL10_SkipbladeInventoryFailed>
+  <PCL10_SkiprifleInventorySuccess>Skipgewehr im Inventar von {0} beschworen.</PCL10_SkiprifleInventorySuccess>
+  <PCL10_SkiprifleInventoryFailed>Skipgewehr konnte nicht ins Inventar von {0} gelegt werden.</PCL10_SkiprifleInventoryFailed>
 </LanguageData>

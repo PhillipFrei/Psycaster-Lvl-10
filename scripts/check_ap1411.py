@@ -98,11 +98,11 @@ for name in direct:
     node=a[name]
     assert node.findtext("./verbProperties/range") == "0", name
     assert node.findtext("./verbProperties/targetParams/canTargetSelf") == "true", name
-# AP14.22.1 resolves the blade only; rifle recipient remains deferred.
+# AP14.22.2: both conjured weapons target a pawn inventory.
 assert a["PCL10_Skipblade"].findtext("./verbProperties/range") == "20"
 assert a["PCL10_Skipblade"].findtext("targetRequired") == "true"
-assert a["PCL10_Skiprifle"].findtext("./verbProperties/range") == "0"
-assert a["PCL10_Skiprifle"].find("targetRequired") is None
+assert a["PCL10_Skiprifle"].findtext("./verbProperties/range") == "20"
+assert a["PCL10_Skiprifle"].findtext("targetRequired") == "true"
 assert 'case "rain":' in support and "map.weatherManager.TransitionTo(rain)" in support
 assert 'target = new LocalTargetInfo(caster);' in support
 ai = src("AP11OptionalAI")
@@ -121,4 +121,4 @@ assert 'defaultLabel = "DEV: Abklingzeiten auf 0"' in choice
 assert "action = () => AP13Debug.ResetOwnCooldowns(__instance)" in choice
 assert "PCL10_AscendedBloomSourceHD" in support and "SourceDefName" in support
 assert 'PCL10_CausalityHD' in src("AP147PawnVisual")
-print("AP14.21.8: integrated 85 spell roster, five direct casts, targeted inventory blade / deferred rifle, cooldown-only reset and support AI contracts OK")
+print("AP14.21.8: integrated 85 spell roster, five direct casts, targeted inventory weapons, cooldown-only reset and support AI contracts OK")
