@@ -46,6 +46,7 @@ public sealed class CompAbilityEffect_AP4Effect : CompAbilityEffect
                 !pawn.health.hediffSet.HasHediff(DefDatabase<HediffDef>.GetNamedSilentFail("PCL10_SkillDrainHD")),
             "graftskip" => pawn != null && !pawn.Dead && pawn.health.hediffSet.hediffs.Exists(h=>h is Hediff_Injury),
             "timeshunt" => pawn != null && !pawn.Dead && pawn!=caster,
+            "gammaray" => AP4AdvancedCombat.CanGammaRay(caster, pawn),
             "multicast" => AP4WeaponsMeta.HasMulticastTargets(caster,target.Cell),
             "organSkip" => pawn != null && !pawn.Dead,
             _ => true,
@@ -89,7 +90,7 @@ public sealed class CompAbilityEffect_AP4Effect : CompAbilityEffect
 
             case "meteor": AP4AdvancedCombat.Meteor(caster, target.Cell, false); break;
             case "entomb": AP4AdvancedCombat.Entomb(caster, target); break;
-            case "gammaray": AP4AdvancedCombat.GammaRay(caster, target); break;
+            case "gammaray": AP4AdvancedCombat.GammaRay(caster, target, Props.damage); break;
             case "gravitypulse": AP4AdvancedCombat.GravityPulse(caster, target.Cell); break;
             case "reversegravity": AP4AdvancedCombat.ReverseGravity(caster, target.Cell); break;
             case "annihilate": AP4AdvancedCombat.Annihilate(caster, target.Cell); break;
