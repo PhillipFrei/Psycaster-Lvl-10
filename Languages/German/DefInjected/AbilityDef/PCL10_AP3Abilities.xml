@@ -59,7 +59,7 @@
   <PCL10_KineticShieldII.label>Kinetischer Schild II</PCL10_KineticShieldII.label>
   <PCL10_KineticShieldII.description>Absorbiert bis zu 400 Schadenspunkte durch gewaltsame Treffer. Dauer: höchstens 24 Stunden.</PCL10_KineticShieldII.description>
   <PCL10_ExecutionRange.label>Fernhinrichtung</PCL10_ExecutionRange.label>
-  <PCL10_ExecutionRange.description>Verursacht 160 Punkte Quetschschaden an einem Pawn in großer Entfernung. Rüstung wirkt weiterhin.</PCL10_ExecutionRange.description>
+  <PCL10_ExecutionRange.description>Tötet einen Pawn, einschließlich Tieren und Mechanoiden, innerhalb von 45 Feldern sofort, unabhängig von seiner Fraktion und ohne gewöhnlichen Rüstungsschaden. Psychische Barrieren können feindliche Zauber blockieren.</PCL10_ExecutionRange.description>
   <PCL10_ArchofireBeam.label>Archofeuerstrahl</PCL10_ArchofireBeam.label>
   <PCL10_ArchofireBeam.description>Feuert einen mächtigen Feuerstrahl auf eine Linie ab. Getroffene Pawns und Gebäude erleiden bis zu 100 Brandschaden, und der Strahl kann die Umgebung entzünden.</PCL10_ArchofireBeam.description>
 </LanguageData>
