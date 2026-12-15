@@ -45,7 +45,7 @@
   <PCL10_Unmake.label>Auflösen</PCL10_Unmake.label>
   <PCL10_Unmake.description>Zerlegt einen Gegenstand oder ein Gebäude in die nominalen ursprünglichen Rezept- oder Bauzutaten. Nicht mehr ermittelbare Originalzutaten werden angenähert. Abklingzeit: sieben Tage.</PCL10_Unmake.description>
   <PCL10_ArchotechCataclysm.label>Archotech-Kataklysmus</PCL10_ArchotechCataclysm.label>
-  <PCL10_ArchotechCataclysm.description>Beschwört einen besonders starken Meteoriteneinschlag, einen Gravitationsimpuls und einen großflächigen Feuersturm. Abklingzeit: sieben Tage.</PCL10_ArchotechCataclysm.description>
+  <PCL10_ArchotechCataclysm.description>Beschwört einen goldenen Orbitalstrahl, dessen Einschlag Pawns und Gebäuden im Radius von 13 Feldern einmalig 190 Explosionsschaden zufügt. Hinzu kommen ein Gravitationsimpuls und großflächige Brände. Abklingzeit: sieben Tage.</PCL10_ArchotechCataclysm.description>
   <PCL10_TranscendentCausality.label>Transzendente Kausalität</PCL10_TranscendentCausality.label>
   <PCL10_TranscendentCausality.description>Verleiht Pawns aller Fraktionen in acht Feldern Radius einen einmaligen Schutz vor dem nächsten feindlichen Treffer. Dauer: ein Tag.</PCL10_TranscendentCausality.description>
 </LanguageData>
