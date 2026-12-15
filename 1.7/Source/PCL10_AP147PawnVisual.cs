@@ -15,6 +15,7 @@ public sealed class MapComponent_AP147PawnVisual : MapComponent
         public Pawn pawn;
         public bool speed,heal,despair;
         public HediffComp_AP3Protection fate;
+        public Hediff causality;
         public Vector3 lastPos;
         public bool hasLast;
         public readonly Vector3[] trail = new Vector3[4];
@@ -34,6 +35,7 @@ public sealed class MapComponent_AP147PawnVisual : MapComponent
             if(pawn.Dead) continue;
             bool speed=false,heal=false,despair=false;
             HediffComp_AP3Protection fate=null;
+            Hediff causality=null;
             foreach(Hediff h in pawn.health.hediffSet.hediffs)
             {
                 switch(h.def.defName)
@@ -41,13 +43,16 @@ public sealed class MapComponent_AP147PawnVisual : MapComponent
                     case "PCL10_SpeedIHD": speed=true; break;
                     case "PCL10_HealingBoostIHD": heal=true; break;
                     case "PCL10_FateShieldHD": fate=h.TryGetComp<HediffComp_AP3Protection>(); break;
+                    case "PCL10_CausalityHD":
+                        if(h.TryGetComp<HediffComp_AP4Causality>()!=null) causality=h;
+                        break;
                 }
             }
             var memories=pawn.needs?.mood?.thoughts?.memories;
             if(memories!=null)
                 foreach(Thought_Memory m in memories.Memories)
                     if(m.def.defName=="PCL10_DespairThought") { despair=true; break; }
-            if(!speed && !heal && !despair && fate==null) continue;
+            if(!speed && !heal && !despair && fate==null && causality==null) continue;
             seen.Add(pawn);
             if(!active.TryGetValue(pawn,out State state))
             {
@@ -55,6 +60,7 @@ public sealed class MapComponent_AP147PawnVisual : MapComponent
                 active.Add(pawn,state);
             }
             state.speed=speed; state.heal=heal; state.despair=despair; state.fate=fate;
+            state.causality=causality;
             if(!speed) {state.count=0;state.hasLast=false;}
         }
         remove.Clear();
@@ -111,6 +117,23 @@ public sealed class MapComponent_AP147PawnVisual : MapComponent
                 AP14WorldFx.Draw("Aura",at,1.35f,col,.16f+.15f*pulse);
             if(state.despair)
                 AP14WorldFx.Draw("EnergyRing",at,1.05f,col,.12f+.12f*pulse,-now*.3f);
+            // AP14.21.4: five independently twinkling white stars follow the
+            // protected pawn. Check the actual cached Hediff on each draw so a
+            // consumed or expired charge stops rendering even before Refresh.
+            if(state.causality!=null && p.health.hediffSet.hediffs.Contains(state.causality))
+            {
+                const int starCount=5;
+                float phase=(now%36000)*.018f+p.thingIDNumber*.137f;
+                for(int i=0;i<starCount;i++)
+                {
+                    float angle=phase+i*(2f*Mathf.PI/starCount);
+                    float twinkle=.5f+.5f*Mathf.Sin(now*.135f+i*2.39f+p.thingIDNumber*.17f);
+                    Vector3 q=at+new Vector3(Mathf.Cos(angle)*.58f,0f,Mathf.Sin(angle)*.61f+.08f);
+                    IntVec3 cell=q.ToIntVec3();
+                    if(!cell.InBounds(map) || cell.Fogged(map)) continue;
+                    AP14WorldFx.Draw("Spark",q,.26f+.17f*twinkle,Color.white,.40f+.60f*twinkle);
+                }
+            }
             if(state.fate!=null && state.fate.FateChargesLeft>0)
             {
                 AP14WorldFx.Draw("ShieldField",at,1.3f,col,.15f+.13f*pulse);
