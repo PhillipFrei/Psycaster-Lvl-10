@@ -73,11 +73,13 @@ public sealed class CompAbilityEffect_AP3Combat : CompAbilityEffect
 
     // AP14.21.5: retain all previously valid pawn categories, including mechs,
     // but execute through the native death path rather than armor-checked damage.
+    // Normal casts use native verb targeting (45 cells, Extend may double it).
+    // Multicast validates its own center and radius before dispatching real comps.
+    // Do not impose a second hard-coded range in this effect-level target guard.
     private static bool CanExecuteRanged(Pawn caster, Pawn victim) =>
         caster != null && caster.Spawned && !caster.Dead &&
         victim != null && victim != caster && victim.Spawned && !victim.Dead &&
         victim.Map == caster.Map &&
-        caster.Position.DistanceTo(victim.Position) <= 45f &&
         !PsychicBarrierBlocks(victim, caster);
 
     private static bool CanFeedback(Pawn caster, Pawn victim) =>
