@@ -43,11 +43,29 @@ assert 'if (Props.mode == "executeMelee") return CanExecute(parent.pawn, target.
 assert 'case "executeMelee":\n                if (CanExecute(caster, direct))\n                    direct.Kill(null);' in combat
 print("AP13.8: four agreed effect contracts checked; runtime tests pending")
 
-# AP13.9: separate melee instant kill from the existing level-10 ranged spell.
+# AP13.9 / AP14.21.5: separate melee and ranged native executions.
 assert execute.findtext("./comps/li/mode") == "executeMelee"
 ranged = ability("PCL10_AP3Abilities.xml", "PCL10_ExecutionRange")
 assert ranged.findtext("./comps/li/mode") == "execute"
-assert ranged.findtext("./comps/li/damage") == "160"
+assert ranged.findtext("./comps/li/damage") is None
 assert ranged.findtext("./verbProperties/range") == "45"
 assert ranged.findtext("./verbProperties/targetParams/canTargetMechs") == "true"
-assert 'case "execute":\n                if (direct != null && EnemyOrAllowed(caster, direct))\n                    Damage(direct, caster, "Crush", Props.damage);' in combat
+# Keep range, costs, level, target categories and the original psychic barrier.
+for key, value in (("level","10"), ("cooldownTicksRange","60000"),
+                   ("./statBases/Ability_PsyfocusCost","0.75"), ("./statBases/Ability_EntropyGain","90"),
+                   ("./verbProperties/warmupTime","0.65"), ("./verbProperties/targetParams/canTargetSelf","false"),
+                   ("./verbProperties/targetParams/canTargetPawns","true"), ("./verbProperties/targetParams/canTargetAnimals","true"),
+                   ("./verbProperties/targetParams/canTargetBuildings","false")):
+    assert ranged.findtext(key) == value, key
+guard = combat.split("private static bool CanExecuteRanged",1)[1].split("public override bool Valid",1)[0]
+for contract in ("caster.Spawned", "!caster.Dead", "victim != caster", "victim.Spawned", "!victim.Dead",
+                 "victim.Map == caster.Map", "caster.Position.DistanceTo(victim.Position) <= 45f",
+                 "!PsychicBarrierBlocks(victim, caster)"):
+    assert contract in guard, contract
+assert "IsMechanoid" not in guard
+assert 'if (Props.mode == "execute") return CanExecuteRanged(parent.pawn, target.Thing as Pawn);' in combat
+effect = combat.split('case "execute":',1)[1].split('case "feedback":',1)[0]
+assert "if (CanExecuteRanged(caster, direct))" in effect
+assert "direct.Kill(null);" in effect and "if (!direct.Dead)" in effect
+assert "Damage(" not in effect and "TakeDamage(" not in effect
+print("AP14.21.5: ranged native execution, original target rules, costs and psychic barrier contract OK; runtime tests pending")
