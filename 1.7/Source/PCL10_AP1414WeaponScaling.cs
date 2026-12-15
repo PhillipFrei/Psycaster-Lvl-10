@@ -8,7 +8,7 @@ using Verse;
 namespace PsycasterLevel10;
 
 // Only the tracked, conjured instance is affected; ordinary native weapons
-// retain their original stats. 100 is the approved blade primary-hit baseline.
+// retain their original stats. 50 is the AP14.22.1 approved blade primary-hit baseline.
 [HarmonyPatch(typeof(Verb_MeleeAttackDamage),"DamageInfosToApply")]
 internal static class Patch_AP1414Blade
 {
@@ -18,7 +18,7 @@ internal static class Patch_AP1414Blade
         if(pawn==null || !GameComponent_AP1413Temporary.IsConjuredWeapon(__instance.EquipmentSource,true)) return;
         float sensitivity=Math.Max(0f,pawn.GetStatValue(StatDefOf.PsychicSensitivity));
         StatDef melee=DefDatabase<StatDef>.GetNamedSilentFail("MeleeDamageFactor");
-        float amount=100f*sensitivity*(melee==null?1f:pawn.GetStatValue(melee));
+        float amount=50f*sensitivity*(melee==null?1f:pawn.GetStatValue(melee));
         __result=ScalePrimary(__result,amount);
     }
     private static IEnumerable<DamageInfo> ScalePrimary(IEnumerable<DamageInfo> source,float amount)
