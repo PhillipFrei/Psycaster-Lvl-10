@@ -4,4 +4,6 @@
   <PCL10_ChooseRecipient>Choose recipient</PCL10_ChooseRecipient>
   <PCL10_ChooseDestination>Choose destination</PCL10_ChooseDestination>
   <PCL10_ChooseRotation>Rotation: {0}</PCL10_ChooseRotation>
+  <PCL10_SkipbladeInventorySuccess>Skipblade conjured into {0}'s inventory.</PCL10_SkipbladeInventorySuccess>
+  <PCL10_SkipbladeInventoryFailed>Could not place the skipblade in {0}'s inventory.</PCL10_SkipbladeInventoryFailed>
 </LanguageData>
