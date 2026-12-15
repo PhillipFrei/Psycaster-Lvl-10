@@ -12,6 +12,18 @@ assert "p.pather?.Moving==true" in p and "now-state.lastMove>=24" in p
 for name in ("PCL10_SpeedIHD","PCL10_HealingBoostIHD","PCL10_FateShieldHD","PCL10_DespairThought"):
     assert name in p
 assert "state.fate.FateChargesLeft" in p and "memories.Memories" in p
+# AP14.21.4: cosmetic-only stars, using the existing renderer and mask.
+for contract in ('case "PCL10_CausalityHD":', 'h.TryGetComp<HediffComp_AP4Causality>()!=null',
+                 'state.causality=causality', 'causality==null) continue;',
+                 'p.health.hediffSet.hediffs.Contains(state.causality)', 'const int starCount=5',
+                 'AP14WorldFx.Draw("Spark",q,.26f+.17f*twinkle,Color.white,.40f+.60f*twinkle)',
+                 'Vector3 q=at+new Vector3(Mathf.Cos(angle)', 'cell.Fogged(map)'):
+    assert contract in p, contract
+assert "RemoveHediff(" not in p and "AddHediff(" not in p and "Scribe_" not in p
+causality = src("AP4AdvancedCombat").split("public sealed class HediffComp_AP4Causality",1)[1]
+assert "pawn.health.RemoveHediff(parent);" in causality
+defs = {n.findtext("defName"):n for n in ET.parse("1.7/Defs/HediffDefs/PCL10_AP4Hediffs.xml").getroot().findall("HediffDef")}
+assert defs["PCL10_CausalityHD"].findtext("./comps/li[@Class='HediffCompProperties_Disappears']/disappearsAfterTicks") == "60000"
 assert "Rand." not in w+p
 assert "Fogged(" in w and "Fogged(" in p
 for name in ("AP2Orbs","AP88Orbs"):
