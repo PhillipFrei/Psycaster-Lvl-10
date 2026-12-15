@@ -7,7 +7,7 @@
   <PCL10_Phase.label>Phasensprung</PCL10_Phase.label>
   <PCL10_Phase.description>Versetzt den Zauberer bis zu 18 Felder weit durch Mauern an einen freien Zielort. Kein dauerhaftes Durch-Wände-Laufen.</PCL10_Phase.description>
   <PCL10_Skipblade.label>Skipklinge</PCL10_Skipblade.label>
-  <PCL10_Skipblade.description>Beschwört eine temporäre Nahkampfwaffe am Standort des Zauberers. Grundschaden des Haupttreffers: 100 bei normaler Psisensitivität, skaliert mit Psisensitivität und Nahkampfschadensfaktor des Trägers. Dauer: ein Spieltag.</PCL10_Skipblade.description>
+  <PCL10_Skipblade.description>Beschwört eine temporäre Nahkampfwaffe direkt ins Inventar eines ausgewählten ausrüstungsfähigen Pawns in bis zu 20 Feldern Entfernung, ohne seine ausgerüstete Waffe zu ersetzen. Grundschaden des Haupttreffers: 50 bei 100 % Psisensitivität und normalem Nahkampfschadensfaktor, skaliert mit beiden Werten des Trägers. Verschwindet nach einem Spieltag.</PCL10_Skipblade.description>
   <PCL10_Extend.label>Reichweite erweitern</PCL10_Extend.label>
   <PCL10_Extend.description>Verdoppelt die zulässige Reichweite des nächsten geeigneten Psycasts, sofern die Sichtlinie frei ist. Wirkung höchstens sechs Stunden.</PCL10_Extend.description>
   <PCL10_PerfectSkip.label>Perfekter Skip</PCL10_PerfectSkip.label>
