@@ -37,6 +37,15 @@ public sealed class CompAbilityEffect_AP3Combat : CompAbilityEffect
         caster.Position.DistanceTo(victim.Position) <= 1.5f &&
         !PsychicBarrierBlocks(victim, caster);
 
+    // AP14.21.5: retain all previously valid pawn categories, including mechs,
+    // but execute through the native death path rather than armor-checked damage.
+    private static bool CanExecuteRanged(Pawn caster, Pawn victim) =>
+        caster != null && caster.Spawned && !caster.Dead &&
+        victim != null && victim != caster && victim.Spawned && !victim.Dead &&
+        victim.Map == caster.Map &&
+        caster.Position.DistanceTo(victim.Position) <= 45f &&
+        !PsychicBarrierBlocks(victim, caster);
+
     public override bool Valid(LocalTargetInfo target, bool throwMessages = false)
     {
         if (!base.Valid(target, throwMessages)) return false;
@@ -52,6 +61,7 @@ public sealed class CompAbilityEffect_AP3Combat : CompAbilityEffect
     private bool ValidCombatTarget(LocalTargetInfo target)
     {
         if (Props.mode == "executeMelee") return CanExecute(parent.pawn, target.Thing as Pawn);
+        if (Props.mode == "execute") return CanExecuteRanged(parent.pawn, target.Thing as Pawn);
         if (Props.mode == "despair") return target.Thing is Pawn pawn && !pawn.Dead && pawn.needs?.mood != null;
         if (Props.mode == "ignite" && target.Thing is Pawn burnTarget)
             return !burnTarget.Dead && burnTarget.CanEverAttachFire();
@@ -129,8 +139,12 @@ public sealed class CompAbilityEffect_AP3Combat : CompAbilityEffect
                     direct.Kill(null);
                 break;
             case "execute":
-                if (direct != null && EnemyOrAllowed(caster, direct))
-                    Damage(direct, caster, "Crush", Props.damage);
+                if (CanExecuteRanged(caster, direct))
+                {
+                    direct.Kill(null);
+                    if (!direct.Dead)
+                        Log.Warning("[PCL10/AP14.21.5] Ranged execution: native Kill returned without death (possible external protection): " + direct);
+                }
                 break;
             case "feedback":
                 if (direct != null && EnemyOrAllowed(caster, direct))
