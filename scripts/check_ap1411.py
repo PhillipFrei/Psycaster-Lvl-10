@@ -48,24 +48,54 @@ for v in ("map!=Find.CurrentMap","now>=f.expiresAt","for(int x=-2;x<=2;x++)",
           "f.owner.Destroyed","f.radius*2f","ShieldField","EnergyRing"):
     assert v in draw,v
 assert "Scribe_" not in draw and "ReflectProjectiles(" not in draw
-# AP14.21.6: direct organ injuries retain the approved beam and resource costs.
+# AP14.23.2: keep direct burns and barrier; distribute the full attainable budget.
 advanced = src("AP4AdvancedCombat")
 g=advanced.split("public static void GammaRay",1)[1].split("public static void Meteor",1)[0]
-organ=advanced.split("private const int GammaMaxOrgans",1)[1].split("public static void Meteor",1)[0]
+organ=advanced.split("private const float GammaMaxDamagePerOrgan",1)[1].split("public static void Meteor",1)[0]
 assert g.index("AP14WorldFx.Beam(")<g.index("pawn.health.AddHediff(injury, part)")
 assert "pawn.Position,8" in g
-assert "TakeDamage(" not in g and "Kill(" not in g
-for contract in ('GammaMaxOrgans = 3', 'BodyPartDepth.Inside', 'part.def.alive',
+# Check executable lines; a comment may refer to the normal (unused) damage path.
+code="\n".join(line.split("//",1)[0] for line in g.splitlines())
+assert "TakeDamage(" not in code and "Kill(" not in code and "ArmorUtility" not in code
+assert "GammaMaxOrgans" not in organ and ".Take(" not in code and "* .5f" not in code
+for contract in ('GammaMaxDamagePerOrgan = 30f', 'BodyPartDepth.Inside', 'part.def.alive',
                  'GammaOrganTags.Contains(tag.defName)', '!set.PartIsMissing(part)',
-                 '!set.PartOrAnyAncestorHasDirectlyAddedParts(part)', 'set.GetPartHealth(part) >= 2f',
+                 '!set.PartOrAnyAncestorHasDirectlyAddedParts(part)', 'set.GetPartHealth(part) > 0f',
                  'pawn.RaceProps.IsMechanoid', 'pawn.Map != caster.Map',
                  'PCL10_PsychicBarrierHD', 'pawn.health.hediffSet.HasHediff(barrier)',
-                 'GetNotMissingParts()', '.Take(GammaMaxOrgans).ToList()',
-                 'Mathf.Min(30f, damageBudget / GammaMaxOrgans)',
-                 'Mathf.Min(perOrgan, pawn.health.hediffSet.GetPartHealth(part) * .5f)',
+                 'GetNotMissingParts()', 'Capacity: Mathf.Min(GammaMaxDamagePerOrgan, pawn.health.hediffSet.GetPartHealth(part))',
+                 'parts.Sum(entry => entry.Capacity)', 'Mathf.Min(damageBudget, remainingCapacity)',
+                 'remainingBudget * entry.Capacity / remainingCapacity',
+                 'Mathf.Max(0f, remainingCapacity - entry.Capacity)',
+                 'Mathf.Min(share, Mathf.Min(GammaMaxDamagePerOrgan, pawn.health.hediffSet.GetPartHealth(part)))',
                  'HediffMaker.MakeHediff(burn, pawn, part) is not Hediff_Injury injury',
-                 'injury.Severity = severity', 'pawn.health.AddHediff(injury, part)'):
+                 'injury.Severity = severity', 'pawn.health.AddHediff(injury, part)',
+                 'Mathf.Max(0f, remainingBudget - severity)'):
     assert contract in advanced, contract
+# Independent numerical oracle for the same allocation rule, not a C# execution.
+import math
+def gamma_oracle(health, budget=90):
+    capped=sorted((min(30,h) for h in health if h>0), reverse=True)
+    capacity=sum(capped)
+    remaining=min(budget,capacity)
+    allocated=[]
+    for c in capped:
+        if remaining<=0 or capacity<=0:break
+        share=min(remaining,remaining*c/capacity,c)
+        allocated.append(share)
+        remaining-=share
+        capacity-=c
+    return allocated
+for health,budget,expected in (([20,20,15,15,15,15,15,10],90,90),
+                               ([1,15,8,2],90,26),
+                               ([100,100,100,2],90,90),
+                               ([0,0],90,0),
+                               ([80,80],90,60),
+                               ([20,20,15],20,20)):
+    result=gamma_oracle(health,budget)
+    assert math.isclose(sum(result),expected,abs_tol=1e-5), (health,result)
+    assert all(0<=share<=min(30,h) for share,h in zip(result,sorted((h for h in health if h>0),reverse=True)))
+print("AP14.23.2: proportional damage budget, 30 HP organ cap, no armor pipeline, native direct injury and barrier contracts verified")
 assert 'case "gammaray": AP4AdvancedCombat.GammaRay(caster, target, Props.damage); break;' in src("AP4Effects")
 assert '"gammaray" => AP4AdvancedCombat.CanGammaRay(caster, pawn)' in src("AP4Effects")
 gamma=a["PCL10_GammaRay"]

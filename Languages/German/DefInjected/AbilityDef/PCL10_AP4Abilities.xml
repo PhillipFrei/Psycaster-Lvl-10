@@ -27,7 +27,7 @@
   <PCL10_Entomb.label>Einschließen</PCL10_Entomb.label>
   <PCL10_Entomb.description>Errichtet für sechs Spielstunden psychische Steinwände um einen Pawn. Nur freie Nachbarfelder werden bebaut.</PCL10_Entomb.description>
   <PCL10_GammaRay.label>Gammastrahl</PCL10_GammaRay.label>
-  <PCL10_GammaRay.description>Verursacht innere Verbrennungen an bis zu drei vorhandenen natürlichen Organen, je maximal 30 HP und höchstens die Hälfte ihrer verbleibenden Gesundheit. Umgeht gewöhnliche Rüstung und schadensbasierte Schilde. Wirkt nicht gegen Mechanoiden oder Pawns ohne geeignete natürliche Organe. Psychische Barrieren können feindliche Zauber blockieren.</PCL10_GammaRay.description>
+  <PCL10_GammaRay.description>Verteilt bis zu 90 direkten Brandschaden auf geeignete natürliche innere Organe entsprechend ihrer verbleibenden Gesundheit (maximal 30 HP je Organ). Kann Organe zerstören oder das Ziel töten. Umgeht gewöhnliche Rüstung und schadensbasierte Schilde. Mechanoiden und künstliche Organe sind ausgeschlossen. Psychische Barrieren können feindliche Zauber blockieren.</PCL10_GammaRay.description>
   <PCL10_GravityPulse.label>Gravitationsimpuls</PCL10_GravityPulse.label>
   <PCL10_GravityPulse.description>Zieht Pawns außer dem Zauberer in 10 Feldern Radius zum Ziel. Drei Impulse verursachen jeweils 30 Quetschschaden mit hoher Rüstungsdurchdringung und betäuben 180 Ticks.</PCL10_GravityPulse.description>
   <PCL10_ReverseGravity.label>Umgekehrte Gravitation</PCL10_ReverseGravity.label>

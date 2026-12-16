@@ -13,9 +13,9 @@ public static class AP4AdvancedCombat
     private static DamageDef Damage(string defName) =>
         DefDatabase<DamageDef>.GetNamedSilentFail(defName) ?? DamageDefOf.Crush;
 
-    // AP14.21.6: native internal burn injuries, not an armor-checked hit.
+    // AP14.23.2: native internal burn injuries, not an armor-checked hit.
     // Use anatomical function tags rather than human-specific organ names.
-    private const int GammaMaxOrgans = 3;
+    private const float GammaMaxDamagePerOrgan = 30f;
     private static readonly HashSet<string> GammaOrganTags = new()
     {
         "BloodPumpingSource", "BloodFiltrationSource", "BloodFiltrationLiver",
@@ -29,7 +29,7 @@ public static class AP4AdvancedCombat
             part.def.alive &&
             part.def.tags != null && part.def.tags.Any(tag => tag != null && GammaOrganTags.Contains(tag.defName)) &&
             !set.PartIsMissing(part) && !set.PartOrAnyAncestorHasDirectlyAddedParts(part) &&
-            set.GetPartHealth(part) >= 2f;
+            set.GetPartHealth(part) > 0f;
     }
 
     internal static bool CanGammaRay(Pawn caster, Pawn pawn)
@@ -52,21 +52,33 @@ public static class AP4AdvancedCombat
         if (target.Thing is not Pawn pawn || !CanGammaRay(caster, pawn) || damageBudget <= 0f) return;
         HediffDef burn = DefDatabase<HediffDef>.GetNamedSilentFail("Burn");
         var parts = pawn.health.hediffSet.GetNotMissingParts().Where(part => IsGammaOrgan(pawn, part))
-            .OrderByDescending(part => pawn.health.hediffSet.GetPartHealth(part)).Take(GammaMaxOrgans).ToList();
+            .Select(part => (Part: part, Capacity: Mathf.Min(GammaMaxDamagePerOrgan, pawn.health.hediffSet.GetPartHealth(part))))
+            .OrderByDescending(entry => entry.Capacity).ToList();
+        // The entire eligible anatomy contributes. Allocate proportionally to
+        // remaining (capped) organ health; no arbitrary three-organ / 50% limit.
+        // Never overrun the budget or deal more than 30 HP to one organ.
+        float remainingCapacity = parts.Sum(entry => entry.Capacity);
+        float remainingBudget = Mathf.Min(damageBudget, remainingCapacity);
+        Map castMap = caster.Map;
         // Keep the original beam and its endpoints before injuries change pawn state.
-        AP14WorldFx.Beam(caster.Map,caster.Position,pawn.Position,8);
-        float perOrgan = Mathf.Min(30f, damageBudget / GammaMaxOrgans);
-        foreach (BodyPartRecord part in parts)
+        AP14WorldFx.Beam(castMap,caster.Position,pawn.Position,8);
+        foreach (var entry in parts)
         {
-            if (pawn.Dead || !pawn.Spawned || pawn.Map != caster.Map) break;
+            if (pawn.Dead || !pawn.Spawned || pawn.Map != castMap ||
+                remainingBudget <= 0f || remainingCapacity <= 0f) break;
+            BodyPartRecord part = entry.Part;
+            float share = Mathf.Min(remainingBudget, remainingBudget * entry.Capacity / remainingCapacity);
+            remainingCapacity = Mathf.Max(0f, remainingCapacity - entry.Capacity);
+            // Revalidate after earlier injuries, including foreign health hooks.
             if (!IsGammaOrgan(pawn, part)) continue;
-            // Do not directly destroy an organ in one cast. Other existing injuries
-            // and capacity loss may still cause normal downing or death.
-            float severity = Mathf.Min(perOrgan, pawn.health.hediffSet.GetPartHealth(part) * .5f);
+            float severity = Mathf.Min(share, Mathf.Min(GammaMaxDamagePerOrgan, pawn.health.hediffSet.GetPartHealth(part)));
             if (severity <= 0f) continue;
             if (HediffMaker.MakeHediff(burn, pawn, part) is not Hediff_Injury injury) continue;
             injury.Severity = severity;
+            // HediffSet.AddDirect handles zero-health part loss natively and
+            // Pawn_HealthTracker.AddHediff checks downing/death. No TakeDamage call.
             pawn.health.AddHediff(injury, part);
+            remainingBudget = Mathf.Max(0f, remainingBudget - severity);
         }
         if (pawn.Spawned)
             FleckMaker.Static(pawn.Position, pawn.Map, FleckDefOf.PsycastAreaEffect, 1.8f);

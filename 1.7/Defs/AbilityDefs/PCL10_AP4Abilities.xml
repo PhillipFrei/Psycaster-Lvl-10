@@ -255,7 +255,7 @@
 
   <AbilityDef ParentName="PsycastBase">
     <defName>PCL10_GammaRay</defName><label>gamma ray</label>
-    <description>Inflicts direct internal burns on up to three existing natural organs, up to 30 HP per organ and at most half its remaining health. Bypasses ordinary armor and damage-based shields. Does not target mechanoids or pawns without eligible natural organs. Psychic barriers can block hostile casts.</description>
+    <description>Distributes up to 90 direct burn damage across eligible natural internal organs according to their remaining health (no more than 30 HP per organ). Can destroy organs or kill the target. Bypasses ordinary armor and damage-based shields. Mechanoids and artificial organs are excluded. Psychic barriers can block hostile casts.</description>
     <level>8</level><iconPath>PCL10/Abilities/PCL10_GammaRay</iconPath>
     <hostile>true</hostile>
     <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
