@@ -100,8 +100,7 @@ internal static class AP1413Selections
             case "PCL10_PerfectSkip":
                 return AP4TimeAndPawns.CanMoveTo(a.pawn,c.primary.Thing,a.pawn.Map,c.secondary.Cell,new Rot4(c.rotation));
             case "PCL10_Multicast":
-                return c.spell!=null && AP4WeaponsMeta.HasMulticastTargets(a.pawn,c.primary.Cell) &&
-                    AP4WeaponsMeta.MulticastChoices(a.pawn).Any(x=>x.def==c.spell);
+                return c.spell!=null && AP4WeaponsMeta.MulticastChoices(a.pawn,c.primary.Cell).Any(x=>x.def==c.spell);
         }
         return false;
     }
@@ -139,7 +138,7 @@ internal static class AP1413Selections
                 }
                 break;
             case "PCL10_Multicast":
-                foreach(Ability selected in AP4WeaponsMeta.MulticastChoices(a.pawn))
+                foreach(Ability selected in AP4WeaponsMeta.MulticastChoices(a.pawn,target.Cell))
                 {
                     AbilityDef spell=selected.def;
                     menu.Add(new FloatMenuOption(spell.LabelCap,()=>{c.spell=spell;Submit(a,c);}));

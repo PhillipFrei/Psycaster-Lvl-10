@@ -178,7 +178,7 @@ public static class AP4WeaponsMeta
         var candidates = castMap.mapPawns.AllPawnsSpawned.Where(p => !p.Dead && p != caster
             && p.Position.DistanceTo(target) <= 6f).ToList();
         if (candidates.Count == 0) return;
-        var choices = CompatiblePsycasts(caster, "PCL10_Multicast").ToList();
+        var choices = MulticastChoices(caster,target).ToList();
         void Dispatch(Ability selected)
         {
             int applied=0;
@@ -228,19 +228,30 @@ public static class AP4WeaponsMeta
     }
     internal static IEnumerable<Ability> MulticastChoices(Pawn caster)
         => caster?.abilities==null ? Enumerable.Empty<Ability>() : CompatiblePsycasts(caster,"PCL10_Multicast");
-    internal static bool HasMulticastTargets(Pawn caster,IntVec3 center)
-        => caster?.Map != null && center.InBounds(caster.Map) && caster.abilities != null &&
-            CompatiblePsycasts(caster,"PCL10_Multicast").Any() &&
-            caster.Map.mapPawns.AllPawnsSpawned.Any(p=>p!=caster && !p.Dead && p.Position.DistanceTo(center)<=6f);
+    internal static IEnumerable<Ability> MulticastChoices(Pawn caster,IntVec3 center)
+    {
+        if(caster?.Map==null || !center.InBounds(caster.Map) || caster.Dead) yield break;
+        var nearby=caster.Map.mapPawns.AllPawnsSpawned.Where(p=>p!=caster && !p.Dead &&
+            p.Position.DistanceTo(center)<=6f).ToList();
+        if(nearby.Count==0) yield break;
+        foreach(var ability in MulticastChoices(caster))
+            if(nearby.Any(p=>TriggerAbilityComps(ability,p,preview:true))) yield return ability;
+    }
 
-    public static bool TriggerAbilityComps(Ability ability, Pawn victim)
+    internal static bool HasMulticastTargets(Pawn caster,IntVec3 center)
+        => MulticastChoices(caster,center).Any();
+
+    public static bool TriggerAbilityComps(Ability ability, Pawn victim, bool preview=false)
     {
         if (ability?.def == null || !MulticastSingleTargets.Contains(ability.def.defName) ||
             victim?.Map == null || !victim.Spawned || victim.Dead) return false;
         Pawn caster=ability.pawn;
         if(caster?.Map!=victim.Map || caster.Dead || !caster.Spawned) return false;
         HediffDef barrier=DefDatabase<HediffDef>.GetNamedSilentFail("PCL10_PsychicBarrierHD");
-        if(barrier!=null && victim.HostileTo(caster) && victim.health.hediffSet.HasHediff(barrier)) return false;
+        if(barrier!=null && victim.health.hediffSet.HasHediff(barrier) &&
+            !AP1421FeedbackDamage.SameFaction(caster,victim) && victim.HostileTo(caster)) return false;
+        if(ability.def.defName=="PCL10_Strip" && !(victim.apparel?.WornApparel.Count>0)) return false;
+        if(ability.def.defName=="PCL10_PsychicFeedback" && victim.GetStatValue(StatDefOf.PsychicSensitivity)<=0f) return false;
         if(!ability.CanApplyOn(new LocalTargetInfo(victim))) return false;
         // A complete, player-selected compatible spell is applied via its real comps;
         // not an arbitrary hidden damage substitute.
@@ -253,6 +264,7 @@ public static class AP4WeaponsMeta
             {
                 var target = new LocalTargetInfo(victim);
                 if (!comp.Valid(target) || !comp.CanApplyOn(target, LocalTargetInfo.Invalid)) continue;
+                if(preview) return true;
                 comp.Apply(target, LocalTargetInfo.Invalid);
                 applied = true;
             }

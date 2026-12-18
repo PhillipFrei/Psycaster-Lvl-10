@@ -146,3 +146,8 @@ assert 'ability.EffectComps' in dispatch and 'AccessTools.Field(typeof(Ability),
 assert dispatch.count("Dispatch(selected);")==2 and '"PCL10_FlameShot"' in dispatch
 assert 'comp.Apply(target, LocalTargetInfo.Invalid)' in dispatch
 assert 'LaunchFireBolt(caster, target)' in Path("1.7/Source/PCL10_AP3Combat.cs").read_text()
+
+choices=Path("1.7/Source/PCL10_AP1413Selections.cs").read_text()
+assert 'MulticastChoices(a.pawn,target.Cell)' in choices and 'MulticastChoices(a.pawn,c.primary.Cell)' in choices
+assert 'TriggerAbilityComps(ability,p,preview:true)' in dispatch
+assert dispatch.index('if(preview) return true;') < dispatch.index('comp.Apply(target, LocalTargetInfo.Invalid)')
