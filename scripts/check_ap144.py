@@ -30,7 +30,7 @@ assert 'private int fateChargesLeft = 3;' in d
 assert 'Scribe_Values.Look(ref fateChargesLeft, "PCL10_fateChargesLeft", 3)' in d
 assert 'fateChargesLeft--;' in d and 'if (fateChargesLeft == 0) BreakShield();' in d
 c=Path("1.7/Source/PCL10_AP3Combat.cs").read_text()
-assert c.count("return ValidCombatTarget(target);")==2
+assert "bool valid = native && ValidCombatTarget(target);" in c and "return ValidCombatTarget(target);" in c
 assert "pawn.needs?.mood != null" in c and "direct.needs?.mood != null" in c
 assert "direct.TryAttachFire(" in c and "else FireUtility.TryStartFireIn(" in c
 for lang in ("English","German"):
