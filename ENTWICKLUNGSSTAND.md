@@ -20,3 +20,8 @@ Nächster Durchgang: AP 14.29 und AP 14.28.4. Für den vollständigen Mod werden
 ## AP 14.29
 AP 14.28.3 Build 50301586673 erfolgreich. Steinblöcke 20 bis 100 % Sensitivität, danach linear auf 100 bei 500 %. Ganze Stapel mit Rücknahme bei Platzmangel. Meteor feindlich, Bodenziel und bisherige Kosten unverändert.
 Spieltest mit 100 %, 250 %, 400 %, 500 % und 700 % sowie blockierter Umgebung und gestapelten Brocken offen.
+
+AP 14.29 Build 50304017098 erfolgreich.
+
+## AP 14.28.4 – Bestandsprüfung
+scripts/package_ap14284.py prüft das innere Build-ZIP und ergänzt ausschließlich verifizierte Grafiken aus einem installierten ZIP. 85 Gizmos im Build, 26 Weltgrafiken (einschließlich der früheren SkipScreen.png), 2 Waffen und 3 Siegel extern. Negativtest ohne Zusatzgrafiken meldet 31 fehlende Dateien. Für die Vollsicherung fehlt der bereitgestellte Modordner. Die Weltgrafiken lassen sich aus Hashwerten allein nicht rekonstruieren.
