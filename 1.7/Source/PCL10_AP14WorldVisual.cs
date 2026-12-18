@@ -26,8 +26,11 @@ public static class AP14WorldFx
     public static void Draw(string mask, Vector3 pos, float size, Color tint, float opacity, float angle=0f)
         => DrawShape(mask,pos,size,tint,opacity,angle,1f);
 
+    internal static void DrawGround(string mask, Vector3 pos, float size, Color tint, float opacity)
+        => DrawShape(mask,pos,size,tint,opacity,0f,1f,true);
+
     // Non-square cosmetic beam segments use exactly the same renderer safeguards.
-    internal static void DrawShape(string mask, Vector3 pos, float size, Color tint, float opacity, float angle, float widthScale)
+    internal static void DrawShape(string mask, Vector3 pos, float size, Color tint, float opacity, float angle, float widthScale, bool ground=false)
     {
         if (rendererFailed || size <= 0f || opacity <= 0f || Find.CurrentMap == null) return;
         try
@@ -50,7 +53,8 @@ public static class AP14WorldFx
             }
             if (tex == null || tex == BaseContent.BadTex) return;
             Material mat = MaterialPool.MatFrom(tex, ShaderDatabase.Transparent, tint);
-            pos.y = AltitudeLayer.MoteOverheadLow.AltitudeFor() + .015f;
+            pos.y = ground ? AltitudeLayer.FloorEmplacement.AltitudeFor() + .005f
+                           : AltitudeLayer.MoteOverheadLow.AltitudeFor() + .015f;
             Graphics.DrawMesh(MeshPool.plane10, Matrix4x4.TRS(pos,
                 Quaternion.Euler(0f,angle,0f), new Vector3(size*widthScale,1f,size)), mat, 0);
             overlayDraws++;

@@ -104,8 +104,8 @@ public sealed class MapComponent_AP138Fields : MapComponent
                 f.radius<=0f || !f.center.InBounds(map) || f.center.Fogged(map)) continue;
             Vector3 p=f.center.ToVector3Shifted();
             // The ring mask has 8 transparent edge pixels per side at 256px.
-            AP14WorldFx.Draw("EnergyRing",p,f.radius*2f*256f/240f,col,.28f+.10f*pulse);
-            AP14WorldFx.Draw("ShieldField",p,f.radius*2f,col,.12f+.06f*pulse);
+            AP14WorldFx.DrawGround("EnergyRing",p,f.radius*2f*256f/240f,col,.28f+.10f*pulse);
+            AP14WorldFx.DrawGround("MassReflectSeal",p,3.5f,Color.white,.80f);
         }
     }
 

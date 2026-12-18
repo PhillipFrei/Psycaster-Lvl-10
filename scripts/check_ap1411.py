@@ -45,8 +45,9 @@ fields=src("AP138Fields")
 draw=fields.split("public override void MapComponentUpdate()",1)[1].split("public override void MapComponentTick()",1)[0]
 for v in ("map!=Find.CurrentMap","now>=f.expiresAt","for(int x=-2;x<=2;x++)",
           "for(int z=-2;z<=2;z++)","at.Fogged(map)","AP14WorldFx.Level(6)",
-          "f.owner.Destroyed","f.radius*2f","ShieldField","EnergyRing"):
+          "f.owner.Destroyed","f.radius*2f",'DrawGround("MassReflectSeal"','DrawGround("EnergyRing"'):
     assert v in draw,v
+assert 'Draw("ShieldField"' not in draw and "AltitudeLayer.FloorEmplacement" in src("AP14WorldVisual")
 assert "Scribe_" not in draw and "ReflectProjectiles(" not in draw
 # AP14.23.2: keep direct burns and barrier; distribute the full attainable budget.
 advanced = src("AP4AdvancedCombat")
