@@ -139,3 +139,10 @@ assert "verb?.Ability is Psycast" in meta
 assert "distance <= range || distance > range * 2f" in meta
 assert meta.count("AP137ExtendTarget.Compatible(") == 2
 assert "targ.Thing.Map != caster.Map" in meta
+
+# AP14.26: selected and fallback menus share the real spell path.
+dispatch = Path("1.7/Source/PCL10_AP4WeaponsMeta.cs").read_text()
+assert 'ability.EffectComps' in dispatch and 'AccessTools.Field(typeof(Ability), "comps")' not in dispatch
+assert dispatch.count("Dispatch(selected);")==2 and '"PCL10_FlameShot"' in dispatch
+assert 'comp.Apply(target, LocalTargetInfo.Invalid)' in dispatch
+assert 'LaunchFireBolt(caster, target)' in Path("1.7/Source/PCL10_AP3Combat.cs").read_text()

@@ -149,6 +149,18 @@ public static class AP4WeaponsMeta
             !cell.Standable(caster.Map)) return;
         var choices = CompatiblePsycasts(caster, "PCL10_EmbedPsycast").ToList();
         if (choices.Count == 0) return;
+        void Dispatch(Ability selected)
+        {
+            int applied=0;
+            foreach (Pawn victim in candidates)
+                if (victim.Spawned && !victim.Dead && victim.Map == castMap &&
+                    victim.Position.DistanceTo(target) <= 6f && TriggerAbilityComps(selected, victim))
+                    applied++;
+            if (Prefs.DevMode || applied==0)
+                Log.Message($"[PCL10/AP14.26] Multicast {selected.def.defName} applied={applied}/{candidates.Count}");
+            if (applied==0 && caster.Faction==Faction.OfPlayer)
+                Messages.Message("PCL10_SelectionInvalid".Translate(),MessageTypeDefOf.RejectInput);
+        }
         List<FloatMenuOption> menu = new();
         foreach (Ability spell in choices)
         {
@@ -182,10 +194,7 @@ public static class AP4WeaponsMeta
         if(prepared!=null)
         {
             Ability selected=choices.FirstOrDefault(a=>a.def==prepared.spell);
-            if(selected!=null)
-                foreach(Pawn victim in candidates)
-                    if(victim.Spawned && !victim.Dead && victim.Map==castMap &&
-                        victim.Position.DistanceTo(target)<=6f) TriggerAbilityComps(selected,victim);
+            if(selected!=null) Dispatch(selected);
             return;
         }
         List<FloatMenuOption> menu = new();
@@ -196,10 +205,7 @@ public static class AP4WeaponsMeta
             {
                 if (caster.Dead || !caster.Spawned || caster.Map != castMap ||
                     caster.abilities == null || !caster.abilities.AllAbilitiesForReading.Contains(selected)) return;
-                foreach (Pawn victim in candidates)
-                    if (victim.Spawned && !victim.Dead && victim.Map == castMap &&
-                        victim.Position.DistanceTo(target) <= 6f)
-                        TriggerAbilityComps(selected, victim);
+                Dispatch(selected);
             }));
         }
         if (menu.Count > 0) Find.WindowStack.Add(new FloatMenu(menu));
@@ -237,8 +243,7 @@ public static class AP4WeaponsMeta
         if(!ability.CanApplyOn(new LocalTargetInfo(victim))) return false;
         // A complete, player-selected compatible spell is applied via its real comps;
         // not an arbitrary hidden damage substitute.
-        var compField = AccessTools.Field(typeof(Ability), "comps");
-        if (compField?.GetValue(ability) is not IEnumerable<CompAbilityEffect> comps) return false;
+        var comps = ability.EffectComps;
         bool applied = false;
         foreach (CompAbilityEffect comp in comps)
         {
@@ -250,7 +255,7 @@ public static class AP4WeaponsMeta
                 comp.Apply(target, LocalTargetInfo.Invalid);
                 applied = true;
             }
-            catch (Exception ex) { Log.Warning("[PCL10] Stored psycast failed: " + ex.Message); }
+            catch (Exception ex) { Log.Warning("[PCL10] Effect failed for " + ability.def.defName + ": " + ex); }
         }
         return applied;
     }
