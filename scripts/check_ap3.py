@@ -172,7 +172,7 @@ assert advanced.count('damageBuildings: true') == 1
 assert 'seen.Add(b)' in advanced and 'building.TakeDamage' in advanced
 assert 'damageBuildings: true' not in advanced.split('public static void Cataclysm(',1)[1]
 assert 'GravityPulse(caster, cell);' not in advanced.split('public static void Cataclysm(',1)[1]
-assert 'StatPart_AP1425OuterArmor.IsOuter' in c
+assert 'Where(broken.Covers)' in c
 assert 'GenDraw.DrawRadiusRing(target.Cell, radius)' in c and '"meteor" => 7f' in preview
 assert 'GenDraw.DrawFieldEdges(cells)' in preview
 armor = Path("1.7/Source/PCL10_AP1425OuterArmor.cs").read_text()
@@ -190,3 +190,8 @@ assert 'PCL10_meteorSource' in advanced and 'AP1428.Record(source,thing' in adva
 assert 'pair.Key.Severity>pair.Value' in advanced and 'active.Contains(pair.Key)' in advanced
 assert 'structures.Report(owner,"PCL10_GravityPulse")' in advanced
 assert 'PCL10_ExecutionSurvived' in audit and 'MarkDeath(shooter,victim' in rework
+
+assert 'StatPart_AP1425OuterArmor.IsOuter(a)' in armor and 'a.def.IsWithinCategory(armor)' in armor
+assert 'pcl10BrokenArmorIds' in armor and 'ids?.Contains(piece.thingIDNumber)' in armor
+assert 'LoadSaveMode.PostLoadInit' in armor and 'Math.Max(1, piece.HitPoints - damage)' in c
+assert hediffs['PCL10_ArmorBreakHD'].find("./comps/li[@Class='PsycasterLevel10.HediffCompProperties_BrokenArmor']") is not None

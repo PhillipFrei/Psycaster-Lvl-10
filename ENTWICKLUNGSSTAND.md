@@ -9,3 +9,10 @@ Build 50301209704 erfolgreich.
 
 ## AP 14.28.2
 Gammastrahl verknüpft neue oder zusammengeführte Verbrennungen. Gebäude pro Impuls oder Einschlag zusammengefasst. Überlebte Hinrichtungen explizit vermerkt. Flammenschuss behält das native Projektilprotokoll und ergänzt bei direktem Tod die Ursache. Spieltest mit vorhandener unbehandelter Verbrennung, mehreren Mauern und wiederbelebtem Pawn offen.
+
+Build 50301393521 erfolgreich.
+
+## AP 14.28.3
+ApparelArmor einschließlich Unterkategorien. Treffer speichert Rüstungs-IDs beim Pawn. Ersatzteile bleiben verschont. Ohne Rüstung wird Eigenschutz halbiert. Vorhandene Effekte aus älteren Spielständen übernehmen beim Laden einmalig die aktuelle Ausrüstung ohne erneuten Verschleiß. Test mit Schutzweste unter Mantel, Helm, Jackenwechsel, Speichern und Laden, mit und ohne Armor Integrity offen.
+
+Nächster Durchgang: AP 14.29 und AP 14.28.4. Für den vollständigen Mod werden weiterhin die separat bereitgestellten Weltgrafiken benötigt.

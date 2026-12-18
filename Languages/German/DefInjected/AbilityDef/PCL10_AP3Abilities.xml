@@ -33,7 +33,7 @@
   <PCL10_Dart.label>Weltraumschrott-Einschlag</PCL10_Dart.label>
   <PCL10_Dart.description>Verursacht 55 Explosionsschaden an Pawns und Gebäuden im Umkreis von 3 Feldern. Hinterlässt bei ausreichendem Platz 5–6 zerlegbare Raumschifftrümmer. Mit 4 % Wahrscheinlichkeit fällt zusätzlich ein Mechanoidenschrottbrocken, mit 1 % ein hochwertiges Bauteil.</PCL10_Dart.description>
   <PCL10_ArmorBreak.label>Rüstungsbruch</PCL10_ArmorBreak.label>
-  <PCL10_ArmorBreak.description>Halbiert die äußere Rüstung je Körperbereich für 6 Stunden. Jedes außenliegende Teil verliert 20 TP (mindestens 1 TP verbleibt). Ohne getragene Rüstung wirkt der Zauber auf den Eigenschutz.</PCL10_ArmorBreak.description>
+  <PCL10_ArmorBreak.description>Halbiert 6 Stunden lang den Schutz der beim Treffer äußersten Rüstungsteile je Körperbereich. Kleidung zählt nicht. Ersatzrüstung bleibt unberührt. Ohne Rüstung wird der Eigenschutz halbiert. Jedes getroffene Teil verliert 20 TP, mindestens 1 TP bleibt.</PCL10_ArmorBreak.description>
   <PCL10_Skipscreen.label>Skip-Schirm</PCL10_Skipscreen.label>
   <PCL10_Skipscreen.description>Erschafft ein stationäres Schutzfeld mit 6 Feldern Radius. Es zerstört feindliche Projektile innerhalb des Bereichs. Dauer: 12 Stunden.</PCL10_Skipscreen.description>
   <PCL10_MassStun.label>Massenbetäubung</PCL10_MassStun.label>

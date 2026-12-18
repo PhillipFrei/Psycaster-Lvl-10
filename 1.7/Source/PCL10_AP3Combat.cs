@@ -198,8 +198,6 @@ public sealed class CompAbilityEffect_AP3Combat : CompAbilityEffect
                 else
                     foreach (Pawn pawn in Targets(map, cell, Props.radius, caster))
                         AddHediff(pawn, Props.hediff);
-                if (Props.mode == "armorbreak" && direct != null && EnemyOrAllowed(caster, direct))
-                    DamageApparel(direct, (int)Props.damage);
                 break;
             case "despair":
                 if (direct != null && !direct.Dead && direct.needs?.mood != null && EnemyOrAllowed(caster, direct))
@@ -301,7 +299,10 @@ public sealed class CompAbilityEffect_AP3Combat : CompAbilityEffect
         foreach (Hediff old in pawn.health.hediffSet.hediffs.Where(h => h.def == def).ToList())
             pawn.health.RemoveHediff(old);
         var added=pawn.health.AddHediff(def);
-        if(added!=null) AP1428.Record(parent.pawn,pawn,parent.def.defName,effect:added);
+        if(added==null) return;
+        if(Props.mode=="armorbreak" && added.TryGetComp<HediffComp_BrokenArmor>() is { } broken)
+            DamageApparel(pawn,(int)Props.damage,broken);
+        AP1428.Record(parent.pawn,pawn,parent.def.defName,effect:added);
     }
 
     private void ApplyThought(Pawn pawn, string defName)
@@ -314,10 +315,10 @@ public sealed class CompAbilityEffect_AP3Combat : CompAbilityEffect
         }
     }
 
-    private static void DamageApparel(Pawn pawn, int damage)
+    private static void DamageApparel(Pawn pawn, int damage, HediffComp_BrokenArmor broken)
     {
         if (pawn.apparel == null || damage <= 0) return;
-        foreach (Apparel piece in pawn.apparel.WornApparel.Where(StatPart_AP1425OuterArmor.IsOuter).ToList())
+        foreach (Apparel piece in pawn.apparel.WornApparel.Where(broken.Covers).ToList())
             piece.HitPoints = Math.Max(1, piece.HitPoints - damage);
     }
 

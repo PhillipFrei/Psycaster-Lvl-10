@@ -129,13 +129,14 @@
   <HediffDef>
     <defName>PCL10_ArmorBreakHD</defName>
     <label>fractured armor</label>
-    <description>Outer armor protection is halved for six hours. Without apparel this applies to intrinsic armor.</description>
+    <description>Halves protection for six hours on the outermost armor pieces per body area at impact. Ignores ordinary clothing and replacement gear. Without armor, halves intrinsic protection.</description>
     <hediffClass>HediffWithComps</hediffClass>
     <isBad>true</isBad>
     <comps>
       <li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>15000</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li>
       
       
+      <li Class="PsycasterLevel10.HediffCompProperties_BrokenArmor"/>
     </comps>
 
   </HediffDef>

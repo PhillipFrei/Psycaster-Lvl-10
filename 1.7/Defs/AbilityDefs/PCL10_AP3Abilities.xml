@@ -313,7 +313,7 @@
   <AbilityDef ParentName="PsycastBase">
     <defName>PCL10_ArmorBreak</defName>
     <label>armor break</label>
-    <description>Halves outer armor for six hours and removes 20 HP from each exposed piece (minimum 1). Without worn protection, halves intrinsic armor.</description>
+    <description>Halves protection for six hours on the outermost armor pieces per body area at impact. Ignores ordinary clothing and replacement gear. Without armor, halves intrinsic protection. Each affected piece loses 20 HP, leaving at least 1 HP.</description>
     <level>4</level>
     <iconPath>PCL10/Abilities/PCL10_ArmorBreak</iconPath>
     <hostile>true</hostile>
