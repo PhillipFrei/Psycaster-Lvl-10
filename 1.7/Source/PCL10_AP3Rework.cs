@@ -23,7 +23,13 @@ public sealed class Projectile_PCL10FlameBolt : Bullet
     {
         if (Map != null && Position.IsValid && Position.InBounds(Map))
             FireUtility.TryStartFireIn(Position, Map, 1.1f, Launcher);
+        var shooter=Launcher as Pawn;
+        var victim=hitThing as Pawn;
+        bool alive=victim!=null && !victim.Dead && !blockedByShield;
         base.Impact(hitThing, blockedByShield);
+        // Bullet.Impact already creates the ranged log and links the injury.
+        if(alive && victim.Dead)
+            AP1428.MarkDeath(shooter,victim,AP1428.Name("PCL10_FlameShot"),null);
     }
 }
 
@@ -49,6 +55,7 @@ public sealed class Skyfaller_PCL10Dart : Skyfaller
     {
         Map landingMap = Map;
         IntVec3 landingCell = Position;
+        var structures=new AP1428.Structures();
         if (Map != null && Position.InBounds(Map))
         {
             HashSet<Thing> hit = new();
@@ -59,9 +66,13 @@ public sealed class Skyfaller_PCL10Dart : Skyfaller
                 {
                     if (target is not (Pawn or Building) || !hit.Add(target)) continue;
                     DamageDef damage = DefDatabase<DamageDef>.GetNamedSilentFail("Bomb");
-                    if (damage != null) AP1428.Record(caster,target,"PCL10_Dart",target.TakeDamage(new DamageInfo(damage, 55f, 0.3f)));
+                    if (damage == null) continue;
+                    var result=target.TakeDamage(new DamageInfo(damage, 55f, 0.3f));
+                    if(target is Building) structures.Add(result);
+                    else AP1428.Record(caster,target,"PCL10_Dart",result);
                 }
             }
+            structures.Report(caster,"PCL10_Dart");
             AP14WorldFx.Impact(Map, Position, 4, 3f);
             FleckMaker.Static(Position, Map, FleckDefOf.PsycastAreaEffect, 2f);
         }

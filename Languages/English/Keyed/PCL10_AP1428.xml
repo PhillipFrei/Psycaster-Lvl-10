@@ -3,4 +3,6 @@
   <PCL10_Fatal>fatal</PCL10_Fatal>
   <PCL10_Cause>Cause of death: {0} ({1})</PCL10_Cause>
   <PCL10_TerrainLog>{0} cells changed, {1} buildings destroyed</PCL10_TerrainLog>
+  <PCL10_StructureHits>{0} buildings damaged, {1} total damage</PCL10_StructureHits>
+  <PCL10_ExecutionSurvived>survived execution</PCL10_ExecutionSurvived>
 </LanguageData>

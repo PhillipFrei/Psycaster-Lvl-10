@@ -184,5 +184,9 @@ audit = Path("1.7/Source/PCL10_AP1428Log.cs").read_text()
 assert 'Find.BattleLog.Add(entry)' in audit and 'result.AssociateWithLog(entry)' in audit
 assert 'victim.Corpse!=null' in audit and '!pawn.Dead' in audit
 assert c.count('AP1428.Record(caster,direct,parent.def.defName,fatal:true)')==2
-assert 'burns.AddHediff(injury)' in advanced and 'PCL10_TerrainLog' in advanced
+assert 'burns.AddHediff(linked)' in advanced and 'PCL10_TerrainLog' in advanced
 assert 'PCL10_meteorSource' in advanced and 'AP1428.Record(source,thing' in advanced
+
+assert 'pair.Key.Severity>pair.Value' in advanced and 'active.Contains(pair.Key)' in advanced
+assert 'structures.Report(owner,"PCL10_GravityPulse")' in advanced
+assert 'PCL10_ExecutionSurvived' in audit and 'MarkDeath(shooter,victim' in rework

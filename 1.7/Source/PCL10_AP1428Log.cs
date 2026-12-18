@@ -39,6 +39,22 @@ public sealed class Hediff_PCL10Cause : Hediff
 
 internal static class AP1428
 {
+    internal struct Structures
+    {
+        private int count;
+        private float damage;
+        internal void Add(DamageWorker.DamageResult hit)
+        {
+            if(hit==null || hit.totalDamageDealt<=0f) return;
+            count++;
+            damage+=hit.totalDamageDealt;
+        }
+        internal void Report(Pawn caster,string id)
+        {
+            if(count>0) Record(caster,null,id,detail:"PCL10_StructureHits".Translate(count,damage.ToString("0.##")));
+        }
+    }
+
     internal static string Name(string id) =>
         DefDatabase<AbilityDef>.GetNamedSilentFail(id)?.LabelCap.ToString() ?? id;
 
@@ -57,12 +73,23 @@ internal static class AP1428
             if(result!=null) text+=" · "+"PCL10_DamageAmount".Translate(result.totalDamageDealt.ToString("0.##"));
             if(!string.IsNullOrEmpty(detail)) text+=" · "+detail;
             bool killed=victim?.Dead==true && (fatal || (result!=null && result.totalDamageDealt>0));
+            if(fatal && victim!=null && !victim.Dead && (id=="PCL10_Execute" || id=="PCL10_ExecutionRange"))
+                text+=" · "+"PCL10_ExecutionSurvived".Translate();
             if(killed) text+=" · "+"PCL10_Fatal".Translate();
             var entry=new LogEntry_PCL10Spell(caster,victim,text);
             Find.BattleLog.Add(entry);
             if(result!=null && victim!=null) result.AssociateWithLog(entry);
             if(effect!=null) { effect.sourceLabel=spell; effect.combatLogText=text; }
-            if(killed && victim.Corpse!=null && victim.health?.hediffSet!=null)
+            if(killed) MarkDeath(caster,victim,spell,text);
+        }
+        catch(Exception ex) { Log.WarningOnce("[PCL10] Spell log: "+ex,1428001); }
+    }
+
+    internal static void MarkDeath(Pawn caster,Pawn victim,string spell,string text)
+    {
+        try
+        {
+            if(victim?.Dead==true && victim.Corpse!=null && victim.health?.hediffSet!=null)
             {
                 var cause=DefDatabase<HediffDef>.GetNamed("PCL10_SpellCause");
                 if(victim.health.hediffSet.HasHediff(cause)) return;
@@ -72,7 +99,7 @@ internal static class AP1428
                 victim.health.hediffSet.AddDirect(marker);
             }
         }
-        catch(Exception ex) { Log.WarningOnce("[PCL10] Spell log: "+ex,1428001); }
+        catch(Exception ex) { Log.WarningOnce("[PCL10] Spell log: "+ex,1428002); }
     }
 
     internal static void Stun(Pawn caster,Pawn target,string id,int ticks)

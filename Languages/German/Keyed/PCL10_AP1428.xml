@@ -3,4 +3,6 @@
   <PCL10_Fatal>tödlich</PCL10_Fatal>
   <PCL10_Cause>Todesursache: {0} ({1})</PCL10_Cause>
   <PCL10_TerrainLog>{0} Felder verändert, {1} Gebäude zerstört</PCL10_TerrainLog>
+  <PCL10_StructureHits>{0} Gebäude beschädigt, insgesamt {1} Schaden</PCL10_StructureHits>
+  <PCL10_ExecutionSurvived>Hinrichtung überlebt</PCL10_ExecutionSurvived>
 </LanguageData>

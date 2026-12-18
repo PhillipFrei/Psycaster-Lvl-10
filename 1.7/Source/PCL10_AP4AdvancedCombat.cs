@@ -80,8 +80,18 @@ public static class AP4AdvancedCombat
             // HediffSet.AddDirect handles zero-health part loss natively and
             // Pawn_HealthTracker.AddHediff checks downing/death. No TakeDamage call.
             injury.sourceLabel=AP1428.Name("PCL10_GammaRay");
+            // BurnBase.canMerge: AddDirect may update a previous wound instead.
+            var prior=pawn.health.hediffSet.hediffs.OfType<Hediff_Injury>()
+                .Where(h=>h.Part==part && h.def==burn).ToDictionary(h=>h,h=>h.Severity);
             pawn.health.AddHediff(injury, part);
-            burns.AddHediff(injury);
+            var active=pawn.health.hediffSet.hediffs;
+            var linked=active.Contains(injury) ? injury :
+                prior.FirstOrDefault(pair=>active.Contains(pair.Key) && pair.Key.Severity>pair.Value).Key;
+            if(linked!=null)
+            {
+                linked.sourceLabel=injury.sourceLabel;
+                burns.AddHediff(linked);
+            }
             burns.AddPart(pawn,part);
             burns.totalDamageDealt+=severity;
             organs.Add(part.Label+" "+severity.ToString("0.##"));
@@ -334,9 +344,11 @@ public sealed class Comp_AP4GravityAnchor : ThingComp
                     if (thing is Building b && b.def.useHitPoints && b.def.destroyable &&
                         b.def.building?.isNaturalRock != true && seen.Add(b)) targets.Add(b);
             }
+            var structures=new AP1428.Structures();
             foreach (Building building in targets)
                 if (building.Spawned && building.Map == map && !building.Destroyed)
-                    AP1428.Record(owner,building,"PCL10_GravityPulse",building.TakeDamage(new DamageInfo(DamageDefOf.Crush, Props.damage, 10f, instigator: owner)));
+                    structures.Add(building.TakeDamage(new DamageInfo(DamageDefOf.Crush, Props.damage, 10f, instigator: owner)));
+            structures.Report(owner,"PCL10_GravityPulse");
         }
         if (!parent.Spawned) return;
         AP14WorldFx.Impact(map, parent.Position, 8, Props.radius, !Props.reverse);
@@ -494,14 +506,21 @@ public sealed class Skyfaller_AP4Meteor : Skyfaller
             bool cataclysm = def.defName == "PCL10_CataclysmSkyfaller";
             float radius = cataclysm ? 13f : 7f;
             float dmg = cataclysm ? 190f : 110f;
+            string spell=cataclysm?"PCL10_ArchotechCataclysm":"PCL10_Meteor";
+            var structures=new AP1428.Structures();
             HashSet<Thing> hit = new();
             foreach (IntVec3 at in GenRadial.RadialCellsAround(Position, radius, true))
             {
                 if (!at.InBounds(Map)) continue;
                 foreach (Thing thing in at.GetThingList(Map).ToList())
                     if ((thing is Pawn or Building) && hit.Add(thing))
-                        AP1428.Record(source,thing,cataclysm?"PCL10_ArchotechCataclysm":"PCL10_Meteor",thing.TakeDamage(new DamageInfo(DamageDefOf.Bomb, dmg)));
+                    {
+                        var result=thing.TakeDamage(new DamageInfo(DamageDefOf.Bomb, dmg));
+                        if(thing is Building) structures.Add(result);
+                        else AP1428.Record(source,thing,spell,result);
+                    }
             }
+            structures.Report(source,spell);
             if (cataclysm)
             {
                 SpawnCataclysmBeam(Map, Position);
