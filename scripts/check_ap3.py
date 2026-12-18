@@ -69,8 +69,8 @@ def prop(hediff, cls, tag):
 
 shield = "PsycasterLevel10.HediffCompProperties_AP3Protection"
 assert prop("PCL10_FateShieldHD", shield, "kind") == "fate"
-assert prop("PCL10_KineticShieldIHD", shield, "capacity") == "80"
-assert prop("PCL10_KineticShieldIIHD", shield, "capacity") == "400"
+assert prop("PCL10_KineticShieldIHD", shield, "capacity") == "200"
+assert prop("PCL10_KineticShieldIIHD", shield, "capacity") == "800"
 assert prop("PCL10_JitterskipHD", shield, "dodgePsyfocus") == "0.015"
 assert prop("PCL10_PsychicBarrierHD", shield, "kind") == "psychic"
 for id, ticks in [("PCL10_FateShieldHD","30000"),

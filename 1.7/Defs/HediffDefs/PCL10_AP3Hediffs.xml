@@ -39,12 +39,12 @@
   <HediffDef>
     <defName>PCL10_KineticShieldIHD</defName>
     <label>kinetic shield I</label>
-    <description>Absorbs up to 80 damage points from external violence.</description>
+    <description>Absorbs up to 200 damage points from external violence.</description>
     <hediffClass>HediffWithComps</hediffClass>
     <isBad>false</isBad>
     <comps>
       <li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>30000</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li>
-      <li Class="PsycasterLevel10.HediffCompProperties_AP3Protection"><kind>kinetic</kind><capacity>80</capacity></li>
+      <li Class="PsycasterLevel10.HediffCompProperties_AP3Protection"><kind>kinetic</kind><capacity>200</capacity></li>
       
     </comps>
     <stages><li>
@@ -57,12 +57,12 @@
   <HediffDef>
     <defName>PCL10_KineticShieldIIHD</defName>
     <label>kinetic shield II</label>
-    <description>Absorbs up to 400 damage points from external violence.</description>
+    <description>Absorbs up to 800 damage points from external violence.</description>
     <hediffClass>HediffWithComps</hediffClass>
     <isBad>false</isBad>
     <comps>
       <li Class="HediffCompProperties_Disappears"><disappearsAfterTicks>60000</disappearsAfterTicks><showRemainingTime>true</showRemainingTime></li>
-      <li Class="PsycasterLevel10.HediffCompProperties_AP3Protection"><kind>kinetic</kind><capacity>400</capacity></li>
+      <li Class="PsycasterLevel10.HediffCompProperties_AP3Protection"><kind>kinetic</kind><capacity>800</capacity></li>
       
     </comps>
     <stages><li>

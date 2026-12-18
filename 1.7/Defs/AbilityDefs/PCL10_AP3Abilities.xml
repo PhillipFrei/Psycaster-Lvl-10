@@ -177,7 +177,7 @@
   <AbilityDef ParentName="PsycastBase">
     <defName>PCL10_KineticShieldI</defName>
     <label>kinetic shield I</label>
-    <description>Absorbs up to 80 damage points from violent attacks, lasting at most 12 hours.</description>
+    <description>Absorbs up to 200 damage points from violent attacks, lasting at most 12 hours.</description>
     <level>3</level>
     <iconPath>PCL10/Abilities/PCL10_KineticShieldI</iconPath>
     <hostile>false</hostile>
@@ -541,7 +541,7 @@
   <AbilityDef ParentName="PsycastBase">
     <defName>PCL10_KineticShieldII</defName>
     <label>kinetic shield II</label>
-    <description>Absorbs up to 400 violent damage points, lasting up to 24 hours.</description>
+    <description>Absorbs up to 800 violent damage points, lasting up to 24 hours.</description>
     <level>8</level>
     <iconPath>PCL10/Abilities/PCL10_KineticShieldII</iconPath>
     <hostile>false</hostile>

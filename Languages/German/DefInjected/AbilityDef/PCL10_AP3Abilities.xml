@@ -19,7 +19,7 @@
   <PCL10_FireShield.label>Feuerschild</PCL10_FireShield.label>
   <PCL10_FireShield.description>Blockiert Brandschäden und erhöht die Hitzetoleranz eines Pawns 24 Spielstunden lang deutlich.</PCL10_FireShield.description>
   <PCL10_KineticShieldI.label>Kinetischer Schild I</PCL10_KineticShieldI.label>
-  <PCL10_KineticShieldI.description>Absorbiert bis zu 80 Schadenspunkte durch gewaltsame Treffer. Wirkt bis zu 12 Spielstunden.</PCL10_KineticShieldI.description>
+  <PCL10_KineticShieldI.description>Absorbiert bis zu 200 Schadenspunkte durch gewaltsame Treffer. Wirkt bis zu 12 Spielstunden.</PCL10_KineticShieldI.description>
   <PCL10_Frostbite.label>Erfrierungsstoß</PCL10_Frostbite.label>
   <PCL10_Frostbite.description>Verursacht 30 Erfrierungsschaden an einem Pawn. Falls diese Schadensart fehlt, wird Schnittschaden verwendet.</PCL10_Frostbite.description>
   <PCL10_ThermalShock.label>Thermischer Schock</PCL10_ThermalShock.label>
@@ -57,7 +57,7 @@
   <PCL10_PsychicBarrier.label>Psychische Barriere</PCL10_PsychicBarrier.label>
   <PCL10_PsychicBarrier.description>Schützt 12 Stunden lang vor direkten feindlichen Psycasts dieser Mod und psychisch markierten Schadensarten. Fremdmod-Effekte sind noch nicht vollständig abgesichert.</PCL10_PsychicBarrier.description>
   <PCL10_KineticShieldII.label>Kinetischer Schild II</PCL10_KineticShieldII.label>
-  <PCL10_KineticShieldII.description>Absorbiert bis zu 400 Schadenspunkte durch gewaltsame Treffer. Dauer: höchstens 24 Stunden.</PCL10_KineticShieldII.description>
+  <PCL10_KineticShieldII.description>Absorbiert bis zu 800 Schadenspunkte durch gewaltsame Treffer. Dauer: höchstens 24 Stunden.</PCL10_KineticShieldII.description>
   <PCL10_ExecutionRange.label>Fernhinrichtung</PCL10_ExecutionRange.label>
   <PCL10_ExecutionRange.description>Tötet einen Pawn, einschließlich Tieren und Mechanoiden, innerhalb von 45 Feldern sofort, unabhängig von seiner Fraktion und ohne gewöhnlichen Rüstungsschaden. Psychische Barrieren können feindliche Zauber blockieren.</PCL10_ExecutionRange.description>
   <PCL10_ArchofireBeam.label>Archofeuerstrahl</PCL10_ArchofireBeam.label>
