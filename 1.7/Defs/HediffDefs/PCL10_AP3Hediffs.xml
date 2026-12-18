@@ -11,7 +11,11 @@
       <li Class="PsycasterLevel10.HediffCompProperties_AP3Protection"><kind>fate</kind></li>
       
     </comps>
-
+    <stages><li>
+      
+      
+      
+    </li></stages>
   </HediffDef>
 
   <HediffDef>
@@ -133,11 +137,7 @@
       
       
     </comps>
-    <stages><li>
-      
-      
-      
-    </li></stages>
+
   </HediffDef>
 
   <HediffDef>
