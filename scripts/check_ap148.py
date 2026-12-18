@@ -67,7 +67,7 @@ for p in Path("1.7/Defs/ThingDefs").glob("*.xml"):
     for node in xml(p).iter("texPath"):
         if (node.text or "").startswith("PCL10/World/"):
             references.append(node.text.removeprefix("PCL10/World/")+".png")
-assert len(references)==15 and set(references)==main
+assert len(references)==15 and set(references)==(main-{"SkipScreen.png"})|{"Effects/SkipSeal.png"}
 allvisual=read("1.7/Source/PCL10_AP14WorldVisual.cs")+read("1.7/Source/PCL10_AP147PawnVisual.cs")
 for effect in effects:
     # Spark/Trail and conditional masks are also checked.
