@@ -177,9 +177,7 @@ public sealed class Comp_AP14WorldVisual : ThingComp
                 if (screen != null)
                 {
                     float hit = Mathf.Clamp01(1f-(now-lastHit)/18f);
-                    AP14WorldFx.Draw("ShieldField",p,screen.Props.radius*2f,col,.22f+.30f*hit);
-                    AP14WorldFx.Draw("EnergyRing",p,screen.Props.radius*2f,col,.30f+.35f*hit);
-                    AP14WorldFx.Draw("Aura",p,size*1.3f,col,.25f+.2f*pulse);
+                    AP14WorldFx.DrawGround("EnergyRing",p,screen.Props.radius*2f*256f/240f,col,.30f+.35f*hit);
                 }
                 break;
             case "portal":

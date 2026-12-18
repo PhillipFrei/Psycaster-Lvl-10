@@ -36,11 +36,11 @@
     <stackLimit>1</stackLimit>
     <useHitPoints>false</useHitPoints>
     <selectable>true</selectable>
-    <altitudeLayer>MoteOverheadLow</altitudeLayer>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
     <graphicData>
-      <texPath>PCL10/World/SkipScreen</texPath>
+      <texPath>PCL10/World/Effects/SkipSeal</texPath>
       <graphicClass>Graphic_Single</graphicClass><shaderType>Transparent</shaderType>
-      <drawSize>(1.2,1.2)</drawSize>
+      <drawSize>(3.5,3.5)</drawSize>
     </graphicData>
     <comps>
       <li Class="PsycasterLevel10.CompProperties_AP14WorldVisual"><mode>screen</mode><level>4</level></li>
