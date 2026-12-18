@@ -38,7 +38,9 @@ assert execute.findtext("./comps/li/damage") is None
 combat = Path("1.7/Source/PCL10_AP3Combat.cs").read_text()
 assert "victim.HostileTo(caster)" not in combat and "!victim.RaceProps.IsMechanoid" in combat
 assert "caster.Position.DistanceTo(victim.Position) <= 1.5f" in combat
-assert combat.count('return ValidCombatTarget(target);') == 2
+valid = combat.split('public override bool Valid(',1)[1].split('public override bool CanApplyOn',1)[0]
+assert 'base.Valid(target, throwMessages)' in valid and 'bool valid = native && ValidCombatTarget(target);' in valid and 'return valid;' in valid
+assert 'return ValidCombatTarget(target);' in combat.split('public override bool CanApplyOn',1)[1].split('private void TraceExecution',1)[0]
 assert 'if (Props.mode == "executeMelee") return CanExecute(parent.pawn, target.Thing as Pawn);' in combat
 assert 'case "executeMelee":\n                if (CanExecute(caster, direct))\n                    direct.Kill(null);' in combat
 print("AP13.8: four agreed effect contracts checked; runtime tests pending")
@@ -77,3 +79,20 @@ assert "if (CanExecuteRanged(caster, direct))" in effect
 assert "direct.Kill(null);" in effect and "if (!direct.Dead)" in effect
 assert "Damage(" not in effect and "TakeDamage(" not in effect
 print("AP14.21.5: ranged native execution, original target rules, costs and psychic barrier contract OK; runtime tests pending")
+
+# AP14.24 Target selection and repeat checks at effect time
+bond = ability("PCL10_AP2BeastBond.xml", "PCL10_BeastBond")
+beam = ability("PCL10_AP3Abilities.xml", "PCL10_ArchofireBeam")
+for spell, distance, humans, mechs, ground in [
+    (bond,"36","false","false","false"),(execute,"1.5","true","false","false"),
+    (ranged,"45","true","true","false"),(beam,"42","true","true","true")]:
+    verb = spell.find("verbProperties")
+    assert verb.findtext("range") == distance
+    tp = verb.find("targetParams")
+    assert tp.get("Inherit") == "False"
+    assert tp.findtext("canTargetPawns") == tp.findtext("canTargetAnimals") == "true"
+    assert tp.findtext("canTargetHumans") == humans and tp.findtext("canTargetMechs") == mechs
+    assert tp.findtext("canTargetBuildings") == tp.findtext("canTargetLocations") == ground
+    assert tp.findtext("canTargetSelf") == "false"
+assert Path("1.7/Source/PCL10_AP2BeastBond.cs").read_text().count("CanBond(target)") == 3
+print("AP14.24 targeting contracts OK")
