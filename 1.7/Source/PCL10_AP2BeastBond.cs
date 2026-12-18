@@ -10,15 +10,21 @@ public sealed class CompProperties_AP2BeastBond : CompProperties_AbilityEffect
 }
 public sealed class CompAbilityEffect_AP2BeastBond : CompAbilityEffect
 {
-    public override bool CanApplyOn(LocalTargetInfo target, LocalTargetInfo dest)
-    {
-        return base.CanApplyOn(target, dest) &&
-            target.Thing is Pawn pawn && !pawn.Dead &&
-            pawn.RaceProps.Animal && parent.pawn?.Faction != null;
-    }
+    private bool CanBond(LocalTargetInfo target) =>
+        target.Thing is Pawn animal && animal.Spawned && !animal.Dead &&
+        animal.RaceProps.Animal && !animal.RaceProps.Humanlike &&
+        parent.pawn?.Faction != null && animal.Map == parent.pawn.Map &&
+        !animal.health.hediffSet.hediffs.Exists(h => h.def.defName == "PCL10_BeastBondHD");
+
+    public override bool Valid(LocalTargetInfo target, bool throwMessages = false) =>
+        CanBond(target) && base.Valid(target, throwMessages);
+
+    public override bool CanApplyOn(LocalTargetInfo target, LocalTargetInfo dest) =>
+        CanBond(target) && base.CanApplyOn(target, dest);
 
     public override void Apply(LocalTargetInfo target, LocalTargetInfo dest)
     {
+        if (!CanBond(target)) return;
         base.Apply(target, dest);
         if (target.Thing is not Pawn pawn || pawn.Dead || !pawn.RaceProps.Animal || parent.pawn?.Faction == null) return;
         var def = DefDatabase<HediffDef>.GetNamedSilentFail("PCL10_BeastBondHD");

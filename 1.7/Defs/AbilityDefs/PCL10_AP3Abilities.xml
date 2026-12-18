@@ -417,7 +417,7 @@
     <disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
     <cooldownTicksRange>900000</cooldownTicksRange>
     <statBases><Ability_EntropyGain>40</Ability_EntropyGain><Ability_PsyfocusCost>0.3</Ability_PsyfocusCost></statBases>
-    <verbProperties><warmupTime>0.65</warmupTime><range>1.5</range><targetParams><canTargetSelf>false</canTargetSelf><canTargetPawns>true</canTargetPawns><canTargetAnimals>true</canTargetAnimals><canTargetMechs>false</canTargetMechs><canTargetBuildings>false</canTargetBuildings></targetParams></verbProperties>
+    <verbProperties><warmupTime>0.65</warmupTime><range>1.5</range><targetParams Inherit="False"><canTargetSelf>false</canTargetSelf><canTargetPawns>true</canTargetPawns><canTargetHumans>true</canTargetHumans><canTargetAnimals>true</canTargetAnimals><canTargetMechs>false</canTargetMechs><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><mapObjectTargetsMustBeAutoAttackable>false</mapObjectTargetsMustBeAutoAttackable></targetParams></verbProperties>
     <comps>
       <li Class="PsycasterLevel10.CompProperties_AP3Combat"><mode>executeMelee</mode></li>
       <li Class="CompProperties_AbilityFleckOnTarget"><fleckDef>PsycastPsychicEffect</fleckDef></li>
@@ -569,7 +569,7 @@
     <disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
     <cooldownTicksRange>60000</cooldownTicksRange>
     <statBases><Ability_EntropyGain>90</Ability_EntropyGain><Ability_PsyfocusCost>0.75</Ability_PsyfocusCost></statBases>
-    <verbProperties><warmupTime>0.65</warmupTime><range>45</range><targetParams><canTargetSelf>false</canTargetSelf><canTargetPawns>true</canTargetPawns><canTargetAnimals>true</canTargetAnimals><canTargetMechs>true</canTargetMechs><canTargetBuildings>false</canTargetBuildings></targetParams></verbProperties>
+    <verbProperties><warmupTime>0.65</warmupTime><range>45</range><targetParams Inherit="False"><canTargetSelf>false</canTargetSelf><canTargetPawns>true</canTargetPawns><canTargetHumans>true</canTargetHumans><canTargetAnimals>true</canTargetAnimals><canTargetMechs>true</canTargetMechs><canTargetBuildings>false</canTargetBuildings><canTargetLocations>false</canTargetLocations><mapObjectTargetsMustBeAutoAttackable>false</mapObjectTargetsMustBeAutoAttackable></targetParams></verbProperties>
     <comps>
       <li Class="PsycasterLevel10.CompProperties_AP3Combat"><mode>execute</mode></li>
       <li Class="CompProperties_AbilityFleckOnTarget"><fleckDef>PsycastPsychicEffect</fleckDef></li>
@@ -579,7 +579,7 @@
   <AbilityDef ParentName="PsycastBase">
     <defName>PCL10_ArchofireBeam</defName>
     <label>archofire beam</label>
-    <description>Burns through pawns and structures along a straight beam, dealing up to 100 burn damage per target and igniting the path.</description>
+    <description>Aim at a free cell, pawn or building. Burns through pawns and structures along a straight beam, dealing up to 100 burn damage per target and igniting the path.</description>
     <level>9</level>
     <iconPath>PCL10/Abilities/PCL10_ArchofireBeam</iconPath>
     <hostile>true</hostile>
@@ -588,7 +588,7 @@
     <disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>
     <cooldownTicksRange>45000</cooldownTicksRange>
     <statBases><Ability_EntropyGain>95</Ability_EntropyGain><Ability_PsyfocusCost>0.8</Ability_PsyfocusCost></statBases>
-    <verbProperties><warmupTime>0.65</warmupTime><range>42</range><targetParams><canTargetSelf>false</canTargetSelf><canTargetPawns>true</canTargetPawns><canTargetAnimals>true</canTargetAnimals><canTargetMechs>true</canTargetMechs><canTargetBuildings>false</canTargetBuildings></targetParams></verbProperties>
+    <verbProperties><warmupTime>0.65</warmupTime><range>42</range><targetParams Inherit="False"><canTargetSelf>false</canTargetSelf><canTargetPawns>true</canTargetPawns><canTargetHumans>true</canTargetHumans><canTargetAnimals>true</canTargetAnimals><canTargetMechs>true</canTargetMechs><canTargetBuildings>true</canTargetBuildings><canTargetLocations>true</canTargetLocations><mapObjectTargetsMustBeAutoAttackable>false</mapObjectTargetsMustBeAutoAttackable></targetParams></verbProperties>
     <comps>
       <li Class="PsycasterLevel10.CompProperties_AP3Combat"><mode>firebeam</mode><damage>100</damage><fireSize>1.75</fireSize></li>
       <li Class="CompProperties_AbilityFleckOnTarget"><fleckDef>PsycastPsychicEffect</fleckDef></li>

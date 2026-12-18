@@ -90,8 +90,11 @@ public sealed class CompAbilityEffect_AP3Combat : CompAbilityEffect
 
     public override bool Valid(LocalTargetInfo target, bool throwMessages = false)
     {
-        if (!base.Valid(target, throwMessages)) return false;
-        return ValidCombatTarget(target);
+        bool native = base.Valid(target, throwMessages);
+        bool valid = native && ValidCombatTarget(target);
+        if (!valid && throwMessages && (Props.mode == "executeMelee" || Props.mode == "execute"))
+            TraceExecution(target.Thing as Pawn, native ? "target rejected" : "native validation rejected");
+        return valid;
     }
 
     public override bool CanApplyOn(LocalTargetInfo target, LocalTargetInfo dest)
@@ -100,8 +103,18 @@ public sealed class CompAbilityEffect_AP3Combat : CompAbilityEffect
         return ValidCombatTarget(target);
     }
 
+    private void TraceExecution(Pawn p, string result)
+    {
+        Pawn caster = parent.pawn;
+        if (p == null || caster == null) return;
+        Log.Message($"[PCL10/AP14.24] {Props.mode} {result} caster={caster.thingIDNumber} target={p.thingIDNumber} faction={p.Faction?.def.defName} dead={p.Dead} mech={p.RaceProps.IsMechanoid} distance={caster.Position.DistanceTo(p.Position)} barrier={(!p.Dead && PsychicBarrierBlocks(p,caster))}");
+    }
+
     private bool ValidCombatTarget(LocalTargetInfo target)
     {
+        if (Props.mode == "firebeam")
+            return target.IsValid && parent.pawn?.Map != null && target.Cell.InBounds(parent.pawn.Map)
+                && target.Cell != parent.pawn.Position && (!target.HasThing || target.Thing is Pawn or Building);
         if (Props.mode == "executeMelee") return CanExecute(parent.pawn, target.Thing as Pawn);
         if (Props.mode == "execute") return CanExecuteRanged(parent.pawn, target.Thing as Pawn);
         if (Props.mode == "feedback") return CanFeedback(parent.pawn, target.Thing as Pawn);
@@ -122,7 +135,13 @@ public sealed class CompAbilityEffect_AP3Combat : CompAbilityEffect
         if (!cell.IsValid || !cell.InBounds(map)) return;
         // A protective psychic barrier negates *this mod's* direct hostile psycasts.
         // Undirected environmental fires and third-party abilities need separate checks.
-        if (direct != null && PsychicBarrierBlocks(direct, caster)) return;
+        if (Props.mode == "executeMelee" || Props.mode == "execute")
+        {
+            TraceExecution(direct, "apply");
+            if (!ValidCombatTarget(target)) return;
+        }
+        if (Props.mode == "firebeam" && !ValidCombatTarget(target)) return;
+        if (Props.mode != "firebeam" && direct != null && PsychicBarrierBlocks(direct, caster)) return;
 
         switch (Props.mode)
         {
@@ -180,11 +199,13 @@ public sealed class CompAbilityEffect_AP3Combat : CompAbilityEffect
             case "executeMelee":
                 if (CanExecute(caster, direct))
                     direct.Kill(null);
+                TraceExecution(direct, "after Kill");
                 break;
             case "execute":
                 if (CanExecuteRanged(caster, direct))
                 {
                     direct.Kill(null);
+                    TraceExecution(direct, "after Kill");
                     if (!direct.Dead)
                         Log.Warning("[PCL10/AP14.21.5] Ranged execution: native Kill returned without death (possible external protection): " + direct);
                 }
@@ -337,7 +358,7 @@ public sealed class CompAbilityEffect_AP3Combat : CompAbilityEffect
             float t = i / (float)steps;
             IntVec3 cell = new(Mathf.RoundToInt(Mathf.Lerp(origin.x, target.x, t)), 0,
                                Mathf.RoundToInt(Mathf.Lerp(origin.z, target.z, t)));
-            if (!cell.InBounds(map)) continue;
+            if (cell == origin || !cell.InBounds(map)) continue;
             foreach (Thing thing in cell.GetThingList(map).ToList())
             {
                 if (thing == caster || !hit.Add(thing)) continue;
@@ -345,7 +366,7 @@ public sealed class CompAbilityEffect_AP3Combat : CompAbilityEffect
                 if (thing is Pawn || thing is Building)
                     Damage(thing, caster, "Burn", Props.damage);
             }
-            if (i % 3 == 0) FleckMaker.Static(cell, map, FleckDefOf.PsycastAreaEffect, .45f);
+            if (i % 3 == 0 || i == steps) FleckMaker.Static(cell, map, FleckDefOf.PsycastAreaEffect, .45f);
             if (Rand.Chance(.3f)) FireUtility.TryStartFireIn(cell, map, Props.fireSize, caster);
         }
     }

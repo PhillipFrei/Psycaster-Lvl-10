@@ -61,5 +61,5 @@
   <PCL10_ExecutionRange.label>Fernhinrichtung</PCL10_ExecutionRange.label>
   <PCL10_ExecutionRange.description>Tötet einen Pawn, einschließlich Tieren und Mechanoiden, innerhalb von 45 Feldern sofort, unabhängig von seiner Fraktion und ohne gewöhnlichen Rüstungsschaden. Psychische Barrieren können feindliche Zauber blockieren.</PCL10_ExecutionRange.description>
   <PCL10_ArchofireBeam.label>Archofeuerstrahl</PCL10_ArchofireBeam.label>
-  <PCL10_ArchofireBeam.description>Feuert einen mächtigen Feuerstrahl auf eine Linie ab. Getroffene Pawns und Gebäude erleiden bis zu 100 Brandschaden, und der Strahl kann die Umgebung entzünden.</PCL10_ArchofireBeam.description>
+  <PCL10_ArchofireBeam.description>Auf ein freies Feld, ein Gebäude oder einen Pawn zielen. Feuert einen mächtigen Feuerstrahl auf eine Linie ab. Getroffene Pawns und Gebäude erleiden bis zu 100 Brandschaden, und der Strahl kann die Umgebung entzünden.</PCL10_ArchofireBeam.description>
 </LanguageData>
