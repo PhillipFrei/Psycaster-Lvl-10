@@ -25,3 +25,6 @@ AP 14.29 Build 50304017098 erfolgreich.
 
 ## AP 14.28.4 – Bestandsprüfung
 scripts/package_ap14284.py prüft das innere Build-ZIP und ergänzt ausschließlich verifizierte Grafiken aus einem installierten ZIP. 85 Gizmos im Build, 26 Weltgrafiken (einschließlich der früheren SkipScreen.png), 2 Waffen und 3 Siegel extern. Negativtest ohne Zusatzgrafiken meldet 31 fehlende Dateien. Für die Vollsicherung fehlt der bereitgestellte Modordner. Die Weltgrafiken lassen sich aus Hashwerten allein nicht rekonstruieren.
+
+## AP 14.30 – Installationsprüfung
+ZIP AP 14.23.2 geprüft. 113 korrekte Originalgrafiken (85 Fähigkeiten, 26 Weltgrafiken, 2 Waffen). Kein alter Programmcode übernommen. Für die Siegel kann das separate AP-14.25-Update als viertes Argument an scripts/package_ap14284.py übergeben werden. Nur bei expliziter Option --legacy-seals kommen stattdessen EnergyRing, ShieldField und SkipScreen zum Einsatz. Standardprüfung verlangt die 116 Originalprüfsummen. Getrennte Prüfung des Installationspakets einschließlich PNG-CRC, XML, Grafikpfaden und Assemblies. Spieltest auf dem Mac bleibt offen.
