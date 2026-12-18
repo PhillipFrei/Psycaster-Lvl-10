@@ -59,7 +59,7 @@ public sealed class Skyfaller_PCL10Dart : Skyfaller
                 {
                     if (target is not (Pawn or Building) || !hit.Add(target)) continue;
                     DamageDef damage = DefDatabase<DamageDef>.GetNamedSilentFail("Bomb");
-                    if (damage != null) target.TakeDamage(new DamageInfo(damage, 55f, 0.3f));
+                    if (damage != null) AP1428.Record(caster,target,"PCL10_Dart",target.TakeDamage(new DamageInfo(damage, 55f, 0.3f)));
                 }
             }
             AP14WorldFx.Impact(Map, Position, 4, 3f);
@@ -161,7 +161,7 @@ public sealed class Comp_AP4ChemfuelPool : ThingComp
 
         FireUtility.TryStartFireIn(parent.Position, map, 1.3f, owner);
         foreach (Thing thing in parent.Position.GetThingList(map).OfType<Pawn>().ToList())
-            thing.TakeDamage(new DamageInfo(DamageDefOf.Burn, 6f, instigator: owner));
+            AP1428.Record(owner,thing,"PCL10_Chemfuelskip",thing.TakeDamage(new DamageInfo(DamageDefOf.Burn, 6f, instigator: owner)));
         FleckMaker.Static(parent.Position, map, FleckDefOf.PsycastAreaEffect, .45f);
     }
 

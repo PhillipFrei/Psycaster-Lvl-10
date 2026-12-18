@@ -142,7 +142,7 @@ assert 'if (CanFeedback(caster, direct))' in effect
 assert 'Mathf.Clamp(direct.GetStatValue(StatDefOf.PsychicSensitivity), 0f, 4f)' in effect
 assert 'Props.damage * sensitivity' in effect
 assert 'if (AP1421FeedbackDamage.SameFaction(caster, direct))' in effect
-assert 'AP1421FeedbackDamage.ApplySameFaction(direct, amount)' in effect
+assert 'AP1421FeedbackDamage.ApplySameFaction(caster, direct, amount)' in effect
 assert 'else\n                        Damage(direct, caster, "Crush", amount);' in effect
 assert c.count("AP1421FeedbackDamage.ApplySameFaction(")==1
 assert 'if (Props.mode == "feedback") return CanFeedback(parent.pawn, target.Thing as Pawn);' in c
@@ -179,3 +179,10 @@ armor = Path("1.7/Source/PCL10_AP1425OuterArmor.cs").read_text()
 assert 'above.LastLayer.drawOrder <= props.LastLayer.drawOrder' in armor
 assert 'above.bodyPartGroups.Contains(group)' in armor and 'val *= 0.5f' in armor
 assert 'ArmorIntegrity.' not in armor
+
+audit = Path("1.7/Source/PCL10_AP1428Log.cs").read_text()
+assert 'Find.BattleLog.Add(entry)' in audit and 'result.AssociateWithLog(entry)' in audit
+assert 'victim.Corpse!=null' in audit and '!pawn.Dead' in audit
+assert c.count('AP1428.Record(caster,direct,parent.def.defName,fatal:true)')==2
+assert 'burns.AddHediff(injury)' in advanced and 'PCL10_TerrainLog' in advanced
+assert 'PCL10_meteorSource' in advanced and 'AP1428.Record(source,thing' in advanced

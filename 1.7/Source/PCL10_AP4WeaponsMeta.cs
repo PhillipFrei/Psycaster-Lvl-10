@@ -140,6 +140,7 @@ public static class AP4WeaponsMeta
         comp.amount = 4;
         comp.active = true;
         chosen.Level = Math.Max(0, chosen.Level - 4);
+        AP1428.Record(caster,victim,"PCL10_SkillDrain",effect:status);
         caster.psychicEntropy.OffsetPsyfocusDirectly(Math.Min(.5f, 1f - caster.psychicEntropy.CurrentPsyfocus));
     }
 
@@ -311,6 +312,7 @@ public static class AP4WeaponsMeta
         }
         if (materials.Count == 0) return;
         thing.Destroy(DestroyMode.Vanish);
+        AP1428.Record(caster,thing,"PCL10_Unmake");
         foreach (var pair in materials)
         {
             int remaining = pair.Value;

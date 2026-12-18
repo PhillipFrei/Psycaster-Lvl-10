@@ -62,6 +62,8 @@ public static class AP4AdvancedCombat
         Map castMap = caster.Map;
         // Keep the original beam and its endpoints before injuries change pawn state.
         AP14WorldFx.Beam(castMap,caster.Position,pawn.Position,8);
+        var burns=new DamageWorker.DamageResult();
+        var organs=new System.Collections.Generic.List<string>();
         foreach (var entry in parts)
         {
             if (pawn.Dead || !pawn.Spawned || pawn.Map != castMap ||
@@ -77,9 +79,15 @@ public static class AP4AdvancedCombat
             injury.Severity = severity;
             // HediffSet.AddDirect handles zero-health part loss natively and
             // Pawn_HealthTracker.AddHediff checks downing/death. No TakeDamage call.
+            injury.sourceLabel=AP1428.Name("PCL10_GammaRay");
             pawn.health.AddHediff(injury, part);
+            burns.AddHediff(injury);
+            burns.AddPart(pawn,part);
+            burns.totalDamageDealt+=severity;
+            organs.Add(part.Label+" "+severity.ToString("0.##"));
             remainingBudget = Mathf.Max(0f, remainingBudget - severity);
         }
+        if(organs.Count>0) AP1428.Record(caster,pawn,"PCL10_GammaRay",burns,string.Join(", ",organs));
         if (pawn.Spawned)
             FleckMaker.Static(pawn.Position, pawn.Map, FleckDefOf.PsycastAreaEffect, 1.8f);
     }
@@ -90,7 +98,7 @@ public static class AP4AdvancedCombat
         ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(
             colossal ? "PCL10_CataclysmSkyfaller" : "PCL10_AP4MeteorSkyfaller");
         if (def == null) return;
-        SkyfallerMaker.SpawnSkyfaller(def, cell, caster.Map);
+        if(SkyfallerMaker.SpawnSkyfaller(def, cell, caster.Map) is Skyfaller_AP4Meteor rock) rock.source=caster;
         FleckMaker.Static(cell, caster.Map, FleckDefOf.PsycastAreaEffect, 2.2f);
     }
 
@@ -125,6 +133,7 @@ public static class AP4AdvancedCombat
         ThingDef wallDef = DefDatabase<ThingDef>.GetNamedSilentFail("Wall");
         ThingDef stone = DefDatabase<ThingDef>.GetNamedSilentFail("BlocksGranite");
         if (wallDef == null || stone == null) return;
+        int walls=0;
         foreach (IntVec3 offset in new[] {
                      new IntVec3(1,0,0), new IntVec3(-1,0,0),
                      new IntVec3(0,0,1), new IntVec3(0,0,-1),
@@ -138,9 +147,11 @@ public static class AP4AdvancedCombat
             {
                 Thing wall = GenSpawn.Spawn(ThingMaker.MakeThing(wallDef, stone), tile, map);
                 GameComponent_AP1413Temporary.Register(wall, Find.TickManager.TicksGame + 15000);
+                walls++;
             }
             catch (Exception ex) { Log.Warning("[PCL10] Entomb wall skipped: " + ex.Message); }
         }
+        if(walls>0) AP1428.Record(caster,victim,"PCL10_Entomb");
         FleckMaker.Static(victim.Position, map, FleckDefOf.PsycastAreaEffect, 1.5f);
     }
 
@@ -150,6 +161,7 @@ public static class AP4AdvancedCombat
         Map map = caster.Map;
         TerrainDef terrain = DefDatabase<TerrainDef>.GetNamedSilentFail("WaterDeep");
         if (terrain == null) return;
+        int changed=0, destroyed=0;
         foreach (IntVec3 at in GenRadial.RadialCellsAround(cell, 5f, true))
         {
             if (!at.InBounds(map)) continue;
@@ -162,9 +174,15 @@ public static class AP4AdvancedCombat
                     .Any(occupied => AnnihilateProtectedCell(map, occupied))))
                 continue;
             foreach (Building building in buildings)
+            {
                 building.Destroy(DestroyMode.Vanish);
+                if(building.Destroyed) destroyed++;
+            }
+            bool different=at.GetTerrain(map)!=terrain;
             map.terrainGrid.SetTerrain(at, terrain);
+            if(different && at.GetTerrain(map)==terrain) changed++;
         }
+        AP1428.Record(caster,null,"PCL10_Annihilate",detail:"PCL10_TerrainLog".Translate(changed,destroyed));
         FleckMaker.Static(cell, map, FleckDefOf.PsycastAreaEffect, 2.8f);
     }
 
@@ -299,7 +317,7 @@ public sealed class Comp_AP4GravityAnchor : ThingComp
                 }
             }
             DamageDef def = DamageDefOf.Crush;
-            pawn.TakeDamage(new DamageInfo(def, Props.damage, 10f, instigator: owner));
+            AP1428.Record(owner,pawn,damageBuildings?"PCL10_GravityPulse":"PCL10_ArchotechCataclysm",pawn.TakeDamage(new DamageInfo(def, Props.damage, 10f, instigator: owner)));
             pawn.stances?.stunner?.StunFor(Props.stunTicks, owner);
             FleckMaker.Static(pawn.Position, map, FleckDefOf.PsycastAreaEffect, Props.reverse ? 2f : 1f);
         }
@@ -318,7 +336,7 @@ public sealed class Comp_AP4GravityAnchor : ThingComp
             }
             foreach (Building building in targets)
                 if (building.Spawned && building.Map == map && !building.Destroyed)
-                    building.TakeDamage(new DamageInfo(DamageDefOf.Crush, Props.damage, 10f, instigator: owner));
+                    AP1428.Record(owner,building,"PCL10_GravityPulse",building.TakeDamage(new DamageInfo(DamageDefOf.Crush, Props.damage, 10f, instigator: owner)));
         }
         if (!parent.Spawned) return;
         AP14WorldFx.Impact(map, parent.Position, 8, Props.radius, !Props.reverse);
@@ -407,7 +425,7 @@ public sealed class PawnFlyer_AP1414Reverse : PawnFlyer
     }
     internal static void ApplyLanding(Pawn pawn,Pawn owner,float damage,int stunTicks)
     {
-        pawn.TakeDamage(new DamageInfo(DamageDefOf.Crush,damage,10f,instigator:owner));
+        AP1428.Record(owner,pawn,"PCL10_ReverseGravity",pawn.TakeDamage(new DamageInfo(DamageDefOf.Crush,damage,10f,instigator:owner)));
         if(!pawn.Spawned || pawn.Dead) return;
         pawn.stances?.stunner?.StunFor(stunTicks,owner);
         FleckMaker.Static(pawn.Position,pawn.Map,FleckDefOf.PsycastAreaEffect,2f);
@@ -417,6 +435,12 @@ public sealed class PawnFlyer_AP1414Reverse : PawnFlyer
 /// <summary>Visible meteoric fall, damaging structures and pawns when it lands.</summary>
 public sealed class Skyfaller_AP4Meteor : Skyfaller
 {
+    public Pawn source;
+    public override void ExposeData()
+    {
+        base.ExposeData();
+        Scribe_References.Look(ref source,"PCL10_meteorSource");
+    }
     private readonly AP14FlightTrail visualTrail = new();
     protected override void DrawAt(Vector3 drawLoc, bool flip = false)
     {
@@ -476,7 +500,7 @@ public sealed class Skyfaller_AP4Meteor : Skyfaller
                 if (!at.InBounds(Map)) continue;
                 foreach (Thing thing in at.GetThingList(Map).ToList())
                     if ((thing is Pawn or Building) && hit.Add(thing))
-                        thing.TakeDamage(new DamageInfo(DamageDefOf.Bomb, dmg));
+                        AP1428.Record(source,thing,cataclysm?"PCL10_ArchotechCataclysm":"PCL10_Meteor",thing.TakeDamage(new DamageInfo(DamageDefOf.Bomb, dmg)));
             }
             if (cataclysm)
             {

@@ -1,0 +1,14 @@
+<Defs>
+  <LogEntryDef>
+    <defName>PCL10_SpellLog</defName>
+    <iconDamaged>Things/Mote/BattleSymbols/Blood</iconDamaged>
+    <iconDamagedFromInstigator>Things/Mote/BattleSymbols/BloodTarget</iconDamagedFromInstigator>
+  </LogEntryDef>
+  <HediffDef>
+    <defName>PCL10_SpellCause</defName>
+    <label>psycast death</label>
+    <description>Records the fatal psycast and its caster.</description>
+    <hediffClass>PsycasterLevel10.Hediff_PCL10Cause</hediffClass>
+    <isBad>false</isBad>
+  </HediffDef>
+</Defs>

@@ -1,0 +1,6 @@
+<LanguageData>
+  <PCL10_DamageAmount>{0} Schaden</PCL10_DamageAmount>
+  <PCL10_Fatal>tödlich</PCL10_Fatal>
+  <PCL10_Cause>Todesursache: {0} ({1})</PCL10_Cause>
+  <PCL10_TerrainLog>{0} Felder verändert, {1} Gebäude zerstört</PCL10_TerrainLog>
+</LanguageData>

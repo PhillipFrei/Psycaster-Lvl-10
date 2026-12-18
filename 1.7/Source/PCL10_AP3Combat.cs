@@ -25,14 +25,15 @@ internal static class AP1421FeedbackDamage
         sameFactionVictim != null && sameFactionVictim == victim &&
         info.Instigator == null && info.Def == DamageDefOf.Crush;
 
-    internal static void ApplySameFaction(Pawn victim, float amount)
+    internal static void ApplySameFaction(Pawn caster, Pawn victim, float amount)
     {
         if (victim == null || victim.Dead || !(amount > 0f)) return;
         Pawn previous = sameFactionVictim;
         sameFactionVictim = victim;
         try
         {
-            victim.TakeDamage(new DamageInfo(DamageDefOf.Crush, amount, 0.3f, instigator: null));
+            var hit=victim.TakeDamage(new DamageInfo(DamageDefOf.Crush, amount, 0.3f, instigator: null));
+            AP1428.Record(caster,victim,"PCL10_PsychicFeedback",hit);
         }
         finally
         {
@@ -161,7 +162,10 @@ public sealed class CompAbilityEffect_AP3Combat : CompAbilityEffect
                 if (direct != null)
                 {
                     if (!direct.Dead && direct.CanEverAttachFire())
+                    {
                         direct.TryAttachFire(Math.Max(.5f, Props.fireSize), caster);
+                        if(direct.IsBurning()) AP1428.Record(caster,direct,parent.def.defName);
+                    }
                 }
                 else FireUtility.TryStartFireIn(cell, map, Math.Max(.5f, Props.fireSize), caster);
                 AP14WorldFx.Burst(map,cell,"ignite");
@@ -180,11 +184,11 @@ public sealed class CompAbilityEffect_AP3Combat : CompAbilityEffect
                 break;
             case "stun":
                 if (direct != null && EnemyOrAllowed(caster, direct))
-                    direct.stances?.stunner?.StunFor(Props.stunTicks, caster);
+                    AP1428.Stun(caster,direct,parent.def.defName,Props.stunTicks);
                 break;
             case "stunArea":
                 foreach (Pawn pawn in Targets(map, cell, Props.radius, caster))
-                    pawn.stances?.stunner?.StunFor(Props.stunTicks, caster);
+                    AP1428.Stun(caster,pawn,parent.def.defName,Props.stunTicks);
                 break;
             case "burden":
             case "distortion":
@@ -210,13 +214,17 @@ public sealed class CompAbilityEffect_AP3Combat : CompAbilityEffect
                 break;
             case "executeMelee":
                 if (CanExecute(caster, direct))
+                {
                     direct.Kill(null);
+                    AP1428.Record(caster,direct,parent.def.defName,fatal:true);
+                }
                 TraceExecution(direct, "after Kill");
                 break;
             case "execute":
                 if (CanExecuteRanged(caster, direct))
                 {
                     direct.Kill(null);
+                    AP1428.Record(caster,direct,parent.def.defName,fatal:true);
                     TraceExecution(direct, "after Kill");
                     if (!direct.Dead)
                         Log.Warning("[PCL10/AP14.21.5] Ranged execution: native Kill returned without death (possible external protection): " + direct);
@@ -228,14 +236,18 @@ public sealed class CompAbilityEffect_AP3Combat : CompAbilityEffect
                     float sensitivity = Mathf.Clamp(direct.GetStatValue(StatDefOf.PsychicSensitivity), 0f, 4f);
                     float amount = Props.damage * sensitivity;
                     if (AP1421FeedbackDamage.SameFaction(caster, direct))
-                        AP1421FeedbackDamage.ApplySameFaction(direct, amount);
+                        AP1421FeedbackDamage.ApplySameFaction(caster, direct, amount);
                     else
                         Damage(direct, caster, "Crush", amount);
                 }
                 break;
             case "strip":
                 if (direct != null && EnemyOrAllowed(caster, direct))
+                {
+                    int before=direct.apparel?.WornApparel.Count ?? 0;
                     StripApparel(direct);
+                    if(before>0 && direct.apparel.WornApparel.Count<before) AP1428.Record(caster,direct,parent.def.defName);
+                }
                 break;
             case "dart":
                 SpawnOrbitalDebris(caster, cell, map);
@@ -270,31 +282,36 @@ public sealed class CompAbilityEffect_AP3Combat : CompAbilityEffect
         map.mapPawns.AllPawnsSpawned.Where(p => !p.Dead && p.Position.DistanceTo(cell) <= radius
             && !PsychicBarrierBlocks(p, caster)).ToList();
 
-    private static void Damage(Thing thing, Pawn caster, string damageName, float amount, string fallback = "Crush")
+    private void Damage(Thing thing, Pawn caster, string damageName, float amount, string fallback = "Crush")
     {
         if (thing == null || amount <= 0f ||
             (thing is Pawn targetPawn && PsychicBarrierBlocks(targetPawn, caster))) return;
         DamageDef def = DefDatabase<DamageDef>.GetNamedSilentFail(damageName)
             ?? DefDatabase<DamageDef>.GetNamedSilentFail(fallback);
         if (def == null) return;
-        thing.TakeDamage(new DamageInfo(def, amount, 0.3f, instigator: caster));
+        var hit=thing.TakeDamage(new DamageInfo(def, amount, 0.3f, instigator: caster));
+        AP1428.Record(caster,thing,parent.def.defName,hit);
     }
 
-    private static void AddHediff(Pawn pawn, string defName)
+    private void AddHediff(Pawn pawn, string defName)
     {
         if (pawn == null || pawn.Dead) return;
         HediffDef def = DefDatabase<HediffDef>.GetNamedSilentFail(defName);
         if (def == null) return;
         foreach (Hediff old in pawn.health.hediffSet.hediffs.Where(h => h.def == def).ToList())
             pawn.health.RemoveHediff(old);
-        pawn.health.AddHediff(def);
+        var added=pawn.health.AddHediff(def);
+        if(added!=null) AP1428.Record(parent.pawn,pawn,parent.def.defName,effect:added);
     }
 
-    private static void ApplyThought(Pawn pawn, string defName)
+    private void ApplyThought(Pawn pawn, string defName)
     {
         ThoughtDef thought = DefDatabase<ThoughtDef>.GetNamedSilentFail(defName);
-        if (thought != null)
-            pawn.needs?.mood?.thoughts?.memories?.TryGainMemory(thought);
+        if (thought != null && pawn.needs?.mood?.thoughts?.memories is { } memories)
+        {
+            memories.TryGainMemory(thought);
+            if(memories.Memories.Any(m=>m.def==thought)) AP1428.Record(parent.pawn,pawn,parent.def.defName);
+        }
     }
 
     private static void DamageApparel(Pawn pawn, int damage)
@@ -498,7 +515,8 @@ public sealed class Comp_AP3PsychicTrap : ThingComp
         foreach (Pawn pawn in targets)
         {
             if (pawn.Dead || !pawn.Spawned || pawn.Map != map) continue;
-            pawn.TakeDamage(new DamageInfo(def, Props.damage, instigator: instigator));
+            var hit=pawn.TakeDamage(new DamageInfo(def, Props.damage, instigator: instigator));
+            AP1428.Record(instigator,pawn,"PCL10_Trapraise",hit);
         }
     }
 }

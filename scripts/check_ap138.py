@@ -42,7 +42,7 @@ valid = combat.split('public override bool Valid(',1)[1].split('public override 
 assert 'base.Valid(target, throwMessages)' in valid and 'bool valid = native && ValidCombatTarget(target);' in valid and 'return valid;' in valid
 assert 'return ValidCombatTarget(target);' in combat.split('public override bool CanApplyOn',1)[1].split('private void TraceExecution',1)[0]
 assert 'if (Props.mode == "executeMelee") return CanExecute(parent.pawn, target.Thing as Pawn);' in combat
-assert 'case "executeMelee":\n                if (CanExecute(caster, direct))\n                    direct.Kill(null);' in combat
+assert 'case "executeMelee":\n                if (CanExecute(caster, direct))\n                {\n                    direct.Kill(null);\n                    AP1428.Record(' in combat
 print("AP13.8: four agreed effect contracts checked; runtime tests pending")
 
 # AP13.9 / AP14.21.5: separate melee and ranged native executions.

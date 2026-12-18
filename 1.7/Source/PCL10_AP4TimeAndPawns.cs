@@ -162,6 +162,7 @@ public static class AP4TimeAndPawns
             rift.Destroy(DestroyMode.Vanish);
             return;
         }
+        AP1428.Record(caster,victim,"PCL10_Timeshunt");
         FleckMaker.Static(original, map, FleckDefOf.PsycastAreaEffect, 2f);
     }
 
@@ -244,6 +245,7 @@ public static class AP4TimeAndPawns
         if (transferred is not Hediff_Injury newWound) return;
         newWound.Severity = Math.Min(severity, 50f);
         source.health.RemoveHediff(wound);
+        AP1428.Record(caster,recipient,"PCL10_Graftskip",effect:newWound,fatal:true);
         FleckMaker.Static(recipient.Position, recipient.Map, FleckDefOf.PsycastAreaEffect, 1.25f);
     }
 
@@ -259,6 +261,7 @@ public static class AP4TimeAndPawns
         control.original = victim.Faction;
         control.controlling = caster.Faction;
         control.active = true;
+        AP1428.Record(caster,victim,"PCL10_MindControl",effect:hediff);
         if (victim.Faction != caster.Faction) victim.SetFaction(caster.Faction);
     }
 
