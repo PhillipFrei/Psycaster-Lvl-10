@@ -110,6 +110,18 @@ public sealed class CompAbilityEffect_AP3Combat : CompAbilityEffect
         Log.Message($"[PCL10/AP14.24] {Props.mode} {result} caster={caster.thingIDNumber} target={p.thingIDNumber} faction={p.Faction?.def.defName} dead={p.Dead} mech={p.RaceProps.IsMechanoid} distance={caster.Position.DistanceTo(p.Position)} barrier={(!p.Dead && PsychicBarrierBlocks(p,caster))}");
     }
 
+    public override void DrawEffectPreview(LocalTargetInfo target)
+    {
+        base.DrawEffectPreview(target);
+        float radius = Props.mode switch
+        {
+            "chemfuel" => 2.4f, "trapraise" => 3f, _ => Props.radius
+        };
+        if (radius > 0f && target.IsValid && parent.pawn?.Map == Find.CurrentMap &&
+            Find.CurrentMap != null && target.Cell.InBounds(Find.CurrentMap))
+            GenDraw.DrawRadiusRing(target.Cell, radius);
+    }
+
     private bool ValidCombatTarget(LocalTargetInfo target)
     {
         if (Props.mode == "firebeam")
@@ -288,7 +300,7 @@ public sealed class CompAbilityEffect_AP3Combat : CompAbilityEffect
     private static void DamageApparel(Pawn pawn, int damage)
     {
         if (pawn.apparel == null || damage <= 0) return;
-        foreach (Apparel piece in pawn.apparel.WornApparel.ToList())
+        foreach (Apparel piece in pawn.apparel.WornApparel.Where(StatPart_AP1425OuterArmor.IsOuter).ToList())
             piece.HitPoints = Math.Max(1, piece.HitPoints - damage);
     }
 

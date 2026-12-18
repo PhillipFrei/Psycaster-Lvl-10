@@ -29,7 +29,7 @@
   <PCL10_GammaRay.label>Gammastrahl</PCL10_GammaRay.label>
   <PCL10_GammaRay.description>Verteilt bis zu 90 direkten Brandschaden auf geeignete natürliche innere Organe entsprechend ihrer verbleibenden Gesundheit (maximal 30 HP je Organ). Kann Organe zerstören oder das Ziel töten. Umgeht gewöhnliche Rüstung und schadensbasierte Schilde. Mechanoiden und künstliche Organe sind ausgeschlossen. Psychische Barrieren können feindliche Zauber blockieren.</PCL10_GammaRay.description>
   <PCL10_GravityPulse.label>Gravitationsimpuls</PCL10_GravityPulse.label>
-  <PCL10_GravityPulse.description>Zieht Pawns außer dem Zauberer in 10 Feldern Radius zum Ziel. Drei Impulse verursachen jeweils 30 Quetschschaden mit hoher Rüstungsdurchdringung und betäuben 180 Ticks.</PCL10_GravityPulse.description>
+  <PCL10_GravityPulse.description>Drei Impulse in 10 Feldern Radius ziehen andere Pawns heran und betäuben sie jeweils für 180 Ticks. Jeder Impuls verursacht 30 Quetschschaden an ihnen sowie an Gebäuden und Mauern, auch eigenen.</PCL10_GravityPulse.description>
   <PCL10_ReverseGravity.label>Umgekehrte Gravitation</PCL10_ReverseGravity.label>
   <PCL10_ReverseGravity.description>Hebt Pawns außer dem Zauberer im Radius von sechs Feldern kurz in die Luft und lässt sie fallen. Beim Aufprall erleiden sie 50 Quetschschaden und werden 180 Ticks betäubt.</PCL10_ReverseGravity.description>
   <PCL10_Multicast.label>Mehrfachzauber</PCL10_Multicast.label>

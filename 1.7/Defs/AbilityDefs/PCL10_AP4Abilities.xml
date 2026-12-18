@@ -274,7 +274,7 @@
 
   <AbilityDef ParentName="PsycastBase">
     <defName>PCL10_GravityPulse</defName><label>gravity pulse</label>
-    <description>Draws pawns other than the caster toward the target through three gravitational pulses within 10 cells, dealing 30 damage each, high armor penetration, and 180 ticks stun.</description>
+    <description>Three pulses within 10 cells pull and stun other pawns for 180 ticks. Each pulse deals 30 crush damage to them and to constructed buildings and walls, including friendly structures.</description>
     <level>8</level><iconPath>PCL10/Abilities/PCL10_GravityPulse</iconPath>
     <hostile>true</hostile>
     <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>

@@ -96,7 +96,7 @@ public static class AP4AdvancedCombat
 
     public static void GravityPulse(Pawn caster, IntVec3 cell)
     {
-        SpawnAnchor(caster, cell, "PCL10_GravityAnchor");
+        SpawnAnchor(caster, cell, "PCL10_GravityAnchor", damageBuildings: true);
     }
 
     public static void ReverseGravity(Pawn caster, IntVec3 cell)
@@ -104,13 +104,17 @@ public static class AP4AdvancedCombat
         SpawnAnchor(caster, cell, "PCL10_ReverseGravityAnchor");
     }
 
-    private static void SpawnAnchor(Pawn caster, IntVec3 cell, string defName)
+    private static void SpawnAnchor(Pawn caster, IntVec3 cell, string defName, bool damageBuildings = false)
     {
         if (caster?.Map == null || !cell.InBounds(caster.Map)) return;
         ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(defName);
         if (def == null) return;
         Thing anchor = GenSpawn.Spawn(ThingMaker.MakeThing(def), cell, caster.Map);
-        if (anchor.TryGetComp<Comp_AP4GravityAnchor>() is { } comp) comp.owner = caster;
+        if (anchor.TryGetComp<Comp_AP4GravityAnchor>() is { } comp)
+        {
+            comp.owner = caster;
+            comp.damageBuildings = damageBuildings;
+        }
     }
 
     public static void Entomb(Pawn caster, LocalTargetInfo target)
@@ -181,7 +185,7 @@ public static class AP4AdvancedCombat
             if (Rand.Chance(.32f))
                 FireUtility.TryStartFireIn(at, caster.Map, 1.8f, caster);
         }
-        GravityPulse(caster, cell);
+        SpawnAnchor(caster, cell, "PCL10_GravityAnchor"); // Cataclysm keeps its existing structural damage.
     }
 
     public static void Causality(Pawn caster, IntVec3 cell)
@@ -249,6 +253,7 @@ public sealed class Comp_AP4GravityAnchor : ThingComp
 {
     private int age;
     private int done;
+    internal bool damageBuildings;
     private bool reverseLaunched;
     private List<Pawn> reverseFallback=new();
     public Pawn owner;
@@ -261,6 +266,7 @@ public sealed class Comp_AP4GravityAnchor : ThingComp
         Scribe_Values.Look(ref age, "PCL10_gravityAge", 0);
         Scribe_Values.Look(ref done, "PCL10_gravityDone", 0);
         Scribe_References.Look(ref owner, "PCL10_gravityCaster");
+        Scribe_Values.Look(ref damageBuildings, "PCL10_gravityStructures", false);
         Scribe_Values.Look(ref reverseLaunched,"PCL10_reverseLaunched",false);
         Scribe_Collections.Look(ref reverseFallback,"PCL10_reverseFallback",LookMode.Reference);
         reverseFallback??=new();
@@ -297,6 +303,24 @@ public sealed class Comp_AP4GravityAnchor : ThingComp
             pawn.stances?.stunner?.StunFor(Props.stunTicks, owner);
             FleckMaker.Static(pawn.Position, map, FleckDefOf.PsycastAreaEffect, Props.reverse ? 2f : 1f);
         }
+        if (damageBuildings && parent.Spawned)
+        {
+            // Snapshot before damage changes the grid. A multi-cell building
+            // gets one hit per wave even when its origin is outside the ring.
+            var seen = new HashSet<Building>();
+            var targets = new List<Building>();
+            foreach (var cell in GenRadial.RadialCellsAround(parent.Position, Props.radius, true))
+            {
+                if (!cell.InBounds(map)) continue;
+                foreach (var thing in cell.GetThingList(map))
+                    if (thing is Building b && b.def.useHitPoints && b.def.destroyable &&
+                        b.def.building?.isNaturalRock != true && seen.Add(b)) targets.Add(b);
+            }
+            foreach (Building building in targets)
+                if (building.Spawned && building.Map == map && !building.Destroyed)
+                    building.TakeDamage(new DamageInfo(DamageDefOf.Crush, Props.damage, 10f, instigator: owner));
+        }
+        if (!parent.Spawned) return;
         AP14WorldFx.Impact(map, parent.Position, 8, Props.radius, !Props.reverse);
         done++;
         if (done >= Props.waves) parent.Destroy(DestroyMode.Vanish);

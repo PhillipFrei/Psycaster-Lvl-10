@@ -15,7 +15,7 @@
   <PCL10_DistortionHD.label>Raumverzerrung</PCL10_DistortionHD.label>
   <PCL10_DistortionHD.description>Schussgenauigkeit halbiert, Zieltempo verringert.</PCL10_DistortionHD.description>
   <PCL10_ArmorBreakHD.label>Rüstungsbruch</PCL10_ArmorBreakHD.label>
-  <PCL10_ArmorBreakHD.description>Die wirksamen Rüstungswerte sind für 6 Stunden halbiert.</PCL10_ArmorBreakHD.description>
+  <PCL10_ArmorBreakHD.description>Die äußere Rüstung ist für 6 Stunden halbiert. Ohne getragene Rüstung gilt dies für den Eigenschutz.</PCL10_ArmorBreakHD.description>
   <PCL10_JitterskipHD.label>Jitterskip</PCL10_JitterskipHD.label>
   <PCL10_JitterskipHD.description>Automatischer kurzer Skip bei Gewalttreffern. Verbraucht 1,5 % Psyfokus je Ausweichbewegung.</PCL10_JitterskipHD.description>
   <PCL10_PsychicBarrierHD.label>Psychische Barriere</PCL10_PsychicBarrierHD.label>

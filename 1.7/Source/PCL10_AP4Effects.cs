@@ -28,6 +28,21 @@ public sealed class CompAbilityEffect_AP4Effect : CompAbilityEffect
         if (!base.CanApplyOn(target, dest)) return false;
         return ValidEffectTarget(target);
     }
+    public override void DrawEffectPreview(LocalTargetInfo target)
+    {
+        base.DrawEffectPreview(target);
+        if (!target.IsValid || Find.CurrentMap == null || parent.pawn?.Map != Find.CurrentMap ||
+            !target.Cell.InBounds(Find.CurrentMap)) return;
+        float radius = Props.mode switch
+        {
+            "gravitypulse" => 10f, "reversegravity" => 6f, "meteor" => 7f,
+            "cataclysm" => 13f, "multicast" => 6f, "annihilate" => 5f,
+            "causality" => 8f, _ => 0f
+        };
+        if (radius > 0f) GenDraw.DrawRadiusRing(target.Cell, radius);
+        if (Props.mode == "cataclysm") GenDraw.DrawRadiusRing(target.Cell, 10f);
+    }
+
     private bool ValidEffectTarget(LocalTargetInfo target)
     {
         Pawn caster = parent.pawn;

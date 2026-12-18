@@ -129,7 +129,7 @@
   <HediffDef>
     <defName>PCL10_ArmorBreakHD</defName>
     <label>fractured armor</label>
-    <description>Sharp, blunt and heat armor protection is halved for six hours.</description>
+    <description>Outer armor protection is halved for six hours. Without apparel this applies to intrinsic armor.</description>
     <hediffClass>HediffWithComps</hediffClass>
     <isBad>true</isBad>
     <comps>
@@ -138,7 +138,7 @@
       
     </comps>
     <stages><li>
-      <statFactors><ArmorRating_Sharp>0.5</ArmorRating_Sharp><ArmorRating_Blunt>0.5</ArmorRating_Blunt><ArmorRating_Heat>0.5</ArmorRating_Heat></statFactors>
+      
       
       
     </li></stages>
