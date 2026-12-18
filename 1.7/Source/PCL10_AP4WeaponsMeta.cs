@@ -115,6 +115,7 @@ public static class AP4WeaponsMeta
         comp.amount = 4;
         comp.active = true;
         chosen.Level = Math.Max(0, chosen.Level - 4);
+        HarmfulCast.Report(caster, victim, -15);
         caster.psychicEntropy.OffsetPsyfocusDirectly(Math.Min(.5f, 1f - caster.psychicEntropy.CurrentPsyfocus));
     }
 

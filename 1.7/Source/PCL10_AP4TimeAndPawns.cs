@@ -212,6 +212,7 @@ public static class AP4TimeAndPawns
         control.original = victim.Faction;
         control.controlling = caster.Faction;
         control.active = true;
+        HarmfulCast.Report(caster, victim, -75);
         victim.SetFaction(caster.Faction);
     }
 
@@ -374,5 +375,19 @@ public sealed class Comp_AP4Portal : ThingComp
             FleckMaker.Static(landing, destinationMap, FleckDefOf.PsycastAreaEffect, 1f);
             break;
         }
+    }
+}
+
+internal static class HarmfulCast
+{
+    // Called only for successful non-damaging hostile effects, before ownership changes.
+    internal static void Report(Pawn caster, Pawn victim, int delta)
+    {
+        Faction player = Faction.OfPlayer;
+        Faction home = victim.HomeFaction;
+        if (caster.Faction != player || home == null || home == player ||
+            home.HostileTo(player) || victim.IsSlaveOfColony ||
+            victim.IsQuestLodger() || victim.IsQuestHelper()) return;
+        player.TryAffectGoodwillWith(home, delta, true, true, HistoryEventDefOf.UsedHarmfulAbility);
     }
 }

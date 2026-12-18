@@ -27,7 +27,7 @@ public static class AP4AdvancedCombat
         ThingDef def = DefDatabase<ThingDef>.GetNamedSilentFail(
             colossal ? "PCL10_CataclysmSkyfaller" : "PCL10_AP4MeteorSkyfaller");
         if (def == null) return;
-        SkyfallerMaker.SpawnSkyfaller(def, cell, caster.Map);
+        if (SkyfallerMaker.SpawnSkyfaller(def, cell, caster.Map) is Skyfaller_AP4Meteor meteor) meteor.sourceCaster = caster;
         FleckMaker.Static(cell, caster.Map, FleckDefOf.PsycastAreaEffect, 2.2f);
     }
 
@@ -242,6 +242,12 @@ public sealed class Comp_AP4GravityAnchor : ThingComp
 /// <summary>Visible meteoric fall, damaging structures and pawns when it lands.</summary>
 public sealed class Skyfaller_AP4Meteor : Skyfaller
 {
+    internal Pawn sourceCaster;
+    public override void ExposeData()
+    {
+        base.ExposeData();
+        Scribe_References.Look(ref sourceCaster, "pcl10MeteorCaster");
+    }
     protected override void Impact()
     {
         if (Map != null && Position.InBounds(Map))
@@ -255,7 +261,7 @@ public sealed class Skyfaller_AP4Meteor : Skyfaller
                 if (!at.InBounds(Map)) continue;
                 foreach (Thing thing in at.GetThingList(Map).ToList())
                     if ((thing is Pawn or Building) && hit.Add(thing))
-                        thing.TakeDamage(new DamageInfo(DamageDefOf.Bomb, dmg));
+                        thing.TakeDamage(new DamageInfo(DamageDefOf.Bomb, dmg, instigator: sourceCaster));
             }
             FleckMaker.Static(Position, Map, FleckDefOf.PsycastAreaEffect, 3f);
         }
