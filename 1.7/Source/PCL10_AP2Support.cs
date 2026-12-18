@@ -157,7 +157,7 @@ public sealed class CompAbilityEffect_AP2Support : CompAbilityEffect
                 ChargeEnergy(target.Thing, Props.amount);
                 break;
             case "stone":
-                ConvertChunk(target.Thing);
+                ConvertChunk(caster, target.Thing);
                 break;
             case "rain":
                 WeatherDef rain = DefDatabase<WeatherDef>.GetNamedSilentFail("Rain");
@@ -289,17 +289,52 @@ public sealed class CompAbilityEffect_AP2Support : CompAbilityEffect
         return DefDatabase<ThingDef>.GetNamedSilentFail(blockName);
     }
 
-    private static void ConvertChunk(Thing chunk)
+    internal static int BlockYield(float sensitivity)
+    {
+        if (!(sensitivity > 1f)) return 20;
+        if (sensitivity >= 5f) return 100;
+        return Mathf.RoundToInt(20f * sensitivity);
+    }
+
+    private static void ConvertChunk(Pawn caster, Thing chunk)
     {
         ThingDef blocks = BlocksForChunk(chunk);
-        if (blocks == null) return;
-        Thing product = ThingMaker.MakeThing(blocks);
-        product.stackCount = Math.Min(20, blocks.stackLimit);
-        if (GenPlace.TryPlaceThing(product, chunk.Position, chunk.Map, ThingPlaceMode.Near))
+        if (blocks == null || blocks.stackLimit < 1 || chunk.Map != caster.Map || chunk.stackCount < 1) return;
+        Map map = chunk.Map;
+        IntVec3 cell = chunk.Position;
+        int remaining = BlockYield(caster.GetStatValue(StatDefOf.PsychicSensitivity));
+        var placed = new List<Thing>();
+        // Keep stacks separate from existing items so a failed placement can
+        // be rolled back without touching any of the player's resources.
+        bool consumed = false;
+        try
         {
-            AP14WorldFx.Burst(chunk.Map,chunk.Position,"stone");
-            chunk.Destroy(DestroyMode.Vanish);
+            while (remaining > 0)
+            {
+                int count = Math.Min(remaining, blocks.stackLimit);
+                Thing product = ThingMaker.MakeThing(blocks);
+                product.stackCount = count;
+                placed.Add(product);
+                if (!GenPlace.TryPlaceThing(product, cell, map, ThingPlaceMode.Near, null,
+                    c => c.InBounds(map) && c.GetFirstItem(map) == null))
+                {
+                    if (caster.Faction == Faction.OfPlayer)
+                        Messages.Message("PCL10_NoBlockSpace".Translate(),MessageTypeDefOf.RejectInput);
+                    return;
+                }
+                remaining -= count;
+            }
+            if (chunk.stackCount == 1) chunk.Destroy(DestroyMode.Vanish);
+            else chunk.SplitOff(1).Destroy(DestroyMode.Vanish);
+            consumed = true;
         }
+        finally
+        {
+            if (!consumed)
+                foreach (Thing item in placed)
+                    if (item.Spawned) item.Destroy(DestroyMode.Vanish);
+        }
+        AP14WorldFx.Burst(map,cell,"stone");
     }
 }
 

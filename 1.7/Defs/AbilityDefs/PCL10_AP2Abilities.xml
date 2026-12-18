@@ -117,7 +117,7 @@
   <AbilityDef ParentName="PsycastBase">
     <defName>PCL10_Brickgate</defName>
     <label>brickgate</label>
-    <description>Transforms one stone chunk into 20 matching stone blocks without material duplication.</description>
+    <description>Converts one chunk into 20 matching blocks at up to 100% psychic sensitivity. Above 100%, yield scales proportionally up to 100 blocks at 500%.</description>
     <level>1</level>
     <iconPath>PCL10/Abilities/PCL10_Brickgate</iconPath>
     <hostile>false</hostile>

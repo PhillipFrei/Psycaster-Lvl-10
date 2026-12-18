@@ -9,7 +9,7 @@
   <PCL10_HealingBoostI.label>Heilungsboost I</PCL10_HealingBoostI.label>
   <PCL10_HealingBoostI.description>Beschleunigt die Wundheilung 12 Spielstunden lang um 50 % und halbiert Blutungen.</PCL10_HealingBoostI.description>
   <PCL10_Brickgate.label>Steinblöcke</PCL10_Brickgate.label>
-  <PCL10_Brickgate.description>Verwandelt einen Steinbrocken in 20 Steinblöcke derselben Gesteinsart. Keine zusätzlichen Rohstoffe.</PCL10_Brickgate.description>
+  <PCL10_Brickgate.description>Verwandelt einen Steinbrocken in 20 passende Steinblöcke. Über 100 % psychischer Sensitivität steigt die Menge proportional auf bis zu 100 Blöcke bei 500 %.</PCL10_Brickgate.description>
   <PCL10_PsychicCalm.label>Psychische Ruhe</PCL10_PsychicCalm.label>
   <PCL10_PsychicCalm.description>Verleiht einem Pawn 12 Spielstunden lang einen Stimmungsbonus von +20.</PCL10_PsychicCalm.description>
   <PCL10_InduceRain.label>Regen beschwören</PCL10_InduceRain.label>

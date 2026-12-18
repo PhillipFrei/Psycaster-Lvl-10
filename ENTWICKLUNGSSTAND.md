@@ -16,3 +16,7 @@ Build 50301393521 erfolgreich.
 ApparelArmor einschließlich Unterkategorien. Treffer speichert Rüstungs-IDs beim Pawn. Ersatzteile bleiben verschont. Ohne Rüstung wird Eigenschutz halbiert. Vorhandene Effekte aus älteren Spielständen übernehmen beim Laden einmalig die aktuelle Ausrüstung ohne erneuten Verschleiß. Test mit Schutzweste unter Mantel, Helm, Jackenwechsel, Speichern und Laden, mit und ohne Armor Integrity offen.
 
 Nächster Durchgang: AP 14.29 und AP 14.28.4. Für den vollständigen Mod werden weiterhin die separat bereitgestellten Weltgrafiken benötigt.
+
+## AP 14.29
+AP 14.28.3 Build 50301586673 erfolgreich. Steinblöcke 20 bis 100 % Sensitivität, danach linear auf 100 bei 500 %. Ganze Stapel mit Rücknahme bei Platzmangel. Meteor feindlich, Bodenziel und bisherige Kosten unverändert.
+Spieltest mit 100 %, 250 %, 400 %, 500 % und 700 % sowie blockierter Umgebung und gestapelten Brocken offen.

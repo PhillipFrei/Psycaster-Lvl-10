@@ -162,7 +162,7 @@
     <defName>PCL10_Meteor</defName><label>meteor</label>
     <description>Calls a real incoming meteor that deals 110 blast damage within 7 cells and leaves a naturally generated, mineable vanilla meteorite.</description>
     <level>7</level><iconPath>PCL10/Abilities/PCL10_Meteor</iconPath>
-    <hostile>false</hostile>
+    <hostile>true</hostile>
     <casterMustBeCapableOfViolence>false</casterMustBeCapableOfViolence>
     <displayGizmoWhileUndrafted>true</displayGizmoWhileUndrafted>
     <disableGizmoWhileUndrafted>false</disableGizmoWhileUndrafted>

@@ -24,7 +24,14 @@ assert "(Props.coolingOnly && delta > 0f)" in s and "(Props.heatingOnly && delta
 assert 'StopExistingBleeding(targetPawn)' in s and 'wound.Tended(1f, 1f, 0)' in s
 assert s.count("return ValidSupportTarget(target);")==2
 assert "BlocksForChunk(target.Thing) != null" in s and "ThingDef blocks = BlocksForChunk(chunk);" in s
-assert "Math.Min(20, blocks.stackLimit)" in s
+assert "Math.Min(remaining, blocks.stackLimit)" in s
+assert "BlockYield(caster.GetStatValue(StatDefOf.PsychicSensitivity))" in s
+assert "sensitivity >= 5f) return 100" in s and "Mathf.RoundToInt(20f * sensitivity)" in s
+assert "chunk.SplitOff(1)" in s and "if (!consumed)" in s
+import xml.etree.ElementTree as ET
+meteor=ET.parse("1.7/Defs/AbilityDefs/PCL10_AP4Abilities.xml").find("./AbilityDef[defName='PCL10_Meteor']")
+assert meteor.findtext("hostile")=="true" and meteor.findtext("verbProperties/targetParams/canTargetLocations")=="true"
+assert meteor.findtext("verbProperties/range")=="35"
 d=Path("1.7/Source/PCL10_AP3Defense.cs").read_text()
 assert 'private int fateChargesLeft = 3;' in d
 assert 'Scribe_Values.Look(ref fateChargesLeft, "PCL10_fateChargesLeft", 3)' in d
