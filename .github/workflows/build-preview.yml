@@ -1,4 +1,4 @@
-name: Build RimWorld 1.7 AP14.1-G01
+name: Build RimWorld 1.7 Psycast Goodwill
 on:
   push:
     branches: [main, feature/psycast-goodwill]
