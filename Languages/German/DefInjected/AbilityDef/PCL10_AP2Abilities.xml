@@ -23,7 +23,7 @@
   <PCL10_HealingBoostII.label>Heilungsboost II</PCL10_HealingBoostII.label>
   <PCL10_HealingBoostII.description>Verdreifacht Wundheilung und verdoppelt Immunitätsentwicklung 24 Spielstunden lang. Blutungen: −70 %.</PCL10_HealingBoostII.description>
   <PCL10_Awaken.label>Erwecken</PCL10_Awaken.label>
-  <PCL10_Awaken.description>Füllt das Schlafbedürfnis auf und beendet eine Narkose. Unheilbares Koma oder Gehirnschaden bleibt bestehen.</PCL10_Awaken.description>
+  <PCL10_Awaken.description>Füllt das Schlafbedürfnis auf und beendet Narkose und laufende Betäubung. Irreversible Hirnschäden und unheilbare Komazustände bleiben bestehen.</PCL10_Awaken.description>
   <PCL10_VanometricCharge.label>Vanometrische Ladung</PCL10_VanometricCharge.label>
   <PCL10_VanometricCharge.description>Lädt eine Batterie um bis zu 5.000 Wd oder den Energiebedarf eines geeigneten Mechanoiden vollständig auf.</PCL10_VanometricCharge.description>
   <PCL10_Wohnkomfort.label>Wohlbefinden</PCL10_Wohnkomfort.label>

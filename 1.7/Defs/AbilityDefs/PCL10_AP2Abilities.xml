@@ -316,7 +316,7 @@
   <AbilityDef ParentName="PsycastBase">
     <defName>PCL10_Awaken</defName>
     <label>awaken</label>
-    <description>Restores full rest and ends anesthesia. Cannot cure irreversible brain damage or an unrelated coma.</description>
+    <description>Restores full rest and ends anesthesia and active stun. Cannot cure irreversible brain damage or an unrelated coma.</description>
     <level>4</level>
     <iconPath>PCL10/Abilities/PCL10_Awaken</iconPath>
     <hostile>false</hostile>

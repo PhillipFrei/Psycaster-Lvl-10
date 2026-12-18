@@ -232,6 +232,8 @@ public sealed class CompAbilityEffect_AP2Support : CompAbilityEffect
 
     private static void Awaken(Pawn pawn)
     {
+        var stunner = pawn.stances?.stunner;
+        if (stunner?.Stunned == true) stunner.StopStun();
         if (pawn.needs?.rest != null) pawn.needs.rest.CurLevel = pawn.needs.rest.MaxLevel;
         foreach (Hediff hediff in pawn.health.hediffSet.hediffs
                      .Where(h => h.def.defName is "Anesthetic" or "CatatonicBreakdown" or

@@ -15,6 +15,7 @@ public sealed class MapComponent_AP147PawnVisual : MapComponent
         public Pawn pawn;
         public bool speed,heal,despair;
         public HediffComp_AP3Protection fate;
+        public Hediff fireShield;
         public Hediff kinetic;
         public Hediff causality;
         public Vector3 lastPos;
@@ -36,6 +37,7 @@ public sealed class MapComponent_AP147PawnVisual : MapComponent
             if(pawn.Dead) continue;
             bool speed=false,heal=false,despair=false;
             HediffComp_AP3Protection fate=null;
+            Hediff fireShield=null;
             Hediff kinetic=null;
             Hediff causality=null;
             foreach(Hediff h in pawn.health.hediffSet.hediffs)
@@ -45,6 +47,7 @@ public sealed class MapComponent_AP147PawnVisual : MapComponent
                     case "PCL10_SpeedIHD": speed=true; break;
                     case "PCL10_HealingBoostIHD": heal=true; break;
                     case "PCL10_FateShieldHD": fate=h.TryGetComp<HediffComp_AP3Protection>(); break;
+                    case "PCL10_FireShieldHD": fireShield=h; break;
                     case "PCL10_KineticShieldIHD": case "PCL10_KineticShieldIIHD": kinetic=h; break;
                     case "PCL10_CausalityHD":
                         if(h.TryGetComp<HediffComp_AP4Causality>()!=null) causality=h;
@@ -55,7 +58,7 @@ public sealed class MapComponent_AP147PawnVisual : MapComponent
             if(memories!=null)
                 foreach(Thought_Memory m in memories.Memories)
                     if(m.def.defName=="PCL10_DespairThought") { despair=true; break; }
-            if(!speed && !heal && !despair && fate==null && kinetic==null && causality==null) continue;
+            if(!speed && !heal && !despair && fate==null && fireShield==null && kinetic==null && causality==null) continue;
             seen.Add(pawn);
             if(!active.TryGetValue(pawn,out State state))
             {
@@ -63,6 +66,7 @@ public sealed class MapComponent_AP147PawnVisual : MapComponent
                 active.Add(pawn,state);
             }
             state.speed=speed; state.heal=heal; state.despair=despair; state.fate=fate;
+            state.fireShield=fireShield;
             state.kinetic=kinetic;
             state.causality=causality;
             if(!speed) {state.count=0;state.hasLast=false;}
@@ -109,6 +113,12 @@ public sealed class MapComponent_AP147PawnVisual : MapComponent
             if(!p.Spawned || p.Dead || p.Map!=map || p.Position.Fogged(map)) continue;
             Vector3 at=p.DrawPos;
             float pulse=.5f+.5f*Mathf.Sin(now*.045f+p.thingIDNumber*.173f);
+            if(state.fireShield!=null && p.health.hediffSet.hediffs.Contains(state.fireShield))
+            {
+                Color blue=new Color(.18f,.55f,1f,1f);
+                AP14WorldFx.DrawGround("Aura",at,1.85f,blue,.36f+.15f*pulse);
+                AP14WorldFx.DrawGround("EnergyRing",at,1.48f,blue,.18f+.10f*pulse);
+            }
             if(state.kinetic!=null && p.health.hediffSet.hediffs.Contains(state.kinetic))
                 AP14WorldFx.DrawGround("KineticSeal",at,2f,Color.white,.80f);
             if(state.speed)
