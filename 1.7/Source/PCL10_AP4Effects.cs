@@ -33,6 +33,18 @@ public sealed class CompAbilityEffect_AP4Effect : CompAbilityEffect
         base.DrawEffectPreview(target);
         if (!target.IsValid || Find.CurrentMap == null || parent.pawn?.Map != Find.CurrentMap ||
             !target.Cell.InBounds(Find.CurrentMap)) return;
+        if (Props.mode == "fertility")
+        {
+            var cells = new System.Collections.Generic.List<IntVec3>(25);
+            for (int x = -2; x <= 2; x++)
+            for (int z = -2; z <= 2; z++)
+            {
+                IntVec3 c = target.Cell + new IntVec3(x,0,z);
+                if (c.InBounds(Find.CurrentMap)) cells.Add(c);
+            }
+            GenDraw.DrawFieldEdges(cells);
+            return;
+        }
         float radius = Props.mode switch
         {
             "gravitypulse" => 10f, "reversegravity" => 6f, "meteor" => 7f,

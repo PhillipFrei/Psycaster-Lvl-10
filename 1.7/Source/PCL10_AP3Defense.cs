@@ -267,6 +267,16 @@ public sealed class CompAbilityEffect_AP3ScreenCast : CompAbilityEffect
 {
     public new CompProperties_AP3ScreenCast Props => (CompProperties_AP3ScreenCast)props;
 
+    public override void DrawEffectPreview(LocalTargetInfo target)
+    {
+        base.DrawEffectPreview(target);
+        if (!target.IsValid || Find.CurrentMap == null || parent.pawn?.Map != Find.CurrentMap ||
+            !target.Cell.InBounds(Find.CurrentMap)) return;
+        var screen = DefDatabase<ThingDef>.GetNamedSilentFail(Props.screenDef);
+        float radius = screen?.GetCompProperties<CompProperties_AP3SkipScreen>()?.radius ?? 0f;
+        if (radius > 0f) GenDraw.DrawRadiusRing(target.Cell, radius);
+    }
+
     public override void Apply(LocalTargetInfo target, LocalTargetInfo dest)
     {
         base.Apply(target, dest);

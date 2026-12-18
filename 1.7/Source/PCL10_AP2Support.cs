@@ -27,6 +27,14 @@ public sealed class CompAbilityEffect_AP2Support : CompAbilityEffect
 {
     public new CompProperties_AP2Support Props => (CompProperties_AP2Support)props;
 
+    public override void DrawEffectPreview(LocalTargetInfo target)
+    {
+        base.DrawEffectPreview(target);
+        if (Props.radius <= 0f || Find.CurrentMap == null || parent.pawn?.Map != Find.CurrentMap) return;
+        IntVec3 cell = Props.mode == "bloom" ? parent.pawn.Position : target.Cell;
+        if (cell.IsValid && cell.InBounds(Find.CurrentMap)) GenDraw.DrawRadiusRing(cell, Props.radius);
+    }
+
     private static bool IsValidOrbCell(Map map, IntVec3 cell)
     {
         if (map == null || !cell.IsValid || !cell.InBounds(map) || !cell.Walkable(map))

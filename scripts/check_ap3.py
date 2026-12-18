@@ -158,3 +158,24 @@ assert "AP1421FeedbackDamage" not in kinetic
 advanced = Path("1.7/Source/PCL10_AP4AdvancedCombat.cs").read_text()
 assert 'if (AP1421FeedbackDamage.IsSameFactionFeedback(pawn, info)) return false;' in advanced.split("public sealed class HediffComp_AP4Causality",1)[1]
 print("AP14.21.7: scoped same-faction feedback workaround; native armor and existing hostile-only shield contracts preserved; runtime tests pending")
+
+# AP14.25. Verify the structural wave cannot leak into reverse gravity
+# or cataclysm, and align previews with the distributed configuration.
+import xml.etree.ElementTree as ET
+gravity = ET.parse("1.7/Defs/ThingDefs/PCL10_AP4WorldObjects.xml").getroot()
+preview = Path("1.7/Source/PCL10_AP4Effects.cs").read_text()
+for key,mode in [("GravityAnchor","gravitypulse"),("ReverseGravityAnchor","reversegravity")]:
+    anchor = next(t for t in gravity if t.findtext("defName")=="PCL10_"+key)
+    settings = anchor.find("./comps/li[@Class='PsycasterLevel10.CompProperties_AP4GravityAnchor']")
+    assert '"'+mode+'" => '+settings.findtext("radius")+'f' in preview
+assert advanced.count('damageBuildings: true') == 1
+assert 'seen.Add(b)' in advanced and 'building.TakeDamage' in advanced
+assert 'damageBuildings: true' not in advanced.split('public static void Cataclysm(',1)[1]
+assert 'GravityPulse(caster, cell);' not in advanced.split('public static void Cataclysm(',1)[1]
+assert 'StatPart_AP1425OuterArmor.IsOuter' in c
+assert 'GenDraw.DrawRadiusRing(target.Cell, radius)' in c and '"meteor" => 7f' in preview
+assert 'GenDraw.DrawFieldEdges(cells)' in preview
+armor = Path("1.7/Source/PCL10_AP1425OuterArmor.cs").read_text()
+assert 'above.LastLayer.drawOrder <= props.LastLayer.drawOrder' in armor
+assert 'above.bodyPartGroups.Contains(group)' in armor and 'val *= 0.5f' in armor
+assert 'ArmorIntegrity.' not in armor
