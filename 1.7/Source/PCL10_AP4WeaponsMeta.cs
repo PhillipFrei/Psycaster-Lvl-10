@@ -149,18 +149,6 @@ public static class AP4WeaponsMeta
             !cell.Standable(caster.Map)) return;
         var choices = CompatiblePsycasts(caster, "PCL10_EmbedPsycast").ToList();
         if (choices.Count == 0) return;
-        void Dispatch(Ability selected)
-        {
-            int applied=0;
-            foreach (Pawn victim in candidates)
-                if (victim.Spawned && !victim.Dead && victim.Map == castMap &&
-                    victim.Position.DistanceTo(target) <= 6f && TriggerAbilityComps(selected, victim))
-                    applied++;
-            if (Prefs.DevMode || applied==0)
-                Log.Message($"[PCL10/AP14.26] Multicast {selected.def.defName} applied={applied}/{candidates.Count}");
-            if (applied==0 && caster.Faction==Faction.OfPlayer)
-                Messages.Message("PCL10_SelectionInvalid".Translate(),MessageTypeDefOf.RejectInput);
-        }
         List<FloatMenuOption> menu = new();
         foreach (Ability spell in choices)
         {
@@ -190,6 +178,18 @@ public static class AP4WeaponsMeta
             && p.Position.DistanceTo(target) <= 6f).ToList();
         if (candidates.Count == 0) return;
         var choices = CompatiblePsycasts(caster, "PCL10_Multicast").ToList();
+        void Dispatch(Ability selected)
+        {
+            int applied=0;
+            foreach (Pawn victim in candidates)
+                if (victim.Spawned && !victim.Dead && victim.Map == castMap &&
+                    victim.Position.DistanceTo(target) <= 6f && TriggerAbilityComps(selected, victim))
+                    applied++;
+            if (Prefs.DevMode || applied==0)
+                Log.Message($"[PCL10/AP14.26] Multicast {selected.def.defName} applied={applied}/{candidates.Count}");
+            if (applied==0 && caster.Faction==Faction.OfPlayer)
+                Messages.Message("PCL10_SelectionInvalid".Translate(),MessageTypeDefOf.RejectInput);
+        }
         var prepared=AP1413Selections.ActiveFor(caster,"PCL10_Multicast");
         if(prepared!=null)
         {
