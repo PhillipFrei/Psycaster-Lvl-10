@@ -71,7 +71,7 @@ meta = Path("1.7/Source/PCL10_AP4MetamagicPatches.cs").read_text()
 assert "distance <= range || distance > range * 2f" in meta
 multicast = Path("1.7/Source/PCL10_AP4WeaponsMeta.cs").read_text()
 assert '"PCL10_ExecutionRange"' in multicast
-assert "victim.Position.DistanceTo(target)<=6f" in multicast
+assert "victim.Position.DistanceTo(target)<=6f" in multicast.replace(" ", "")
 assert "comp.CanApplyOn(target, LocalTargetInfo.Invalid)" in multicast
 assert 'if (Props.mode == "execute") return CanExecuteRanged(parent.pawn, target.Thing as Pawn);' in combat
 effect = combat.split('case "execute":',1)[1].split('case "feedback":',1)[0]
