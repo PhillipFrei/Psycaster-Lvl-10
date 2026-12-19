@@ -1,0 +1,10 @@
+<LanguageData>
+  <PCL10_ChoiceLabel>Psycast wählen</PCL10_ChoiceLabel>
+  <PCL10_ChoiceCount>{0} von {1} verfügbar</PCL10_ChoiceCount>
+  <PCL10_ChoiceSearch>Suche</PCL10_ChoiceSearch>
+  <PCL10_ChoiceLater>Später</PCL10_ChoiceLater>
+  <PCL10_ChoiceLearn>Erlernen</PCL10_ChoiceLearn>
+  <PCL10_ChoiceEmpty>Keine Treffer. Ändere die Suche.</PCL10_ChoiceEmpty>
+  <PCL10_ChoiceNoDesc>Keine Beschreibung verfügbar.</PCL10_ChoiceNoDesc>
+  <PCL10_ChoiceChanged>Die Auswahl hat sich geändert. Öffne das Menü erneut.</PCL10_ChoiceChanged>
+</LanguageData>

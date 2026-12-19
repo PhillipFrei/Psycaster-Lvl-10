@@ -28,3 +28,6 @@ scripts/package_ap14284.py prüft das innere Build-ZIP und ergänzt ausschließl
 
 ## AP 14.30 – Installationsprüfung
 ZIP AP 14.23.2 geprüft. 113 korrekte Originalgrafiken (85 Fähigkeiten, 26 Weltgrafiken, 2 Waffen). Kein alter Programmcode übernommen. Für die Siegel kann das separate AP-14.25-Update als viertes Argument an scripts/package_ap14284.py übergeben werden. Nur bei expliziter Option --legacy-seals kommen stattdessen EnergyRing, ShieldField und SkipScreen zum Einsatz. Standardprüfung verlangt die 116 Originalprüfsummen. Getrennte Prüfung des Installationspakets einschließlich PNG-CRC, XML, Grafikpfaden und Assemblies. Spieltest auf dem Mac bleibt offen.
+
+## AP 14.31
+Psycast-Auswahl über Kopf-Gizmo mit Stufe und Dialog mit Suche, Herkunft und vollständiger Beschreibung. Verwendet das vorhandene Motiv PsychicCalm. Menü schließen lässt das Auswahlrecht bestehen. Basispaket AP 14.30.1 mit kinetischer Kapazität 200/800 beibehalten. Im Spiel prüfen: Abbrechen, Speichern/Laden, erneutes Öffnen, nur einmal erlernen, Stufe 10 und fremde Icons.

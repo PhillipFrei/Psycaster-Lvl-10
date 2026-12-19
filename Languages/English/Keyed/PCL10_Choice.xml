@@ -1,0 +1,10 @@
+<LanguageData>
+  <PCL10_ChoiceLabel>Choose psycast</PCL10_ChoiceLabel>
+  <PCL10_ChoiceCount>{0} of {1} available</PCL10_ChoiceCount>
+  <PCL10_ChoiceSearch>Search</PCL10_ChoiceSearch>
+  <PCL10_ChoiceLater>Later</PCL10_ChoiceLater>
+  <PCL10_ChoiceLearn>Learn</PCL10_ChoiceLearn>
+  <PCL10_ChoiceEmpty>No matches. Try a different search.</PCL10_ChoiceEmpty>
+  <PCL10_ChoiceNoDesc>No description available.</PCL10_ChoiceNoDesc>
+  <PCL10_ChoiceChanged>The choices changed. Reopen the menu.</PCL10_ChoiceChanged>
+</LanguageData>

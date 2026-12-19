@@ -199,7 +199,7 @@ public sealed class GameComponent_PsycastChoices : GameComponent
         if (pending == null || pending.Count == 0) return;
         if (Find.TickManager.TicksGame % 180 != 0) return;
         // Don't interrupt world generation, loading screens, or another open float menu.
-        if (Find.CurrentMap == null || PCL10_AP137PawnEditor.LevelEditorOpen || Find.WindowStack.IsOpen(typeof(FloatMenu))) return;
+        if (Find.CurrentMap == null || PCL10_AP137PawnEditor.LevelEditorOpen || Find.WindowStack.IsOpen(typeof(FloatMenu)) || Find.WindowStack.IsOpen(typeof(Dialog_PCL10Choose))) return;
         foreach (var choice in pending)
         {
             if (choice.promptedThisSession || choice.pawn == null || Rewarded(choice.pawn, choice.level) || Queued(choice.pawn, choice.level) || choice.pawn.Map != Find.CurrentMap || !choice.pawn.IsColonist ||
@@ -218,30 +218,20 @@ public sealed class GameComponent_PsycastChoices : GameComponent
         var pawn = choice.pawn;
         var available = AP13PsycastCatalog.Available(pawn, AP13PsycastSource.All, choice.level, false);
 
-        List<FloatMenuOption> options = new();
-        foreach (var ability in available)
+        if (Find.WindowStack.IsOpen(typeof(Dialog_PCL10Choose))) return;
+        choice.promptedThisSession = true;
+        Find.WindowStack.Add(new Dialog_PCL10Choose(pawn, choice.level, available, selected =>
         {
-            var selected = ability;
-            options.Add(new FloatMenuOption(
-                AP13PsycastCatalog.Display(selected) + "  —  " + (selected.description ?? "").Split('\n')[0],
-                delegate
-                {
-                    if (pawn.DestroyedOrNull() || pawn.Dead || !pawn.IsColonist || pawn.abilities == null ||
-                        !pending.Contains(choice) || Rewarded(pawn, choice.level) || Queued(pawn, choice.level) || pawn.GetPsylinkLevel() < choice.level ||
-                        selected.level != choice.level || !AP13PsycastCatalog.CanLearn(pawn, selected, AP13PsycastSource.All)) return;
-                    pawn.abilities.GainAbility(selected);
-                    if (!pawn.abilities.AllAbilitiesForReading.Any(known => known.def == selected)) return;
-                    MarkRewarded(pawn, choice.level);
-                    Messages.Message("PCL10_PsycastLearned".Translate(selected.LabelCap), pawn, MessageTypeDefOf.PositiveEvent);
-                }));
-        }
-
-        if (options.Count == 0)
-        {
-            options.Add(new FloatMenuOption(
-                "PCL10_NoPsycastAvailable".Translate(choice.level), null));
-        }
-        Find.WindowStack.Add(new FloatMenu(options));
+            if (pawn.DestroyedOrNull() || pawn.Dead || !pawn.IsColonist || pawn.abilities == null ||
+                !pending.Contains(choice) || Rewarded(pawn, choice.level) || Queued(pawn, choice.level) ||
+                pawn.GetPsylinkLevel() < choice.level || selected.level != choice.level ||
+                !AP13PsycastCatalog.CanLearn(pawn, selected, AP13PsycastSource.All)) return false;
+            pawn.abilities.GainAbility(selected);
+            if (!pawn.abilities.AllAbilitiesForReading.Any(known => known.def == selected)) return false;
+            MarkRewarded(pawn, choice.level);
+            Messages.Message("PCL10_PsycastLearned".Translate(selected.LabelCap), pawn, MessageTypeDefOf.PositiveEvent);
+            return true;
+        }));
     }
 }
 
@@ -460,10 +450,10 @@ internal static class Patch_PsycastSelectionGizmo
         var choices = Current.Game.GetComponent<GameComponent_PsycastChoices>();
         var next = choices?.FirstFor(__instance);
         if (next == null) yield break;
-        yield return new Command_Action
+        yield return new Command_PCL10Choose(next.level)
         {
-            defaultLabel = "PCL10_ChoosePsycast".Translate(next.level),
-            defaultDesc = "PCL10_ChoosePsycastDesc".Translate(),
+            defaultLabel = "PCL10_ChoiceLabel".Translate(),
+            defaultDesc = "PCL10_ChoosePsycast".Translate(next.level) + "\n" + "PCL10_ChoosePsycastDesc".Translate(),
             action = () => choices.OpenSelection(next)
         };
     }

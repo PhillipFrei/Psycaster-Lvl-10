@@ -60,3 +60,11 @@ assert (through(10) & ~rewarded).bit_count() == 5
 rewarded = through(10)
 assert (through(10) & ~rewarded) == 0
 print("AP14.18 deferred reward, icon, implant and fuel contracts: OK (runtime pending)")
+
+# AP14.31: choosing or dismissing a row cannot spend the pending right.
+ui=Path("1.7/Source/PCL10_AP1431ChoiceWindow.cs").read_text()
+assert 'TopRightLabel => level.ToString()' in ui and 'Icon(d)' in ui and 'selected.description' in ui
+assert 'GainAbility(' not in ui and ui.count('learn(selected)')==1
+menu=progress.split('public void OpenSelection',1)[1].split('internal sealed class PsylinkSnapshot',1)[0]
+assert 'new Dialog_PCL10Choose' in menu and 'new FloatMenu' not in menu
+assert menu.index('CanLearn(')<menu.index('GainAbility(selected)')<menu.index('MarkRewarded(pawn, choice.level)')
